@@ -16,13 +16,13 @@ def _eval_spatial(records: list[EvidenceRecord]) -> str:
     spatial = [r for r in records if r.evidence_class == EvidenceClass.SPATIAL_INTEGRITY_PROOF]
     if not spatial:
         return "NOT_AVAILABLE"
-    if any(r.verification_status in (VerificationStatus.FAILED, VerificationStatus.UNAVAILABLE) for r in spatial):
-        return "PROOF_MISSING_OR_MALFORMED"
     invalid = [r for r in spatial if r.verification_status == VerificationStatus.INVALID]
     if invalid:
         if any(r.subject_region.reference_mode == "ROOT_ONLY" for r in invalid):
             return "ROOT_ONLY_BROKEN_UNLOCALIZABLE"
         return "SPATIAL_VIOLATION_LOCALIZED"
+    if any(r.verification_status in (VerificationStatus.FAILED, VerificationStatus.UNAVAILABLE) for r in spatial):
+        return "PROOF_MISSING_OR_MALFORMED"
     valid = [r for r in spatial if r.verification_status == VerificationStatus.VALID]
     if valid:
         if all(r.subject_region.reference_mode == "ROOT_ONLY" for r in valid):
@@ -85,6 +85,8 @@ def reconcile(records: list[EvidenceRecord], policy: PolicyConfig) -> dict[str, 
         asset_ids.add(r.asset_id)
         if r.policy_version != policy.policy_version:
             raise ValueError(f"Policy version mismatch on {r.evidence_id}: {r.policy_version!r} != {policy.policy_version!r}")
+        if policy.mode == "offline_strict" and r.execution_environment.network_egress_allowed:
+            raise ValueError(f"Offline strict policy rejects record {r.evidence_id!r} executed with network egress enabled")
     if len(asset_ids) != 1:
         raise ValueError(f"Mismatched asset_id across evidence records: {sorted(asset_ids)}")
 
@@ -169,6 +171,20 @@ def reconcile(records: list[EvidenceRecord], policy: PolicyConfig) -> dict[str, 
             "Multiple passive forensic detectors disagree on manipulation suspicion.",
         ))
 
+    spatial_whole = [
+        r for r in ordered
+        if r.evidence_class == EvidenceClass.SPATIAL_INTEGRITY_PROOF
+        and r.subject_region.scope == "WHOLE_ASSET"
+        and r.verification_status in (VerificationStatus.VALID, VerificationStatus.INVALID)
+    ]
+    spatial_whole_statuses = {r.verification_status for r in spatial_whole}
+    if len(spatial_whole_statuses) > 1:
+        conflicts.append(make_conflict(
+            "cf-06-spatial", "CF-06_CONFLICTING_SAME_CLASS_RECORDS",
+            [r.evidence_id for r in spatial_whole], "HIGH",
+            "Multiple whole-asset spatial proof evaluators disagree (VALID vs INVALID).",
+        ))
+
     # Non-mutually-exclusive label construction
     labels: list[str] = []
     abstain_reasons: list[str] = []
@@ -199,8 +215,8 @@ def reconcile(records: list[EvidenceRecord], policy: PolicyConfig) -> dict[str, 
     # Selective abstention triggers
     if policy.abstain_on_degraded_input and (has_op_degraded or forensic_suspicion == "DEGRADED_OR_OOD_ABSTAINED"):
         abstain_reasons.append("Input degradation or out-of-distribution regime prevents reliable passive classification.")
-    if any(c["conflict_code"] == "CF-06_CONFLICTING_PASSIVE_DETECTORS" for c in conflicts) and provenance_status == "NO_PROVENANCE":
-        abstain_reasons.append("Unresolved disagreement among passive detectors without cryptographic provenance.")
+    if any(c["conflict_code"].startswith("CF-06_") for c in conflicts) and provenance_status == "NO_PROVENANCE":
+        abstain_reasons.append("Unresolved disagreement among same-class detectors without cryptographic provenance.")
     if provenance_status == "UNAVAILABLE" and forensic_suspicion == "NOT_RUN" and watermark_evidence == "WATERMARK_UNSUPPORTED_OR_NOT_RUN":
         abstain_reasons.append("No usable cryptographic, watermark, or passive evidence was available.")
 

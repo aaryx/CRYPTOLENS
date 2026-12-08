@@ -1,0 +1,95 @@
+{
+  "schema_version": "1.0.0",
+  "mission": "Mission 01",
+  "generated_at": "2026-12-08T15:37:00Z",
+  "environment": {
+    "python_venv": "3.14.3",
+    "rustc": "1.100.1 (20ddd0171 2026-11-25)",
+    "cargo": "1.100.1 (3acc79c0c 2026-11-05)",
+    "wasm_pack": "0.15.1",
+    "cargo_audit": "0.23.0",
+    "cargo_deny": "0.22.3",
+    "c2patool": "0.29.0 (third-party/c2patool/c2patool/c2patool.exe)",
+    "central_skills_count": 31
+  },
+  "checks": {
+    "validate_skills": {
+      "command": ".venv\\Scripts\\python.exe scripts\\validate_skills.py",
+      "exit_code": 0,
+      "total_skills": 71,
+      "passed": 71,
+      "failed": 0,
+      "with_warnings": 1,
+      "warning_detail": "writing-skills broken relative link: ../using-superpowers/references/{codex,gemini}-tools.md"
+    },
+    "test_skill_activation": {
+      "command": ".venv\\Scripts\\python.exe scripts\\test_skill_activation.py",
+      "exit_code": 0,
+      "total_scenarios": 12,
+      "all_passed": true
+    },
+    "gravitas_doctor": {
+      "command": ".venv\\Scripts\\python.exe .agents\\skills\\gravitas\\scripts\\doctor.py",
+      "exit_code": 0,
+      "gravitas_core_detected": true,
+      "canonical_skill_sha256": "88a85aeccbd02ac996c45f0e1918b10e1207142f11e120d88a3ab1d0c2b0ead0",
+      "antigravity_cli_detected": false,
+      "native_hooks_available": false
+    },
+    "pytest_cov": {
+      "command": ".venv\\Scripts\\python.exe -m pytest tests -v --cov=cryptolens_ref --cov-report=term-missing",
+      "exit_code": 0,
+      "collected": 100,
+      "passed": 100,
+      "failed": 0,
+      "skipped": 0,
+      "duration_sec": 1.67,
+      "statements_total": 442,
+      "statements_missed": 0,
+      "statement_coverage_pct": 100.0
+    },
+    "targeted_mutation_check": {
+      "script": "scratch/run_mutation_check.py",
+      "mutants_total": 20,
+      "mutants_killed": 20,
+      "mutants_survived": 0,
+      "kill_rate_pct": 100.0,
+      "static_ast_findings": 0,
+      "note": "mewt/mutmut not installed; targeted 20-mutant isolated run + AST scan."
+    },
+    "c2pa_feasibility": {
+      "script": "experiments/c2pa-feasibility/run_c2pa_feasibility.py",
+      "exit_code": 0,
+      "cases_verified": 13,
+      "output_artifact": "experiments/c2pa-feasibility/c2pa_feasibility_results.json",
+      "live_parity_retested_in_pytest": true
+    },
+    "spatial_integrity": {
+      "script": "experiments/spatial-integrity/run_spatial_experiments.py",
+      "exit_code": 0,
+      "output_artifact": "experiments/spatial-integrity/spatial_results.json",
+      "parity_retested_in_pytest": true
+    },
+    "statistical_power": {
+      "script": "experiments/statistical-power/run_power_analysis.py",
+      "exit_code": 0,
+      "recommended_clusters_per_cohort": 150,
+      "output_artifact": "experiments/statistical-power/power_summary.json"
+    },
+    "pilot_corpus": {
+      "script": "datasets/pilot/build_pilot_corpus.py",
+      "exit_code": 0,
+      "total_assets": 48,
+      "sources": 6,
+      "split_counts": {"pilot_dev": 32, "pilot_eval": 16},
+      "leakage_check": "PASS (0 shared source_id, 0 shared sha256)",
+      "digest_and_bounds_retested_in_pytest": true
+    }
+  },
+  "unavailable_or_blocked": [
+    "cargo-fuzz (blocked on native Windows MSVC; WSL2 Debian VHDX broken and left untouched)",
+    "semgrep / bandit / mewt / mutmut / ruff / mypy (not installed locally)",
+    "agy CLI native hooks (antigravity_cli_detected=false)",
+    "Hardware WebGPU in headless Chrome 158 (unavailable by default; SwiftShader only under unsafe flag)"
+  ]
+}

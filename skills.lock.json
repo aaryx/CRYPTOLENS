@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
   "project": "CRYPTOLENS",
-  "generated_at": "2026-12-08T15:19:51.951504+00:00",
+  "generated_at": "2026-12-08T15:36:47.618280+00:00",
   "central_library_path": "D:\\Project\\Skills",
   "central_skills_reused": [],
   "installed_count": 71,
@@ -275,7 +275,7 @@
       "local_path": ".agents/skills/cryptolens-adversarial-testing",
       "license": "MIT",
       "sha256_dir": "19b3d293b175d4460e905f85b686ac29d8913305799ed69e97c8240127163404",
-      "acquired_at": "2026-12-08T15:19:51.951504+00:00",
+      "acquired_at": "2026-12-08T15:36:47.618280+00:00",
       "dependencies": [],
       "supported_environments": [
         "antigravity",
@@ -298,7 +298,7 @@
       "local_path": ".agents/skills/cryptolens-applied-cryptography",
       "license": "MIT",
       "sha256_dir": "b4085b1d90ddb1fea359fb5497844121e3a71d8b4af726a1af92559108d9c3bb",
-      "acquired_at": "2026-12-08T15:19:51.951504+00:00",
+      "acquired_at": "2026-12-08T15:36:47.618280+00:00",
       "dependencies": [],
       "supported_environments": [
         "antigravity",
@@ -321,7 +321,7 @@
       "local_path": ".agents/skills/cryptolens-browser-security",
       "license": "MIT",
       "sha256_dir": "07ab3243e66e320b8440a238136309dafeca34cbc13a519c1523e5f74be3c79e",
-      "acquired_at": "2026-12-08T15:19:51.951504+00:00",
+      "acquired_at": "2026-12-08T15:36:47.618280+00:00",
       "dependencies": [],
       "supported_environments": [
         "antigravity",
@@ -344,7 +344,7 @@
       "local_path": ".agents/skills/cryptolens-c2pa-provenance",
       "license": "MIT",
       "sha256_dir": "01ccde3d51475e24a1627519f69ac4868c5db8860c96b1f6ded015d287af83a2",
-      "acquired_at": "2026-12-08T15:19:51.951504+00:00",
+      "acquired_at": "2026-12-08T15:36:47.618280+00:00",
       "dependencies": [],
       "supported_environments": [
         "antigravity",
@@ -367,7 +367,7 @@
       "local_path": ".agents/skills/cryptolens-dataset-governance",
       "license": "MIT",
       "sha256_dir": "cdb562e45c2c22d50f5cfdefeb3fe4e5d0b5ed329bea41cac962a7d41c6630ef",
-      "acquired_at": "2026-12-08T15:19:51.951504+00:00",
+      "acquired_at": "2026-12-08T15:36:47.618280+00:00",
       "dependencies": [],
       "supported_environments": [
         "antigravity",
@@ -390,7 +390,7 @@
       "local_path": ".agents/skills/cryptolens-evidence-fusion",
       "license": "MIT",
       "sha256_dir": "ecb7aa69655100780df7bf2883edd9d626ba5e23c93c0496e59ab5d16d871265",
-      "acquired_at": "2026-12-08T15:19:51.951504+00:00",
+      "acquired_at": "2026-12-08T15:36:47.618280+00:00",
       "dependencies": [],
       "supported_environments": [
         "antigravity",
@@ -413,7 +413,7 @@
       "local_path": ".agents/skills/cryptolens-evidence-reporting",
       "license": "MIT",
       "sha256_dir": "cfbab9df22f2b2bf75a59bce9a20a1dab36305ba06f5449ccf6e078911d65e43",
-      "acquired_at": "2026-12-08T15:19:51.951504+00:00",
+      "acquired_at": "2026-12-08T15:36:47.618280+00:00",
       "dependencies": [],
       "supported_environments": [
         "antigravity",
@@ -436,7 +436,7 @@
       "local_path": ".agents/skills/cryptolens-image-forensics",
       "license": "MIT",
       "sha256_dir": "b61268e078916711afd109d30749fe2a950340aa18285e15a75bdf16ec750268",
-      "acquired_at": "2026-12-08T15:19:51.951504+00:00",
+      "acquired_at": "2026-12-08T15:36:47.618280+00:00",
       "dependencies": [],
       "supported_environments": [
         "antigravity",
@@ -459,7 +459,7 @@
       "local_path": ".agents/skills/cryptolens-media-parser-security",
       "license": "MIT",
       "sha256_dir": "54970b5a41f4d147f3eb9f691b4b8154fa85473b3dc94c0b1290f2b45180cd86",
-      "acquired_at": "2026-12-08T15:19:51.951504+00:00",
+      "acquired_at": "2026-12-08T15:36:47.618280+00:00",
       "dependencies": [],
       "supported_environments": [
         "antigravity",
@@ -482,7 +482,7 @@
       "local_path": ".agents/skills/cryptolens-model-governance",
       "license": "MIT",
       "sha256_dir": "5a6dd9da1bd1da305ceeb8039c905a5a4e9bf4a42dba1b73dbb4be74b744fe20",
-      "acquired_at": "2026-12-08T15:19:51.951504+00:00",
+      "acquired_at": "2026-12-08T15:36:47.618280+00:00",
       "dependencies": [],
       "supported_environments": [
         "antigravity",
@@ -505,7 +505,7 @@
       "local_path": ".agents/skills/cryptolens-onnx-inference",
       "license": "MIT",
       "sha256_dir": "b666de48c313774909964b988f34ddeb00a42c040e7717dacbc1ccc9b1b1b22b",
-      "acquired_at": "2026-12-08T15:19:51.951504+00:00",
+      "acquired_at": "2026-12-08T15:36:47.618280+00:00",
       "dependencies": [],
       "supported_environments": [
         "antigravity",
@@ -528,7 +528,7 @@
       "local_path": ".agents/skills/cryptolens-pki-trust-policy",
       "license": "MIT",
       "sha256_dir": "eaba22ba03942c1212fbb41a6db57123e0532be1a78b7cd8fa0ffb4a9ef87473",
-      "acquired_at": "2026-12-08T15:19:51.951504+00:00",
+      "acquired_at": "2026-12-08T15:36:47.618280+00:00",
       "dependencies": [],
       "supported_environments": [
         "antigravity",
@@ -551,7 +551,7 @@
       "local_path": ".agents/skills/cryptolens-privacy-engineering",
       "license": "MIT",
       "sha256_dir": "fc0e7987d590e271c137b52e155faff04b3852c23f7f798564e8e04370d1a432",
-      "acquired_at": "2026-12-08T15:19:51.951504+00:00",
+      "acquired_at": "2026-12-08T15:36:47.618280+00:00",
       "dependencies": [],
       "supported_environments": [
         "antigravity",
@@ -574,7 +574,7 @@
       "local_path": ".agents/skills/cryptolens-reproducibility",
       "license": "MIT",
       "sha256_dir": "d6fee0038c33aef4f485aaa74bdcc712d82704b5a3204807bafa8e9982f25f74",
-      "acquired_at": "2026-12-08T15:19:51.951504+00:00",
+      "acquired_at": "2026-12-08T15:36:47.618280+00:00",
       "dependencies": [],
       "supported_environments": [
         "antigravity",
@@ -597,7 +597,7 @@
       "local_path": ".agents/skills/cryptolens-research-integrity",
       "license": "MIT",
       "sha256_dir": "d37f71e96c1e899adb631953d1be4dc4fffe0df33541761ba7a8eea7e3076433",
-      "acquired_at": "2026-12-08T15:19:51.951504+00:00",
+      "acquired_at": "2026-12-08T15:36:47.618280+00:00",
       "dependencies": [],
       "supported_environments": [
         "antigravity",
@@ -620,7 +620,7 @@
       "local_path": ".agents/skills/cryptolens-spatial-integrity",
       "license": "MIT",
       "sha256_dir": "83c72f531eea56c10e28011afcae3d0cd3fa906edaf14c632c7cce2a86e3aeee",
-      "acquired_at": "2026-12-08T15:19:51.951504+00:00",
+      "acquired_at": "2026-12-08T15:36:47.618280+00:00",
       "dependencies": [],
       "supported_environments": [
         "antigravity",
@@ -643,7 +643,7 @@
       "local_path": ".agents/skills/cryptolens-tamper-localization",
       "license": "MIT",
       "sha256_dir": "c52628029245e22016cd4484c3be2ca32505adc7f74bbf3e85bac5164f4869d2",
-      "acquired_at": "2026-12-08T15:19:51.951504+00:00",
+      "acquired_at": "2026-12-08T15:36:47.618280+00:00",
       "dependencies": [],
       "supported_environments": [
         "antigravity",
@@ -666,7 +666,7 @@
       "local_path": ".agents/skills/cryptolens-video-forensics",
       "license": "MIT",
       "sha256_dir": "8434abafd932f32128cc83bb7e5d999388dd7384cf178af2831074430796c700",
-      "acquired_at": "2026-12-08T15:19:51.951504+00:00",
+      "acquired_at": "2026-12-08T15:36:47.618280+00:00",
       "dependencies": [],
       "supported_environments": [
         "antigravity",
@@ -689,7 +689,7 @@
       "local_path": ".agents/skills/cryptolens-wasm-webgpu",
       "license": "MIT",
       "sha256_dir": "e8527fb39cb49742362b6d82118c1b02e034531b5c38b107230b4e326a275bab",
-      "acquired_at": "2026-12-08T15:19:51.951504+00:00",
+      "acquired_at": "2026-12-08T15:36:47.618280+00:00",
       "dependencies": [],
       "supported_environments": [
         "antigravity",
@@ -712,7 +712,7 @@
       "local_path": ".agents/skills/cryptolens-watermarking",
       "license": "MIT",
       "sha256_dir": "052ccf143f3e87de91a215677a7d360db3767296990f8dfa761d0a56664950df",
-      "acquired_at": "2026-12-08T15:19:51.951504+00:00",
+      "acquired_at": "2026-12-08T15:36:47.618280+00:00",
       "dependencies": [],
       "supported_environments": [
         "antigravity",

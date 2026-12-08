@@ -54,6 +54,8 @@ class PolicyConfig:
 
 def validate_media_bounds(file_bytes: int, width: int, height: int, policy: PolicyConfig) -> str | None:
     """Return an operational failure/degradation code if bounds are violated, else None."""
+    if any(isinstance(v, bool) or not isinstance(v, int) for v in (file_bytes, width, height)):
+        raise TypeError("file_bytes, width, and height must be non-boolean integers")
     if file_bytes <= 0 or file_bytes > policy.max_file_bytes:
         return "FAILED_FILE_SIZE_BOUNDS"
     if width <= 0 or height <= 0:
