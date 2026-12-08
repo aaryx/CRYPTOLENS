@@ -43,3 +43,36 @@
 - All commands above run **100% offline** with zero network requests (`tests/test_privacy_offline.py` actively asserts `socket`/`urllib`/`requests`/`http.client` denial).
 - No private keys are stored in the repository; `run_c2pa_feasibility.py` generates fresh ephemeral keys on each run (manifest UUIDs/timestamps in `03..11` fixtures vary per fresh signing run while semantic validation states remain invariant).
 - `datasets/pilot/build_pilot_corpus.py` uses fixed deterministic PRNG seeds (`1000..1005`), producing bit-identical PNG assets and SHA-256 digests across runs.
+
+## 4. Mission 02 AXIOMA Reproduction Commands (Rust, Differential, Native Canary, WASM, Audit)
+
+```powershell
+# Add user Cargo tools to PATH cleanly for the shell session
+$env:PATH = "$env:USERPROFILE\.cargo\bin;$env:PATH"
+
+# 1. Rust formatting, strict clippy, release CLI build, and 86-test workspace suite
+cargo fmt --all --check
+cargo clippy --workspace --all-targets -- -D warnings
+cargo test --workspace
+cargo build --release -p cryptolens-fixtures
+
+# 2. Supply-chain & license audit (expects RUSTSEC-2023-0071 upstream RSA disclosure)
+cargo audit
+cargo deny check
+
+# 3. Native OS-level offline HTTP canary (requires release CLI binary built above)
+.\.venv\Scripts\python.exe .\experiments\native-privacy\run_native_offline_canary.py
+
+# 4. Differential Rust-vs-Python verification & M02 schema tests (18 + 3 = 21 tests)
+.\.venv\Scripts\python.exe -m pytest tests\differential tests\test_m02_schema_and_reports.py -v
+
+# 5. 42-variant adversarial corpus verification & microbenchmarks
+.\.venv\Scripts\python.exe .\experiments\c2pa-adversarial\build_adversarial_corpus.py
+.\.venv\Scripts\python.exe .\experiments\c2pa-benchmarks\run_benchmarks.py
+
+# 6. WebAssembly compile + headless Chrome verification probe
+Push-Location experiments\wasm-c2pa-probe
+wasm-pack build --target web --no-opt
+Pop-Location
+.\.venv\Scripts\python.exe .\experiments\wasm-c2pa-probe\run_browser_wasm_probe.py
+```

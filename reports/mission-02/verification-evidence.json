@@ -1,0 +1,77 @@
+{
+  "schema_version": "1.0.0",
+  "mission": "Mission 02: AXIOMA",
+  "timestamp_utc": "2026-12-08T17:17:37Z",
+  "skills_validation": {
+    "total_skills": 71,
+    "passed": 71,
+    "failed": 0,
+    "with_warnings": 1,
+    "routing_scenarios_passed": "12/12",
+    "gravitas_core_detected": true,
+    "central_skills_count_untouched": 31
+  },
+  "python_suite": {
+    "total_passed": 121,
+    "m01_baseline_tests": 100,
+    "m02_differential_tests": 18,
+    "m02_schema_report_tests": 3,
+    "statement_coverage": "442/442 (100%)",
+    "branch_coverage": "214/216 (99%, partial 43->45, 226->229 in reconciliation.py)"
+  },
+  "rust_workspace": {
+    "crates": [
+      "cryptolens-types",
+      "cryptolens-policy",
+      "cryptolens-provenance",
+      "cryptolens-fixtures"
+    ],
+    "total_rust_tests_passed": 86,
+    "breakdown": {
+      "adversarial_corpus_tests": 43,
+      "signing_sidecar_wasm_parity_tests": 14,
+      "adversarial_assurance": 10,
+      "types_tdd": 7,
+      "policy_comprehensive": 5,
+      "policy_tdd": 4,
+      "provenance_tdd": 3
+    },
+    "cargo_fmt_exit": 0,
+    "cargo_clippy_exit": 0,
+    "rust_branch_coverage_tool": "UNAVAILABLE (cargo-llvm-cov and cargo-tarpaulin not installed locally)"
+  },
+  "total_additional_m02_tests": 107,
+  "total_project_tests": 207,
+  "adversarial_and_mutation": {
+    "adversarial_c2pa_variants_evaluated": 42,
+    "private_keys_on_disk": 0,
+    "mutation_campaign_killed": 30,
+    "mutation_campaign_total": 30,
+    "mutation_kill_rate_pct": 100.0,
+    "deterministic_mutation_fuzz_cases": 1000,
+    "proptest_cases_per_property": 256,
+    "linux_cargo_fuzz_status": "BLOCKED on Windows MSVC (3 libfuzzer-sys harnesses verified ready in fuzz/)"
+  },
+  "privacy_and_wasm": {
+    "native_canary_self_test_passed": true,
+    "native_canary_observed_outbound_http_requests": 0,
+    "wasm_binary_bytes_unoptimized": 7896880,
+    "wasm_chrome_headless_exit_code": 0,
+    "wasm_browser_parity_cases": 4
+  },
+  "supply_chain_and_policy_audit": {
+    "locked_cargo_packages_scanned": 340,
+    "licenses": "ok",
+    "sources": "ok",
+    "cargo_audit_exit": 1,
+    "cargo_deny_exit": 3,
+    "disclosed_advisories": [
+      "RUSTSEC-2023-0071 (rsa v0.9.10 Marvin Attack via c2pa_raw_crypto 0.3.0; unsuppressed in deny.toml)"
+    ],
+    "disclosed_warnings": [
+      "RUSTSEC-2026-0543 (chrono v0.4.45 unmaintained)",
+      "RUSTSEC-2024-0370 (proc-macro-error v1.0.4 unmaintained)",
+      "cargo deny bans duplicate transitive crate versions in c2pa tree"
+    ]
+  }
+}
