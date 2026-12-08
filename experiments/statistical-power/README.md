@@ -1,0 +1,5 @@
+# A Priori Statistical Power Analysis Summary (`M01-T09`)
+
+- **Script**: [run_power_analysis.py](./run_power_analysis.py) | **Raw Output**: [power_summary.json](./power_summary.json)
+- **Method**: Analytical paired-proportion (McNemar) design-effect sample-size calculation (`DEFF = 1 + (m - 1) * ICC`, `m = 6` derivatives per source asset) paired with cluster-correlated Monte Carlo validation (`B = 2,000` simulations), controlled at Holm–Bonferroni step-1 $\alpha_1 = 0.01 / 4 = 0.0025$ for `80%` target power.
+- **Key Planning Insight**: Analytical McNemar formulas assuming low wrong-direction discordance (`c = 0.02`) indicate `93`–`139` source assets for `SESOI = 0.08` (`ICC = 0.2`–`0.4`), whereas uncorrelated-pair Monte Carlo simulation exhibits higher variance (`MC_power = 0.767` at `n = 139`, `0.868` at `n = 103` for `SESOI = 0.10`). Therefore, Mission 02 preregisters **`>= 150` independent `source_asset_id` clusters per cohort** (`900` derivative evaluations per cohort) to ensure adequate power across plausible pairing correlations without fabricating effect sizes.

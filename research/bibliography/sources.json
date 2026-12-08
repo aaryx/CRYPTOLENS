@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-07",
-  "papers_count": 51,
+  "generated_at": "2026-12-08",
+  "papers_count": 55,
   "standards_count": 12,
   "repos_count": 28,
   "papers": [
@@ -562,6 +562,50 @@
       "venue": "Princeton University Press",
       "identifier": "10.2307/j.ctv10vm1qb",
       "url": "https://doi.org/10.2307/j.ctv10vm1qb",
+      "track": "E",
+      "relevance": "MEDIUM"
+    },
+    {
+      "key": "Coniglio2023BelnapSixValued",
+      "title": "From Belnap-Dunn Four-Valued Logic to Six-Valued Logics of Evidence and Truth",
+      "authors": "Marcelo E. Coniglio, Ab\u00edlio Rodrigues",
+      "year": 2023,
+      "venue": "Studia Logica",
+      "identifier": "10.1007/s11225-023-10062-5",
+      "url": "https://doi.org/10.1007/s11225-023-10062-5",
+      "track": "E",
+      "relevance": "HIGH"
+    },
+    {
+      "key": "Sentz2002DST",
+      "title": "Combination of Evidence in Dempster-Shafer Theory",
+      "authors": "Kari Sentz, Scott A. Ferson",
+      "year": 2002,
+      "venue": "Sandia National Laboratories / OSTI",
+      "identifier": "10.2172/800792",
+      "url": "https://doi.org/10.2172/800792",
+      "track": "E",
+      "relevance": "HIGH"
+    },
+    {
+      "key": "Denoeux2016DST",
+      "title": "40 years of Dempster\u2013Shafer theory",
+      "authors": "Thierry Den\u0153ux",
+      "year": 2016,
+      "venue": "International Journal of Approximate Reasoning",
+      "identifier": "10.1016/j.ijar.2016.07.010",
+      "url": "https://doi.org/10.1016/j.ijar.2016.07.010",
+      "track": "E",
+      "relevance": "MEDIUM"
+    },
+    {
+      "key": "Smets2008TBM",
+      "title": "The Transferable Belief Model",
+      "authors": "Philippe Smets, Robert Kennes",
+      "year": 2008,
+      "venue": "Springer / Classic Works of the Dempster-Shafer Theory",
+      "identifier": "10.1007/978-3-540-44792-4_28",
+      "url": "https://doi.org/10.1007/978-3-540-44792-4_28",
       "track": "E",
       "relevance": "MEDIUM"
     }

@@ -1,0 +1,45 @@
+{
+  "schema_version": "1.1.0",
+  "mission": "Mission 01",
+  "generated_at": "2026-12-08T15:24:00Z",
+  "host": {
+    "os": "Microsoft Windows 11 (10.0.26300)",
+    "cpu": "AMD Ryzen 5 5600H (6C/12T)",
+    "ram_bytes": 7883304960,
+    "gpu": "NVIDIA GeForce RTX 3050 Laptop GPU (4096 MiB VRAM, Driver 610.91)"
+  },
+  "recovered_toolchains": {
+    "rustup": "1.29.3 (x86_64-pc-windows-msvc, SHA-256 38027d51d69a5d05493627a0634dbea52d6cd793c8f072d2373d3f4163eec7db)",
+    "rustc": "1.100.1 (20ddd0171 2026-11-25)",
+    "cargo": "1.100.1 (3acc79c0c 2026-11-05)",
+    "clippy": "0.1.100 (20ddd01716 2026-11-25)",
+    "rustfmt": "1.11.0-stable (20ddd01716 2026-11-25)",
+    "wasm32_target": "wasm32-unknown-unknown (installed via rustup)",
+    "msvc_build_tools": "VS BuildTools 18.4.3 / MSVC 14.50.35717 (cl.exe, link.exe)",
+    "windows_sdk": "10.0.26100.0",
+    "cargo_audit": "0.23.0 (SHA-256 aafeb61206730029601a72e669a12231f8674427e6248d02f6cb382cb36d56b4)",
+    "cargo_deny": "0.22.3 (SHA-256 244ce1116e926a0c16dec32fffcaac92f6580c14768c8609c3be6861291d724c)",
+    "wasm_bindgen": "0.2.130 (SHA-256 844d23f1b56097549b936dd2e0d561fadebc1e8c9e985d5068b6b919654104ad)",
+    "wasm_pack": "0.15.1 (SHA-256 80afe1f95aaa3f7442917c4457c8316bd1a383c1f27eb0e40601ff3ee3217583)",
+    "c2patool": "0.29.0 (SHA-256 cc36c274a9a2cfc20f356d5d5c7f8b2c01e906e6550a45018d7fca0158cf5b8a)",
+    "c2pa_python": "0.39.1 (.venv)"
+  },
+  "python_venv_additions": {
+    "c2pa-python": "0.39.1",
+    "coverage": "7.18.0",
+    "pytest-cov": "7.1.0",
+    "toml": "0.10.2"
+  },
+  "browser_capabilities": {
+    "chrome_version": "158.0.8127.108",
+    "wasm_rust_execution": "VERIFIED (rust_probe.wasm add_u32(40,2)==42)",
+    "webgpu_default_headless": "UNAVAILABLE (requestAdapter() == null)",
+    "webgpu_unsafe_flag": "SwiftShader software adapter only (NOT hardware GPU)"
+  },
+  "remaining_blockers": {
+    "wsl2_debian": "BROKEN (BasePath D:\\Project\\devsecops-security-pipeline\\.tools\\wsl\\ext4.vhdx missing; left untouched per non-destructive policy)",
+    "cargo_fuzz": "BLOCKED locally on native Windows MSVC (requires Linux/WSL2)",
+    "agy_cli": "NOT_FOUND (Gravitas Core + CLI 4.0.0 active; Native hooks unverified without agy)",
+    "latex_pandoc_zotero": "NOT_FOUND (deferred until manuscript typesetting)"
+  }
+}

@@ -1,0 +1,153 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://cryptolens.local/schemas/verification-report.v1.schema.json",
+  "title": "CRYPTOLENS Verification Report v1",
+  "description": "Uncertainty-preserving multi-axis verification report strictly separating raw observations from deterministic policy conclusions and omitting any scalar authenticity percentage.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "report_id",
+    "asset_id",
+    "generated_at",
+    "policy_version",
+    "execution_environment",
+    "observations",
+    "axes",
+    "summary_labels",
+    "primary_summary",
+    "conflicts",
+    "abstention",
+    "decision_trace",
+    "limitations"
+  ],
+  "properties": {
+    "schema_version": { "const": "cryptolens.verification_report.v1" },
+    "report_id": { "type": "string", "minLength": 1 },
+    "asset_id": { "type": "string", "pattern": "^sha256:[0-9a-f]{64}$" },
+    "generated_at": { "type": "string", "format": "date-time" },
+    "policy_version": { "type": "string", "minLength": 1 },
+    "execution_environment": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["mode", "network_egress_allowed", "runtime"],
+      "properties": {
+        "mode": { "type": "string" },
+        "network_egress_allowed": { "type": "boolean" },
+        "runtime": { "type": "string" }
+      }
+    },
+    "observations": {
+      "type": "array",
+      "items": { "$ref": "https://cryptolens.local/schemas/evidence.v1.schema.json" }
+    },
+    "axes": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "provenance_status",
+        "signer_trust",
+        "content_integrity",
+        "spatial_proof",
+        "watermark_evidence",
+        "forensic_suspicion"
+      ],
+      "properties": {
+        "provenance_status": {
+          "type": "string",
+          "enum": ["VERIFIED_BINDING", "INVALID_BINDING", "NO_PROVENANCE", "MALFORMED_MANIFEST", "UNSUPPORTED", "UNAVAILABLE"]
+        },
+        "signer_trust": {
+          "type": "string",
+          "enum": ["TRUSTED_REVOCATION_CHECKED", "TRUSTED_OFFLINE_UNCHECKED", "UNTRUSTED_SIGNER", "REVOKED_SIGNER", "EXPIRED_WITHOUT_TSA", "NOT_APPLICABLE"]
+        },
+        "content_integrity": {
+          "type": "string",
+          "enum": ["HARD_BINDING_INTACT", "HARD_BINDING_BROKEN", "NO_HARD_BINDING"]
+        },
+        "spatial_proof": {
+          "type": "string",
+          "enum": ["ALL_TILES_INTACT", "SPATIAL_VIOLATION_LOCALIZED", "ROOT_ONLY_INTACT", "ROOT_ONLY_BROKEN_UNLOCALIZABLE", "PROOF_MISSING_OR_MALFORMED", "NOT_AVAILABLE"]
+        },
+        "watermark_evidence": {
+          "type": "string",
+          "enum": ["AI_WATERMARK_DETECTED", "PROVENANCE_WATERMARK_DETECTED", "NO_WATERMARK_DETECTED", "WATERMARK_UNSUPPORTED_OR_NOT_RUN"]
+        },
+        "forensic_suspicion": {
+          "type": "string",
+          "enum": ["LOW_ANOMALY", "ELEVATED_ANOMALY_CALIBRATED", "DEGRADED_OR_OOD_ABSTAINED", "NOT_RUN"]
+        }
+      }
+    },
+    "summary_labels": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "enum": [
+          "VERIFIED_PROVENANCE",
+          "INVALID_PROVENANCE",
+          "UNTRUSTED_SIGNER",
+          "NO_PROVENANCE",
+          "INSUFFICIENT_EVIDENCE",
+          "CONFLICTING_EVIDENCE",
+          "MANIPULATION_SUSPECTED",
+          "SPATIAL_INTEGRITY_VIOLATION",
+          "UNSUPPORTED_ASSET",
+          "ANALYSIS_FAILED",
+          "ABSTAIN"
+        ]
+      }
+    },
+    "primary_summary": {
+      "type": "string",
+      "enum": [
+        "VERIFIED_PROVENANCE",
+        "INVALID_PROVENANCE",
+        "UNTRUSTED_SIGNER",
+        "NO_PROVENANCE",
+        "INSUFFICIENT_EVIDENCE",
+        "CONFLICTING_EVIDENCE",
+        "MANIPULATION_SUSPECTED",
+        "SPATIAL_INTEGRITY_VIOLATION",
+        "UNSUPPORTED_ASSET",
+        "ANALYSIS_FAILED",
+        "ABSTAIN"
+      ]
+    },
+    "conflicts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["conflict_id", "conflict_code", "evidence_ids", "severity", "explanation"],
+        "properties": {
+          "conflict_id": { "type": "string" },
+          "conflict_code": { "type": "string" },
+          "evidence_ids": { "type": "array", "minItems": 2, "items": { "type": "string" } },
+          "severity": { "type": "string", "enum": ["CRITICAL", "HIGH", "MODERATE", "INFO"] },
+          "explanation": { "type": "string" }
+        }
+      }
+    },
+    "abstention": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["abstained", "reasons"],
+      "properties": {
+        "abstained": { "type": "boolean" },
+        "reasons": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "decision_trace": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "type": "string" }
+    },
+    "limitations": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "type": "string" }
+    }
+  }
+}

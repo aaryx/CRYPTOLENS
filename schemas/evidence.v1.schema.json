@@ -1,0 +1,124 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://cryptolens.local/schemas/evidence.v1.schema.json",
+  "title": "CRYPTOLENS Evidence Record v1",
+  "description": "Typed, uncertainty-preserving atomic evidence record separating cryptographic facts, signer assertions, PKI trust observations, spatial proofs, watermarks, passive predictions, and operational states.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "evidence_id",
+    "evidence_source",
+    "evidence_class",
+    "claim_type",
+    "asset_id",
+    "subject_region",
+    "verification_status",
+    "trust_status",
+    "observed_at",
+    "algorithm_version",
+    "calibration",
+    "failure_reason",
+    "supporting_artifact_hashes",
+    "policy_version",
+    "execution_environment",
+    "limitations"
+  ],
+  "properties": {
+    "schema_version": { "const": "cryptolens.evidence.v1" },
+    "evidence_id": { "type": "string", "minLength": 1, "maxLength": 128 },
+    "evidence_source": { "type": "string", "minLength": 1, "maxLength": 128 },
+    "evidence_class": {
+      "type": "string",
+      "enum": [
+        "CRYPTOGRAPHIC_FACT",
+        "SIGNER_ASSERTION",
+        "TRUST_POLICY_OBSERVATION",
+        "SPATIAL_INTEGRITY_PROOF",
+        "WATERMARK_OUTPUT",
+        "PASSIVE_FORENSIC_PREDICTION",
+        "OPERATIONAL_STATE"
+      ]
+    },
+    "claim_type": { "type": "string", "minLength": 1, "maxLength": 128 },
+    "asset_id": {
+      "type": "string",
+      "pattern": "^sha256:[0-9a-f]{64}$"
+    },
+    "subject_region": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["scope"],
+      "properties": {
+        "scope": { "type": "string", "enum": ["WHOLE_ASSET", "TILE_SET", "PIXEL_MASK", "METADATA_BOX", "FRAME_RANGE"] },
+        "tile_coords": {
+          "type": "array",
+          "items": {
+            "type": "array",
+            "prefixItems": [{ "type": "integer", "minimum": 0 }, { "type": "integer", "minimum": 0 }],
+            "minItems": 2,
+            "maxItems": 2
+          }
+        },
+        "reference_mode": { "type": ["string", "null"], "enum": ["FULL_LEAVES", "SUBSET_PROOFS", "ROOT_ONLY", null] },
+        "detail": { "type": ["string", "null"] }
+      }
+    },
+    "verification_status": {
+      "type": "string",
+      "enum": ["VALID", "INVALID", "ABSENT", "INDETERMINATE", "UNSUPPORTED", "UNAVAILABLE", "FAILED"]
+    },
+    "trust_status": {
+      "type": "string",
+      "enum": [
+        "TRUSTED_VERIFIED",
+        "TRUSTED_OFFLINE_UNCHECKED",
+        "UNTRUSTED",
+        "REVOKED",
+        "EXPIRED",
+        "SELF_ASSERTED",
+        "NOT_APPLICABLE",
+        "UNKNOWN"
+      ]
+    },
+    "observed_at": { "type": "string", "format": "date-time" },
+    "algorithm_version": { "type": "string", "minLength": 1, "maxLength": 128 },
+    "model_version": { "type": ["string", "null"], "maxLength": 128 },
+    "calibration": {
+      "type": ["object", "null"],
+      "additionalProperties": false,
+      "required": ["is_probabilistic", "calibrated"],
+      "properties": {
+        "is_probabilistic": { "type": "boolean" },
+        "calibrated": { "type": "boolean" },
+        "score": { "type": ["number", "null"], "minimum": 0.0, "maximum": 1.0 },
+        "ece": { "type": ["number", "null"], "minimum": 0.0, "maximum": 1.0 },
+        "empirical_fpr": { "type": ["number", "null"], "minimum": 0.0, "maximum": 1.0 },
+        "threshold_applied": { "type": ["number", "null"], "minimum": 0.0, "maximum": 1.0 },
+        "calibration_method": { "type": ["string", "null"] }
+      }
+    },
+    "failure_reason": { "type": ["string", "null"], "maxLength": 512 },
+    "supporting_artifact_hashes": {
+      "type": "object",
+      "additionalProperties": { "type": "string", "pattern": "^sha256:[0-9a-f]{64}$" }
+    },
+    "policy_version": { "type": "string", "minLength": 1, "maxLength": 64 },
+    "execution_environment": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["mode", "network_egress_allowed", "runtime"],
+      "properties": {
+        "mode": { "type": "string", "enum": ["offline_strict", "cached_trust_bundle", "online_authorized"] },
+        "network_egress_allowed": { "type": "boolean" },
+        "runtime": { "type": "string", "minLength": 1 }
+      }
+    },
+    "attributes": { "type": "object" },
+    "limitations": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "type": "string", "minLength": 1 }
+    }
+  }
+}

@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cryptolens-ref"
+version = "0.1.0-research"
+description = "CRYPTOLENS deterministic reference implementation for typed evidence modeling and paraconsistent reconciliation (Mission 01 research artifact, non-production)"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+dependencies = [
+  "jsonschema>=4.0.0",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests", "experiments"]
+addopts = "-q"

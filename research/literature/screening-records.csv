@@ -50,3 +50,7 @@ Guo2017Calibration,E,arXiv/OpenAlex/Search,INCLUDE,Abstract Verified,Defines Exp
 Geifman2017Selective,E,arXiv/OpenAlex/Search,INCLUDE,Abstract Verified,Formalizes risk-coverage curves and selective classification with guaranteed error-bounded abstention.
 Angelopoulos2021Conformal,E,arXiv/OpenAlex/Search,INCLUDE,Abstract Verified,Distribution-free finite-sample coverage guarantees via prediction sets.
 Shafer1976Evidence,E,arXiv/OpenAlex/Search,INCLUDE,Metadata Verified,Dempster-Shafer belief functions; highlights independence assumption risks under correlated cues.
+Coniglio2023BelnapSixValued,E,OpenAlex,INCLUDE,Metadata Verified,Formalizes Belnap-Dunn paraconsistent evidence and conflict values (Both/Neither) without explosion.
+Sentz2002DST,E,OpenAlex,INCLUDE,Metadata Verified,Comprehensive analysis of Zadeh conflict paradox and combination rules in DST.
+Denoeux2016DST,E,OpenAlex,INCLUDE,Metadata Verified,Surveys DST belief-function theory and independence/conflict challenges.
+Smets2008TBM,E,OpenAlex,INCLUDE,Metadata Verified,Non-probabilistic credal level + pignistic transformation handling unallocated conflict mass.

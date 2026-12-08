@@ -27,7 +27,7 @@ secrets/
 .env.*
 
 # Heavyweight datasets, weights & upstream clones (never commit raw weights/datasets)
-third-party/clones/
+third-party/
 data/raw/
 datasets/cache/
 weights/
