@@ -26,7 +26,10 @@ fn ingestion_rejects_empty_unknown_truncated_and_pixel_bomb_safely() {
     // Empty file
     assert!(matches!(
         inspect_media_bytes(&[], None, &pol),
-        Err(CryptolensError::BoundsViolation { code: "FAILED_FILE_SIZE_BOUNDS", .. })
+        Err(CryptolensError::BoundsViolation {
+            code: "FAILED_FILE_SIZE_BOUNDS",
+            ..
+        })
     ));
 
     // Unsupported format (TIFF/WebP/RIFF or plain text)
@@ -40,15 +43,22 @@ fn ingestion_rejects_empty_unknown_truncated_and_pixel_bomb_safely() {
     let png_bytes = std::fs::read(png_path).unwrap();
     assert!(matches!(
         inspect_media_bytes(&png_bytes, Some("jpg"), &pol),
-        Err(CryptolensError::MalformedMedia { code: "FAILED_EXTENSION_CONTENT_MISMATCH", .. })
+        Err(CryptolensError::MalformedMedia {
+            code: "FAILED_EXTENSION_CONTENT_MISMATCH",
+            ..
+        })
     ));
 
     // Pixel bomb PNG (100,000 x 100,000 IHDR)
-    let bomb_path = repo_root().join("experiments/c2pa-feasibility/fixtures/13_ihdr_pixel_bomb.png");
+    let bomb_path =
+        repo_root().join("experiments/c2pa-feasibility/fixtures/13_ihdr_pixel_bomb.png");
     let bomb_bytes = std::fs::read(bomb_path).unwrap();
     assert!(matches!(
         inspect_media_bytes(&bomb_bytes, Some("png"), &pol),
-        Err(CryptolensError::BoundsViolation { code: "FAILED_DECOMPRESSION_PIXEL_BOMB", .. })
+        Err(CryptolensError::BoundsViolation {
+            code: "FAILED_DECOMPRESSION_PIXEL_BOMB",
+            ..
+        })
     ));
 
     // Truncated PNG header
@@ -66,7 +76,10 @@ fn ingestion_rejects_empty_unknown_truncated_and_pixel_bomb_safely() {
 #[test]
 fn unknown_validation_code_never_silently_passes() {
     let mapped_info = map_validation_code("com.vendor.future.unknownCode", false);
-    assert_eq!(mapped_info.normalized_status, VerificationStatus::Unsupported);
+    assert_eq!(
+        mapped_info.normalized_status,
+        VerificationStatus::Unsupported
+    );
     assert!(!mapped_info.is_known_code);
 
     let mapped_fail = map_validation_code("com.vendor.future.unknownFail", true);
@@ -89,26 +102,45 @@ fn verifies_real_c2pa_fixtures_separating_math_and_trust() {
     };
 
     // 01_unsigned.jpg -> NO_PROVENANCE, never INVALID_PROVENANCE
-    let unsigned = std::fs::read(repo_root().join("experiments/c2pa-feasibility/fixtures/01_unsigned.jpg")).unwrap();
+    let unsigned =
+        std::fs::read(repo_root().join("experiments/c2pa-feasibility/fixtures/01_unsigned.jpg"))
+            .unwrap();
     let res_unsigned = verify_c2pa_asset_bytes(&unsigned, Some("jpg"), &pol, &tp, &opts).unwrap();
     assert_eq!(res_unsigned.report.primary_summary, "NO_PROVENANCE");
     assert!(!res_unsigned.manifest_present);
 
     // 05_modified_signed.jpg -> INVALID_PROVENANCE even though signature math over claim passes
-    let modified = std::fs::read(repo_root().join("experiments/c2pa-feasibility/fixtures/05_modified_signed.jpg")).unwrap();
+    let modified = std::fs::read(
+        repo_root().join("experiments/c2pa-feasibility/fixtures/05_modified_signed.jpg"),
+    )
+    .unwrap();
     let res_mod = verify_c2pa_asset_bytes(&modified, Some("jpg"), &pol, &tp, &opts).unwrap();
     assert_eq!(res_mod.report.primary_summary, "INVALID_PROVENANCE");
-    assert!(res_mod.failure_codes.iter().any(|c| c.contains("dataHash.mismatch")));
+    assert!(res_mod
+        .failure_codes
+        .iter()
+        .any(|c| c.contains("dataHash.mismatch")));
 
     // 09_valid_sig_untrusted_signer.jpg -> UNTRUSTED_SIGNER (never VERIFIED_PROVENANCE)
-    let untrusted = std::fs::read(repo_root().join("experiments/c2pa-feasibility/fixtures/09_valid_sig_untrusted_signer.jpg")).unwrap();
+    let untrusted = std::fs::read(
+        repo_root().join("experiments/c2pa-feasibility/fixtures/09_valid_sig_untrusted_signer.jpg"),
+    )
+    .unwrap();
     let res_untr = verify_c2pa_asset_bytes(&untrusted, Some("jpg"), &pol, &tp, &opts).unwrap();
     assert_eq!(res_untr.report.primary_summary, "UNTRUSTED_SIGNER");
-    assert_eq!(res_untr.report.axes.content_integrity, "HARD_BINDING_INTACT");
-    assert!(res_untr.observations.iter().any(|r| r.evidence_class == EvidenceClass::TrustPolicyObservation && r.trust_status == TrustStatus::Untrusted));
+    assert_eq!(
+        res_untr.report.axes.content_integrity,
+        "HARD_BINDING_INTACT"
+    );
+    assert!(res_untr.observations.iter().any(|r| r.evidence_class
+        == EvidenceClass::TrustPolicyObservation
+        && r.trust_status == TrustStatus::Untrusted));
 
     // 11_authorized_edit_history.jpg -> Graph contains parentOf ingredient without network access
-    let edited = std::fs::read(repo_root().join("experiments/c2pa-feasibility/fixtures/11_authorized_edit_history.jpg")).unwrap();
+    let edited = std::fs::read(
+        repo_root().join("experiments/c2pa-feasibility/fixtures/11_authorized_edit_history.jpg"),
+    )
+    .unwrap();
     let res_edit = verify_c2pa_asset_bytes(&edited, Some("jpg"), &pol, &tp, &opts).unwrap();
     assert!(!res_edit.provenance_graph.edges.is_empty());
 }

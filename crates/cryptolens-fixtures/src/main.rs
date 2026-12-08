@@ -29,9 +29,7 @@ fn format_from_path(path: &Path) -> Result<MediaFormat, CryptolensError> {
 }
 
 fn find_flag(args: &[String], flag: &str) -> Option<String> {
-    args.windows(2)
-        .find(|w| w[0] == flag)
-        .map(|w| w[1].clone())
+    args.windows(2).find(|w| w[0] == flag).map(|w| w[1].clone())
 }
 
 fn run_verify(args: &[String]) -> Result<(), String> {
@@ -43,7 +41,10 @@ fn run_verify(args: &[String]) -> Result<(), String> {
         .map(|p| std::fs::read(p).map_err(|e| format!("failed reading sidecar: {e}")))
         .transpose()?;
     let now_epoch = find_flag(args, "--now-epoch")
-        .map(|s| s.parse::<u64>().map_err(|e| format!("invalid --now-epoch: {e}")))
+        .map(|s| {
+            s.parse::<u64>()
+                .map_err(|e| format!("invalid --now-epoch: {e}"))
+        })
         .transpose()?;
     let research_profile = args.iter().any(|a| a == "--research-profile");
 

@@ -58,7 +58,9 @@ pub fn map_validation_code(code: &str, is_failure_bucket: bool) -> MappedStatus 
             normalized_status: VerificationStatus::Valid,
             implied_trust: None,
             is_known_code: true,
-            warning: Some("Hard binding includes additional exclusion ranges requiring audit.".into()),
+            warning: Some(
+                "Hard binding includes additional exclusion ranges requiring audit.".into(),
+            ),
         },
         "assertion.dataHash.mismatch"
         | "assertion.bmffHash.mismatch"
@@ -192,7 +194,9 @@ pub fn map_validation_code(code: &str, is_failure_bucket: bool) -> MappedStatus 
             normalized_status: VerificationStatus::Invalid,
             implied_trust: None,
             is_known_code: true,
-            warning: Some(format!("Timestamp anomaly reported even if non-fatal to SDK: {code}.")),
+            warning: Some(format!(
+                "Timestamp anomaly reported even if non-fatal to SDK: {code}."
+            )),
         },
         "algorithm.unsupported" | "algorithm.deprecated" => MappedStatus {
             raw_code: code.to_string(),
@@ -203,15 +207,17 @@ pub fn map_validation_code(code: &str, is_failure_bucket: bool) -> MappedStatus 
             is_known_code: true,
             warning: None,
         },
-        "manifest.inaccessible" | "assertion.inaccessible" | "ingredient.manifest.missing" => MappedStatus {
-            raw_code: code.to_string(),
-            layer: "availability",
-            evidence_class: EvidenceClass::CryptographicFact,
-            normalized_status: VerificationStatus::Unavailable,
-            implied_trust: Some(TrustStatus::NotApplicable),
-            is_known_code: true,
-            warning: None,
-        },
+        "manifest.inaccessible" | "assertion.inaccessible" | "ingredient.manifest.missing" => {
+            MappedStatus {
+                raw_code: code.to_string(),
+                layer: "availability",
+                evidence_class: EvidenceClass::CryptographicFact,
+                normalized_status: VerificationStatus::Unavailable,
+                implied_trust: Some(TrustStatus::NotApplicable),
+                is_known_code: true,
+                warning: None,
+            }
+        }
         "ingredient.manifest.validated"
         | "ingredient.claimSignature.validated"
         | "ingredient.unknownProvenance"
@@ -240,7 +246,9 @@ pub fn map_validation_code(code: &str, is_failure_bucket: bool) -> MappedStatus 
             },
             implied_trust: Some(TrustStatus::Unknown),
             is_known_code: false,
-            warning: Some(format!("Unrecognized C2PA validation code '{code}' failed closed.")),
+            warning: Some(format!(
+                "Unrecognized C2PA validation code '{code}' failed closed."
+            )),
         },
     }
 }

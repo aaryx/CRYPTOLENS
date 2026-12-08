@@ -1,7 +1,7 @@
 use cryptolens_types::{
     sha256_prefixed, AbstentionInfo, ConflictRecord, CryptolensError, EvidenceClass,
-    EvidenceRecord, ExecutionMode, PolicyConfig, ProvenanceAxes, SpatialReferenceMode, SubjectScope,
-    TrustStatus, VerificationReport, VerificationStatus,
+    EvidenceRecord, ExecutionMode, PolicyConfig, ProvenanceAxes, SpatialReferenceMode,
+    SubjectScope, TrustStatus, VerificationReport, VerificationStatus,
 };
 use sha2::{Digest, Sha256};
 use std::collections::BTreeSet;
@@ -28,7 +28,8 @@ fn eval_provenance_axes(records: &[EvidenceRecord]) -> (&'static str, &'static s
         return ("NO_PROVENANCE", "NO_HARD_BINDING", claims_human);
     }
 
-    let statuses: BTreeSet<VerificationStatus> = crypto.iter().map(|r| r.verification_status).collect();
+    let statuses: BTreeSet<VerificationStatus> =
+        crypto.iter().map(|r| r.verification_status).collect();
     if statuses.contains(&VerificationStatus::Invalid) {
         ("INVALID_BINDING", "HARD_BINDING_BROKEN", claims_human)
     } else if statuses.contains(&VerificationStatus::Failed) {
@@ -205,7 +206,9 @@ fn eval_passive(records: &[EvidenceRecord], policy: &PolicyConfig) -> &'static s
     if passive.iter().all(|r| {
         matches!(
             r.verification_status,
-            VerificationStatus::Unsupported | VerificationStatus::Unavailable | VerificationStatus::Failed
+            VerificationStatus::Unsupported
+                | VerificationStatus::Unavailable
+                | VerificationStatus::Failed
         )
     }) {
         return "NOT_RUN";
@@ -283,7 +286,9 @@ pub fn reconcile(
                 r.evidence_id, r.policy_version, policy.policy_version
             )));
         }
-        if policy.mode == ExecutionMode::OfflineStrict && r.execution_environment.network_egress_allowed {
+        if policy.mode == ExecutionMode::OfflineStrict
+            && r.execution_environment.network_egress_allowed
+        {
             return Err(CryptolensError::PolicyViolation(format!(
                 "offline_strict rejects record {} executed with network egress enabled",
                 r.evidence_id
@@ -498,13 +503,18 @@ pub fn reconcile(
                 )
         })
         .collect();
-    let spatial_statuses: BTreeSet<VerificationStatus> =
-        spatial_whole.iter().map(|r| r.verification_status).collect();
+    let spatial_statuses: BTreeSet<VerificationStatus> = spatial_whole
+        .iter()
+        .map(|r| r.verification_status)
+        .collect();
     if spatial_statuses.len() > 1 {
         conflicts.push(make_conflict(
             "cf-06-spatial",
             "CF-06_CONFLICTING_SAME_CLASS_RECORDS",
-            spatial_whole.iter().map(|r| r.evidence_id.clone()).collect(),
+            spatial_whole
+                .iter()
+                .map(|r| r.evidence_id.clone())
+                .collect(),
             "HIGH",
             "Multiple whole-asset spatial proof evaluators disagree (VALID vs INVALID).",
         ));
@@ -586,8 +596,9 @@ pub fn reconcile(
         && forensic_suspicion == "NOT_RUN"
         && watermark_evidence == "WATERMARK_UNSUPPORTED_OR_NOT_RUN"
     {
-        abstain_reasons
-            .push("No usable cryptographic, watermark, or passive evidence was available.".to_string());
+        abstain_reasons.push(
+            "No usable cryptographic, watermark, or passive evidence was available.".to_string(),
+        );
     }
 
     let abstained = !abstain_reasons.is_empty();
@@ -642,7 +653,9 @@ pub fn reconcile(
             .to_string(),
     ];
     if provenance_status == "NO_PROVENANCE" {
-        limitations.push("Missing provenance metadata is not evidence of manipulation (Rule 7).".to_string());
+        limitations.push(
+            "Missing provenance metadata is not evidence of manipulation (Rule 7).".to_string(),
+        );
     }
     if signer_trust == "TRUSTED_OFFLINE_UNCHECKED" {
         limitations.push(
@@ -680,7 +693,12 @@ pub fn reconcile(
     }
 
     let joined_ids: Vec<&str> = ordered.iter().map(|r| r.evidence_id.as_str()).collect();
-    let digest_input = format!("{}|{}|{}", joined_ids.join("|"), asset_id, policy.policy_version);
+    let digest_input = format!(
+        "{}|{}|{}",
+        joined_ids.join("|"),
+        asset_id,
+        policy.policy_version
+    );
     let _ = sha256_prefixed(digest_input.as_bytes());
     let mut hasher = Sha256::new();
     hasher.update(digest_input.as_bytes());

@@ -65,13 +65,17 @@ pub fn build_provenance_graph(
                             if let Some(act) = item.get("action").and_then(|s| s.as_str()) {
                                 declared_actions.push(act.to_string());
                             }
-                            if let Some(dst) = item.get("digitalSourceType").and_then(|s| s.as_str()) {
+                            if let Some(dst) =
+                                item.get("digitalSourceType").and_then(|s| s.as_str())
+                            {
                                 digital_sources.push(dst.to_string());
                             }
                         }
                     }
                 }
-            } else if !STANDARD_ACTIONS_LABELS.contains(&alabel) && !alabel.starts_with("c2pa.ingredient") {
+            } else if !STANDARD_ACTIONS_LABELS.contains(&alabel)
+                && !alabel.starts_with("c2pa.ingredient")
+            {
                 unsupported_assertions.push(alabel.to_string());
             }
         }
@@ -106,6 +110,16 @@ pub fn build_provenance_graph(
             if let Some(statuses) = ing.validation_status() {
                 for st in statuses {
                     val_notes.push(format!("{}:{}", st.code(), st.passed()));
+                }
+            }
+            if let Some(vr) = ing.validation_results() {
+                if let Some(am) = vr.active_manifest() {
+                    for f in am.failure() {
+                        val_notes.push(format!("failure:{}", f.code()));
+                    }
+                    for i in am.informational() {
+                        val_notes.push(format!("info:{}", i.code()));
+                    }
                 }
             }
             let accessible = target_label
@@ -143,13 +157,23 @@ pub fn build_provenance_graph(
                 .to_string(),
         );
     }
+    if edges
+        .iter()
+        .any(|e| e.validation_notes.iter().any(|n| n.starts_with("failure:")))
+    {
+        limitations.push(
+            "WARNING: One or more ancestor ingredients carried pre-existing cryptographic/hash validation failures at import time despite a valid outer signature."
+                .to_string(),
+        );
+    }
     if truncated {
         limitations.push(format!(
             "Provenance graph traversal halted at configured limits (max_depth={max_depth}, max_nodes={max_nodes})."
         ));
     }
     if cycle_detected {
-        limitations.push("Cyclic ingredient manifest reference detected and broken safely.".to_string());
+        limitations
+            .push("Cyclic ingredient manifest reference detected and broken safely.".to_string());
     }
 
     ProvenanceGraph {

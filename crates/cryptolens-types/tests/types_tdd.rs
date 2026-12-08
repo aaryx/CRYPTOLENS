@@ -39,7 +39,8 @@ fn rejects_non_sha256_asset_id() {
 
 #[test]
 fn rejects_offline_strict_with_network_egress() {
-    let err = ExecutionEnvironment::new(ExecutionMode::OfflineStrict, true, "rust-ref").unwrap_err();
+    let err =
+        ExecutionEnvironment::new(ExecutionMode::OfflineStrict, true, "rust-ref").unwrap_err();
     assert!(matches!(err, CryptolensError::PolicyViolation(_)));
 }
 
@@ -80,7 +81,10 @@ fn rejects_root_only_spatial_with_tile_coords() {
 
 #[test]
 fn sha256_prefixed_and_canonical_json_are_deterministic() {
-    assert_eq!(sha256_prefixed(b""), "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855");
+    assert_eq!(
+        sha256_prefixed(b""),
+        "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    );
     let mut m1 = BTreeMap::new();
     m1.insert("b", 2);
     m1.insert("a", 1);
@@ -88,7 +92,35 @@ fn sha256_prefixed_and_canonical_json_are_deterministic() {
     m2.insert("a", 1);
     m2.insert("b", 2);
     assert_eq!(canonical_json_string(&m1).unwrap(), "{\"a\":1,\"b\":2}");
-    assert_eq!(canonical_json_string(&m1).unwrap(), canonical_json_string(&m2).unwrap());
+    assert_eq!(
+        canonical_json_string(&m1).unwrap(),
+        canonical_json_string(&m2).unwrap()
+    );
+}
+
+#[test]
+fn rejects_probabilistic_calibration_on_deterministic_evidence_class() {
+    let cal = CalibrationInfo::new(true, true, Some(0.95), None, None, None, None).unwrap();
+    let err = EvidenceRecord::builder()
+        .evidence_id("det-prob-1")
+        .evidence_source("c2pa-rs")
+        .evidence_class(EvidenceClass::CryptographicFact)
+        .claim_type("c2pa.hard_binding")
+        .asset_id(valid_asset())
+        .subject_region(SubjectRegion::whole_asset())
+        .verification_status(VerificationStatus::Valid)
+        .trust_status(TrustStatus::NotApplicable)
+        .observed_at("2026-12-08T12:00:00Z")
+        .algorithm_version("0.92.5")
+        .calibration(Some(cal))
+        .policy_version("1.0.0")
+        .execution_environment(offline_env())
+        .limitations(vec![
+            "Deterministic check cannot carry probabilistic calibration.".into(),
+        ])
+        .build()
+        .unwrap_err();
+    assert!(matches!(err, CryptolensError::PolicyViolation(_)));
 }
 
 proptest! {

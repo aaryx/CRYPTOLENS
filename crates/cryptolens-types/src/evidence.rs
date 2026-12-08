@@ -6,7 +6,10 @@ pub fn is_valid_sha256_asset_id(id: &str) -> bool {
     let Some(hex_part) = id.strip_prefix("sha256:") else {
         return false;
     };
-    hex_part.len() == 64 && hex_part.bytes().all(|b| matches!(b, b'0'..=b'9' | b'a'..=b'f'))
+    hex_part.len() == 64
+        && hex_part
+            .bytes()
+            .all(|b| matches!(b, b'0'..=b'9' | b'a'..=b'f'))
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, PartialOrd, Ord, Serialize, Deserialize)]
@@ -263,13 +266,19 @@ impl EvidenceRecord {
             )));
         }
         if self.evidence_id.is_empty() || self.evidence_id.len() > 128 {
-            return Err(CryptolensError::PolicyViolation("evidence_id must be 1..128 chars".into()));
+            return Err(CryptolensError::PolicyViolation(
+                "evidence_id must be 1..128 chars".into(),
+            ));
         }
         if self.evidence_source.is_empty() || self.evidence_source.len() > 128 {
-            return Err(CryptolensError::PolicyViolation("evidence_source must be 1..128 chars".into()));
+            return Err(CryptolensError::PolicyViolation(
+                "evidence_source must be 1..128 chars".into(),
+            ));
         }
         if self.claim_type.is_empty() || self.claim_type.len() > 128 {
-            return Err(CryptolensError::PolicyViolation("claim_type must be 1..128 chars".into()));
+            return Err(CryptolensError::PolicyViolation(
+                "claim_type must be 1..128 chars".into(),
+            ));
         }
         if !is_valid_sha256_asset_id(&self.asset_id) {
             return Err(CryptolensError::InvalidAssetId(self.asset_id.clone()));
@@ -305,7 +314,11 @@ impl EvidenceRecord {
         }
         if self.evidence_class == EvidenceClass::SpatialIntegrityProof
             && self.subject_region.reference_mode == Some(SpatialReferenceMode::RootOnly)
-            && self.subject_region.tile_coords.as_ref().is_some_and(|c| !c.is_empty())
+            && self
+                .subject_region
+                .tile_coords
+                .as_ref()
+                .is_some_and(|c| !c.is_empty())
         {
             return Err(CryptolensError::PolicyViolation(
                 "ROOT_ONLY spatial proof must not carry tile_coords".into(),
@@ -421,7 +434,9 @@ impl EvidenceRecordBuilder {
             })?,
             claim_type: self.claim_type,
             asset_id: self.asset_id,
-            subject_region: self.subject_region.unwrap_or_else(SubjectRegion::whole_asset),
+            subject_region: self
+                .subject_region
+                .unwrap_or_else(SubjectRegion::whole_asset),
             verification_status: self.verification_status.ok_or_else(|| {
                 CryptolensError::PolicyViolation("verification_status is required".into())
             })?,

@@ -121,7 +121,9 @@ pub fn verify_c2pa_asset_bytes(
 ) -> Result<C2paVerificationOutput, CryptolensError> {
     policy.validate()?;
     trust_policy.validate()?;
-    if policy.mode == ExecutionMode::OfflineStrict && options.mode == ExecutionMode::OnlineAuthorized {
+    if policy.mode == ExecutionMode::OfflineStrict
+        && options.mode == ExecutionMode::OnlineAuthorized
+    {
         return Err(CryptolensError::PolicyViolation(
             "offline_strict policy forbids online_authorized C2PA options".into(),
         ));
@@ -205,7 +207,7 @@ pub fn verify_c2pa_asset_bytes(
             );
 
             let report = reconcile(&observations, policy)?;
-            return Ok(C2paVerificationOutput {
+            Ok(C2paVerificationOutput {
                 asset_id: ingested.asset_id,
                 format: ingested.format,
                 width: ingested.width,
@@ -234,10 +236,12 @@ pub fn verify_c2pa_asset_bytes(
                 observations,
                 report,
                 warnings,
-            });
+            })
         }
         Err(C2paSdkError::RemoteManifestUrl(url)) | Err(C2paSdkError::RemoteManifestFetch(url)) => {
-            warnings.push(format!("Remote manifest fetch skipped offline for URI reference ({url})."));
+            warnings.push(format!(
+                "Remote manifest fetch skipped offline for URI reference ({url})."
+            ));
             observations.push(
                 EvidenceRecord::builder()
                     .evidence_id("c2pa-manifest-remote-unavailable")
@@ -262,7 +266,7 @@ pub fn verify_c2pa_asset_bytes(
             );
 
             let report = reconcile(&observations, policy)?;
-            return Ok(C2paVerificationOutput {
+            Ok(C2paVerificationOutput {
                 asset_id: ingested.asset_id,
                 format: ingested.format,
                 width: ingested.width,
@@ -291,7 +295,7 @@ pub fn verify_c2pa_asset_bytes(
                 observations,
                 report,
                 warnings,
-            });
+            })
         }
         Err(C2paSdkError::CoseSignatureAlgorithmNotSupported) => {
             observations.push(
@@ -310,11 +314,13 @@ pub fn verify_c2pa_asset_bytes(
                     .supporting_artifact_hashes(base_hashes)
                     .policy_version(&policy.policy_version)
                     .execution_environment(env)
-                    .limitations(vec!["Unsupported C2PA cryptographic algorithm encountered.".to_string()])
+                    .limitations(vec![
+                        "Unsupported C2PA cryptographic algorithm encountered.".to_string(),
+                    ])
                     .build()?,
             );
             let report = reconcile(&observations, policy)?;
-            return Ok(C2paVerificationOutput {
+            Ok(C2paVerificationOutput {
                 asset_id: ingested.asset_id,
                 format: ingested.format,
                 width: ingested.width,
@@ -343,7 +349,7 @@ pub fn verify_c2pa_asset_bytes(
                 observations,
                 report,
                 warnings,
-            });
+            })
         }
         Err(other_err) => {
             observations.push(
@@ -362,11 +368,13 @@ pub fn verify_c2pa_asset_bytes(
                     .supporting_artifact_hashes(base_hashes)
                     .policy_version(&policy.policy_version)
                     .execution_environment(env)
-                    .limitations(vec!["Malformed or corrupted JUMBF/CBOR manifest structure.".to_string()])
+                    .limitations(vec![
+                        "Malformed or corrupted JUMBF/CBOR manifest structure.".to_string(),
+                    ])
                     .build()?,
             );
             let report = reconcile(&observations, policy)?;
-            return Ok(C2paVerificationOutput {
+            Ok(C2paVerificationOutput {
                 asset_id: ingested.asset_id,
                 format: ingested.format,
                 width: ingested.width,
@@ -395,7 +403,7 @@ pub fn verify_c2pa_asset_bytes(
                 observations,
                 report,
                 warnings,
-            });
+            })
         }
         Ok(reader) => {
             let sdk_state = format!("{:?}", reader.validation_state());
@@ -498,7 +506,10 @@ pub fn verify_c2pa_asset_bytes(
             };
 
             let mut crypto_attrs = BTreeMap::new();
-            crypto_attrs.insert("sdk_validation_state".into(), serde_json::Value::String(sdk_state.clone()));
+            crypto_attrs.insert(
+                "sdk_validation_state".into(),
+                serde_json::Value::String(sdk_state.clone()),
+            );
             crypto_attrs.insert("raw_codes".into(), serde_json::json!(raw_codes));
 
             observations.push(
@@ -531,19 +542,29 @@ pub fn verify_c2pa_asset_bytes(
             );
 
             // Independent TrustPolicy evaluation (never relies on sdk validation_state alone)
-            let path_valid = success_codes.iter().any(|c| c == "signingCredential.trusted")
-                && !failure_codes
-                    .iter()
-                    .any(|c| matches!(c.as_str(), "signingCredential.untrusted" | "signingCredential.invalid"));
-
-            let within_validity = success_codes
+            let path_valid = success_codes
                 .iter()
-                .any(|c| c == "claimSignature.insideValidity" || c == "timeOfSigning.insideValidity")
-                && !failure_codes
-                    .iter()
-                    .any(|c| matches!(c.as_str(), "signingCredential.expired" | "claimSignature.outsideValidity"));
+                .any(|c| c == "signingCredential.trusted")
+                && !failure_codes.iter().any(|c| {
+                    matches!(
+                        c.as_str(),
+                        "signingCredential.untrusted" | "signingCredential.invalid"
+                    )
+                });
 
-            let ts_status = if raw_codes.iter().any(|c| matches!(c.as_str(), "timeStamp.mismatch" | "timeStamp.malformed")) {
+            let within_validity = success_codes.iter().any(|c| {
+                c == "claimSignature.insideValidity" || c == "timeOfSigning.insideValidity"
+            }) && !failure_codes.iter().any(|c| {
+                matches!(
+                    c.as_str(),
+                    "signingCredential.expired" | "claimSignature.outsideValidity"
+                )
+            });
+
+            let ts_status = if raw_codes
+                .iter()
+                .any(|c| matches!(c.as_str(), "timeStamp.mismatch" | "timeStamp.malformed"))
+            {
                 TimestampStatus::MismatchOrMalformed
             } else if raw_codes.iter().any(|c| c == "timeStamp.untrusted") {
                 TimestampStatus::Untrusted
@@ -555,13 +576,25 @@ pub fn verify_c2pa_asset_bytes(
                 TimestampStatus::Absent
             };
 
-            let rev_status = if raw_codes.iter().any(|c| c == "signingCredential.ocsp.revoked") {
+            let rev_status = if raw_codes
+                .iter()
+                .any(|c| c == "signingCredential.ocsp.revoked")
+            {
                 RevocationStatus::Revoked
-            } else if success_codes.iter().any(|c| c == "signingCredential.ocsp.notRevoked") {
+            } else if success_codes
+                .iter()
+                .any(|c| c == "signingCredential.ocsp.notRevoked")
+            {
                 RevocationStatus::NotRevokedStapled
-            } else if raw_codes.iter().any(|c| c == "signingCredential.ocsp.inaccessible") {
+            } else if raw_codes
+                .iter()
+                .any(|c| c == "signingCredential.ocsp.inaccessible")
+            {
                 RevocationStatus::Inaccessible
-            } else if raw_codes.iter().any(|c| c == "signingCredential.ocsp.skipped") {
+            } else if raw_codes
+                .iter()
+                .any(|c| c == "signingCredential.ocsp.skipped")
+            {
                 RevocationStatus::SkippedOffline
             } else {
                 RevocationStatus::Unknown
@@ -577,13 +610,19 @@ pub fn verify_c2pa_asset_bytes(
                 path_valid_to_anchor: path_valid,
                 anchor_id,
                 within_validity_period: within_validity,
-                key_usage_valid: !failure_codes.iter().any(|c| c == "signingCredential.invalid"),
-                eku_valid: !failure_codes.iter().any(|c| c == "signingCredential.invalid"),
+                key_usage_valid: !failure_codes
+                    .iter()
+                    .any(|c| c == "signingCredential.invalid"),
+                eku_valid: !failure_codes
+                    .iter()
+                    .any(|c| c == "signingCredential.invalid"),
                 has_trusted_signing_time: ts_status == TimestampStatus::VerifiedTrusted,
                 timestamp_status: ts_status,
                 revocation_status: rev_status,
                 trust_list_issued_epoch: Some(trust_policy.trust_list_issued_epoch),
-                now_epoch: options.validation_epoch.unwrap_or(trust_policy.trust_list_issued_epoch),
+                now_epoch: options
+                    .validation_epoch
+                    .unwrap_or(trust_policy.trust_list_issued_epoch),
             };
 
             let trust_eval = evaluate_trust_assessment(&trust_inputs, trust_policy, policy);
@@ -613,13 +652,18 @@ pub fn verify_c2pa_asset_bytes(
 
             let mut trust_lims = trust_eval.policy_notes.clone();
             if trust_lims.is_empty() {
-                trust_lims.push("Signer credential assessed against configured offline trust policy.".into());
+                trust_lims.push(
+                    "Signer credential assessed against configured offline trust policy.".into(),
+                );
             }
 
             observations.push(
                 EvidenceRecord::builder()
                     .evidence_id("c2pa-pki-trust")
-                    .evidence_source(format!("cryptolens-trust-{}", trust_policy.trust_policy_version))
+                    .evidence_source(format!(
+                        "cryptolens-trust-{}",
+                        trust_policy.trust_policy_version
+                    ))
                     .evidence_class(EvidenceClass::TrustPolicyObservation)
                     .claim_type("pki.x509_offline_policy")
                     .asset_id(&ingested.asset_id)
@@ -637,21 +681,74 @@ pub fn verify_c2pa_asset_bytes(
                     .build()?,
             );
 
-            let graph = build_provenance_graph(&reader, options.max_graph_depth, options.max_graph_nodes);
+            let graph =
+                build_provenance_graph(&reader, options.max_graph_depth, options.max_graph_nodes);
+
+            let mut ing_failures: Vec<String> = graph
+                .edges
+                .iter()
+                .flat_map(|e| e.validation_notes.iter())
+                .filter(|n| n.starts_with("failure:"))
+                .cloned()
+                .collect();
+            if let Some(vr) = reader.validation_results() {
+                if let Some(deltas) = vr.ingredient_deltas() {
+                    for d in deltas {
+                        for f in d.validation_deltas().failure() {
+                            ing_failures.push(format!("delta_failure:{}", f.code()));
+                        }
+                    }
+                }
+            }
+            if !ing_failures.is_empty() {
+                warnings.push(format!(
+                    "Ancestor ingredient recorded historical validation failure(s): {}",
+                    ing_failures.join(", ")
+                ));
+                observations.push(
+                    EvidenceRecord::builder()
+                        .evidence_id("c2pa-ingredient-history-failure")
+                        .evidence_source(format!("c2pa-rs-{C2PA_SDK_VERSION}"))
+                        .evidence_class(EvidenceClass::SignerAssertion)
+                        .claim_type("c2pa.ingredient_history_validation")
+                        .asset_id(&ingested.asset_id)
+                        .subject_region(SubjectRegion::metadata_box("c2pa.ingredient"))
+                        .verification_status(VerificationStatus::Invalid)
+                        .trust_status(TrustStatus::NotApplicable)
+                        .observed_at(&observed_at)
+                        .algorithm_version(C2PA_SDK_VERSION)
+                        .failure_reason(Some(ing_failures.join(", ").chars().take(480).collect()))
+                        .supporting_artifact_hashes(base_hashes.clone())
+                        .policy_version(&policy.policy_version)
+                        .execution_environment(env.clone())
+                        .limitations(vec![
+                            "Ancestor ingredient manifest carried recorded validation failure(s); valid outer signature only attests to the derivative asset bytes."
+                                .to_string(),
+                        ])
+                        .build()?,
+                );
+            }
 
             if let Some(active_key) = &active_label {
                 if let Some(active_node) = graph.nodes.get(active_key) {
                     if let Some(first_dst) = active_node.declared_digital_source_types.first() {
                         let short_dst = first_dst.rsplit('/').next().unwrap_or(first_dst.as_str());
                         let mut a_attrs = BTreeMap::new();
-                        a_attrs.insert("digital_source_type".into(), serde_json::Value::String(short_dst.to_string()));
-                        a_attrs.insert("full_uri".into(), serde_json::Value::String(first_dst.clone()));
+                        a_attrs.insert(
+                            "digital_source_type".into(),
+                            serde_json::Value::String(short_dst.to_string()),
+                        );
+                        a_attrs.insert(
+                            "full_uri".into(),
+                            serde_json::Value::String(first_dst.clone()),
+                        );
 
-                        let assertion_trust = if trust_eval.profile == TrustProfile::ResearchOnlyTest {
-                            TrustStatus::SelfAsserted
-                        } else {
-                            trust_eval.resolved_trust_status
-                        };
+                        let assertion_trust =
+                            if trust_eval.profile == TrustProfile::ResearchOnlyTest {
+                                TrustStatus::SelfAsserted
+                            } else {
+                                trust_eval.resolved_trust_status
+                            };
 
                         observations.push(
                             EvidenceRecord::builder()

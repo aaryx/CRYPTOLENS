@@ -54,7 +54,11 @@ pub fn inspect_media_bytes(
     if bytes.is_empty() || bytes.len() > policy.max_file_bytes {
         return Err(CryptolensError::BoundsViolation {
             code: "FAILED_FILE_SIZE_BOUNDS",
-            detail: format!("file byte length {} outside bounds 1..={}", bytes.len(), policy.max_file_bytes),
+            detail: format!(
+                "file byte length {} outside bounds 1..={}",
+                bytes.len(),
+                policy.max_file_bytes
+            ),
         });
     }
 
@@ -86,7 +90,10 @@ pub fn inspect_media_bytes(
         if !matches_ext {
             return Err(CryptolensError::MalformedMedia {
                 code: "FAILED_EXTENSION_CONTENT_MISMATCH",
-                detail: format!("extension .{lower} does not match {:?} magic", detected_format),
+                detail: format!(
+                    "extension .{lower} does not match {:?} magic",
+                    detected_format
+                ),
             });
         }
     }
@@ -110,7 +117,10 @@ pub fn inspect_media_bytes(
     })
 }
 
-fn inspect_png_bounded(bytes: &[u8], policy: &PolicyConfig) -> Result<(u32, u32, usize), CryptolensError> {
+fn inspect_png_bounded(
+    bytes: &[u8],
+    policy: &PolicyConfig,
+) -> Result<(u32, u32, usize), CryptolensError> {
     // 8-byte signature + 25-byte minimum IHDR chunk (4 len + 4 type + 13 data + 4 crc)
     if bytes.len() < 33 {
         return Err(CryptolensError::MalformedMedia {
@@ -150,10 +160,12 @@ fn inspect_png_bounded(bytes: &[u8], policy: &PolicyConfig) -> Result<(u32, u32,
                 detail: "PNG chunk count exceeds maximum limit".into(),
             });
         }
-        let header_end = offset.checked_add(8).ok_or_else(|| CryptolensError::MalformedMedia {
-            code: "FAILED_ARITHMETIC_OVERFLOW",
-            detail: "PNG chunk offset overflow".into(),
-        })?;
+        let header_end = offset
+            .checked_add(8)
+            .ok_or_else(|| CryptolensError::MalformedMedia {
+                code: "FAILED_ARITHMETIC_OVERFLOW",
+                detail: "PNG chunk offset overflow".into(),
+            })?;
         if header_end > bytes.len() {
             return Err(CryptolensError::MalformedMedia {
                 code: "FAILED_TRUNCATED_CONTAINER",
@@ -174,18 +186,19 @@ fn inspect_png_bounded(bytes: &[u8], policy: &PolicyConfig) -> Result<(u32, u32,
             });
         }
 
-        let total_chunk = (chunk_len as usize)
-            .checked_add(12)
-            .ok_or_else(|| CryptolensError::MalformedMedia {
-                code: "FAILED_ARITHMETIC_OVERFLOW",
-                detail: "PNG chunk size overflow".into(),
-            })?;
-        let next_offset = offset.checked_add(total_chunk).ok_or_else(|| {
+        let total_chunk = (chunk_len as usize).checked_add(12).ok_or_else(|| {
             CryptolensError::MalformedMedia {
                 code: "FAILED_ARITHMETIC_OVERFLOW",
-                detail: "PNG offset overflow".into(),
+                detail: "PNG chunk size overflow".into(),
             }
         })?;
+        let next_offset =
+            offset
+                .checked_add(total_chunk)
+                .ok_or_else(|| CryptolensError::MalformedMedia {
+                    code: "FAILED_ARITHMETIC_OVERFLOW",
+                    detail: "PNG offset overflow".into(),
+                })?;
         if next_offset > bytes.len() {
             return Err(CryptolensError::MalformedMedia {
                 code: "FAILED_TRUNCATED_CONTAINER",
@@ -218,7 +231,10 @@ fn inspect_png_bounded(bytes: &[u8], policy: &PolicyConfig) -> Result<(u32, u32,
     Ok((width, height, jumbf_total))
 }
 
-fn inspect_jpeg_bounded(bytes: &[u8], policy: &PolicyConfig) -> Result<(u32, u32, usize), CryptolensError> {
+fn inspect_jpeg_bounded(
+    bytes: &[u8],
+    policy: &PolicyConfig,
+) -> Result<(u32, u32, usize), CryptolensError> {
     if bytes.len() < 4 || !bytes.ends_with(&[0xFF, 0xD9]) {
         return Err(CryptolensError::MalformedMedia {
             code: "FAILED_TRUNCATED_CONTAINER",
@@ -274,10 +290,13 @@ fn inspect_jpeg_bounded(bytes: &[u8], policy: &PolicyConfig) -> Result<(u32, u32
                 detail: format!("invalid JPEG segment length {seg_len} < 2"),
             });
         }
-        let seg_end = offset.checked_add(seg_len).ok_or_else(|| CryptolensError::MalformedMedia {
-            code: "FAILED_ARITHMETIC_OVERFLOW",
-            detail: "JPEG segment offset overflow".into(),
-        })?;
+        let seg_end =
+            offset
+                .checked_add(seg_len)
+                .ok_or_else(|| CryptolensError::MalformedMedia {
+                    code: "FAILED_ARITHMETIC_OVERFLOW",
+                    detail: "JPEG segment offset overflow".into(),
+                })?;
         if seg_end > bytes.len() {
             return Err(CryptolensError::MalformedMedia {
                 code: "FAILED_TRUNCATED_CONTAINER",

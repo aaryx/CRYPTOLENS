@@ -42,10 +42,14 @@ impl Default for PolicyConfig {
 impl PolicyConfig {
     pub fn validate(&self) -> Result<(), CryptolensError> {
         if self.schema_version != "cryptolens.policy.v1" {
-            return Err(CryptolensError::PolicyViolation("invalid policy schema_version".into()));
+            return Err(CryptolensError::PolicyViolation(
+                "invalid policy schema_version".into(),
+            ));
         }
         if self.policy_version.trim().is_empty() {
-            return Err(CryptolensError::PolicyViolation("policy_version must be non-empty".into()));
+            return Err(CryptolensError::PolicyViolation(
+                "policy_version must be non-empty".into(),
+            ));
         }
         if !matches!(
             self.mode,

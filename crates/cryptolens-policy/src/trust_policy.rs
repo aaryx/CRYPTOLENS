@@ -1,4 +1,6 @@
-use cryptolens_types::{sha256_prefixed, CryptolensError, ExecutionMode, PolicyConfig, TrustStatus};
+use cryptolens_types::{
+    sha256_prefixed, CryptolensError, ExecutionMode, PolicyConfig, TrustStatus,
+};
 use serde::{Deserialize, Serialize};
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Serialize, Deserialize)]
@@ -94,7 +96,7 @@ impl TrustPolicyConfig {
             allow_self_signed: false,
             require_valid_eku: true,
             allowed_ekus: vec![
-                "1.3.6.1.5.5.7.3.4".to_string(), // emailProtection (C2PA profile)
+                "1.3.6.1.5.5.7.3.4".to_string(),  // emailProtection (C2PA profile)
                 "1.3.6.1.5.5.7.3.36".to_string(), // id-kp-documentSigning
             ],
             require_key_usage_digital_signature: true,
@@ -170,7 +172,9 @@ pub fn evaluate_trust_assessment(
         .trust_list_issued_epoch
         .is_some_and(|issued| inputs.now_epoch.saturating_sub(issued) > max_age_secs);
     if trust_list_stale {
-        notes.push("Configured trust bundle exceeds max_trust_list_age_days freshness threshold.".into());
+        notes.push(
+            "Configured trust bundle exceeds max_trust_list_age_days freshness threshold.".into(),
+        );
     }
 
     if trust_policy.profile == TrustProfile::ResearchOnlyTest {
@@ -188,11 +192,16 @@ pub fn evaluate_trust_assessment(
         notes.push("Signing certificate reported as revoked.".into());
         TrustStatus::Revoked
     } else if !tsa_rescues_expiry {
-        notes.push("Signing certificate is outside validity period without trusted RFC 3161 TSA coverage.".into());
+        notes.push(
+            "Signing certificate is outside validity period without trusted RFC 3161 TSA coverage."
+                .into(),
+        );
         TrustStatus::Expired
     } else if !inputs.path_valid_to_anchor || !constraints_valid {
         if !constraints_valid {
-            notes.push("Certificate KeyUsage or ExtendedKeyUsage failed C2PA profile constraints.".into());
+            notes.push(
+                "Certificate KeyUsage or ExtendedKeyUsage failed C2PA profile constraints.".into(),
+            );
         } else {
             notes.push("Certificate chain does not resolve to an explicit trust anchor.".into());
         }

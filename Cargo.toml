@@ -6,6 +6,10 @@ members = [
     "crates/cryptolens-provenance",
     "crates/cryptolens-fixtures",
 ]
+exclude = [
+    "experiments/wasm-c2pa-probe",
+    "fuzz",
+]
 
 [workspace.package]
 version = "0.2.0"

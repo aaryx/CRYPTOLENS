@@ -48,6 +48,5 @@ pub fn canonical_json_string<T: Serialize>(value: &T) -> Result<String, Cryptole
     let raw = serde_json::to_value(value)
         .map_err(|e| CryptolensError::SerializationError(e.to_string()))?;
     let sorted = sort_json_value(raw)?;
-    serde_json::to_string(&sorted)
-        .map_err(|e| CryptolensError::SerializationError(e.to_string()))
+    serde_json::to_string(&sorted).map_err(|e| CryptolensError::SerializationError(e.to_string()))
 }
