@@ -1,0 +1,15 @@
+{
+  "schema_version": "1.0.0",
+  "rust_binary": "target/release/cryptolens-fixtures.exe",
+  "canary_self_test_passed": true,
+  "observed_outbound_http_requests": 0,
+  "canary_hits": [],
+  "aia_ocsp_test_summary": "VERIFIED_PROVENANCE",
+  "aia_ocsp_signer_trust": "TRUSTED_OFFLINE_UNCHECKED",
+  "aia_ocsp_failure_codes": [],
+  "aia_ocsp_informational_codes": [
+    "signingCredential.ocsp.skipped"
+  ],
+  "remote_manifest_test_summary": "ABSTAIN",
+  "remote_manifest_provenance_axis": "UNAVAILABLE"
+}

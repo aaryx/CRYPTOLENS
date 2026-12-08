@@ -1,0 +1,358 @@
+{
+  "schema_version": "1.0.0",
+  "environment": {
+    "os": "Windows-11-10.0.26300-SP0",
+    "cpu": "AMD64 Family 25 Model 80 Stepping 0, AuthenticAMD",
+    "python": "3.14.3",
+    "rust_binary": "cryptolens-fixtures 0.2.0 (c2pa 0.92.5 rust_native_crypto)",
+    "c2patool": "0.29.0",
+    "c2pa_python": "0.39.1",
+    "note": "All compared implementations wrap upstream c2pa-rs rather than independent C2PA validators."
+  },
+  "signed_size_overhead": {
+    "small_jpg_unsigned_bytes": 2257,
+    "small_jpg_signed_bytes": 44567,
+    "small_jpg_manifest_overhead_bytes": 42310,
+    "large_jpg_unsigned_bytes": 248052,
+    "large_jpg_signed_bytes": 300791,
+    "large_jpg_manifest_overhead_bytes": 52739
+  },
+  "benchmarks": [
+    {
+      "fixture": "unsigned_5kb_jpg",
+      "bytes": 2257,
+      "rust_in_process": {
+        "verify": {
+          "n": 15,
+          "median_ms": 0.045,
+          "p95_ms": 0.06,
+          "iqr_ms": 0.006,
+          "min_ms": 0.042,
+          "max_ms": 0.551
+        },
+        "serialize": {
+          "n": 15,
+          "median_ms": 0.042,
+          "p95_ms": 0.071,
+          "iqr_ms": 0.012,
+          "min_ms": 0.036,
+          "max_ms": 0.084
+        },
+        "primary_summary": "NO_PROVENANCE"
+      },
+      "rust_cli_subprocess": {
+        "cold_ms": 12.374,
+        "last_exit": 0,
+        "warm": {
+          "n": 15,
+          "median_ms": 8.54,
+          "p95_ms": 8.861,
+          "iqr_ms": 0.229,
+          "min_ms": 8.053,
+          "max_ms": 10.422
+        }
+      },
+      "c2patool_subprocess": {
+        "cold_ms": 29.924,
+        "last_exit": 1,
+        "warm": {
+          "n": 15,
+          "median_ms": 13.073,
+          "p95_ms": 13.623,
+          "iqr_ms": 0.695,
+          "min_ms": 12.566,
+          "max_ms": 13.945
+        }
+      },
+      "c2pa_python_in_process": {
+        "cold_ms": 0.988,
+        "cold_ok": false,
+        "warm": {
+          "n": 15,
+          "median_ms": 0.322,
+          "p95_ms": 0.392,
+          "iqr_ms": 0.007,
+          "min_ms": 0.311,
+          "max_ms": 0.477
+        }
+      }
+    },
+    {
+      "fixture": "signed_small_jpg",
+      "bytes": 44567,
+      "rust_in_process": {
+        "verify": {
+          "n": 15,
+          "median_ms": 1.643,
+          "p95_ms": 2.082,
+          "iqr_ms": 0.126,
+          "min_ms": 1.443,
+          "max_ms": 3.336
+        },
+        "serialize": {
+          "n": 15,
+          "median_ms": 0.136,
+          "p95_ms": 0.177,
+          "iqr_ms": 0.02,
+          "min_ms": 0.115,
+          "max_ms": 0.181
+        },
+        "primary_summary": "VERIFIED_PROVENANCE"
+      },
+      "rust_cli_subprocess": {
+        "cold_ms": 17.264,
+        "last_exit": 0,
+        "warm": {
+          "n": 15,
+          "median_ms": 13.778,
+          "p95_ms": 14.186,
+          "iqr_ms": 1.189,
+          "min_ms": 12.0,
+          "max_ms": 14.521
+        }
+      },
+      "c2patool_subprocess": {
+        "cold_ms": 26.205,
+        "last_exit": 0,
+        "warm": {
+          "n": 15,
+          "median_ms": 21.29,
+          "p95_ms": 24.57,
+          "iqr_ms": 2.105,
+          "min_ms": 17.922,
+          "max_ms": 24.696
+        }
+      },
+      "c2pa_python_in_process": {
+        "cold_ms": 3.817,
+        "cold_ok": true,
+        "warm": {
+          "n": 15,
+          "median_ms": 1.883,
+          "p95_ms": 2.927,
+          "iqr_ms": 0.494,
+          "min_ms": 1.628,
+          "max_ms": 3.648
+        }
+      }
+    },
+    {
+      "fixture": "signed_2hop_jpg",
+      "bytes": 225815,
+      "rust_in_process": {
+        "verify": {
+          "n": 15,
+          "median_ms": 6.356,
+          "p95_ms": 8.095,
+          "iqr_ms": 1.115,
+          "min_ms": 5.618,
+          "max_ms": 10.165
+        },
+        "serialize": {
+          "n": 15,
+          "median_ms": 0.159,
+          "p95_ms": 0.191,
+          "iqr_ms": 0.022,
+          "min_ms": 0.136,
+          "max_ms": 0.196
+        },
+        "primary_summary": "VERIFIED_PROVENANCE"
+      },
+      "rust_cli_subprocess": {
+        "cold_ms": 21.286,
+        "last_exit": 0,
+        "warm": {
+          "n": 15,
+          "median_ms": 18.817,
+          "p95_ms": 21.127,
+          "iqr_ms": 2.225,
+          "min_ms": 17.312,
+          "max_ms": 21.492
+        }
+      },
+      "c2patool_subprocess": {
+        "cold_ms": 36.352,
+        "last_exit": 0,
+        "warm": {
+          "n": 15,
+          "median_ms": 22.17,
+          "p95_ms": 23.262,
+          "iqr_ms": 1.751,
+          "min_ms": 20.13,
+          "max_ms": 24.013
+        }
+      },
+      "c2pa_python_in_process": {
+        "cold_ms": 6.066,
+        "cold_ok": true,
+        "warm": {
+          "n": 15,
+          "median_ms": 5.361,
+          "p95_ms": 5.868,
+          "iqr_ms": 0.192,
+          "min_ms": 5.167,
+          "max_ms": 6.315
+        }
+      }
+    },
+    {
+      "fixture": "malformed_jumbf_jpg",
+      "bytes": 44567,
+      "rust_in_process": {
+        "verify": {
+          "n": 15,
+          "median_ms": 0.157,
+          "p95_ms": 0.175,
+          "iqr_ms": 0.011,
+          "min_ms": 0.14,
+          "max_ms": 0.665
+        },
+        "serialize": {
+          "n": 15,
+          "median_ms": 0.044,
+          "p95_ms": 0.063,
+          "iqr_ms": 0.013,
+          "min_ms": 0.038,
+          "max_ms": 0.078
+        },
+        "primary_summary": "INVALID_PROVENANCE"
+      },
+      "rust_cli_subprocess": {
+        "cold_ms": 12.107,
+        "last_exit": 0,
+        "warm": {
+          "n": 15,
+          "median_ms": 8.736,
+          "p95_ms": 9.579,
+          "iqr_ms": 0.798,
+          "min_ms": 8.099,
+          "max_ms": 9.74
+        }
+      },
+      "c2patool_subprocess": {
+        "cold_ms": 21.144,
+        "last_exit": 1,
+        "warm": {
+          "n": 15,
+          "median_ms": 12.924,
+          "p95_ms": 13.85,
+          "iqr_ms": 0.642,
+          "min_ms": 12.405,
+          "max_ms": 14.405
+        }
+      },
+      "c2pa_python_in_process": {
+        "cold_ms": 0.56,
+        "cold_ok": false,
+        "warm": {
+          "n": 15,
+          "median_ms": 0.33,
+          "p95_ms": 0.393,
+          "iqr_ms": 0.012,
+          "min_ms": 0.32,
+          "max_ms": 0.409
+        }
+      }
+    },
+    {
+      "fixture": "pixel_bomb_45b_png",
+      "bytes": 45,
+      "rust_in_process": null,
+      "rust_cli_subprocess": {
+        "cold_ms": 15.919,
+        "last_exit": 1,
+        "warm": {
+          "n": 15,
+          "median_ms": 8.817,
+          "p95_ms": 9.908,
+          "iqr_ms": 0.852,
+          "min_ms": 7.379,
+          "max_ms": 10.199
+        }
+      },
+      "c2patool_subprocess": {
+        "cold_ms": 17.95,
+        "last_exit": 1,
+        "warm": {
+          "n": 15,
+          "median_ms": 14.343,
+          "p95_ms": 15.516,
+          "iqr_ms": 1.071,
+          "min_ms": 13.113,
+          "max_ms": 15.693
+        }
+      },
+      "c2pa_python_in_process": {
+        "cold_ms": 0.553,
+        "cold_ok": false,
+        "warm": {
+          "n": 15,
+          "median_ms": 0.303,
+          "p95_ms": 0.317,
+          "iqr_ms": 0.01,
+          "min_ms": 0.297,
+          "max_ms": 0.336
+        }
+      }
+    },
+    {
+      "fixture": "signed_large_2048x1536_jpg",
+      "bytes": 300791,
+      "rust_in_process": {
+        "verify": {
+          "n": 15,
+          "median_ms": 1.981,
+          "p95_ms": 2.444,
+          "iqr_ms": 0.417,
+          "min_ms": 1.769,
+          "max_ms": 4.003
+        },
+        "serialize": {
+          "n": 15,
+          "median_ms": 0.138,
+          "p95_ms": 0.185,
+          "iqr_ms": 0.015,
+          "min_ms": 0.112,
+          "max_ms": 0.313
+        },
+        "primary_summary": "UNTRUSTED_SIGNER"
+      },
+      "rust_cli_subprocess": {
+        "cold_ms": 17.255,
+        "last_exit": 0,
+        "warm": {
+          "n": 15,
+          "median_ms": 13.946,
+          "p95_ms": 14.688,
+          "iqr_ms": 1.342,
+          "min_ms": 12.749,
+          "max_ms": 14.737
+        }
+      },
+      "c2patool_subprocess": {
+        "cold_ms": 22.832,
+        "last_exit": 0,
+        "warm": {
+          "n": 15,
+          "median_ms": 20.209,
+          "p95_ms": 22.057,
+          "iqr_ms": 1.961,
+          "min_ms": 18.014,
+          "max_ms": 24.578
+        }
+      },
+      "c2pa_python_in_process": {
+        "cold_ms": 2.389,
+        "cold_ok": true,
+        "warm": {
+          "n": 15,
+          "median_ms": 2.397,
+          "p95_ms": 3.14,
+          "iqr_ms": 0.594,
+          "min_ms": 1.951,
+          "max_ms": 3.227
+        }
+      }
+    }
+  ]
+}

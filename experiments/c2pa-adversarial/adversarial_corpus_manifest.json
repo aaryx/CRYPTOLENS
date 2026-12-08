@@ -1,0 +1,862 @@
+{
+  "schema_version": "1.0.0",
+  "corpus_name": "cryptolens-c2pa-adversarial-m02",
+  "total_disk_variants_evaluated": 42,
+  "private_keys_on_disk": 0,
+  "results": [
+    {
+      "adv_id": "ADV-01",
+      "description": "Original unsigned JPEG",
+      "file": "fixtures/01_unsigned.jpg",
+      "sha256": "c4b1d0ff1000db3f826feccd1997bf62ea58ca29f6e8e05b69fe6665e86ffb12",
+      "mode": "valid_file_expected",
+      "rust_exit_code": 0,
+      "primary_summary": "NO_PROVENANCE",
+      "axes": {
+        "content_integrity": "NO_HARD_BINDING",
+        "forensic_suspicion": "NOT_RUN",
+        "provenance_status": "NO_PROVENANCE",
+        "signer_trust": "NOT_APPLICABLE",
+        "spatial_proof": "NOT_AVAILABLE",
+        "watermark_evidence": "WATERMARK_UNSUPPORTED_OR_NOT_RUN"
+      },
+      "sdk_validation_state": null,
+      "failure_codes": [],
+      "informational_codes": [],
+      "graph_edges": 0
+    },
+    {
+      "adv_id": "ADV-02",
+      "description": "Original unsigned PNG",
+      "file": "fixtures/02_unsigned.png",
+      "sha256": "ca2dbd39152ea0df0c6da8babb68ce3bae2743c9a2e52afb3789f83b1b41e80d",
+      "mode": "valid_file_expected",
+      "rust_exit_code": 0,
+      "primary_summary": "NO_PROVENANCE",
+      "axes": {
+        "content_integrity": "NO_HARD_BINDING",
+        "forensic_suspicion": "NOT_RUN",
+        "provenance_status": "NO_PROVENANCE",
+        "signer_trust": "NOT_APPLICABLE",
+        "spatial_proof": "NOT_AVAILABLE",
+        "watermark_evidence": "WATERMARK_UNSUPPORTED_OR_NOT_RUN"
+      },
+      "sdk_validation_state": null,
+      "failure_codes": [],
+      "informational_codes": [],
+      "graph_edges": 0
+    },
+    {
+      "adv_id": "ADV-03",
+      "description": "Correctly signed JPEG (research anchor)",
+      "file": "fixtures/03_signed_trusted_research.jpg",
+      "sha256": "2bbeba0d025f7cdb838389bea07bbceafd335a00e91122e00315cf09fe0e31ea",
+      "mode": "valid_file_expected",
+      "rust_exit_code": 0,
+      "primary_summary": "VERIFIED_PROVENANCE",
+      "axes": {
+        "content_integrity": "HARD_BINDING_INTACT",
+        "forensic_suspicion": "NOT_RUN",
+        "provenance_status": "VERIFIED_BINDING",
+        "signer_trust": "TRUSTED_OFFLINE_UNCHECKED",
+        "spatial_proof": "NOT_AVAILABLE",
+        "watermark_evidence": "WATERMARK_UNSUPPORTED_OR_NOT_RUN"
+      },
+      "sdk_validation_state": "Trusted",
+      "failure_codes": [],
+      "informational_codes": [
+        "signingCredential.ocsp.skipped"
+      ],
+      "graph_edges": 0
+    },
+    {
+      "adv_id": "ADV-04",
+      "description": "Correctly signed PNG (research anchor)",
+      "file": "fixtures/04_signed_trusted_research.png",
+      "sha256": "7189d08003a10b836a7d45b495ab3549b84504969bffda7ab44de2f1a2086ba1",
+      "mode": "valid_file_expected",
+      "rust_exit_code": 0,
+      "primary_summary": "VERIFIED_PROVENANCE",
+      "axes": {
+        "content_integrity": "HARD_BINDING_INTACT",
+        "forensic_suspicion": "NOT_RUN",
+        "provenance_status": "VERIFIED_BINDING",
+        "signer_trust": "TRUSTED_OFFLINE_UNCHECKED",
+        "spatial_proof": "NOT_AVAILABLE",
+        "watermark_evidence": "WATERMARK_UNSUPPORTED_OR_NOT_RUN"
+      },
+      "sdk_validation_state": "Trusted",
+      "failure_codes": [],
+      "informational_codes": [
+        "signingCredential.ocsp.skipped"
+      ],
+      "graph_edges": 0
+    },
+    {
+      "adv_id": "ADV-05",
+      "description": "Untrusted rogue CA chain",
+      "file": "fixtures/05_untrusted_rogue_ca.jpg",
+      "sha256": "3e0dd8e8a40772a072d2d7b23d93ba92e0e1fb74647ad111922799179980d715",
+      "mode": "valid_file_expected",
+      "rust_exit_code": 0,
+      "primary_summary": "UNTRUSTED_SIGNER",
+      "axes": {
+        "content_integrity": "HARD_BINDING_INTACT",
+        "forensic_suspicion": "NOT_RUN",
+        "provenance_status": "VERIFIED_BINDING",
+        "signer_trust": "UNTRUSTED_SIGNER",
+        "spatial_proof": "NOT_AVAILABLE",
+        "watermark_evidence": "WATERMARK_UNSUPPORTED_OR_NOT_RUN"
+      },
+      "sdk_validation_state": "Valid",
+      "failure_codes": [
+        "signingCredential.untrusted"
+      ],
+      "informational_codes": [
+        "signingCredential.ocsp.skipped"
+      ],
+      "graph_edges": 0
+    },
+    {
+      "adv_id": "ADV-06",
+      "description": "Unknown CA (research anchor omitted)",
+      "file": "fixtures/03_signed_trusted_research.jpg",
+      "sha256": "2bbeba0d025f7cdb838389bea07bbceafd335a00e91122e00315cf09fe0e31ea",
+      "mode": "valid_file_expected",
+      "rust_exit_code": 0,
+      "primary_summary": "UNTRUSTED_SIGNER",
+      "axes": {
+        "content_integrity": "HARD_BINDING_INTACT",
+        "forensic_suspicion": "NOT_RUN",
+        "provenance_status": "VERIFIED_BINDING",
+        "signer_trust": "UNTRUSTED_SIGNER",
+        "spatial_proof": "NOT_AVAILABLE",
+        "watermark_evidence": "WATERMARK_UNSUPPORTED_OR_NOT_RUN"
+      },
+      "sdk_validation_state": "Valid",
+      "failure_codes": [
+        "signingCredential.untrusted"
+      ],
+      "informational_codes": [
+        "signingCredential.ocsp.skipped"
+      ],
+      "graph_edges": 0
+    },
+    {
+      "adv_id": "ADV-07",
+      "description": "Expired leaf cert without TSA",
+      "file": "fixtures/07_expired_cert_no_tsa.jpg",
+      "sha256": "ce7647e2c47898bf913db07b3b129df93567df0b65e33668b481580c3e918074",
+      "mode": "valid_file_expected",
+      "rust_exit_code": 0,
+      "primary_summary": "INVALID_PROVENANCE",
+      "axes": {
+        "content_integrity": "NO_HARD_BINDING",
+        "forensic_suspicion": "NOT_RUN",
+        "provenance_status": "MALFORMED_MANIFEST",
+        "signer_trust": "NOT_APPLICABLE",
+        "spatial_proof": "NOT_AVAILABLE",
+        "watermark_evidence": "WATERMARK_UNSUPPORTED_OR_NOT_RUN"
+      },
+      "sdk_validation_state": "Invalid",
+      "failure_codes": [
+        "signingCredential.untrusted",
+        "signingCredential.expired"
+      ],
+      "informational_codes": [
+        "signingCredential.ocsp.skipped"
+      ],
+      "graph_edges": 0
+    },
+    {
+      "adv_id": "ADV-08",
+      "description": "Empty 0-byte JPEG input",
+      "file": "fixtures/08_empty_zero_bytes.jpg",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": "ingest_error_expected",
+      "rust_exit_code": 1,
+      "ingestion_error": "ERROR: resource or media bounds violation (FAILED_FILE_SIZE_BOUNDS): file byte length 0 outside bounds 1..=67108864"
+    },
+    {
+      "adv_id": "ADV-09",
+      "description": "Broken cert chain issuer signature mismatch",
+      "file": "fixtures/09_mismatched_chain_signature.jpg",
+      "sha256": "7a998f41b3812717f7b3ae6dfc524c941465e4706e16e7f3a120b1507f1e32ad",
+      "mode": "valid_file_expected",
+      "rust_exit_code": 0,
+      "primary_summary": "UNTRUSTED_SIGNER",
+      "axes": {
+        "content_integrity": "HARD_BINDING_INTACT",
+        "forensic_suspicion": "NOT_RUN",
+        "provenance_status": "VERIFIED_BINDING",
+        "signer_trust": "UNTRUSTED_SIGNER",
+        "spatial_proof": "NOT_AVAILABLE",
+        "watermark_evidence": "WATERMARK_UNSUPPORTED_OR_NOT_RUN"
+      },
+      "sdk_validation_state": "Valid",
+      "failure_codes": [
+        "signingCredential.untrusted"
+      ],
+      "informational_codes": [
+        "signingCredential.ocsp.skipped"
+      ],
+      "graph_edges": 0
+    },
+    {
+      "adv_id": "ADV-10",
+      "description": "Non-CA intermediate violating RFC 5280",
+      "file": "fixtures/10_non_ca_intermediate.jpg",
+      "sha256": "b018b32fdcd6d0d34e33c6155cf9ebac47cfeebc9facdce8ab16cd6928ac8b98",
+      "mode": "valid_file_expected",
+      "rust_exit_code": 0,
+      "primary_summary": "UNTRUSTED_SIGNER",
+      "axes": {
+        "content_integrity": "HARD_BINDING_INTACT",
+        "forensic_suspicion": "NOT_RUN",
+        "provenance_status": "VERIFIED_BINDING",
+        "signer_trust": "UNTRUSTED_SIGNER",
+        "spatial_proof": "NOT_AVAILABLE",
+        "watermark_evidence": "WATERMARK_UNSUPPORTED_OR_NOT_RUN"
+      },
+      "sdk_validation_state": "Valid",
+      "failure_codes": [
+        "signingCredential.untrusted"
+      ],
+      "informational_codes": [
+        "signingCredential.ocsp.skipped"
+      ],
+      "graph_edges": 0
+    },
+    {
+      "adv_id": "ADV-11",
+      "description": "Stale trust store (>30 days old)",
+      "file": "fixtures/03_signed_trusted_research.jpg",
+      "sha256": "2bbeba0d025f7cdb838389bea07bbceafd335a00e91122e00315cf09fe0e31ea",
+      "mode": "valid_file_expected",
+      "rust_exit_code": 0,
+      "primary_summary": "UNTRUSTED_SIGNER",
+      "axes": {
+        "content_integrity": "HARD_BINDING_INTACT",
+        "forensic_suspicion": "NOT_RUN",
+        "provenance_status": "VERIFIED_BINDING",
+        "signer_trust": "UNTRUSTED_SIGNER",
+        "spatial_proof": "NOT_AVAILABLE",
+        "watermark_evidence": "WATERMARK_UNSUPPORTED_OR_NOT_RUN"
+      },
+      "sdk_validation_state": "Trusted",
+      "failure_codes": [],
+      "informational_codes": [
+        "signingCredential.ocsp.skipped"
+      ],
+      "graph_edges": 0
+    },
+    {
+      "adv_id": "ADV-12",
+      "description": "Corrupted X.509 x5chain cert signature inside COSE",
+      "file": "fixtures/12_corrupt_x5chain_cert_sig.jpg",
+      "sha256": "ccb206f066451fad9bdab1d13747eed7e993a1e1a016f736b6236fd56751f3cf",
+      "mode": "valid_file_expected",
+      "rust_exit_code": 0,
+      "primary_summary": "INVALID_PROVENANCE",
+      "axes": {
+        "content_integrity": "HARD_BINDING_BROKEN",
+        "forensic_suspicion": "NOT_RUN",
+        "provenance_status": "INVALID_BINDING",
+        "signer_trust": "UNTRUSTED_SIGNER",
+        "spatial_proof": "NOT_AVAILABLE",
+        "watermark_evidence": "WATERMARK_UNSUPPORTED_OR_NOT_RUN"
+      },
+      "sdk_validation_state": "Invalid",
+      "failure_codes": [
+        "signingCredential.untrusted",
+        "claimSignature.mismatch"
+      ],
+      "informational_codes": [
+        "signingCredential.ocsp.skipped"
+      ],
+      "graph_edges": 0
+    },
+    {
+      "adv_id": "ADV-13",
+      "description": "AIA OCSP skipped offline",
+      "file": "fixtures/13_aia_ocsp_offline_unchecked.jpg",
+      "sha256": "09f7e52d128f808142f7cf79b374f8f8144879c034f04bad26389081fd81a37f",
+      "mode": "valid_file_expected",
+      "rust_exit_code": 0,
+      "primary_summary": "VERIFIED_PROVENANCE",
+      "axes": {
+        "content_integrity": "HARD_BINDING_INTACT",
+        "forensic_suspicion": "NOT_RUN",
+        "provenance_status": "VERIFIED_BINDING",
+        "signer_trust": "TRUSTED_OFFLINE_UNCHECKED",
+        "spatial_proof": "NOT_AVAILABLE",
+        "watermark_evidence": "WATERMARK_UNSUPPORTED_OR_NOT_RUN"
+      },
+      "sdk_validation_state": "Trusted",
+      "failure_codes": [],
+      "informational_codes": [
+        "signingCredential.ocsp.skipped"
+      ],
+      "graph_edges": 0
+    },
+    {
+      "adv_id": "ADV-14",
+      "description": "Below min resolution 48x48 triggers abstention",
+      "file": "fixtures/14_below_min_dim_48x48.jpg",
+      "sha256": "80f99c5bb59d39e002027cc076fc6472dba02ef808c17f539715a5de50b6c44d",
+      "mode": "valid_file_expected",
+      "rust_exit_code": 0,
+      "primary_summary": "ABSTAIN",
+      "axes": {
+        "content_integrity": "NO_HARD_BINDING",
+        "forensic_suspicion": "NOT_RUN",
+        "provenance_status": "NO_PROVENANCE",
+        "signer_trust": "NOT_APPLICABLE",
+        "spatial_proof": "NOT_AVAILABLE",
+        "watermark_evidence": "WATERMARK_UNSUPPORTED_OR_NOT_RUN"
+      },
+      "sdk_validation_state": null,
+      "failure_codes": [],
+      "informational_codes": [],
+      "graph_edges": 0
+    },
+    {
+      "adv_id": "ADV-15",
+      "description": "Clean alternate unsigned PNG",
+      "file": "fixtures/15_unsigned_clean_alt.png",
+      "sha256": "c228e035ba363de9c0182adfb4dbb33d4b1846927e0ba3ede9b449956f8e5875",
+      "mode": "valid_file_expected",
+      "rust_exit_code": 0,
+      "primary_summary": "NO_PROVENANCE",
+      "axes": {
+        "content_integrity": "NO_HARD_BINDING",
+        "forensic_suspicion": "NOT_RUN",
+        "provenance_status": "NO_PROVENANCE",
+        "signer_trust": "NOT_APPLICABLE",
+        "spatial_proof": "NOT_AVAILABLE",
+        "watermark_evidence": "WATERMARK_UNSUPPORTED_OR_NOT_RUN"
+      },
+      "sdk_validation_state": null,
+      "failure_codes": [],
+      "informational_codes": [],
+      "graph_edges": 0
+    },
+    {
+      "adv_id": "ADV-16",
+      "description": "Deliberately stripped JPEG manifest",
+      "file": "fixtures/16_stripped_manifest.jpg",
+      "sha256": "6042d9bdcb6ee499a8aafd6f4c1ec5fa404b919ff9e38697d9afb6a310249b89",
+      "mode": "valid_file_expected",
+      "rust_exit_code": 0,
+      "primary_summary": "NO_PROVENANCE",
+      "axes": {
+        "content_integrity": "NO_HARD_BINDING",
+        "forensic_suspicion": "NOT_RUN",
+        "provenance_status": "NO_PROVENANCE",
+        "signer_trust": "NOT_APPLICABLE",
+        "spatial_proof": "NOT_AVAILABLE",
+        "watermark_evidence": "WATERMARK_UNSUPPORTED_OR_NOT_RUN"
+      },
+      "sdk_validation_state": null,
+      "failure_codes": [],
+      "informational_codes": [],
+      "graph_edges": 0
+    },
+    {
+      "adv_id": "ADV-17",
+      "description": "Deliberately stripped PNG manifest",
+      "file": "fixtures/17_stripped_manifest.png",
+      "sha256": "ca2dbd39152ea0df0c6da8babb68ce3bae2743c9a2e52afb3789f83b1b41e80d",
+      "mode": "valid_file_expected",
+      "rust_exit_code": 0,
+      "primary_summary": "NO_PROVENANCE",
+      "axes": {
+        "content_integrity": "NO_HARD_BINDING",
+        "forensic_suspicion": "NOT_RUN",
+        "provenance_status": "NO_PROVENANCE",
+        "signer_trust": "NOT_APPLICABLE",
+        "spatial_proof": "NOT_AVAILABLE",
+        "watermark_evidence": "WATERMARK_UNSUPPORTED_OR_NOT_RUN"
+      },
+      "sdk_validation_state": null,
+      "failure_codes": [],
+      "informational_codes": [],
+      "graph_edges": 0
+    },
+    {
+      "adv_id": "ADV-18",
+      "description": "Truncated JPEG JUMBF stream",
+      "file": "fixtures/18_truncated_jumbf.jpg",
+      "sha256": "162cba02d0f67283a7d2a95d7b74c9d6f30aa174845c95b5b3f2904f3322c656",
+      "mode": "ingest_error_expected",
+      "rust_exit_code": 1,
+      "ingestion_error": "ERROR: malformed or truncated media container (FAILED_TRUNCATED_CONTAINER): JPEG stream truncated or missing EOI marker"
+    },
+    {
+      "adv_id": "ADV-19",
+      "description": "Truncated PNG caBX stream",
+      "file": "fixtures/19_truncated_cabx.png",
+      "sha256": "7b5461edf6d54ef6e04d6fd7f0f7ba09074949b2f854dd60cccd6a13a0145793",
+      "mode": "ingest_error_expected",
+      "rust_exit_code": 1,
+      "ingestion_error": "ERROR: malformed or truncated media container (FAILED_TRUNCATED_CONTAINER): truncated PNG chunk body"
+    },
+    {
+      "adv_id": "ADV-20",
+      "description": "Malformed JPEG JUMBF box",
+      "file": "fixtures/20_malformed_jumbf.jpg",
+      "sha256": "9bf0aaed44bef0a378b37a83691a7da7643f18f36a8258e840954f79e25f0f1c",
+      "mode": "valid_file_expected",
+      "rust_exit_code": 0,
+      "primary_summary": "INVALID_PROVENANCE",
+      "axes": {
+        "content_integrity": "NO_HARD_BINDING",
+        "forensic_suspicion": "NOT_RUN",
+        "provenance_status": "MALFORMED_MANIFEST",
+        "signer_trust": "NOT_APPLICABLE",
+        "spatial_proof": "NOT_AVAILABLE",
+        "watermark_evidence": "WATERMARK_UNSUPPORTED_OR_NOT_RUN"
+      },
+      "sdk_validation_state": null,
+      "failure_codes": [
+        "unexpected end of file"
+      ],
+      "informational_codes": [],
+      "graph_edges": 0
+    },
+    {
+      "adv_id": "ADV-21",
+      "description": "Malformed PNG caBX chunk",
+      "file": "fixtures/21_malformed_cabx.png",
+      "sha256": "62956f578caf91533a76bff9d2cb8c3fcbb1996a9bd367fd6014f80a4a515367",
+      "mode": "valid_file_expected",
+      "rust_exit_code": 0,
+      "primary_summary": "INVALID_PROVENANCE",
+      "axes": {
+        "content_integrity": "NO_HARD_BINDING",
+        "forensic_suspicion": "NOT_RUN",
+        "provenance_status": "MALFORMED_MANIFEST",
+        "signer_trust": "NOT_APPLICABLE",
+        "spatial_proof": "NOT_AVAILABLE",
+        "watermark_evidence": "WATERMARK_UNSUPPORTED_OR_NOT_RUN"
+      },
+      "sdk_validation_state": null,
+      "failure_codes": [
+        "expected JUMD"
+      ],
+      "informational_codes": [],
+      "graph_edges": 0
+    },
+    {
+      "adv_id": "ADV-22",
+      "description": "Modified COSE signature bytes",
+      "file": "fixtures/22_modified_cose_signature.jpg",
+      "sha256": "e43156e45797ad5c714a092340916b0154477597c88b2a5795f8a9619e3da497",
+      "mode": "valid_file_expected",
+      "rust_exit_code": 0,
+      "primary_summary": "INVALID_PROVENANCE",
+      "axes": {
+        "content_integrity": "NO_HARD_BINDING",
+        "forensic_suspicion": "NOT_RUN",
+        "provenance_status": "MALFORMED_MANIFEST",
+        "signer_trust": "NOT_APPLICABLE",
+        "spatial_proof": "NOT_AVAILABLE",
+        "watermark_evidence": "WATERMARK_UNSUPPORTED_OR_NOT_RUN"
+      },
+      "sdk_validation_state": null,
+      "failure_codes": [
+        "could not generate a trusted time stamp"
+      ],
+      "informational_codes": [],
+      "graph_edges": 0
+    },
+    {
+      "adv_id": "ADV-23",
+      "description": "Modified assertion CBOR bytes",
+      "file": "fixtures/23_modified_assertion_bytes.jpg",
+      "sha256": "51307ff58148ff48a935c8c1116747103d19768e2464cb73f606c65c0f9da8ff",
+      "mode": "valid_file_expected",
+      "rust_exit_code": 0,
+      "primary_summary": "INVALID_PROVENANCE",
+      "axes": {
+        "content_integrity": "HARD_BINDING_BROKEN",
+        "forensic_suspicion": "NOT_RUN",
+        "provenance_status": "INVALID_BINDING",
+        "signer_trust": "TRUSTED_OFFLINE_UNCHECKED",
+        "spatial_proof": "NOT_AVAILABLE",
+        "watermark_evidence": "WATERMARK_UNSUPPORTED_OR_NOT_RUN"
+      },
+      "sdk_validation_state": "Invalid",
+      "failure_codes": [
+        "assertion.hashedURI.mismatch"
+      ],
+      "informational_codes": [
+        "signingCredential.ocsp.skipped"
+      ],
+      "graph_edges": 0
+    },
+    {
+      "adv_id": "ADV-24",
+      "description": "Modified JPEG pixel/entropy bytes",
+      "file": "fixtures/24_modified_pixel_bytes.jpg",
+      "sha256": "840bb706b93a5acb48ec465c5ece13eb9401bce6645ddf5118fa73fe49607031",
+      "mode": "valid_file_expected",
+      "rust_exit_code": 0,
+      "primary_summary": "INVALID_PROVENANCE",
+      "axes": {
+        "content_integrity": "HARD_BINDING_BROKEN",
+        "forensic_suspicion": "NOT_RUN",
+        "provenance_status": "INVALID_BINDING",
+        "signer_trust": "TRUSTED_OFFLINE_UNCHECKED",
+        "spatial_proof": "NOT_AVAILABLE",
+        "watermark_evidence": "WATERMARK_UNSUPPORTED_OR_NOT_RUN"
+      },
+      "sdk_validation_state": "Invalid",
+      "failure_codes": [
+        "assertion.dataHash.mismatch"
+      ],
+      "informational_codes": [
+        "signingCredential.ocsp.skipped"
+      ],
+      "graph_edges": 0
+    },
+    {
+      "adv_id": "ADV-25",
+      "description": "Modified PNG pixel IDAT bytes",
+      "file": "fixtures/25_modified_pixel_bytes.png",
+      "sha256": "18f753eb1c6cb743dcc6b2be1f7e335c2c795b8016c4a8ab4ebd814624ef16d1",
+      "mode": "valid_file_expected",
+      "rust_exit_code": 0,
+      "primary_summary": "INVALID_PROVENANCE",
+      "axes": {
+        "content_integrity": "HARD_BINDING_BROKEN",
+        "forensic_suspicion": "NOT_RUN",
+        "provenance_status": "INVALID_BINDING",
+        "signer_trust": "TRUSTED_OFFLINE_UNCHECKED",
+        "spatial_proof": "NOT_AVAILABLE",
+        "watermark_evidence": "WATERMARK_UNSUPPORTED_OR_NOT_RUN"
+      },
+      "sdk_validation_state": "Invalid",
+      "failure_codes": [
+        "assertion.dataHash.mismatch"
+      ],
+      "informational_codes": [
+        "signingCredential.ocsp.skipped"
+      ],
+      "graph_edges": 0
+    },
+    {
+      "adv_id": "ADV-26",
+      "description": "Trailing bytes after JPEG EOI",
+      "file": "fixtures/26_trailing_after_eoi.jpg",
+      "sha256": "932ddc3c256e2fa2a17ad7b24ae5995a73d9f63b92d4c80fa7d7addf8d54746e",
+      "mode": "ingest_error_expected",
+      "rust_exit_code": 1,
+      "ingestion_error": "ERROR: malformed or truncated media container (FAILED_TRUNCATED_CONTAINER): JPEG stream truncated or missing EOI marker"
+    },
+    {
+      "adv_id": "ADV-27",
+      "description": "Transplanted JPEG manifest onto unrelated image",
+      "file": "fixtures/27_transplanted_manifest.jpg",
+      "sha256": "86982d1a5acd7679115d6ea243dd3907fb396fa88521f9544dcd09d02be17f7d",
+      "mode": "valid_file_expected",
+      "rust_exit_code": 0,
+      "primary_summary": "INVALID_PROVENANCE",
+      "axes": {
+        "content_integrity": "HARD_BINDING_BROKEN",
+        "forensic_suspicion": "NOT_RUN",
+        "provenance_status": "INVALID_BINDING",
+        "signer_trust": "TRUSTED_OFFLINE_UNCHECKED",
+        "spatial_proof": "NOT_AVAILABLE",
+        "watermark_evidence": "WATERMARK_UNSUPPORTED_OR_NOT_RUN"
+      },
+      "sdk_validation_state": "Invalid",
+      "failure_codes": [
+        "assertion.dataHash.mismatch",
+        "assertion.dataHash.mismatch"
+      ],
+      "informational_codes": [
+        "signingCredential.ocsp.skipped"
+      ],
+      "graph_edges": 0
+    },
+    {
+      "adv_id": "ADV-28",
+      "description": "Transplanted PNG caBX manifest onto unrelated image",
+      "file": "fixtures/28_transplanted_manifest.png",
+      "sha256": "8077d26870be649d3c56e2787267fe8419db1dd362befb96b70ba101fcead293",
+      "mode": "valid_file_expected",
+      "rust_exit_code": 0,
+      "primary_summary": "INVALID_PROVENANCE",
+      "axes": {
+        "content_integrity": "HARD_BINDING_BROKEN",
+        "forensic_suspicion": "NOT_RUN",
+        "provenance_status": "INVALID_BINDING",
+        "signer_trust": "TRUSTED_OFFLINE_UNCHECKED",
+        "spatial_proof": "NOT_AVAILABLE",
+        "watermark_evidence": "WATERMARK_UNSUPPORTED_OR_NOT_RUN"
+      },
+      "sdk_validation_state": "Invalid",
+      "failure_codes": [
+        "assertion.dataHash.mismatch",
+        "assertion.dataHash.mismatch"
+      ],
+      "informational_codes": [
+        "signingCredential.ocsp.skipped"
+      ],
+      "graph_edges": 0
+    },
+    {
+      "adv_id": "ADV-29",
+      "description": "Signed asset referencing corrupted parent ingredient",
+      "file": "fixtures/29_corrupted_parent_manifest.jpg",
+      "sha256": "8956d0cd7fca64ee8cedde67acb5832dc8d2d76b8f980971f2a4ce1eb097f056",
+      "mode": "valid_file_expected",
+      "rust_exit_code": 0,
+      "primary_summary": "VERIFIED_PROVENANCE",
+      "axes": {
+        "content_integrity": "HARD_BINDING_INTACT",
+        "forensic_suspicion": "NOT_RUN",
+        "provenance_status": "VERIFIED_BINDING",
+        "signer_trust": "TRUSTED_OFFLINE_UNCHECKED",
+        "spatial_proof": "NOT_AVAILABLE",
+        "watermark_evidence": "WATERMARK_UNSUPPORTED_OR_NOT_RUN"
+      },
+      "sdk_validation_state": "Trusted",
+      "failure_codes": [],
+      "informational_codes": [
+        "signingCredential.ocsp.skipped"
+      ],
+      "graph_edges": 1
+    },
+    {
+      "adv_id": "ADV-30",
+      "description": "Declared synthetic JPEG (trainedAlgorithmicMedia)",
+      "file": "fixtures/30_declared_synthetic.jpg",
+      "sha256": "f1864ff16c0037dcd7e99d3c79884ee73e294cc40300039050e42bcdd689775a",
+      "mode": "valid_file_expected",
+      "rust_exit_code": 0,
+      "primary_summary": "VERIFIED_PROVENANCE",
+      "axes": {
+        "content_integrity": "HARD_BINDING_INTACT",
+        "forensic_suspicion": "NOT_RUN",
+        "provenance_status": "VERIFIED_BINDING",
+        "signer_trust": "TRUSTED_OFFLINE_UNCHECKED",
+        "spatial_proof": "NOT_AVAILABLE",
+        "watermark_evidence": "WATERMARK_UNSUPPORTED_OR_NOT_RUN"
+      },
+      "sdk_validation_state": "Trusted",
+      "failure_codes": [],
+      "informational_codes": [
+        "signingCredential.ocsp.skipped"
+      ],
+      "graph_edges": 0
+    },
+    {
+      "adv_id": "ADV-31",
+      "description": "Declared synthetic PNG (trainedAlgorithmicMedia)",
+      "file": "fixtures/31_declared_synthetic.png",
+      "sha256": "73aa412ea36d26d9f82dd7ea17495c0a2ac356d3cfb2c1c01b3b24d26eec3ca9",
+      "mode": "valid_file_expected",
+      "rust_exit_code": 0,
+      "primary_summary": "VERIFIED_PROVENANCE",
+      "axes": {
+        "content_integrity": "HARD_BINDING_INTACT",
+        "forensic_suspicion": "NOT_RUN",
+        "provenance_status": "VERIFIED_BINDING",
+        "signer_trust": "TRUSTED_OFFLINE_UNCHECKED",
+        "spatial_proof": "NOT_AVAILABLE",
+        "watermark_evidence": "WATERMARK_UNSUPPORTED_OR_NOT_RUN"
+      },
+      "sdk_validation_state": "Trusted",
+      "failure_codes": [],
+      "informational_codes": [
+        "signingCredential.ocsp.skipped"
+      ],
+      "graph_edges": 0
+    },
+    {
+      "adv_id": "ADV-32",
+      "description": "Declared composite synthetic JPEG",
+      "file": "fixtures/32_declared_composite.jpg",
+      "sha256": "7fbe28403670ababff0bd1535ff9c699f2fd4afa5720acfce927984dd281b2b6",
+      "mode": "valid_file_expected",
+      "rust_exit_code": 0,
+      "primary_summary": "VERIFIED_PROVENANCE",
+      "axes": {
+        "content_integrity": "HARD_BINDING_INTACT",
+        "forensic_suspicion": "NOT_RUN",
+        "provenance_status": "VERIFIED_BINDING",
+        "signer_trust": "TRUSTED_OFFLINE_UNCHECKED",
+        "spatial_proof": "NOT_AVAILABLE",
+        "watermark_evidence": "WATERMARK_UNSUPPORTED_OR_NOT_RUN"
+      },
+      "sdk_validation_state": "Trusted",
+      "failure_codes": [],
+      "informational_codes": [
+        "signingCredential.ocsp.skipped"
+      ],
+      "graph_edges": 0
+    },
+    {
+      "adv_id": "ADV-33",
+      "description": "Authorized 1-hop edit ingredient history",
+      "file": "fixtures/33_authorized_edit_1hop.jpg",
+      "sha256": "12b40e431d04afbf7a7c320bfe44376ba08bc210cb03181bd204271c91f9a69c",
+      "mode": "valid_file_expected",
+      "rust_exit_code": 0,
+      "primary_summary": "VERIFIED_PROVENANCE",
+      "axes": {
+        "content_integrity": "HARD_BINDING_INTACT",
+        "forensic_suspicion": "NOT_RUN",
+        "provenance_status": "VERIFIED_BINDING",
+        "signer_trust": "TRUSTED_OFFLINE_UNCHECKED",
+        "spatial_proof": "NOT_AVAILABLE",
+        "watermark_evidence": "WATERMARK_UNSUPPORTED_OR_NOT_RUN"
+      },
+      "sdk_validation_state": "Trusted",
+      "failure_codes": [],
+      "informational_codes": [
+        "signingCredential.ocsp.skipped"
+      ],
+      "graph_edges": 1
+    },
+    {
+      "adv_id": "ADV-34",
+      "description": "Authorized 2-hop edit ingredient history",
+      "file": "fixtures/34_authorized_edit_2hop.jpg",
+      "sha256": "ef23b882eaf35a77c288ae3f6b69a691198dfd2c012c83a6e751f96fd0cc5748",
+      "mode": "valid_file_expected",
+      "rust_exit_code": 0,
+      "primary_summary": "VERIFIED_PROVENANCE",
+      "axes": {
+        "content_integrity": "HARD_BINDING_INTACT",
+        "forensic_suspicion": "NOT_RUN",
+        "provenance_status": "VERIFIED_BINDING",
+        "signer_trust": "TRUSTED_OFFLINE_UNCHECKED",
+        "spatial_proof": "NOT_AVAILABLE",
+        "watermark_evidence": "WATERMARK_UNSUPPORTED_OR_NOT_RUN"
+      },
+      "sdk_validation_state": "Trusted",
+      "failure_codes": [],
+      "informational_codes": [
+        "signingCredential.ocsp.skipped"
+      ],
+      "graph_edges": 2
+    },
+    {
+      "adv_id": "ADV-35",
+      "description": "Unsigned parent ingredient relationship",
+      "file": "fixtures/35_unsigned_parent_ingredient.jpg",
+      "sha256": "928d6873a339c4652745ba794f4373c59d5887d1f9c006a2255c09036a7b5e23",
+      "mode": "valid_file_expected",
+      "rust_exit_code": 0,
+      "primary_summary": "VERIFIED_PROVENANCE",
+      "axes": {
+        "content_integrity": "HARD_BINDING_INTACT",
+        "forensic_suspicion": "NOT_RUN",
+        "provenance_status": "VERIFIED_BINDING",
+        "signer_trust": "TRUSTED_OFFLINE_UNCHECKED",
+        "spatial_proof": "NOT_AVAILABLE",
+        "watermark_evidence": "WATERMARK_UNSUPPORTED_OR_NOT_RUN"
+      },
+      "sdk_validation_state": "Trusted",
+      "failure_codes": [],
+      "informational_codes": [
+        "signingCredential.ocsp.skipped"
+      ],
+      "graph_edges": 1
+    },
+    {
+      "adv_id": "ADV-36",
+      "description": "Malformed JPEG SOI magic bytes",
+      "file": "fixtures/36_corrupt_jpeg_magic.jpg",
+      "sha256": "cdaf966d277d92ce293f146538a94011055155f3cd20c497b4a9be26cd0b9fff",
+      "mode": "ingest_error_expected",
+      "rust_exit_code": 1,
+      "ingestion_error": "ERROR: unsupported media format: unrecognized container magic (only JPEG and PNG are supported)"
+    },
+    {
+      "adv_id": "ADV-37",
+      "description": "Unknown custom assertion embedded alongside actions",
+      "file": "fixtures/37_custom_unknown_assertion.jpg",
+      "sha256": "349f6e6ba32c24afb5b428d1f7a62e12603be46c380119f76d6d3750d7fa466c",
+      "mode": "valid_file_expected",
+      "rust_exit_code": 0,
+      "primary_summary": "VERIFIED_PROVENANCE",
+      "axes": {
+        "content_integrity": "HARD_BINDING_INTACT",
+        "forensic_suspicion": "NOT_RUN",
+        "provenance_status": "VERIFIED_BINDING",
+        "signer_trust": "TRUSTED_OFFLINE_UNCHECKED",
+        "spatial_proof": "NOT_AVAILABLE",
+        "watermark_evidence": "WATERMARK_UNSUPPORTED_OR_NOT_RUN"
+      },
+      "sdk_validation_state": "Trusted",
+      "failure_codes": [],
+      "informational_codes": [
+        "signingCredential.ocsp.skipped"
+      ],
+      "graph_edges": 0
+    },
+    {
+      "adv_id": "ADV-38",
+      "description": "Unsupported container format (.webp)",
+      "file": "fixtures/38_unsupported_webp.webp",
+      "sha256": "0de8e6510d7364a7b8a6e47cf72f2fa479f09d23f66b514da0b4d019413d6569",
+      "mode": "ingest_error_expected",
+      "rust_exit_code": 1,
+      "ingestion_error": "ERROR: unsupported media format: webp"
+    },
+    {
+      "adv_id": "ADV-39",
+      "description": "Remote manifest reference blocked offline",
+      "file": "fixtures/39_remote_manifest_ref.jpg",
+      "sha256": "4cd5a6cb2835edd900c169a0f541b8318a84f631dd64c80fdcc9d099b2a190ef",
+      "mode": "valid_file_expected",
+      "rust_exit_code": 0,
+      "primary_summary": "ABSTAIN",
+      "axes": {
+        "content_integrity": "NO_HARD_BINDING",
+        "forensic_suspicion": "NOT_RUN",
+        "provenance_status": "UNAVAILABLE",
+        "signer_trust": "NOT_APPLICABLE",
+        "spatial_proof": "NOT_AVAILABLE",
+        "watermark_evidence": "WATERMARK_UNSUPPORTED_OR_NOT_RUN"
+      },
+      "sdk_validation_state": null,
+      "failure_codes": [
+        "manifest.inaccessible"
+      ],
+      "informational_codes": [],
+      "graph_edges": 0
+    },
+    {
+      "adv_id": "ADV-40",
+      "description": "Extension/content mismatch (PNG named .jpg)",
+      "file": "fixtures/40_png_bytes_named_jpg.jpg",
+      "sha256": "ca2dbd39152ea0df0c6da8babb68ce3bae2743c9a2e52afb3789f83b1b41e80d",
+      "mode": "ingest_error_expected",
+      "rust_exit_code": 1,
+      "ingestion_error": "ERROR: malformed or truncated media container (FAILED_EXTENSION_CONTENT_MISMATCH): extension .jpg does not match Png magic"
+    },
+    {
+      "adv_id": "ADV-41",
+      "description": "Oversized PNG IHDR decompression bomb (100000x100000)",
+      "file": "fixtures/41_ihdr_pixel_bomb.png",
+      "sha256": "c0c9273e7eb56ec7db3669e2f894a31811a98bea731842465a5967d0ee5e3f62",
+      "mode": "ingest_error_expected",
+      "rust_exit_code": 1,
+      "ingestion_error": "ERROR: resource or media bounds violation (FAILED_DECOMPRESSION_PIXEL_BOMB): PNG dimensions 100000x100000 violate policy bounds"
+    },
+    {
+      "adv_id": "ADV-42",
+      "description": "Excessive PNG caBX chunk header (40MB)",
+      "file": "fixtures/42_excessive_cabx_length.png",
+      "sha256": "f01e1c4bbd960001bb834ac62ed58e6d0a179b52a254576bb56f1a657bb1fbdf",
+      "mode": "ingest_error_expected",
+      "rust_exit_code": 1,
+      "ingestion_error": "ERROR: resource or media bounds violation (FAILED_EXCESSIVE_METADATA_SIZE): PNG metadata chunk length 40000000 exceeds ceiling"
+    }
+  ]
+}

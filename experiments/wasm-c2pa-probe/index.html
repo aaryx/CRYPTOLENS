@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>CRYPTOLENS WASM C2PA Probe</title></head>
+<body>
+<div id="status">RUNNING</div>
+<pre id="result"></pre>
+<script type="module">
+import init, { verify_c2pa_in_wasm } from './pkg/cryptolens_wasm_probe.js';
+
+async function main() {
+  try {
+    await init();
+    const anchorResp = await fetch('/anchors/research_ca_public.crt');
+    const anchorPem = await anchorResp.text();
+
+    const cases = [
+      { id: 'signed_trusted', url: '/fixtures/03_signed_trusted_research.jpg', pem: anchorPem },
+      { id: 'modified_asset', url: '/fixtures/24_modified_pixel_bytes.jpg', pem: anchorPem },
+      { id: 'untrusted_signer', url: '/fixtures/05_untrusted_rogue_ca.jpg', pem: anchorPem },
+      { id: 'unsigned_asset', url: '/fixtures/01_unsigned.jpg', pem: anchorPem }
+    ];
+
+    const results = {};
+    for (const c of cases) {
+      const resp = await fetch(c.url);
+      const buf = new Uint8Array(await resp.arrayBuffer());
+      const outJson = verify_c2pa_in_wasm(buf, c.pem);
+      const parsed = JSON.parse(outJson);
+      results[c.id] = {
+        primary_summary: parsed.report?.primary_summary,
+        signer_trust: parsed.report?.axes?.signer_trust,
+        asset_id: parsed.asset_id,
+        failure_codes: parsed.failure_codes
+      };
+    }
+
+    document.getElementById('status').textContent = 'DONE';
+    document.getElementById('result').textContent = JSON.stringify(results);
+  } catch (err) {
+    document.getElementById('status').textContent = 'ERROR';
+    document.getElementById('result').textContent = String(err);
+  }
+}
+main();
+</script>
+</body>
+</html>

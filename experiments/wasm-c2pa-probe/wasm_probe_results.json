@@ -1,0 +1,36 @@
+{
+  "schema_version": "1.0.0",
+  "chrome_exit_code": 0,
+  "wasm_binary_bytes": 7896880,
+  "probe_status": "DONE",
+  "browser_results": {
+    "signed_trusted": {
+      "primary_summary": "VERIFIED_PROVENANCE",
+      "signer_trust": "TRUSTED_OFFLINE_UNCHECKED",
+      "asset_id": "sha256:2bbeba0d025f7cdb838389bea07bbceafd335a00e91122e00315cf09fe0e31ea",
+      "failure_codes": []
+    },
+    "modified_asset": {
+      "primary_summary": "INVALID_PROVENANCE",
+      "signer_trust": "TRUSTED_OFFLINE_UNCHECKED",
+      "asset_id": "sha256:840bb706b93a5acb48ec465c5ece13eb9401bce6645ddf5118fa73fe49607031",
+      "failure_codes": [
+        "assertion.dataHash.mismatch"
+      ]
+    },
+    "untrusted_signer": {
+      "primary_summary": "UNTRUSTED_SIGNER",
+      "signer_trust": "UNTRUSTED_SIGNER",
+      "asset_id": "sha256:3e0dd8e8a40772a072d2d7b23d93ba92e0e1fb74647ad111922799179980d715",
+      "failure_codes": [
+        "signingCredential.untrusted"
+      ]
+    },
+    "unsigned_asset": {
+      "primary_summary": "NO_PROVENANCE",
+      "signer_trust": "NOT_APPLICABLE",
+      "asset_id": "sha256:c4b1d0ff1000db3f826feccd1997bf62ea58ca29f6e8e05b69fe6665e86ffb12",
+      "failure_codes": []
+    }
+  }
+}
