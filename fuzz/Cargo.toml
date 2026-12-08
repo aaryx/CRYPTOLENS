@@ -1,0 +1,30 @@
+[package]
+name = "cryptolens-fuzz"
+version = "0.0.0"
+publish = false
+edition = "2021"
+
+[package.metadata]
+cargo-fuzz = true
+
+[dependencies]
+libfuzzer-sys = "0.4"
+serde_json = "1.0"
+cryptolens-types = { path = "../crates/cryptolens-types" }
+cryptolens-policy = { path = "../crates/cryptolens-policy" }
+cryptolens-provenance = { path = "../crates/cryptolens-provenance" }
+
+[[bin]]
+name = "fuzz_ingestion"
+path = "fuzz_targets/fuzz_ingestion.rs"
+doc = false
+
+[[bin]]
+name = "fuzz_c2pa_adapter"
+path = "fuzz_targets/fuzz_c2pa_adapter.rs"
+doc = false
+
+[[bin]]
+name = "fuzz_reconcile"
+path = "fuzz_targets/fuzz_reconcile.rs"
+doc = false
