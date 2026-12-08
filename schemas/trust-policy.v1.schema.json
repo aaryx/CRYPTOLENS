@@ -1,0 +1,51 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://cryptolens.local/schemas/trust-policy.v1.schema.json",
+  "title": "CRYPTOLENS Offline Trust Policy v1",
+  "description": "Versioned, hash-pinned offline PKI and trust-store policy configuration separating research-only, explicit user, and standard-aligned trust profiles.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "trust_policy_version",
+    "profile",
+    "allow_self_signed",
+    "require_valid_eku",
+    "allowed_ekus",
+    "require_key_usage_digital_signature",
+    "require_trusted_tsa_for_expired_cert",
+    "require_revocation_check_for_full_trust",
+    "max_trust_list_age_days",
+    "trust_list_issued_epoch",
+    "anchor_sha256_pins",
+    "policy_digest_sha256"
+  ],
+  "properties": {
+    "schema_version": { "const": "cryptolens.trust_policy.v1" },
+    "trust_policy_version": { "type": "string", "minLength": 1, "maxLength": 64 },
+    "profile": {
+      "type": "string",
+      "enum": ["RESEARCH_ONLY_TEST", "EXPLICIT_USER_TRUST", "STANDARD_ALIGNED"]
+    },
+    "allow_self_signed": { "const": false },
+    "require_valid_eku": { "type": "boolean" },
+    "allowed_ekus": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "require_key_usage_digital_signature": { "type": "boolean" },
+    "require_trusted_tsa_for_expired_cert": { "type": "boolean" },
+    "require_revocation_check_for_full_trust": { "type": "boolean" },
+    "max_trust_list_age_days": { "type": "integer", "minimum": 1, "maximum": 365 },
+    "trust_list_issued_epoch": { "type": "integer", "minimum": 0 },
+    "anchor_sha256_pins": {
+      "type": "array",
+      "items": { "type": "string", "pattern": "^sha256:[0-9a-f]{64}$" }
+    },
+    "policy_digest_sha256": {
+      "type": "string",
+      "pattern": "^sha256:[0-9a-f]{64}$"
+    }
+  }
+}

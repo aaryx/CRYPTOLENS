@@ -1,0 +1,14 @@
+[package]
+name = "cryptolens-fixtures"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+cryptolens-types.workspace = true
+cryptolens-policy.workspace = true
+cryptolens-provenance.workspace = true
+serde_json.workspace = true
