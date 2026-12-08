@@ -1,0 +1,48 @@
+# Virtual environments & caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.hypothesis/
+
+# Rust build artifacts
+target/
+Cargo.lock.bak
+
+# Node & browser artifacts
+node_modules/
+dist/
+*.wasm.map
+
+# Sensitive materials, keys & test fixtures
+*.pem
+*.key
+*.p12
+*.pfx
+*.crt.local
+secrets/
+.env
+.env.*
+
+# Heavyweight datasets, weights & upstream clones (never commit raw weights/datasets)
+third-party/clones/
+data/raw/
+datasets/cache/
+weights/
+*.onnx
+*.safetensors
+*.pt
+*.pth
+*.bin
+*.ckpt
+*.zip
+*.tar.gz
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+*.swp
+.vscode/
+.idea/

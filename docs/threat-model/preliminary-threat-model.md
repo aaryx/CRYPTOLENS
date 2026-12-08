@@ -1,0 +1,40 @@
+# CRYPTOLENS Preliminary Threat Model
+
+## 1. Assets, Actors & Trust Boundaries
+
+- **Protected Assets**: Verified media integrity state, cryptographic evidence receipts, local PKI trust-list bundle, cached verified ONNX weights, user privacy (IP address, inspected file identity, EXIF GPS, local paths).
+- **Actors**:
+  - *Honest Creator / Publisher*: Signs or watermarks media legitimately.
+  - *Adversary (Forger / Propagandist)*: Manipulates media, strips/forges manifests, transplants watermarks, or supplies malformed files.
+  - *Verifier User (Journalist / Investigator / Citizen)*: Runs CRYPTOLENS offline on untrusted media.
+- **Trust Boundaries**:
+  1. `TB-1 (Media Ingestion Boundary)`: Untrusted file bytes -> Bounded parser / decoder.
+  2. `TB-2 (Cryptographic & PKI Boundary)`: Untrusted JUMBF/COSE/X.509 bytes -> Crypto verifier + local trust policy.
+  3. `TB-3 (Model Artifact Boundary)`: External `.onnx` weights -> SHA-256 verifier + safe runtime.
+  4. `TB-4 (Browser Extension Boundary)`: Webpage DOM / content script -> Offscreen/Worker WASM runtime -> Sanitized UI.
+  5. `TB-5 (Network Boundary)`: Local verifier -> Zero outbound traffic by default (`strict_offline`).
+
+## 2. Comprehensive Threat Classification Matrix
+
+| Threat ID | Threat Scenario | Disposition | Technical Mechanism & Boundary |
+|---|---|---|---|
+| `TH-01` | **Manifest stripping** | **Detected as `ABSENT_PROVENANCE` (Unresolved Attribution)** | Cannot prevent stripping in the wild; prevents false safety/tampering claims via Rule 7 + optional soft-binding fallback (`C2`). |
+| `TH-02` | **Manifest replacement (attacker re-signs with own key)** | **Mitigated (if PKI untrusted) / Partially Mitigated** | Unknown/self-signed certs rejected as `UNTRUSTED_SIGNER`; legitimate re-signing by compromised/malicious CA-backed cert remains a residual risk (`TH-20`). |
+| `TH-03` | **Unauthorized pixel/byte modification after signing** | **Mitigated (Cryptographically Detected)** | Hard bindings (`c2pa.hash.data` / BMFF / tile Merkle) fail immediately (`INTEGRITY_VIOLATION`). |
+| `TH-04` | **Exclusion-range / trailing-byte bypass** | **Mitigated** | Strict parser verifies hash exclusions cover *only* the `c2pa` JUMBF box; flags trailing data after `EOI`/`IEND`. |
+| `TH-05` | **Credential / signing-key compromise** | **Partially Mitigated** | Requires fresh trust-list/OCSP + `RFC 3161` timestamp prior to revocation; **offline mode cannot detect post-bundle revocation** (`REVOCATION_UNCHECKED_OFFLINE`). |
+| `TH-06` | **Malicious / forged `signingTime` header** | **Mitigated** | Unauthenticated COSE `signingTime` ignored; only verified `RFC 3161` TSA tokens bind signing time. |
+| `TH-07` | **Untrusted signing entities / wrong EKU** | **Mitigated** | Strict `RFC 5280` path, EKU (`documentSigning`), and pinned C2PA trust-list enforcement. |
+| `TH-08` | **Stale trust-list / offline revocation blindness** | **Detected & Surfaced (Partially Mitigated)** | Policy stamps trust-list age and downgrades trust verdict to `PROVISIONAL_OFFLINE` when freshness threshold is exceeded. |
+| `TH-09` | **Watermark removal / diffusion laundering** | **Unresolved (Inherent Watermark Limit)** | Diffusion regeneration defeats robust watermarks (`An2024WAVES`); CRYPTOLENS avoids equating missing watermarks with authenticity. |
+| `TH-10` | **Watermark transplantation (forging benign ID onto fake)** | **Partially Mitigated** | Mitigated when paired with semantic soft-binding hash check (`c2pa.soft_binding` perceptual match) or `Integrity Clash` detection; vulnerable if watermark ID is trusted blindly. |
+| `TH-11` | **Reference substitution (spatial proofs)** | **Mitigated** | Signed reference manifest / Merkle root must bind unique `image_id` and validate against PKI trust policy. |
+| `TH-12` | **Tile permutation & cross-image collage attack** | **Mitigated** | Leaf hashes domain-separated and bound to `(image_id, width, height, row, col)`. |
+| `TH-13` | **Malformed media (JPEG/PNG/MP4 parser exploits)** | **Mitigated** | Pure-Rust bounded parsing, checked arithmetic (`wasm32` `usize`), `zTXt` inflation caps, `cargo-fuzz` harnesses (Linux/WSL2). |
+| `TH-14` | **Resource exhaustion (decompression bombs / OOM)** | **Mitigated** | Pre-allocation `MAX_TOTAL_PIXELS`, `MAX_FILE_BYTES`, `MAX_EXTRACTED_FRAMES`, worker timeouts. |
+| `TH-15` | **Malicious model artifacts (`CWE-502` pickle / traversal)** | **Mitigated** | Ban `.pt`/`.pth` in runtime; enforce SHA-256 verification + `.onnx`/`.safetensors` + reject external-data `..` paths. |
+| `TH-16` | **Local evidence tampering (post-analysis receipt edits)** | **Detected** | Canonicalized receipt (`RFC 8785` JCS) + SHA-256 input digest + optional local receipt signature. |
+| `TH-17` | **Untrusted browser content / metadata XSS** | **Mitigated** | MV3 strict CSP (`'self'`), `activeTab`, schema-validated worker messaging, `textContent`-only DOM rendering of untrusted C2PA/EXIF strings. |
+| `TH-18` | **Remote-manifest / OCSP/AIA privacy leakage & SSRF** | **Mitigated** | `strict_offline` default blocks all embedded `dcterms:provenance`, AIA, OCSP, and soft-binding outbound fetches. |
+| `TH-19` | **Misinterpretation of forensic heatmaps / scores** | **Partially Mitigated** | Explicit `INDETERMINATE` abstention, calibrated confidence, non-cryptographic labels, and separation of observations from conclusions. |
+| `TH-20` | **Legitimately re-signed manipulated content / "liar's capture"** | **Unresolved (Out of Cryptographic Scope)** | A trusted camera or authorized editor signing a staged scene or an edited asset without recording accurate provenance assertions cannot be disproved by PKI alone (`Rule 6`); passive anomalies may flag contradictions (`CONFLICTING_EVIDENCE`) but cannot prove ground truth. |

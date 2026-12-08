@@ -1,0 +1,958 @@
+{
+  "generated_at": "2026-12-07",
+  "papers_count": 51,
+  "standards_count": 12,
+  "repos_count": 28,
+  "papers": [
+    {
+      "key": "Golaszewski2026C2PA",
+      "title": "Verifying Provenance of Digital Media: Why the C2PA Specifications Fall Short",
+      "authors": "Enis Golaszewski, Neal Krawetz, Alan T. Sherman, Edward Zieglar, Sai K. Matukumalli, Roberto Yus, Carson L. Kegley, Michael Barthel, William Bowman, Bharg Barot, Kaur Kullman",
+      "year": 2026,
+      "venue": "IACR Cryptology ePrint Archive / arXiv",
+      "identifier": "arXiv:2604.24890; ePrint:2026/804",
+      "url": "https://arxiv.org/abs/2604.24890",
+      "track": "A",
+      "relevance": "HIGH"
+    },
+    {
+      "key": "Nemecek2026AuthenticatedContradictions",
+      "title": "Authenticated Contradictions from Desynchronized Provenance and Watermarking",
+      "authors": "Alexander Nemecek, Hengzhi He, Guang Cheng",
+      "year": 2026,
+      "venue": "arXiv / CVPR",
+      "identifier": "arXiv:2603.02378",
+      "url": "https://arxiv.org/abs/2603.02378",
+      "track": "A",
+      "relevance": "HIGH"
+    },
+    {
+      "key": "Ziglio2026PartialC2PA",
+      "title": "Enhanced image forensics through partial C2PA-based provenance information",
+      "authors": "Riccardo Ziglio, Eleonora Marchesini, Andrea Montibeller",
+      "year": 2026,
+      "venue": "arXiv / IEEE",
+      "identifier": "arXiv:2610.38639",
+      "url": "https://arxiv.org/abs/2610.38639",
+      "track": "A",
+      "relevance": "HIGH"
+    },
+    {
+      "key": "Awan2026SoftRedaction",
+      "title": "Soft Redaction of Image Provenance via Zero-Knowledge Proofs",
+      "authors": "Muhammad Awan, John Collomosse",
+      "year": 2026,
+      "venue": "arXiv / ECCV",
+      "identifier": "arXiv:2608.07063",
+      "url": "https://arxiv.org/abs/2608.07063",
+      "track": "A",
+      "relevance": "HIGH"
+    },
+    {
+      "key": "Balan2023EKILA",
+      "title": "EKILA: Synthetic Media Provenance and Attribution for Generative Art",
+      "authors": "Kar Balan, Shruti Agarwal, Simon Jenni, Andy Parsons, Andrew Gilbert, John Collomosse",
+      "year": 2023,
+      "venue": "arXiv / CVPRW",
+      "identifier": "arXiv:2304.04639",
+      "url": "https://arxiv.org/abs/2304.04639",
+      "track": "A",
+      "relevance": "MEDIUM"
+    },
+    {
+      "key": "Simmons2024BroadcastProvenance",
+      "title": "Interoperable Provenance Authentication of Broadcast Media using Open Standards-based Metadata, Watermarking and Cryptography",
+      "authors": "John C. Simmons, Joseph M. Winograd",
+      "year": 2024,
+      "venue": "arXiv",
+      "identifier": "arXiv:2405.12336",
+      "url": "https://arxiv.org/abs/2405.12336",
+      "track": "A",
+      "relevance": "MEDIUM"
+    },
+    {
+      "key": "Omote2026ProvenanceLaundering",
+      "title": "Provenance Laundering in AI-to-AI Information Circulation",
+      "authors": "Kazumasa Omote",
+      "year": 2026,
+      "venue": "arXiv",
+      "identifier": "arXiv:2612.00061",
+      "url": "https://arxiv.org/abs/2612.00061",
+      "track": "A",
+      "relevance": "MEDIUM"
+    },
+    {
+      "key": "Mei2026VideoGenProvenance",
+      "title": "Visual Attribution Limits and Graded Provenance Auditing in Commercial Video-Generation APIs",
+      "authors": "Haocheng Mei, Yuchuan Tian, Yingte Shu",
+      "year": 2026,
+      "venue": "arXiv",
+      "identifier": "arXiv:2611.26508",
+      "url": "https://arxiv.org/abs/2611.26508",
+      "track": "A",
+      "relevance": "MEDIUM"
+    },
+    {
+      "key": "ICWSM2026C2PATrust",
+      "title": "C2PA Provenance Labels Increase Trust in Digital News Platforms Across Western Countries",
+      "authors": "See OpenAlex record",
+      "year": 2026,
+      "venue": "Proceedings of the International AAAI Conference on Web and Social Media (ICWSM)",
+      "identifier": "10.1609/icwsm.v20i1.42749",
+      "url": "https://doi.org/10.1609/icwsm.v20i1.42749",
+      "track": "G",
+      "relevance": "HIGH"
+    },
+    {
+      "key": "Naveh2016PhotoProof",
+      "title": "PhotoProof: Cryptographic Image Authentication for Any Set of Permissible Transformations",
+      "authors": "Assa Naveh, Eran Tromer",
+      "year": 2016,
+      "venue": "IEEE Symposium on Security and Privacy (S&P)",
+      "identifier": "10.1109/SP.2016.23",
+      "url": "https://www.cs.tau.ac.il/~tromer/papers/photoproof-oakland16.pdf",
+      "track": "B",
+      "relevance": "HIGH"
+    },
+    {
+      "key": "Kang2022ZKIMG",
+      "title": "ZK-IMG: Attested Images via Zero-Knowledge Proofs to Fight Disinformation",
+      "authors": "Daniel D. Kang, Tatsunori Hashimoto, Ion Gabriel Stoica, Yi Sun",
+      "year": 2022,
+      "venue": "arXiv",
+      "identifier": "arXiv:2211.04775",
+      "url": "https://arxiv.org/abs/2211.04775",
+      "track": "B",
+      "relevance": "HIGH"
+    },
+    {
+      "key": "Datta2025VerITAS",
+      "title": "VerITAS: Verifying Image Transformations at Scale",
+      "authors": "Trisha Datta, Binyi Chen, Dan Boneh",
+      "year": 2025,
+      "venue": "IEEE Symposium on Security and Privacy (S&P)",
+      "identifier": "10.1109/SP61157.2025.00097; ePrint:2024/1066",
+      "url": "https://eprint.iacr.org/2024/1066",
+      "track": "B",
+      "relevance": "HIGH"
+    },
+    {
+      "key": "Ateniese2005Sanitizable",
+      "title": "Sanitizable Signatures",
+      "authors": "Giuseppe Ateniese, Daniel H. Chou, Breno de Medeiros, Gene Tsudik",
+      "year": 2005,
+      "venue": "ESORICS / Lecture Notes in Computer Science",
+      "identifier": "10.1007/11555827_10",
+      "url": "https://doi.org/10.1007/11555827_10",
+      "track": "B",
+      "relevance": "MEDIUM"
+    },
+    {
+      "key": "Kundu2012Redactable",
+      "title": "Leakage-free redactable signatures",
+      "authors": "Ashish Kundu, Mikhail J. Atallah, Elisa Bertino",
+      "year": 2012,
+      "venue": "ACM CODASPY",
+      "identifier": "10.1145/2133601.2133639",
+      "url": "https://doi.org/10.1145/2133601.2133639",
+      "track": "B",
+      "relevance": "MEDIUM"
+    },
+    {
+      "key": "Boneh2011Homomorphic",
+      "title": "Homomorphic Signatures for Polynomial Functions",
+      "authors": "Dan Boneh, David Mandell Freeman",
+      "year": 2011,
+      "venue": "EUROCRYPT / Lecture Notes in Computer Science",
+      "identifier": "10.1007/978-3-642-20465-4_10",
+      "url": "https://doi.org/10.1007/978-3-642-20465-4_10",
+      "track": "B",
+      "relevance": "LOW"
+    },
+    {
+      "key": "Guillaro2023TruFor",
+      "title": "TruFor: Leveraging all-round clues for trustworthy image forgery detection and localization",
+      "authors": "Fabrizio Guillaro, Davide Cozzolino, Avneesh Sud, Nicholas Dufour, Luisa Verdoliva",
+      "year": 2023,
+      "venue": "IEEE/CVF CVPR",
+      "identifier": "arXiv:2212.10957",
+      "url": "https://arxiv.org/abs/2212.10957",
+      "track": "C",
+      "relevance": "HIGH"
+    },
+    {
+      "key": "Ma2024IMDLBenCo",
+      "title": "IMDL-BenCo: A Comprehensive Benchmark and Codebase for Image Manipulation Detection & Localization",
+      "authors": "Xiaochen Ma, Xuekang Zhu, Lei Su, Bo Du, Zhuohang Jiang, Bingkui Tong, Zeyu Lei, Xinyu Yang, Chi-Man Pun, Jizhe Zhou",
+      "year": 2024,
+      "venue": "NeurIPS Datasets and Benchmarks (Spotlight)",
+      "identifier": "arXiv:2406.10580",
+      "url": "https://arxiv.org/abs/2406.10580",
+      "track": "C",
+      "relevance": "HIGH"
+    },
+    {
+      "key": "Lukas2006PRNU",
+      "title": "Digital Camera Identification From Sensor Pattern Noise",
+      "authors": "Jan Luk\u00e1\u0161, Jessica Fridrich, Miroslav Goljan",
+      "year": 2006,
+      "venue": "IEEE Transactions on Information Forensics and Security",
+      "identifier": "10.1109/TIFS.2006.873602",
+      "url": "https://doi.org/10.1109/TIFS.2006.873602",
+      "track": "C",
+      "relevance": "HIGH"
+    },
+    {
+      "key": "Cozzolino2019Noiseprint",
+      "title": "Noiseprint: A CNN-Based Camera Model Fingerprint",
+      "authors": "Davide Cozzolino, Luisa Verdoliva",
+      "year": 2019,
+      "venue": "IEEE Transactions on Information Forensics and Security",
+      "identifier": "10.1109/TIFS.2019.2916364; arXiv:1808.08396",
+      "url": "https://arxiv.org/abs/1808.08396",
+      "track": "C",
+      "relevance": "HIGH"
+    },
+    {
+      "key": "Cozzolino2020PRNUNoiseprint",
+      "title": "Combining PRNU and noiseprint for robust and efficient device source identification",
+      "authors": "Davide Cozzolino, Francesco Marra, Diego Gragnaniello, Giovanni Poggi, Luisa Verdoliva",
+      "year": 2020,
+      "venue": "EURASIP Journal on Information Security",
+      "identifier": "10.1186/s13635-020-0101-7; arXiv:2001.06440",
+      "url": "https://arxiv.org/abs/2001.06440",
+      "track": "C",
+      "relevance": "MEDIUM"
+    },
+    {
+      "key": "Kwon2021CATNet",
+      "title": "CAT-Net: Compression Artifact Tracing Network for Detection and Localization of Image Splicing",
+      "authors": "Myung-Joon Kwon, In-Jae Yu, Seung-Hun Nam, Heung-Kyu Lee",
+      "year": 2021,
+      "venue": "IEEE/CVF WACV",
+      "identifier": "10.1109/WACV48630.2021.00042",
+      "url": "https://doi.org/10.1109/WACV48630.2021.00042",
+      "track": "C",
+      "relevance": "HIGH"
+    },
+    {
+      "key": "Chen2021MVSSNet",
+      "title": "Image Manipulation Detection by Multi-View Multi-Scale Supervision",
+      "authors": "Xinru Chen, Chengbo Dong, Jiaqi Ji, Juan Cao, Xirong Li",
+      "year": 2021,
+      "venue": "IEEE/CVF ICCV",
+      "identifier": "10.1109/ICCV48922.2021.01392; arXiv:2112.08935",
+      "url": "https://arxiv.org/abs/2112.08935",
+      "track": "C",
+      "relevance": "HIGH"
+    },
+    {
+      "key": "Wu2019ManTraNet",
+      "title": "ManTra-Net: Manipulation Tracing Network for Detection and Localization of Image Forgeries With Anomalous Features",
+      "authors": "Yue Wu, Wael AbdAlmageed, Prem Natarajan",
+      "year": 2019,
+      "venue": "IEEE/CVF CVPR",
+      "identifier": "10.1109/CVPR.2019.00977",
+      "url": "https://doi.org/10.1109/CVPR.2019.00977",
+      "track": "C",
+      "relevance": "HIGH"
+    },
+    {
+      "key": "Liu2022PSCCNet",
+      "title": "PSCC-Net: Progressive Spatio-Channel Correlation Network for Image Manipulation Detection and Localization",
+      "authors": "Xiaohong Liu, Yaojie Liu, Jun Chen, Xiaoming Liu",
+      "year": 2022,
+      "venue": "IEEE TCSVT",
+      "identifier": "10.1109/TCSVT.2022.3189545; arXiv:2103.10596",
+      "url": "https://arxiv.org/abs/2103.10596",
+      "track": "C",
+      "relevance": "MEDIUM"
+    },
+    {
+      "key": "Guo2023HiFiNet",
+      "title": "Hierarchical Fine-Grained Image Forgery Detection and Localization",
+      "authors": "Xiao Guo, Xiaohong Liu, Zhiyuan Ren, Steven Grosz, Iacopo Masi, Xiaoming Liu",
+      "year": 2023,
+      "venue": "IEEE/CVF CVPR",
+      "identifier": "10.1109/CVPR52729.2023.00308",
+      "url": "https://doi.org/10.1109/CVPR52729.2023.00308",
+      "track": "C",
+      "relevance": "MEDIUM"
+    },
+    {
+      "key": "Ferrara2012CFALocalization",
+      "title": "Image Forgery Localization via Fine-Grained Analysis of CFA Artifacts",
+      "authors": "Pasquale Ferrara, Tiziano Bianchi, Alessia De Rosa, Alessandro Piva",
+      "year": 2012,
+      "venue": "IEEE Transactions on Information Forensics and Security",
+      "identifier": "10.1109/TIFS.2012.2202227",
+      "url": "https://doi.org/10.1109/TIFS.2012.2202227",
+      "track": "C",
+      "relevance": "MEDIUM"
+    },
+    {
+      "key": "Popescu2005Resampling",
+      "title": "Exposing digital forgeries by detecting traces of resampling",
+      "authors": "Alin C. Popescu, Hany Farid",
+      "year": 2005,
+      "venue": "IEEE Transactions on Signal Processing",
+      "identifier": "OpenAlex-verified",
+      "url": "https://scholar.google.com/scholar?q=Exposing+digital+forgeries+by+detecting+traces+of+resampling",
+      "track": "C",
+      "relevance": "MEDIUM"
+    },
+    {
+      "key": "Verma2020DoubleJPEG",
+      "title": "Block-level Double JPEG Compression Detection for Image Forgery Localization",
+      "authors": "Vinay Verma, Deepak Singh, Nitin Khanna",
+      "year": 2020,
+      "venue": "arXiv",
+      "identifier": "arXiv:2003.09393",
+      "url": "https://arxiv.org/abs/2003.09393",
+      "track": "C",
+      "relevance": "MEDIUM"
+    },
+    {
+      "key": "Tondi2020PrimaryQuant",
+      "title": "Boosting CNN-based primary quantization matrix estimation of double JPEG images via a classification-like architecture",
+      "authors": "Benedetta Tondi, Andrea Costanzo, Dequ Huang, Bin Li",
+      "year": 2020,
+      "venue": "arXiv",
+      "identifier": "arXiv:2012.00468",
+      "url": "https://arxiv.org/abs/2012.00468",
+      "track": "C",
+      "relevance": "LOW"
+    },
+    {
+      "key": "Rossler2019FaceForensics",
+      "title": "FaceForensics++: Learning to Detect Manipulated Facial Images",
+      "authors": "Andreas R\u00f6ssler, Davide Cozzolino, Luisa Verdoliva, Christian Riess, Justus Thies, Matthias Nie\u00dfner",
+      "year": 2019,
+      "venue": "IEEE/CVF ICCV",
+      "identifier": "arXiv:1901.08971",
+      "url": "https://arxiv.org/abs/1901.08971",
+      "track": "C",
+      "relevance": "HIGH"
+    },
+    {
+      "key": "Ojha2023UnivFD",
+      "title": "Towards Universal Fake Image Detectors that Generalize Across Generative Models",
+      "authors": "Utkarsh Ojha, Yuheng Li, Yong Jae Lee",
+      "year": 2023,
+      "venue": "IEEE/CVF CVPR",
+      "identifier": "arXiv:2302.10174",
+      "url": "https://arxiv.org/abs/2302.10174",
+      "track": "C",
+      "relevance": "HIGH"
+    },
+    {
+      "key": "Saberi2023RobustnessLimits",
+      "title": "Robustness of AI-Image Detectors: Fundamental Limits and Practical Attacks",
+      "authors": "Mehrdad Saberi, Vinu Sankar Sadasivan, Keivan Rezaei, Aounon Kumar, Atoosa Chegini, Wenxiao Wang, Soheil Feizi",
+      "year": 2023,
+      "venue": "ICLR / arXiv",
+      "identifier": "arXiv:2310.00076",
+      "url": "https://arxiv.org/abs/2310.00076",
+      "track": "C",
+      "relevance": "HIGH"
+    },
+    {
+      "key": "Dong2013CASIA",
+      "title": "CASIA Image Tampering Detection Evaluation Database",
+      "authors": "Jing Dong, Wei Wang, Tieniu Tan",
+      "year": 2013,
+      "venue": "IEEE ChinaSIP",
+      "identifier": "10.1109/ChinaSIP.2013.6625374",
+      "url": "https://doi.org/10.1109/ChinaSIP.2013.6625374",
+      "track": "C",
+      "relevance": "HIGH"
+    },
+    {
+      "key": "Hsu2006Columbia",
+      "title": "Detecting Image Splicing using Geometry Invariants and Camera Characteristics Consistency",
+      "authors": "Yu-Feng Hsu, Shih-Fu Chang",
+      "year": 2006,
+      "venue": "IEEE ICME",
+      "identifier": "10.1109/ICME.2006.262447",
+      "url": "https://doi.org/10.1109/ICME.2006.262447",
+      "track": "C",
+      "relevance": "HIGH"
+    },
+    {
+      "key": "Tralic2013CoMoFoD",
+      "title": "CoMoFoD \u2014 New database for copy-move forgery detection",
+      "authors": "Dijana Trali\u0107, Ivan Zupan\u010di\u0107, Sonja Grgi\u0107, Mislav Grgi\u0107",
+      "year": 2013,
+      "venue": "IEEE ELMAR / CROSBI",
+      "identifier": "CROSBI-verified",
+      "url": "https://www.fer.unizg.hr/ipg/resources/image_database/comofod",
+      "track": "C",
+      "relevance": "HIGH"
+    },
+    {
+      "key": "Bui2023TrustMark",
+      "title": "TrustMark: Universal Watermarking for Arbitrary Resolution Images",
+      "authors": "Tu Bui, Shruti Agarwal, John Collomosse",
+      "year": 2023,
+      "venue": "arXiv / Adobe Research",
+      "identifier": "arXiv:2311.18297",
+      "url": "https://arxiv.org/abs/2311.18297",
+      "track": "D",
+      "relevance": "HIGH"
+    },
+    {
+      "key": "Sander2024WatermarkAnything",
+      "title": "Watermark Anything with Localized Messages",
+      "authors": "Tom Sander, Pierre Fernandez, Alain Durmus, Teddy Furon, Matthijs Douze",
+      "year": 2024,
+      "venue": "ICLR 2025 / arXiv",
+      "identifier": "arXiv:2411.07231",
+      "url": "https://arxiv.org/abs/2411.07231",
+      "track": "D",
+      "relevance": "HIGH"
+    },
+    {
+      "key": "Wu2026LIDMark",
+      "title": "All in One: Unifying Deepfake Detection, Tampering Localization, and Source Tracing with a Robust Landmark-Identity Watermark",
+      "authors": "Junjiang Wu, Liejun Wang, Zhiqing Guo",
+      "year": 2026,
+      "venue": "arXiv",
+      "identifier": "arXiv:2602.23523",
+      "url": "https://arxiv.org/abs/2602.23523",
+      "track": "D",
+      "relevance": "HIGH"
+    },
+    {
+      "key": "Fernandez2024VideoSeal",
+      "title": "Video Seal: Open and Efficient Video Watermarking",
+      "authors": "Pierre Fernandez, Hady Elsahar, I. Zeki Yalniz, Alexandre Mourachko",
+      "year": 2024,
+      "venue": "arXiv / Meta AI",
+      "identifier": "arXiv:2412.09492",
+      "url": "https://arxiv.org/abs/2412.09492",
+      "track": "D",
+      "relevance": "HIGH"
+    },
+    {
+      "key": "An2024WAVES",
+      "title": "WAVES: Benchmarking the Robustness of Image Watermarks",
+      "authors": "Bang An, Mucong Ding, Tahseen Rabbani, Aakriti Agrawal, Yuancheng Xu, Chenghao Deng, Sicheng Zhu, Abdirisak Mohamed, Yuxin Wen, Tom Goldstein, Furong Huang",
+      "year": 2024,
+      "venue": "ICML 2024 (PMLR Vol. 235)",
+      "identifier": "arXiv:2401.08573; PMLR:v235/an24a",
+      "url": "https://proceedings.mlr.press/v235/an24a.html",
+      "track": "D",
+      "relevance": "HIGH"
+    },
+    {
+      "key": "Zhang2024EditGuard",
+      "title": "EditGuard: Versatile Image Watermarking for Tamper Localization and Copyright Protection",
+      "authors": "Xuanyu Zhang, Runyi Li, Jiwen Yu, Youmin Xu, Weiqi Li, Jian Zhang",
+      "year": 2024,
+      "venue": "IEEE/CVF CVPR",
+      "identifier": "10.1109/CVPR52733.2024.01137; arXiv:2312.08883",
+      "url": "https://arxiv.org/abs/2312.08883",
+      "track": "D",
+      "relevance": "HIGH"
+    },
+    {
+      "key": "Preda2013SemiFragile",
+      "title": "Semi-fragile watermarking for image authentication with sensitive tamper localization in the wavelet domain",
+      "authors": "Radu Ovidiu Preda",
+      "year": 2013,
+      "venue": "Measurement",
+      "identifier": "10.1016/j.measurement.2012.07.010",
+      "url": "https://doi.org/10.1016/j.measurement.2012.07.010",
+      "track": "D",
+      "relevance": "MEDIUM"
+    },
+    {
+      "key": "Qi2015SVDSemiFragile",
+      "title": "A singular-value-based semi-fragile watermarking scheme for image content authentication with tamper localization",
+      "authors": "Xiaojun Qi, Xing Xin",
+      "year": 2015,
+      "venue": "Journal of Visual Communication and Image Representation",
+      "identifier": "10.1016/j.jvcir.2015.05.006",
+      "url": "https://doi.org/10.1016/j.jvcir.2015.05.006",
+      "track": "D",
+      "relevance": "MEDIUM"
+    },
+    {
+      "key": "Zhu2018HiDDeN",
+      "title": "HiDDeN: Hiding Data With Deep Networks",
+      "authors": "Jiren Zhu, Russell Kaplan, Justin Johnson, Li Fei-Fei",
+      "year": 2018,
+      "venue": "ECCV",
+      "identifier": "arXiv:1807.09937",
+      "url": "https://arxiv.org/abs/1807.09937",
+      "track": "D",
+      "relevance": "MEDIUM"
+    },
+    {
+      "key": "Tancik2020StegaStamp",
+      "title": "StegaStamp: Invisible Hyperlinks in Physical Photographs",
+      "authors": "Matthew Tancik, Ben Mildenhall, Ren Ng",
+      "year": 2020,
+      "venue": "IEEE/CVF CVPR",
+      "identifier": "arXiv:1904.05343",
+      "url": "https://arxiv.org/abs/1904.05343",
+      "track": "D",
+      "relevance": "MEDIUM"
+    },
+    {
+      "key": "Wen2023TreeRing",
+      "title": "Tree-Ring Watermarks: Fingerprints for Diffusion Images that are Invisible and Robust",
+      "authors": "Yuxin Wen, John Kirchenbauer, Jonas Geiping, Tom Goldstein",
+      "year": 2023,
+      "venue": "NeurIPS",
+      "identifier": "arXiv:2305.20030",
+      "url": "https://arxiv.org/abs/2305.20030",
+      "track": "D",
+      "relevance": "MEDIUM"
+    },
+    {
+      "key": "Lin2025CrackInBark",
+      "title": "A Crack in the Bark: Leveraging Public Knowledge to Remove Tree-Ring Watermarks",
+      "authors": "Junhua Lin, Marc Juarez",
+      "year": 2025,
+      "venue": "arXiv",
+      "identifier": "arXiv:2506.10502",
+      "url": "https://arxiv.org/abs/2506.10502",
+      "track": "D",
+      "relevance": "MEDIUM"
+    },
+    {
+      "key": "Guo2017Calibration",
+      "title": "On Calibration of Modern Neural Networks",
+      "authors": "Chuan Guo, Geoff Pleiss, Yu Sun, Kilian Q. Weinberger",
+      "year": 2017,
+      "venue": "ICML",
+      "identifier": "arXiv:1706.04599",
+      "url": "https://arxiv.org/abs/1706.04599",
+      "track": "E",
+      "relevance": "HIGH"
+    },
+    {
+      "key": "Geifman2017Selective",
+      "title": "Selective Classification for Deep Neural Networks",
+      "authors": "Yonatan Geifman, Ran El-Yaniv",
+      "year": 2017,
+      "venue": "NeurIPS",
+      "identifier": "arXiv:1705.08500",
+      "url": "https://arxiv.org/abs/1705.08500",
+      "track": "E",
+      "relevance": "HIGH"
+    },
+    {
+      "key": "Angelopoulos2021Conformal",
+      "title": "A Gentle Introduction to Conformal Prediction and Distribution-Free Uncertainty Quantification",
+      "authors": "Anastasios N. Angelopoulos, Stephen Bates",
+      "year": 2023,
+      "venue": "Foundations and Trends in Machine Learning / arXiv",
+      "identifier": "arXiv:2107.07511",
+      "url": "https://arxiv.org/abs/2107.07511",
+      "track": "E",
+      "relevance": "HIGH"
+    },
+    {
+      "key": "Shafer1976Evidence",
+      "title": "A Mathematical Theory of Evidence",
+      "authors": "Glenn R. Shafer",
+      "year": 1976,
+      "venue": "Princeton University Press",
+      "identifier": "10.2307/j.ctv10vm1qb",
+      "url": "https://doi.org/10.2307/j.ctv10vm1qb",
+      "track": "E",
+      "relevance": "MEDIUM"
+    }
+  ],
+  "standards": [
+    {
+      "id": "C2PA-Spec",
+      "title": "C2PA Technical Specification (v2.1 / v2.2 / v2.3+)",
+      "org": "C2PA",
+      "url": "https://spec.c2pa.org/",
+      "status": "Active Standard"
+    },
+    {
+      "id": "RFC-5280",
+      "title": "Internet X.509 PKI Certificate and CRL Profile",
+      "org": "IETF",
+      "url": "https://www.rfc-editor.org/rfc/rfc5280",
+      "status": "Standard"
+    },
+    {
+      "id": "RFC-6960",
+      "title": "X.509 Internet PKI OCSP",
+      "org": "IETF",
+      "url": "https://www.rfc-editor.org/rfc/rfc6960",
+      "status": "Standard"
+    },
+    {
+      "id": "RFC-3161",
+      "title": "Internet X.509 PKI Time-Stamp Protocol (TSP)",
+      "org": "IETF",
+      "url": "https://www.rfc-editor.org/rfc/rfc3161",
+      "status": "Standard"
+    },
+    {
+      "id": "RFC-8949",
+      "title": "Concise Binary Object Representation (CBOR)",
+      "org": "IETF",
+      "url": "https://www.rfc-editor.org/rfc/rfc8949",
+      "status": "Standard"
+    },
+    {
+      "id": "RFC-8785",
+      "title": "JSON Canonicalization Scheme (JCS)",
+      "org": "IETF",
+      "url": "https://www.rfc-editor.org/rfc/rfc8785",
+      "status": "Standard"
+    },
+    {
+      "id": "RFC-8032",
+      "title": "Edwards-Curve Digital Signature Algorithm (EdDSA)",
+      "org": "IETF",
+      "url": "https://www.rfc-editor.org/rfc/rfc8032",
+      "status": "Standard"
+    },
+    {
+      "id": "NISTIR-8354",
+      "title": "Digital Investigation Techniques: A NIST Scientific Foundation Review",
+      "org": "NIST",
+      "url": "https://csrc.nist.gov/",
+      "status": "Technical Report (2022)"
+    },
+    {
+      "id": "NIST-MFC2018",
+      "title": "NIST Media Forensics Challenge (MFC2018 / OpenMFC)",
+      "org": "NIST",
+      "url": "https://www.nist.gov/itl/iad/mig/media-forensics-challenge-2018",
+      "status": "Evaluation Benchmark"
+    },
+    {
+      "id": "Chrome-MV3",
+      "title": "Chrome Extensions Manifest V3 & CSP Specifications",
+      "org": "Google Chrome",
+      "url": "https://developer.chrome.com/docs/extensions/",
+      "status": "Platform Spec"
+    },
+    {
+      "id": "W3C-WebGPU",
+      "title": "WebGPU W3C Specification",
+      "org": "W3C",
+      "url": "https://www.w3.org/TR/webgpu/",
+      "status": "Standard Draft"
+    },
+    {
+      "id": "ISO-BMFF",
+      "title": "ISO/IEC 14496-12 ISO Base Media File Format (ISOBMFF)",
+      "org": "ISO/IEC",
+      "url": "https://www.iso.org/",
+      "status": "Standard"
+    }
+  ],
+  "repositories": [
+    {
+      "repo": "contentauth/c2pa-rs",
+      "url": "https://github.com/contentauth/c2pa-rs",
+      "description": "Rust SDK for the core C2PA (Coalition for Content Provenance and Authenticity) specification",
+      "license": "NOASSERTION",
+      "default_branch": "main",
+      "latest_commit": "f2d94bd6c210fc820152930acc4516b282c20328",
+      "stars": 464,
+      "language": "Rust",
+      "pushed_at": "2026-12-07T07:45:53Z"
+    },
+    {
+      "repo": "contentauth/c2patool",
+      "url": "https://github.com/contentauth/c2patool",
+      "description": "Command line tool for displaying and adding C2PA manifests ",
+      "license": "Apache-2.0",
+      "default_branch": "main",
+      "latest_commit": "400ee683674c9433fc2f5e94304227eaadfc504b",
+      "stars": 181,
+      "language": "Rust",
+      "pushed_at": "2026-12-07T13:07:29Z"
+    },
+    {
+      "repo": "contentauth/c2pa-js",
+      "url": "https://github.com/contentauth/c2pa-js",
+      "description": null,
+      "license": "MIT",
+      "default_branch": "main",
+      "latest_commit": "c4af8f55c3669a00efc7f5466dd8700c7e69d8ec",
+      "stars": 47,
+      "language": "TypeScript",
+      "pushed_at": "2026-12-02T23:44:11Z"
+    },
+    {
+      "repo": "contentauth/c2pa-python",
+      "url": "https://github.com/contentauth/c2pa-python",
+      "description": "Python binding for c2pa-rs library",
+      "license": "Apache-2.0",
+      "default_branch": "main",
+      "latest_commit": "26ef6359b41e6201a1097f1a23ac829058261ae0",
+      "stars": 111,
+      "language": "Python",
+      "pushed_at": "2026-12-03T20:39:12Z"
+    },
+    {
+      "repo": "c2pa-org/specifications",
+      "url": "https://github.com/c2pa-org/specifications",
+      "description": "The public specifications for the C2PA",
+      "license": "CC-BY-4.0",
+      "default_branch": "main",
+      "latest_commit": "d936d1f0af3355ba88ef8f7180898a598731379b",
+      "stars": 217,
+      "language": "HTML",
+      "pushed_at": "2026-11-27T18:04:29Z"
+    },
+    {
+      "repo": "grip-unina/TruFor",
+      "url": "https://github.com/grip-unina/TruFor",
+      "description": "TruFor",
+      "license": null,
+      "default_branch": "main",
+      "latest_commit": "ae54475df6f41a491d7615100feb19263dec13f7",
+      "stars": 294,
+      "language": "Python",
+      "pushed_at": "2025-05-29T07:46:01Z"
+    },
+    {
+      "repo": "scu-zjz/IMDLBenCo",
+      "url": "https://github.com/scu-zjz/IMDLBenCo",
+      "description": "[NeurIPS'24 Spotlight] A comprehensive benchmark & codebase for Image manipulation detection/localization.",
+      "license": "CC-BY-4.0",
+      "default_branch": "main",
+      "latest_commit": "d9f35b3682975a229e3d62f2ca20262e365c4382",
+      "stars": 328,
+      "language": "Python",
+      "pushed_at": "2026-11-22T08:40:59Z"
+    },
+    {
+      "repo": "vpsg-research/LIDMark",
+      "url": "https://github.com/vpsg-research/LIDMark",
+      "description": "Deepfake Proactive Forensics",
+      "license": "Apache-2.0",
+      "default_branch": "main",
+      "latest_commit": "dc52fa4a3363e298c163b83ed08836f697d22127",
+      "stars": 22,
+      "language": "Python",
+      "pushed_at": "2026-08-16T07:08:49Z"
+    },
+    {
+      "repo": "adobe/trustmark",
+      "url": "https://github.com/adobe/trustmark",
+      "description": "TrustMark - Universal Watermarking for Arbitrary Resolution Images",
+      "license": "NOASSERTION",
+      "default_branch": "main",
+      "latest_commit": "4c60b9fdb4125fca3001f0803e6890a6b55371ac",
+      "stars": 200,
+      "language": "JavaScript",
+      "pushed_at": "2026-11-11T16:19:33Z"
+    },
+    {
+      "repo": "facebookresearch/watermark-anything",
+      "url": "https://github.com/facebookresearch/watermark-anything",
+      "description": "Official implementation of the paper \"Watermark Anything with Localized Messages\"",
+      "license": "MIT",
+      "default_branch": "main",
+      "latest_commit": "2c08af04d037d5667c02f6ddebbda9ff04581c3e",
+      "stars": 1133,
+      "language": "Jupyter Notebook",
+      "pushed_at": "2025-06-20T08:23:02Z"
+    },
+    {
+      "repo": "facebookresearch/videoseal",
+      "url": "https://github.com/facebookresearch/videoseal",
+      "description": "Open and efficient video and image watermarking",
+      "license": "MIT",
+      "default_branch": "main",
+      "latest_commit": "f12875a9b5e711e0c6e2dc3a22aca18231ce4a1a",
+      "stars": 833,
+      "language": "Jupyter Notebook",
+      "pushed_at": "2026-11-10T14:27:28Z"
+    },
+    {
+      "repo": "facebookresearch/omnisealbench",
+      "url": "https://github.com/facebookresearch/omnisealbench",
+      "description": "This repository provides a comprehensive benchmark for evaluating the performance of neural watermarking techniques. The benchmark includes a variety of datasets, evaluation metrics, and tools for training and testing neural networks for watermarking.",
+      "license": "NOASSERTION",
+      "default_branch": "main",
+      "latest_commit": "bd141394a0dfeac0b4cfedfdb4feaebb2a2c6db6",
+      "stars": 26,
+      "language": "Python",
+      "pushed_at": "2026-01-09T13:51:27Z"
+    },
+    {
+      "repo": "microsoft/onnxruntime",
+      "error": "gh: Not Found (HTTP 404)"
+    },
+    {
+      "repo": "image-rs/image",
+      "url": "https://github.com/image-rs/image",
+      "description": "Encoding and decoding images in Rust",
+      "license": "Apache-2.0",
+      "default_branch": "main",
+      "latest_commit": "e70e9fe5073f4b298a33b72993847241a8eaaca6",
+      "stars": 5933,
+      "language": "Rust",
+      "pushed_at": "2026-11-11T10:56:23Z"
+    },
+    {
+      "repo": "gfx-rs/wgpu",
+      "url": "https://github.com/gfx-rs/wgpu",
+      "description": "A cross-platform, safe, pure-Rust graphics API.",
+      "license": "Apache-2.0",
+      "default_branch": "trunk",
+      "latest_commit": "45dcc65b44627df79c67ccfa1abdc1374d4a7ceb",
+      "stars": 18738,
+      "language": "Rust",
+      "pushed_at": "2026-12-07T07:24:22Z"
+    },
+    {
+      "repo": "wasm-bindgen/wasm-bindgen",
+      "url": "https://github.com/wasm-bindgen/wasm-bindgen",
+      "description": "Facilitating high-level interactions between Wasm modules and JavaScript",
+      "license": "Apache-2.0",
+      "default_branch": "main",
+      "latest_commit": "81cfc668408fef0a99e86564f68ea4a1f026b169",
+      "stars": 9240,
+      "language": "Rust",
+      "pushed_at": "2026-12-04T22:59:17Z"
+    },
+    {
+      "repo": "CreativeMayhemLtd/provcheck",
+      "url": "https://github.com/CreativeMayhemLtd/provcheck",
+      "description": "Local-first C2PA Content Credentials verifier + creator toolkit. Neural-watermark cross-check (silentcipher, AudioSeal, WavMark) and atproto-bound identity. CLI + GUI for Windows/Linux/macOS. Apache-2.0.",
+      "license": "NOASSERTION",
+      "default_branch": "main",
+      "latest_commit": "18247aa26c3708685b83a87781c39ce25adc500d",
+      "stars": 12,
+      "language": "Rust",
+      "pushed_at": "2026-11-16T08:14:26Z"
+    },
+    {
+      "repo": "rustsec/rustsec",
+      "url": "https://github.com/rustsec/rustsec",
+      "description": "RustSec API & Tooling",
+      "license": "NOASSERTION",
+      "default_branch": "main",
+      "latest_commit": "83bc6b2843995a3f2027941daa444649755fa87c",
+      "stars": 2011,
+      "language": "Rust",
+      "pushed_at": "2026-12-04T15:22:21Z"
+    },
+    {
+      "repo": "EmbarkStudios/cargo-deny",
+      "url": "https://github.com/EmbarkStudios/cargo-deny",
+      "description": "\u274c Cargo plugin for linting your dependencies \ud83e\udd80",
+      "license": "Apache-2.0",
+      "default_branch": "main",
+      "latest_commit": "ad2e4bfa0993badcdc05f40041a967f181494886",
+      "stars": 2522,
+      "language": "Rust",
+      "pushed_at": "2026-12-03T09:24:16Z"
+    },
+    {
+      "repo": "rust-fuzz/cargo-fuzz",
+      "url": "https://github.com/rust-fuzz/cargo-fuzz",
+      "description": "Command line helpers for fuzzing",
+      "license": "Apache-2.0",
+      "default_branch": "main",
+      "latest_commit": "bf2fc668dafda5295aa6fd01825ee67b885f0f2b",
+      "stars": 1946,
+      "language": "Rust",
+      "pushed_at": "2026-07-20T16:14:25Z"
+    },
+    {
+      "repo": "proptest-rs/proptest",
+      "url": "https://github.com/proptest-rs/proptest",
+      "description": "Hypothesis-like property testing for Rust",
+      "license": "Apache-2.0",
+      "default_branch": "main",
+      "latest_commit": "70cf37d46b7d83393b6ed94c611f8c52209f585d",
+      "stars": 2319,
+      "language": "Rust",
+      "pushed_at": "2026-10-10T18:18:37Z"
+    },
+    {
+      "repo": "C2SP/wycheproof",
+      "url": "https://github.com/C2SP/wycheproof",
+      "description": "Project Wycheproof tests crypto libraries against known attacks.",
+      "license": "Apache-2.0",
+      "default_branch": "main",
+      "latest_commit": "c0cfeee0654850a5f407628a00381e6e685227cd",
+      "stars": 3157,
+      "language": "Go",
+      "pushed_at": "2026-11-29T19:17:21Z"
+    },
+    {
+      "repo": "trailofbits/testing-handbook",
+      "url": "https://github.com/trailofbits/testing-handbook",
+      "description": "Trail of Bits Testing Handbook - appsec.guide",
+      "license": "CC-BY-4.0",
+      "default_branch": "main",
+      "latest_commit": "768209e84e800c10ce5884e82b69e02a4e3a0aa9",
+      "stars": 144,
+      "language": "HTML",
+      "pushed_at": "2026-11-12T09:03:33Z"
+    },
+    {
+      "repo": "udaysharmadev/Gravitas",
+      "url": "https://github.com/udaysharmadev/Gravitas",
+      "description": "Make Gemini code like Claude Models. Forces it to inspect files before editing, plan changes, test its work, and back up every \u201cdone\u201d with actual evidence.",
+      "license": "MIT",
+      "default_branch": "main",
+      "latest_commit": "91300d175fcd153dd0c085450a6c4edfb41293c2",
+      "stars": 1164,
+      "language": "Python",
+      "pushed_at": "2026-12-06T17:27:11Z"
+    },
+    {
+      "repo": "pykeio/ort",
+      "url": "https://github.com/pykeio/ort",
+      "description": "Fast ML inference & training for ONNX models in Rust",
+      "license": "Apache-2.0",
+      "default_branch": "main",
+      "latest_commit": "2092bf40d07032e2eec459e0942a953e97153a88",
+      "stars": 2644,
+      "language": "Rust",
+      "pushed_at": "2026-12-03T05:51:04Z"
+    },
+    {
+      "repo": "sonos/tract",
+      "url": "https://github.com/sonos/tract",
+      "description": "Tiny, no-nonsense, self-contained, Tensorflow and ONNX inference",
+      "license": "NOASSERTION",
+      "default_branch": "main",
+      "latest_commit": "b51b141961f81dfe4a6cc435291ee6171563ef27",
+      "stars": 3153,
+      "language": "Rust",
+      "pushed_at": "2026-12-07T13:12:52Z"
+    },
+    {
+      "repo": "RustCrypto/signatures",
+      "url": "https://github.com/RustCrypto/signatures",
+      "description": "Cryptographic signature algorithms: DSA, ECDSA, Ed25519",
+      "license": null,
+      "default_branch": "master",
+      "latest_commit": "0ab1a176075a13cf04d7ca97d18893c46e6063df",
+      "stars": 684,
+      "language": "Rust",
+      "pushed_at": "2026-12-06T03:24:15Z"
+    },
+    {
+      "repo": "briansmith/ring",
+      "url": "https://github.com/briansmith/ring",
+      "description": "An experiment.",
+      "license": "NOASSERTION",
+      "default_branch": "main",
+      "latest_commit": "b287c58f1dc2764e98c7c48583c2726ded52e6c7",
+      "stars": 4268,
+      "language": "Assembly",
+      "pushed_at": "2026-11-07T20:59:35Z"
+    }
+  ]
+}

@@ -1,0 +1,126 @@
+{
+  "schema_version": "1.0.0",
+  "generated_at": "2026-12-07T13:21:38.349152+00:00",
+  "host": {
+    "os": "Windows-11-10.0.26300-SP0",
+    "os_release": "11",
+    "machine": "AMD64",
+    "cpu": "AMD Ryzen 5 5600H with Radeon Graphics (6C/12T)",
+    "ram_bytes": 7883304960,
+    "gpus": [
+      {
+        "name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+        "vram_bytes": 4293918720,
+        "driver": "610.91"
+      },
+      {
+        "name": "AMD Radeon(TM) Graphics",
+        "vram_bytes": 536870912,
+        "driver": "31.0.21923.1000"
+      }
+    ]
+  },
+  "installed_tools": {
+    "git": "git version 2.53.0.windows.3",
+    "gh": "gh version 2.100.0 (2026-09-03)",
+    "python": "Python 3.14.3",
+    "node": "v24.14.1",
+    "npm": null,
+    "pnpm": null,
+    "ffmpeg": "ffmpeg version 9.0.2-full_build-www.gyan.dev Copyright (c) 2000-2026 the FFmpeg developers",
+    "ffprobe": "ffprobe version 9.0.2-full_build-www.gyan.dev Copyright (c) 2007-2026 the FFmpeg developers",
+    "openssl": "OpenSSL 3.5.5 27 Jan 2026 (Library: OpenSSL 3.5.5 27 Jan 2026)",
+    "chrome": "158.0.8127.108",
+    "edge": "158.0.4370.61",
+    "gravitas_cli": "4.0.0"
+  },
+  "missing_or_blocked_tools": {
+    "rustup": "NOT_FOUND",
+    "rustc": "NOT_FOUND",
+    "cargo": "NOT_FOUND",
+    "msvc_cl": "NOT_FOUND (VS directories present without cl.exe)",
+    "wasm_pack": "NOT_FOUND",
+    "c2patool": "NOT_FOUND",
+    "uv": "NOT_FOUND",
+    "pandoc": "NOT_FOUND",
+    "pdflatex": "NOT_FOUND",
+    "zotero": "NOT_FOUND",
+    "wsl2_debian": "ERROR_PATH_NOT_FOUND (ext4.vhdx missing)",
+    "agy_cli": "NOT_FOUND"
+  },
+  "python_venv": {
+    "path": "D:\\Project\\CRYPTOLENS\\.venv",
+    "python_version": "Python 3.14.3",
+    "package_count": 53,
+    "packages": {
+      "attrs": "26.1.0",
+      "certifi": "2026.11.20",
+      "cffi": "2.1.1",
+      "charset-normalizer": "3.5.3",
+      "cloudpickle": "3.1.3",
+      "colorama": "0.4.6",
+      "contourpy": "1.4.0",
+      "cryptography": "51.0.1",
+      "cycler": "0.12.1",
+      "flatbuffers": "25.12.19",
+      "fonttools": "4.69.1",
+      "hypothesis": "6.170.32",
+      "idna": "3.21",
+      "imageio": "2.38.2",
+      "iniconfig": "2.3.1",
+      "joblib": "1.6.0",
+      "jsonschema": "4.26.0",
+      "jsonschema-specifications": "2025.9.1",
+      "kiwisolver": "1.5.1",
+      "lazy-loader": "0.6",
+      "matplotlib": "3.11.2",
+      "ml_dtypes": "0.7.0",
+      "narwhals": "2.30.0",
+      "networkx": "3.7",
+      "numpy": "2.5.5",
+      "onnx": "1.23.2",
+      "onnxruntime": "1.32.0",
+      "opencv-python-headless": "5.1.0.95",
+      "packaging": "26.4",
+      "pandas": "3.1.2",
+      "pillow": "13.0.0",
+      "pip": "26.3",
+      "pluggy": "1.7.0",
+      "protobuf": "7.36.2",
+      "pycparser": "3.12",
+      "pygments": "2.21.0",
+      "pyparsing": "3.3.3",
+      "pytest": "9.2.0",
+      "python-dateutil": "4.0.0",
+      "pyyaml": "6.0.4",
+      "referencing": "0.37.0",
+      "requests": "2.34.2",
+      "rpds-py": "2026.9.1",
+      "scikit-image": "0.26.0",
+      "scikit-learn": "1.9.1",
+      "scipy": "1.18.1",
+      "seaborn": "0.13.2",
+      "sortedcontainers": "2.4.0",
+      "threadpoolctl": "3.8.0",
+      "tifffile": "2026.11.26",
+      "typing_extensions": "4.16.0",
+      "tzdata": "2026.6",
+      "urllib3": "2.8.0"
+    }
+  },
+  "browser_probe": {
+    "chrome_version": "158.0.8127.108",
+    "headless_default": {
+      "wasm": true,
+      "webgpu_available": false,
+      "reason": "requestAdapter() returned null"
+    },
+    "headless_unsafe_webgpu": {
+      "wasm": true,
+      "webgpu_available": true,
+      "adapter_architecture": "swiftshader",
+      "has_f16": false,
+      "maxBufferSize": 1073741824
+    }
+  }
+}

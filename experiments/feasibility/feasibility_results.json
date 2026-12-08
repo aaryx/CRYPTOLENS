@@ -1,0 +1,90 @@
+[
+  {
+    "id": "FC-01",
+    "name": "Verify Rust compiler and Cargo",
+    "command": "where.exe rustc",
+    "exit_code": 1,
+    "output": "INFO: Could not find files for the given pattern(s).",
+    "status": "FAIL",
+    "note": "Rustup/rustc/cargo not installed on host."
+  },
+  {
+    "id": "FC-02",
+    "name": "Compile trivial native Rust executable",
+    "command": "N/A",
+    "exit_code": null,
+    "output": "Skipped",
+    "status": "NOT RUN",
+    "note": "Blocked by FC-01 (rustc & MSVC cl.exe missing)."
+  },
+  {
+    "id": "FC-03",
+    "name": "Verify WASM target capability",
+    "command": "N/A",
+    "exit_code": null,
+    "output": "Skipped",
+    "status": "NOT RUN",
+    "note": "Blocked by FC-01 (rustup/wasm-pack missing)."
+  },
+  {
+    "id": "FC-04",
+    "name": "Inspect legitimate unsigned sample media",
+    "command": "Pillow + ffprobe on sample_unsigned.png",
+    "input_sha256": "37472fbb831799b9597b3b1f51307c64633c3f0e0e2b46518bd44b6b0e333875",
+    "exit_code": 0,
+    "output": "size=369B, has_c2pa_marker=False, ffprobe={\n    \"programs\": [\n\n    ],\n    \"stream_groups\": [\n\n    ],\n    \"streams\": [\n        {\n            \"width\": 128,\n            \"height\": 128,\n            \"pix_fmt\": \"rgb24\"\n        }\n    ]\n}",
+    "status": "PASS"
+  },
+  {
+    "id": "FC-05",
+    "name": "Inspect official C2PA fixture with c2patool",
+    "command": "where.exe c2patool",
+    "exit_code": 1,
+    "output": "INFO: Could not find files for the given pattern(s).",
+    "status": "BLOCKED",
+    "note": "c2patool binary not installed locally (installable via Cargo or official release in Mission 01)."
+  },
+  {
+    "id": "FC-06",
+    "name": "Verify sample file SHA-256 hash cross-tool parity",
+    "command": "openssl.exe dgst -sha256 sample_unsigned.png",
+    "input_sha256": "37472fbb831799b9597b3b1f51307c64633c3f0e0e2b46518bd44b6b0e333875",
+    "exit_code": 0,
+    "output": "openssl=37472fbb831799b9597b3b1f51307c64633c3f0e0e2b46518bd44b6b0e333875 == python=37472fbb831799b9597b3b1f51307c64633c3f0e0e2b46518bd44b6b0e333875",
+    "status": "PASS"
+  },
+  {
+    "id": "FC-07",
+    "name": "Validate spatial Merkle hashing & root-only limit (pytest + Hypothesis)",
+    "command": ".venv\\Scripts\\python.exe -m pytest experiments/feasibility/test_spatial_merkle_concept.py -v",
+    "exit_code": 0,
+    "output": "============================== 4 passed in 0.39s ==============================",
+    "status": "PASS"
+  },
+  {
+    "id": "FC-08",
+    "name": "Probe Chrome 158 WebAssembly and WebGPU availability",
+    "command": "python probe_browser.py (Chrome 158.0.8127.108 localhost)",
+    "exit_code": 0,
+    "output": "{   \"headless_default\": {     \"isSecureContext\": true,     \"ua\": \"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36\",     \"wasm\": true,     \"has_gpu_prop\": true,     \"webgpu\": {       \"available\": false,       \"reason\": \"requestAdapter() returned null\"     }   },   \"headless_gpu_gl\": {     \"isSecureContext\": true,     \"ua\": \"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36\",     \"wasm\": true,     \"has_gpu_prop\": true,     \"webgpu\": {       \"available\": true,       \"vendor\": \"google\",       \"architecture\": \"swiftshader\",       \"device\": \"\",       \"description\": \"\",       \"has_f16\": false,       \"maxBufferSize\": 1073741824     }   } }",
+    "status": "PASS",
+    "note": "WASM verified true; default headless WebGPU returned null; --enable-unsafe-webgpu used SwiftShader software adapter (no hardware GPU access)."
+  },
+  {
+    "id": "FC-09",
+    "name": "Inspect ONNX metadata safely and run CPU inference",
+    "command": "onnx.load(load_external_data=False) + onnxruntime CPUExecutionProvider",
+    "input_sha256": "fc97453afac2c3c65b46f4ed12224f8e6a6ba94408c52c54325354051109040f",
+    "exit_code": 0,
+    "output": "ir=14, opset=17, providers=['CPUExecutionProvider'], out=[[2.75, 0.0]]",
+    "status": "PASS"
+  },
+  {
+    "id": "FC-10",
+    "name": "Skill validation, routing tests, and Gravitas doctor",
+    "command": "validate_skills.py + test_skill_activation.py + doctor.py",
+    "exit_code": 0,
+    "output": "validate={ | routing={",
+    "status": "PASS"
+  }
+]

@@ -1,0 +1,721 @@
+{
+  "total_skills": 71,
+  "passed": 71,
+  "failed": 0,
+  "with_warnings": 1,
+  "results": [
+    {
+      "dir": "address-sanitizer",
+      "name": "address-sanitizer",
+      "desc_len": 407,
+      "is_custom": false,
+      "sha256_dir": "c35d3dc09f32c75abeed51db33aea6448eeab2cf9295b7ca0e7bc30ff99a3583",
+      "status": "PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "dir": "agentic-actions-auditor",
+      "name": "agentic-actions-auditor",
+      "desc_len": 571,
+      "is_custom": false,
+      "sha256_dir": "774c5d0aa79ecc3741a8539b6934a9dc1a8886588a73a0d4231ec580e8f04145",
+      "status": "PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "dir": "audit-context-building",
+      "name": "audit-context-building",
+      "desc_len": 263,
+      "is_custom": false,
+      "sha256_dir": "4bba217a919f1e9ed41682a630503025c9bbe1c004269aa6bc3ee96f4b305102",
+      "status": "PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "dir": "brainstorming",
+      "name": "brainstorming",
+      "desc_len": 213,
+      "is_custom": false,
+      "sha256_dir": "ea5d831fc92364d70e2b3a63330f34e65e3c86fa7d51a6d500a50ee928182889",
+      "status": "PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "dir": "cargo-fuzz",
+      "name": "cargo-fuzz",
+      "desc_len": 407,
+      "is_custom": false,
+      "sha256_dir": "46f90171427911a175e0fafe5c47d855d9a45897b44c1841507e7de601192c81",
+      "status": "PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "dir": "citation-management",
+      "name": "citation-management",
+      "desc_len": 368,
+      "is_custom": false,
+      "sha256_dir": "aada6d75dd5946536318274d3f506360df6a499d7f7a732aa1d04e822282763d",
+      "status": "PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "dir": "codeql",
+      "name": "codeql",
+      "desc_len": 751,
+      "is_custom": false,
+      "sha256_dir": "6bd30e9c855e47fc38e58f9967e995fb596bf3d9a2fe27d79c0c55519d2b2055",
+      "status": "PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "dir": "constant-time-analysis",
+      "name": "constant-time-analysis",
+      "desc_len": 306,
+      "is_custom": false,
+      "sha256_dir": "056d0af8524a1db4d315d7ccab95d8f73bc59ad4e8d0819149980a6ff1ba5ad6",
+      "status": "PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "dir": "constant-time-testing",
+      "name": "constant-time-testing",
+      "desc_len": 515,
+      "is_custom": false,
+      "sha256_dir": "02e47c2524944fe476ee5b7b6184567516c59101b61008705d51ec1b2e854f84",
+      "status": "PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "dir": "coverage-analysis",
+      "name": "coverage-analysis",
+      "desc_len": 398,
+      "is_custom": false,
+      "sha256_dir": "8d2d011c23fd86f32cf2867e0fcc26b9b464289da1deda400dbf010ee170f37d",
+      "status": "PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "dir": "cryptolens-adversarial-testing",
+      "name": "cryptolens-adversarial-testing",
+      "desc_len": 213,
+      "is_custom": true,
+      "sha256_dir": "19b3d293b175d4460e905f85b686ac29d8913305799ed69e97c8240127163404",
+      "status": "PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "dir": "cryptolens-applied-cryptography",
+      "name": "cryptolens-applied-cryptography",
+      "desc_len": 183,
+      "is_custom": true,
+      "sha256_dir": "b4085b1d90ddb1fea359fb5497844121e3a71d8b4af726a1af92559108d9c3bb",
+      "status": "PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "dir": "cryptolens-browser-security",
+      "name": "cryptolens-browser-security",
+      "desc_len": 201,
+      "is_custom": true,
+      "sha256_dir": "07ab3243e66e320b8440a238136309dafeca34cbc13a519c1523e5f74be3c79e",
+      "status": "PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "dir": "cryptolens-c2pa-provenance",
+      "name": "cryptolens-c2pa-provenance",
+      "desc_len": 175,
+      "is_custom": true,
+      "sha256_dir": "01ccde3d51475e24a1627519f69ac4868c5db8860c96b1f6ded015d287af83a2",
+      "status": "PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "dir": "cryptolens-dataset-governance",
+      "name": "cryptolens-dataset-governance",
+      "desc_len": 184,
+      "is_custom": true,
+      "sha256_dir": "cdb562e45c2c22d50f5cfdefeb3fe4e5d0b5ed329bea41cac962a7d41c6630ef",
+      "status": "PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "dir": "cryptolens-evidence-fusion",
+      "name": "cryptolens-evidence-fusion",
+      "desc_len": 179,
+      "is_custom": true,
+      "sha256_dir": "ecb7aa69655100780df7bf2883edd9d626ba5e23c93c0496e59ab5d16d871265",
+      "status": "PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "dir": "cryptolens-evidence-reporting",
+      "name": "cryptolens-evidence-reporting",
+      "desc_len": 176,
+      "is_custom": true,
+      "sha256_dir": "cfbab9df22f2b2bf75a59bce9a20a1dab36305ba06f5449ccf6e078911d65e43",
+      "status": "PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "dir": "cryptolens-image-forensics",
+      "name": "cryptolens-image-forensics",
+      "desc_len": 231,
+      "is_custom": true,
+      "sha256_dir": "b61268e078916711afd109d30749fe2a950340aa18285e15a75bdf16ec750268",
+      "status": "PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "dir": "cryptolens-media-parser-security",
+      "name": "cryptolens-media-parser-security",
+      "desc_len": 186,
+      "is_custom": true,
+      "sha256_dir": "54970b5a41f4d147f3eb9f691b4b8154fa85473b3dc94c0b1290f2b45180cd86",
+      "status": "PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "dir": "cryptolens-model-governance",
+      "name": "cryptolens-model-governance",
+      "desc_len": 192,
+      "is_custom": true,
+      "sha256_dir": "5a6dd9da1bd1da305ceeb8039c905a5a4e9bf4a42dba1b73dbb4be74b744fe20",
+      "status": "PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "dir": "cryptolens-onnx-inference",
+      "name": "cryptolens-onnx-inference",
+      "desc_len": 184,
+      "is_custom": true,
+      "sha256_dir": "b666de48c313774909964b988f34ddeb00a42c040e7717dacbc1ccc9b1b1b22b",
+      "status": "PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "dir": "cryptolens-pki-trust-policy",
+      "name": "cryptolens-pki-trust-policy",
+      "desc_len": 173,
+      "is_custom": true,
+      "sha256_dir": "eaba22ba03942c1212fbb41a6db57123e0532be1a78b7cd8fa0ffb4a9ef87473",
+      "status": "PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "dir": "cryptolens-privacy-engineering",
+      "name": "cryptolens-privacy-engineering",
+      "desc_len": 196,
+      "is_custom": true,
+      "sha256_dir": "fc0e7987d590e271c137b52e155faff04b3852c23f7f798564e8e04370d1a432",
+      "status": "PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "dir": "cryptolens-reproducibility",
+      "name": "cryptolens-reproducibility",
+      "desc_len": 186,
+      "is_custom": true,
+      "sha256_dir": "d6fee0038c33aef4f485aaa74bdcc712d82704b5a3204807bafa8e9982f25f74",
+      "status": "PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "dir": "cryptolens-research-integrity",
+      "name": "cryptolens-research-integrity",
+      "desc_len": 244,
+      "is_custom": true,
+      "sha256_dir": "d37f71e96c1e899adb631953d1be4dc4fffe0df33541761ba7a8eea7e3076433",
+      "status": "PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "dir": "cryptolens-spatial-integrity",
+      "name": "cryptolens-spatial-integrity",
+      "desc_len": 225,
+      "is_custom": true,
+      "sha256_dir": "83c72f531eea56c10e28011afcae3d0cd3fa906edaf14c632c7cce2a86e3aeee",
+      "status": "PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "dir": "cryptolens-tamper-localization",
+      "name": "cryptolens-tamper-localization",
+      "desc_len": 169,
+      "is_custom": true,
+      "sha256_dir": "c52628029245e22016cd4484c3be2ca32505adc7f74bbf3e85bac5164f4869d2",
+      "status": "PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "dir": "cryptolens-video-forensics",
+      "name": "cryptolens-video-forensics",
+      "desc_len": 192,
+      "is_custom": true,
+      "sha256_dir": "8434abafd932f32128cc83bb7e5d999388dd7384cf178af2831074430796c700",
+      "status": "PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "dir": "cryptolens-wasm-webgpu",
+      "name": "cryptolens-wasm-webgpu",
+      "desc_len": 175,
+      "is_custom": true,
+      "sha256_dir": "e8527fb39cb49742362b6d82118c1b02e034531b5c38b107230b4e326a275bab",
+      "status": "PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "dir": "cryptolens-watermarking",
+      "name": "cryptolens-watermarking",
+      "desc_len": 224,
+      "is_custom": true,
+      "sha256_dir": "052ccf143f3e87de91a215677a7d360db3767296990f8dfa761d0a56664950df",
+      "status": "PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "dir": "differential-review",
+      "name": "differential-review",
+      "desc_len": 477,
+      "is_custom": false,
+      "sha256_dir": "31e94dbcc97f571ce2d4fb28aa72d66711aaf5b3e1dea0ed4475d39f9a051b78",
+      "status": "PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "dir": "executing-plans",
+      "name": "executing-plans",
+      "desc_len": 170,
+      "is_custom": false,
+      "sha256_dir": "3aa949fed1fab774a506b91a3574783e52f82218bfb18f4ae2421e50dc93b967",
+      "status": "PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "dir": "experimental-design",
+      "name": "experimental-design",
+      "desc_len": 1014,
+      "is_custom": false,
+      "sha256_dir": "506534eaf67162e4998d6ec89387150560081c05fb692d693157a3b04be0ee33",
+      "status": "PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "dir": "exploratory-data-analysis",
+      "name": "exploratory-data-analysis",
+      "desc_len": 375,
+      "is_custom": false,
+      "sha256_dir": "0a20b81443d185e6f31aa8094035b0c14a94994fe52be44c0e3ff6a970388c74",
+      "status": "PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "dir": "fp-check",
+      "name": "fp-check",
+      "desc_len": 343,
+      "is_custom": false,
+      "sha256_dir": "e3ea2d41e6a0c129ced8452699e44c56ea9c5b04b25d3b081183ebc893bda843",
+      "status": "PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "dir": "fuzzing-dictionary",
+      "name": "fuzzing-dictionary",
+      "desc_len": 399,
+      "is_custom": false,
+      "sha256_dir": "5d2268947524a001f0999ca912265bca258145fbfdb15c0543714a3cc7722cb7",
+      "status": "PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "dir": "gravitas",
+      "name": "gravitas",
+      "desc_len": 388,
+      "is_custom": false,
+      "sha256_dir": "c3fa8937931a355f5f8151c7b5b321766c224f6f9eada7bc2e17f8220d63086a",
+      "status": "PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "dir": "gravitas-highstakes",
+      "name": "gravitas-highstakes",
+      "desc_len": 202,
+      "is_custom": false,
+      "sha256_dir": "280f250fa0f942358f562465f8ce2853cd51988ce1c09b5de3593b04d0c106ae",
+      "status": "PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "dir": "harness-writing",
+      "name": "harness-writing",
+      "desc_len": 422,
+      "is_custom": false,
+      "sha256_dir": "83cd247a8f5b51ec1d9435457af948bb1931f55e290f7678872e495748076587",
+      "status": "PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "dir": "hypothesis-generation",
+      "name": "hypothesis-generation",
+      "desc_len": 342,
+      "is_custom": false,
+      "sha256_dir": "4c9ada17edd9bb7e865b1f3118831ee10b47059ba933172feea2dd70562318a3",
+      "status": "PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "dir": "libfuzzer",
+      "name": "libfuzzer",
+      "desc_len": 431,
+      "is_custom": false,
+      "sha256_dir": "e1cb052dc20a53d80ccfa5a9f4baa0a327fdd015ba69ec7b60c86c3dae5e1b86",
+      "status": "PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "dir": "literature-review",
+      "name": "literature-review",
+      "desc_len": 422,
+      "is_custom": false,
+      "sha256_dir": "28dd3540763bd3d5267d76ae72a7821c14c323636eb232c9301d17bfc9dbaa4b",
+      "status": "PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "dir": "mutation-testing",
+      "name": "mutation-testing",
+      "desc_len": 250,
+      "is_custom": false,
+      "sha256_dir": "ec06c4f8213a8cc6663fd14fac36d7fc683c0b5b176b5a786e96232aa3b7a6b3",
+      "status": "PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "dir": "ossfuzz",
+      "name": "ossfuzz",
+      "desc_len": 402,
+      "is_custom": false,
+      "sha256_dir": "d7c9d63035873a648a5051a7a1f249fc3cb2bde8101cf8d424d64f29bb84d925",
+      "status": "PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "dir": "peer-review",
+      "name": "peer-review",
+      "desc_len": 364,
+      "is_custom": false,
+      "sha256_dir": "76508fbf7f5666dbb088706516c33020c9ba64a9e3958c141855af89e7cc1fcc",
+      "status": "PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "dir": "property-based-testing",
+      "name": "property-based-testing",
+      "desc_len": 845,
+      "is_custom": false,
+      "sha256_dir": "989f0de7fc2ea08a0c48d88b97ae1d707d31a36552e2ae5d863884832b16da63",
+      "status": "PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "dir": "receiving-code-review",
+      "name": "receiving-code-review",
+      "desc_len": 234,
+      "is_custom": false,
+      "sha256_dir": "1d0d60ec64d5413fa57ec19fc6d334b60107e8b73fc3782138eb1884a80240e5",
+      "status": "PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "dir": "requesting-code-review",
+      "name": "requesting-code-review",
+      "desc_len": 107,
+      "is_custom": false,
+      "sha256_dir": "5dee4cbc1cf1ca6d023995665575a0dbdc2a1803f765439f55707ad09d7bc536",
+      "status": "PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "dir": "research-lookup",
+      "name": "research-lookup",
+      "desc_len": 457,
+      "is_custom": false,
+      "sha256_dir": "c86eb0c41957693d9d85cf6e8cc1ce1c3bca04dff404375ec26a332721bbff77",
+      "status": "PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "dir": "rust-best-practices",
+      "name": "rust-best-practices",
+      "desc_len": 411,
+      "is_custom": false,
+      "sha256_dir": "4e66c38d3dff36678fc726d5d845666fa220f22caac52e5d7a34738c2d203bd5",
+      "status": "PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "dir": "rust-review",
+      "name": "rust-review",
+      "desc_len": 303,
+      "is_custom": false,
+      "sha256_dir": "5da370252071448a57a63ae976de28e0c8cb97ae746635a2ccb6327735aed26b",
+      "status": "PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "dir": "sarif-parsing",
+      "name": "sarif-parsing",
+      "desc_len": 373,
+      "is_custom": false,
+      "sha256_dir": "e0e8a08fb81eaf7b21560e15ddc64ae9df282d480b281e80edb125ef9c404c4a",
+      "status": "PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "dir": "scientific-brainstorming",
+      "name": "scientific-brainstorming",
+      "desc_len": 395,
+      "is_custom": false,
+      "sha256_dir": "6f621f789a5d6f6d7d78f088754ce197f7637c0098a4008af8e4f7e70e8106eb",
+      "status": "PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "dir": "scientific-critical-thinking",
+      "name": "scientific-critical-thinking",
+      "desc_len": 336,
+      "is_custom": false,
+      "sha256_dir": "eb7ea017d95622d8a86193d53a9a1516173c86c3f0870e5010da89c9360d7fbe",
+      "status": "PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "dir": "scientific-visualization",
+      "name": "scientific-visualization",
+      "desc_len": 279,
+      "is_custom": false,
+      "sha256_dir": "c892232147b840933445862b55b8a5008e34cf7e08ee904e1f786df311947d86",
+      "status": "PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "dir": "scientific-writing",
+      "name": "scientific-writing",
+      "desc_len": 357,
+      "is_custom": false,
+      "sha256_dir": "a91e56f8e868ed679d43b32344e2331273e44b3f0f1fe93797073504a5f67465",
+      "status": "PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "dir": "semgrep",
+      "name": "semgrep",
+      "desc_len": 707,
+      "is_custom": false,
+      "sha256_dir": "068f48ba6c6ac5b8e82e482680dd1da50be69cb59351d4588d38e0246b61d6cc",
+      "status": "PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "dir": "semgrep-rule-creator",
+      "name": "semgrep-rule-creator",
+      "desc_len": 179,
+      "is_custom": false,
+      "sha256_dir": "bcfca4fa0b907e18e73c8b935895250301e899dbef6a181bb49fed1f29825eed",
+      "status": "PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "dir": "sharp-edges",
+      "name": "sharp-edges",
+      "desc_len": 376,
+      "is_custom": false,
+      "sha256_dir": "d8f9dc9053f2826fa7743a3069c41eb0754d4368b9dc404c887f5110bd088a8f",
+      "status": "PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "dir": "skill-creator",
+      "name": "skill-creator",
+      "desc_len": 319,
+      "is_custom": false,
+      "sha256_dir": "6974841d8748d3bc4afd0dde724c4e78a6fd9eeac340f8ab650824a3685c9071",
+      "status": "PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "dir": "statistical-analysis",
+      "name": "statistical-analysis",
+      "desc_len": 552,
+      "is_custom": false,
+      "sha256_dir": "99c9c6d590de192755a0e10d38fa0bdfc7fb57aed4eabf87a63c81169d82b7b5",
+      "status": "PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "dir": "statistical-power",
+      "name": "statistical-power",
+      "desc_len": 893,
+      "is_custom": false,
+      "sha256_dir": "53be969f47353d3ca335e5144db76e6bbb1fc2ffec6fb274d0988d8a2281712d",
+      "status": "PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "dir": "supply-chain-risk-auditor",
+      "name": "supply-chain-risk-auditor",
+      "desc_len": 367,
+      "is_custom": false,
+      "sha256_dir": "d8007cb3f56da6224d02d3af5461c3ef8a338c0c3c5e74fd047206c98560d882",
+      "status": "PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "dir": "systematic-debugging",
+      "name": "systematic-debugging",
+      "desc_len": 91,
+      "is_custom": false,
+      "sha256_dir": "b678dc0592c6aeb0956943a2b0b36c95cd887cb0178ca753e2c75ab313a2dc42",
+      "status": "PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "dir": "test-driven-development",
+      "name": "test-driven-development",
+      "desc_len": 79,
+      "is_custom": false,
+      "sha256_dir": "4ca95bd3f3736de5e5069a7628d2761a5d16afd65c1b7d380e253a978ce6be04",
+      "status": "PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "dir": "using-git-worktrees",
+      "name": "using-git-worktrees",
+      "desc_len": 196,
+      "is_custom": false,
+      "sha256_dir": "fc34ee551c9a5bfea120500399170b4f4a147f5e599c2ab658dd1410f5007304",
+      "status": "PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "dir": "variant-analysis",
+      "name": "variant-analysis",
+      "desc_len": 566,
+      "is_custom": false,
+      "sha256_dir": "19f3e19f1770934e758918948904908522c4ab4f40440cda546696632abdc81c",
+      "status": "PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "dir": "verification-before-completion",
+      "name": "verification-before-completion",
+      "desc_len": 225,
+      "is_custom": false,
+      "sha256_dir": "fc484bd3e36289c1c62a8c54750d035e1b479a981638f87b3015f3ceaccc5160",
+      "status": "PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "dir": "writing-plans",
+      "name": "writing-plans",
+      "desc_len": 84,
+      "is_custom": false,
+      "sha256_dir": "e134213556f4c4f34c7c7c6ce1c5304b578c5b86ba25e9ae6e2d673e4cf6e075",
+      "status": "PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "dir": "writing-skills",
+      "name": "writing-skills",
+      "desc_len": 97,
+      "is_custom": false,
+      "sha256_dir": "ec6c92bc9fcf237c93d8af18b1535176aa1ecb3c8d9b60d2b86624a760b0decf",
+      "status": "PASS",
+      "errors": [],
+      "warnings": [
+        "broken relative link: ../using-superpowers/references/codex-tools.md",
+        "broken relative link: ../using-superpowers/references/gemini-tools.md"
+      ]
+    },
+    {
+      "dir": "wycheproof",
+      "name": "wycheproof",
+      "desc_len": 453,
+      "is_custom": false,
+      "sha256_dir": "1be4f112d78b0ac4c1b2203117a8506a8e4195bbb6db6e2cf16caacabb19b3e8",
+      "status": "PASS",
+      "errors": [],
+      "warnings": []
+    }
+  ]
+}

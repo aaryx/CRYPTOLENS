@@ -1,0 +1,10 @@
+search_id,date,source,query,results_returned,included_or_note
+SL-01,2026-12-07,arXiv API,id_list=2604.24890;2212.10957;2406.10580;2311.18297;2602.23523;2401.08573;2412.09492;2310.00076;2302.10174;1901.08971;1807.09937;1904.05343;1706.04599;1705.08500;2107.07511,27,16 relevant papers retained; 11 unrelated IDs discarded
+SL-02,2026-12-07,arXiv API,"ti:\"CAT-Net\" OR ti:\"MVSS-Net\" OR ti:\"ManTra-Net\" OR ti:\"PSCC-Net\" OR ti:\"HiFi-Net\"",5,2 relevant IMDL papers (MVSS-Net 2112.08935, PSCC-Net 2103.10596) retained
+SL-03,2026-12-07,arXiv API,"ti:\"Noiseprint\" OR ti:\"PhotoProof\" OR ti:\"ZK-IMG\" OR ti:\"VerITAS\" OR ti:\"HyperVerITAS\"",8,3 relevant papers (ZK-IMG 2211.04775, Noiseprint 1808.08396, PRNU+Noiseprint 2001.06440) retained
+SL-04,2026-12-07,arXiv API,"ti:\"EditGuard\" OR ti:\"OmniSeal\" OR ti:\"Tree-Ring Watermarks\" OR ti:\"Watermark Anything\"",6,6 watermarking papers retained (WAM 2411.07231, Tree-Ring 2305.20030, EditGuard 2312.08883, etc.)
+SL-05,2026-12-07,arXiv API,"ti:\"C2PA\" OR (ti:\"provenance\" AND abs:\"C2PA\")",8,8 C2PA provenance papers retained (incl. 2604.24890, 2603.02378, 2610.38639, 2608.07063, 2304.04639, 2405.12336)
+SL-06,2026-12-07,arXiv API,"ti:\"double JPEG\" AND abs:\"localization\"",2,2 double-JPEG papers retained (2003.09393, 2012.00468)
+SL-07,2026-12-07,OpenAlex API,20 track queries + 23 exact-title lookups,43 queries,Verified DOIs/venues for Lukáš 2006, PhotoProof 2016, Noiseprint 2019, CASIA 2013, Columbia 2006, CoMoFoD 2013, CAT-Net 2021, MVSS-Net 2021, ManTra-Net 2019, PSCC-Net 2022, HiFi-Net 2023, Ferrara 2012, Popescu 2005, Preda 2013, Qi 2015, Shafer 1976, ICWSM 2026
+SL-08,2026-12-07,GitHub API (gh),28 repository metadata & commit SHA lookups,28,27 repos resolved with commit SHAs; microsoft/onnxruntime returned 404 via gh (confirmed temporary Nov 2026 private/restore incident via search_web)
+SL-09,2026-12-07,Web Search,C2PA v2.1-v2.3 specs; VerITAS S&P 2025 (ePrint 2024/1066); TruFor/TrustMark/WAM/VideoSeal licenses; dataset TOS; NIST MFC/NISTIR 8354; YouTube lectures,9,Verified spec versions, license separation, dataset terms, and Em8E3HzYxuM (93LaTq-dB2A unavailable)

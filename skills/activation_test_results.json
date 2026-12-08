@@ -1,0 +1,185 @@
+{
+  "all_routing_checks_passed": true,
+  "scenarios": [
+    {
+      "id": "AT-01",
+      "category": "Literature research",
+      "expected_resolved": [
+        "literature-review",
+        "research-lookup",
+        "citation-management",
+        "cryptolens-research-integrity"
+      ],
+      "missing_expected": [],
+      "negative_excluded": [
+        "cryptolens-browser-security",
+        "cargo-fuzz"
+      ],
+      "status": "PASS"
+    },
+    {
+      "id": "AT-02",
+      "category": "Literature research",
+      "expected_resolved": [
+        "citation-management",
+        "cryptolens-research-integrity"
+      ],
+      "missing_expected": [],
+      "negative_excluded": [
+        "cryptolens-wasm-webgpu",
+        "rust-review"
+      ],
+      "status": "PASS"
+    },
+    {
+      "id": "AT-03",
+      "category": "C2PA implementation",
+      "expected_resolved": [
+        "cryptolens-c2pa-provenance",
+        "cryptolens-media-parser-security"
+      ],
+      "missing_expected": [],
+      "negative_excluded": [
+        "cryptolens-watermarking",
+        "statistical-power"
+      ],
+      "status": "PASS"
+    },
+    {
+      "id": "AT-04",
+      "category": "Cryptographic design",
+      "expected_resolved": [
+        "cryptolens-pki-trust-policy",
+        "cryptolens-privacy-engineering"
+      ],
+      "missing_expected": [],
+      "negative_excluded": [
+        "cryptolens-tamper-localization",
+        "scientific-visualization"
+      ],
+      "status": "PASS"
+    },
+    {
+      "id": "AT-05",
+      "category": "Region-level proofs",
+      "expected_resolved": [
+        "cryptolens-spatial-integrity",
+        "cryptolens-applied-cryptography",
+        "property-based-testing"
+      ],
+      "missing_expected": [],
+      "negative_excluded": [
+        "cryptolens-image-forensics",
+        "cryptolens-video-forensics"
+      ],
+      "status": "PASS"
+    },
+    {
+      "id": "AT-06",
+      "category": "Image localization",
+      "expected_resolved": [
+        "cryptolens-image-forensics",
+        "cryptolens-tamper-localization",
+        "cryptolens-model-governance"
+      ],
+      "missing_expected": [],
+      "negative_excluded": [
+        "cryptolens-pki-trust-policy",
+        "ossfuzz"
+      ],
+      "status": "PASS"
+    },
+    {
+      "id": "AT-07",
+      "category": "Watermarking",
+      "expected_resolved": [
+        "cryptolens-watermarking",
+        "cryptolens-adversarial-testing"
+      ],
+      "missing_expected": [],
+      "negative_excluded": [
+        "cryptolens-c2pa-provenance",
+        "codeql"
+      ],
+      "status": "PASS"
+    },
+    {
+      "id": "AT-08",
+      "category": "Statistical evaluation",
+      "expected_resolved": [
+        "experimental-design",
+        "statistical-analysis",
+        "statistical-power",
+        "cryptolens-reproducibility"
+      ],
+      "missing_expected": [],
+      "negative_excluded": [
+        "cryptolens-browser-security",
+        "harness-writing"
+      ],
+      "status": "PASS"
+    },
+    {
+      "id": "AT-09",
+      "category": "Rust implementation",
+      "expected_resolved": [
+        "rust-best-practices",
+        "rust-review",
+        "cryptolens-media-parser-security",
+        "cargo-fuzz",
+        "harness-writing"
+      ],
+      "missing_expected": [],
+      "negative_excluded": [
+        "citation-management",
+        "peer-review"
+      ],
+      "status": "PASS"
+    },
+    {
+      "id": "AT-10",
+      "category": "Browser inference",
+      "expected_resolved": [
+        "cryptolens-wasm-webgpu",
+        "cryptolens-onnx-inference",
+        "cryptolens-browser-security"
+      ],
+      "missing_expected": [],
+      "negative_excluded": [
+        "cryptolens-video-forensics",
+        "mutation-testing"
+      ],
+      "status": "PASS"
+    },
+    {
+      "id": "AT-11",
+      "category": "Privacy review",
+      "expected_resolved": [
+        "cryptolens-privacy-engineering",
+        "cryptolens-evidence-reporting"
+      ],
+      "missing_expected": [],
+      "negative_excluded": [
+        "cryptolens-tamper-localization",
+        "wycheproof"
+      ],
+      "status": "PASS"
+    },
+    {
+      "id": "AT-12",
+      "category": "Scientific manuscript",
+      "expected_resolved": [
+        "scientific-writing",
+        "citation-management",
+        "peer-review",
+        "cryptolens-research-integrity"
+      ],
+      "missing_expected": [],
+      "negative_excluded": [
+        "cryptolens-wasm-webgpu",
+        "address-sanitizer"
+      ],
+      "status": "PASS"
+    }
+  ]
+}

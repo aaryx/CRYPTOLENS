@@ -1,0 +1,52 @@
+citation_key,track,source_db,decision,screening_depth,reason
+Golaszewski2026C2PA,A,arXiv/OpenAlex/Search,INCLUDE,Abstract + Summary Verified,First formal-methods and security analysis of C2PA core specs identifying structural trust and protocol gaps.
+Nemecek2026AuthenticatedContradictions,A,arXiv/OpenAlex/Search,INCLUDE,Abstract + Summary Verified,Identifies Integrity Clash between valid C2PA manifest and embedded AI watermark; motivates cross-layer policy.
+Ziglio2026PartialC2PA,A,arXiv/OpenAlex/Search,INCLUDE,Abstract Verified,Uses partial C2PA history to reconstruct recent edits and adapt downstream synthetic detectors.
+Awan2026SoftRedaction,A,arXiv/OpenAlex/Search,INCLUDE,Abstract + Summary Verified,Replaces sensitive C2PA provenance assertions with ZKPs preserving compatibility and privacy.
+Balan2023EKILA,A,arXiv/OpenAlex/Search,INCLUDE,Abstract Verified,Combines perceptual soft-binding hashing with C2PA provenance attribution.
+Simmons2024BroadcastProvenance,A,arXiv/OpenAlex/Search,INCLUDE,Abstract Verified,"Combines open metadata provenance, watermarking, and cryptography for broadcast workflows."
+Omote2026ProvenanceLaundering,A,arXiv/OpenAlex/Search,INCLUDE,Abstract Verified,Examines laundering of provenance signals across multi-hop AI regeneration pipelines.
+Mei2026VideoGenProvenance,A,arXiv/OpenAlex/Search,INCLUDE,Abstract Verified,Audits provenance stripping and attribution limits in commercial video generation APIs.
+ICWSM2026C2PATrust,G,arXiv/OpenAlex/Search,INCLUDE,Metadata Verified,Empirical human study showing C2PA labels alter user trust across news platforms.
+Naveh2016PhotoProof,B,arXiv/OpenAlex/Search,INCLUDE,PDF/Summary Verified,Seminal PCD/ZKP authenticated image transformation system; core prior art for region/edit proofs.
+Kang2022ZKIMG,B,arXiv/OpenAlex/Search,INCLUDE,Abstract + Summary Verified,Proves HD image crops/rotations/adjustments via zk-SNARKs over hashed originals.
+Datta2025VerITAS,B,arXiv/OpenAlex/Search,INCLUDE,Summary Verified,Scales ZK image transformation verification to 30+ MP camera images using lattice commitments.
+Ateniese2005Sanitizable,B,arXiv/OpenAlex/Search,INCLUDE,Metadata Verified,Foundational cryptographic primitive permitting designated sanitizers to modify authorized message blocks.
+Kundu2012Redactable,B,arXiv/OpenAlex/Search,INCLUDE,Metadata Verified,Tree/graph-based redactable signatures preventing structural leakage across redacted blocks.
+Boneh2011Homomorphic,B,arXiv/OpenAlex/Search,INCLUDE,Metadata Verified,Theoretical basis for authenticating linear/polynomial transformations on signed vectors.
+Guillaro2023TruFor,C,arXiv/OpenAlex/Search,INCLUDE,Abstract + Repo Verified,RGB + Noiseprint++ transformer fusion with anomaly and reliability maps; non-commercial checkpoint license.
+Ma2024IMDLBenCo,C,arXiv/OpenAlex/Search,INCLUDE,Abstract + Repo Verified,Standardized IMDL benchmark fixing metric/threshold inconsistencies across splicing/copy-move/inpainting.
+Lukas2006PRNU,C,arXiv/OpenAlex/Search,INCLUDE,Metadata Verified,Foundational PRNU sensor pattern noise formulation and vulnerability to downscaling/filtering.
+Cozzolino2019Noiseprint,C,arXiv/OpenAlex/Search,INCLUDE,Abstract + Metadata Verified,Siamese CNN camera-model noise residual extracting spatial splicing inconsistencies.
+Cozzolino2020PRNUNoiseprint,C,arXiv/OpenAlex/Search,INCLUDE,Abstract Verified,Analyzes complementarity and correlation between PRNU and Noiseprint residuals.
+Kwon2021CATNet,C,arXiv/OpenAlex/Search,INCLUDE,Metadata Verified,Dual-stream RGB + DCT coefficient model tracing JPEG compression artifacts.
+Chen2021MVSSNet,C,arXiv/OpenAlex/Search,INCLUDE,Abstract Verified,Edge-supervised and noise-view manipulation localization network.
+Wu2019ManTraNet,C,arXiv/OpenAlex/Search,INCLUDE,Metadata Verified,Self-supervised local anomaly detection across 385 manipulation types.
+Liu2022PSCCNet,C,arXiv/OpenAlex/Search,INCLUDE,Abstract Verified,Multi-scale top-down localization and bottom-up detection network.
+Guo2023HiFiNet,C,arXiv/OpenAlex/Search,INCLUDE,Metadata Verified,Hierarchical classification separating synthesis vs splicing/editing attributes.
+Ferrara2012CFALocalization,C,arXiv/OpenAlex/Search,INCLUDE,Metadata Verified,Classical Bayesian demosaicing / Color Filter Array artifact localization.
+Popescu2005Resampling,C,arXiv/OpenAlex/Search,INCLUDE,Metadata Verified,Foundational EM-based periodic correlation detector for affine resampling.
+Verma2020DoubleJPEG,C,arXiv/OpenAlex/Search,INCLUDE,Abstract Verified,DCT block-level aligned/non-aligned double JPEG forgery localization.
+Tondi2020PrimaryQuant,C,arXiv/OpenAlex/Search,INCLUDE,Abstract Verified,Estimates primary JPEG quantization tables under double compression.
+Rossler2019FaceForensics,C,arXiv/OpenAlex/Search,INCLUDE,Abstract + TOS Verified,"Canonical video facial manipulation benchmark covering Deepfakes, Face2Face, FaceSwap, NeuralTextures."
+Ojha2023UnivFD,C,arXiv/OpenAlex/Search,INCLUDE,Abstract Verified,Demonstrates CLIP-space nearest-neighbor/linear probes generalize better than CNN classifiers across unseen generators.
+Saberi2023RobustnessLimits,C,arXiv/OpenAlex/Search,INCLUDE,Abstract Verified,Proves theoretical and empirical vulnerability of passive AI detectors and watermarks to stealthy spoofing/evasion.
+Dong2013CASIA,C,arXiv/OpenAlex/Search,INCLUDE,Metadata Verified,Primary citation for CASIA v1/v2 splicing and copy-move datasets.
+Hsu2006Columbia,C,arXiv/OpenAlex/Search,INCLUDE,Metadata Verified,Primary citation for Columbia Uncompressed Image Splicing Dataset.
+Tralic2013CoMoFoD,C,arXiv/OpenAlex/Search,INCLUDE,Metadata Verified,Primary citation for CoMoFoD copy-move dataset with post-processing variants.
+Bui2023TrustMark,D,arXiv/OpenAlex/Search,INCLUDE,Abstract + Repo Verified,Arbitrary-resolution watermarking + TrustMark-RM used for C2PA soft-binding recovery; MIT license.
+Sander2024WatermarkAnything,D,arXiv/OpenAlex/Search,INCLUDE,Abstract + Repo Verified,Embeds localized multi-bit watermarks enabling pixel-level watermark-presence masks + message recovery.
+Wu2026LIDMark,D,arXiv/OpenAlex/Search,INCLUDE,Abstract + Repo Verified,"Proactive facial landmark-identity watermark unifying detection, localization, and tracing (Apache-2.0 code)."
+Fernandez2024VideoSeal,D,arXiv/OpenAlex/Search,INCLUDE,Abstract + Repo Verified,Open MIT video/image watermarking framework resilient to compression and temporal attacks.
+An2024WAVES,D,arXiv/OpenAlex/Search,INCLUDE,Full Metadata + Summary Verified,Benchmark proving regeneration/diffusion and combined attacks break many existing watermarks.
+Zhang2024EditGuard,D,arXiv/OpenAlex/Search,INCLUDE,Abstract Verified,Dual semi-fragile/localized + copyright proactive watermarking (prior-art overlap for proactive localization).
+Preda2013SemiFragile,D,arXiv/OpenAlex/Search,INCLUDE,Metadata Verified,Classical DWT semi-fragile authentication tolerating JPEG while localizing tampering.
+Qi2015SVDSemiFragile,D,arXiv/OpenAlex/Search,INCLUDE,Metadata Verified,Classical SVD semi-fragile block authentication and localization scheme.
+Zhu2018HiDDeN,D,arXiv/OpenAlex/Search,INCLUDE,Abstract Verified,Foundational end-to-end neural encoder/noise-layer/decoder watermarking architecture.
+Tancik2020StegaStamp,D,arXiv/OpenAlex/Search,INCLUDE,Abstract Verified,Robust neural watermarking against print-camera and screen-capture distortions.
+Wen2023TreeRing,D,arXiv/OpenAlex/Search,INCLUDE,Abstract Verified,Latent-Fourier watermarking for diffusion generation.
+Lin2025CrackInBark,D,arXiv/OpenAlex/Search,INCLUDE,Abstract Verified,Demonstrates public-detector watermark removal vulnerability.
+Guo2017Calibration,E,arXiv/OpenAlex/Search,INCLUDE,Abstract Verified,Defines Expected Calibration Error (ECE) and temperature scaling for miscalibrated neural classifiers.
+Geifman2017Selective,E,arXiv/OpenAlex/Search,INCLUDE,Abstract Verified,Formalizes risk-coverage curves and selective classification with guaranteed error-bounded abstention.
+Angelopoulos2021Conformal,E,arXiv/OpenAlex/Search,INCLUDE,Abstract Verified,Distribution-free finite-sample coverage guarantees via prediction sets.
+Shafer1976Evidence,E,arXiv/OpenAlex/Search,INCLUDE,Metadata Verified,Dempster-Shafer belief functions; highlights independence assumption risks under correlated cues.
