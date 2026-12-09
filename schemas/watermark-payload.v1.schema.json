@@ -1,0 +1,27 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://cryptolens.local/schemas/watermark-payload.v1.schema.json",
+  "title": "CRYPTOLENS Watermark Payload v1",
+  "description": "Decoded or encoded compact watermark locator payload strictly separated from cryptographic identity proof.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "protocol_version",
+    "namespace_id",
+    "locator_hex",
+    "trustmark_ecc_schema_id",
+    "bit_length",
+    "raw_bitstring"
+  ],
+  "properties": {
+    "schema_version": { "const": "cryptolens.watermark_payload.v1" },
+    "protocol_version": { "type": "integer", "const": 1 },
+    "namespace_id": { "type": "integer", "minimum": 1, "maximum": 65535 },
+    "locator_hex": { "type": "string", "pattern": "^[0-9a-f]{8,16}$" },
+    "trustmark_ecc_schema_id": { "type": "integer", "minimum": 0, "maximum": 3 },
+    "bit_length": { "type": "integer", "enum": [40, 61, 68, 75] },
+    "raw_bitstring": { "type": "string", "pattern": "^[01]{40,75}$" },
+    "c2pa_soft_binding_value": { "type": "string", "minLength": 10, "maxLength": 128 }
+  }
+}

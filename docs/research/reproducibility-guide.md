@@ -107,3 +107,26 @@ cargo build --release -p cryptolens-fixtures
 .\.venv\Scripts\python.exe .\experiments\native-privacy\run_spatial_offline_canary.py
 ```
 
+## 6. Mission 04 SIGNUM Reproduction Commands (Watermarking, Calibration, Parity & Privacy)
+
+```powershell
+# 1. Verify pinned MIT TrustMark Variant Q ONNX weights offline (SHA-256 against models/model-lock.json)
+.\.venv\Scripts\python.exe .\scripts\acquire_watermark_models.py --verify-only
+
+# 2. Run Classical DCT-QIM baseline, Calibration, 16x54 Robustness Benchmark, Creator Signing & ONNX/WebGPU Probe
+.\.venv\Scripts\python.exe .\experiments\watermarking\classical-baseline\run_classical_baseline.py
+.\.venv\Scripts\python.exe .\experiments\watermark-calibration\run_calibration_experiment.py
+.\.venv\Scripts\python.exe .\experiments\watermark-robustness\run_robustness_and_quality_benchmark.py
+.\.venv\Scripts\python.exe .\experiments\hybrid-creator-signing\run_hybrid_signing_experiment.py
+.\.venv\Scripts\python.exe .\experiments\onnx-watermark-parity\run_onnx_and_browser_probe.py
+
+# 3. Run Loopback Zero-Egress Offline Privacy Canary for TrustMark + Offline Registry + CLI Reconciliation
+.\.venv\Scripts\python.exe .\experiments\native-privacy\run_watermark_offline_canary.py
+
+# 4. Run full Mission 04 differential parity, adversarial & Rust reconciliation tests
+cargo build --release -p cryptolens-fixtures
+cargo test -p cryptolens-policy --test watermark_reconciliation_tests
+.\.venv\Scripts\python.exe -m pytest tests\test_watermark_tdd.py tests\test_m04_watermark_adversarial_and_unit.py tests\differential\test_watermark_policy_parity.py -v
+```
+
+

@@ -1,0 +1,109 @@
+{
+  "schema_version": "1.0.0",
+  "mission": "Mission 04: SIGNUM",
+  "policy": "Offline runtime loading strictly enforces SHA-256 verification against this lockfile; zero network downloads at inference time.",
+  "artifacts": [
+    {
+      "artifact_id": "trustmark-q-encoder",
+      "filename": "encoder_Q.onnx",
+      "role": "encoder",
+      "upstream_repo": "https://github.com/adobe/trustmark",
+      "upstream_commit": "4c60b9fdb4125fca3001f0803e6890a6b55371ac",
+      "origin_url": "https://cai-watermark.adobe.net/watermarking/trustmark-models/encoder_Q.onnx",
+      "code_license": "MIT",
+      "weight_license": "MIT",
+      "serialization_format": "ONNX",
+      "local_path": "models/trustmark/encoder_Q.onnx",
+      "size_bytes": 17312208,
+      "sha256": "sha256:19b3d1b25836130ffd78775a8f61539f993375d1823ef0e59ba5b8dffb4f892d",
+      "onnx_contract": {
+        "ir_version": 8,
+        "opsets": [
+          {
+            "domain": "ai.onnx",
+            "version": 17
+          }
+        ],
+        "inputs": [
+          {
+            "name": "onnx::Concat_0",
+            "shape": [
+              1,
+              3,
+              256,
+              256
+            ],
+            "type": "tensor(float)"
+          },
+          {
+            "name": "onnx::Gemm_1",
+            "shape": [
+              1,
+              100
+            ],
+            "type": "tensor(float)"
+          }
+        ],
+        "outputs": [
+          {
+            "name": "image",
+            "shape": [
+              1,
+              3,
+              256,
+              256
+            ],
+            "type": "tensor(float)"
+          }
+        ],
+        "external_data_used": false
+      }
+    },
+    {
+      "artifact_id": "trustmark-q-decoder",
+      "filename": "decoder_Q.onnx",
+      "role": "decoder",
+      "upstream_repo": "https://github.com/adobe/trustmark",
+      "upstream_commit": "4c60b9fdb4125fca3001f0803e6890a6b55371ac",
+      "origin_url": "https://cai-watermark.adobe.net/watermarking/trustmark-models/decoder_Q.onnx",
+      "code_license": "MIT",
+      "weight_license": "MIT",
+      "serialization_format": "ONNX",
+      "local_path": "models/trustmark/decoder_Q.onnx",
+      "size_bytes": 47401222,
+      "sha256": "sha256:ee3268f057c9dabef680e169302f5973d0589feea86189ed229a896cc3aa88df",
+      "onnx_contract": {
+        "ir_version": 8,
+        "opsets": [
+          {
+            "domain": "ai.onnx",
+            "version": 17
+          }
+        ],
+        "inputs": [
+          {
+            "name": "image",
+            "shape": [
+              1,
+              3,
+              256,
+              256
+            ],
+            "type": "tensor(float)"
+          }
+        ],
+        "outputs": [
+          {
+            "name": "output",
+            "shape": [
+              1,
+              100
+            ],
+            "type": "tensor(float)"
+          }
+        ],
+        "external_data_used": false
+      }
+    }
+  ]
+}

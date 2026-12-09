@@ -1,0 +1,43 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://cryptolens.local/schemas/watermark-registry-record.v1.schema.json",
+  "title": "CRYPTOLENS Local Watermark Provenance Registry Record v1",
+  "description": "Authenticated offline provenance index record binding a non-cryptographic watermark locator to historical reference asset and manifest digests.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "record_id",
+    "protocol_version",
+    "namespace_id",
+    "locator_hex",
+    "watermark_algorithm",
+    "watermark_model_version",
+    "watermark_model_sha256",
+    "reference_asset_sha256",
+    "manifest_sha256",
+    "manifest_relpath",
+    "creator_opt_in",
+    "created_at",
+    "record_sha256"
+  ],
+  "properties": {
+    "schema_version": { "const": "cryptolens.watermark_registry_record.v1" },
+    "record_id": { "type": "string", "pattern": "^sha256:[0-9a-f]{64}$" },
+    "protocol_version": { "type": "integer", "const": 1 },
+    "namespace_id": { "type": "integer", "minimum": 1, "maximum": 65535 },
+    "locator_hex": { "type": "string", "pattern": "^[0-9a-f]{8,16}$" },
+    "watermark_algorithm": { "type": "string", "enum": ["com.adobe.trustmark.Q", "cryptolens.dct_qim.v1"] },
+    "watermark_model_version": { "type": "string", "minLength": 1, "maxLength": 128 },
+    "watermark_model_sha256": { "type": "string", "pattern": "^(sha256:[0-9a-f]{64}|none-math-baseline)$" },
+    "reference_asset_sha256": { "type": "string", "pattern": "^sha256:[0-9a-f]{64}$" },
+    "manifest_sha256": { "type": "string", "pattern": "^sha256:[0-9a-f]{64}$" },
+    "manifest_relpath": { "type": "string", "minLength": 1, "maxLength": 260 },
+    "spatial_commitment_root": { "type": ["string", "null"], "pattern": "^sha256:[0-9a-f]{64}$" },
+    "spatial_proof_relpath": { "type": ["string", "null"], "minLength": 1, "maxLength": 260 },
+    "signer_fingerprint_sha256": { "type": ["string", "null"], "pattern": "^sha256:[0-9a-f]{64}$" },
+    "creator_opt_in": { "type": "boolean" },
+    "created_at": { "type": "string", "minLength": 10, "maxLength": 64 },
+    "record_sha256": { "type": "string", "pattern": "^sha256:[0-9a-f]{64}$" }
+  }
+}
