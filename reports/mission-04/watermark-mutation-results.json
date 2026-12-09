@@ -1,0 +1,250 @@
+{
+  "schema_version": "cryptolens.mutation_campaign.v1",
+  "mission": "M04",
+  "total_mutants": 34,
+  "killed": 33,
+  "survived": 1,
+  "invalid": 0,
+  "kill_rate_non_invalid": 0.9706,
+  "duration_seconds": 108.05,
+  "mutants": [
+    {
+      "id": "M04-PY-01",
+      "file": "src/cryptolens_ref/watermark/payload.py",
+      "description": "Allow arbitrary protocol_version != 1 (bypass protocol version rejection)",
+      "test_cmd": "D:\\Project\\CRYPTOLENS\\.venv\\Scripts\\python.exe -m pytest tests/test_m04_watermark_adversarial_and_unit.py -q -x",
+      "status": "KILLED"
+    },
+    {
+      "id": "M04-PY-02",
+      "file": "src/cryptolens_ref/watermark/payload.py",
+      "description": "Allow reserved namespace_id == 0 in locator payload codec",
+      "test_cmd": "D:\\Project\\CRYPTOLENS\\.venv\\Scripts\\python.exe -m pytest tests/test_m04_watermark_adversarial_and_unit.py -q -x",
+      "status": "KILLED"
+    },
+    {
+      "id": "M04-PY-03",
+      "file": "src/cryptolens_ref/watermark/payload.py",
+      "description": "Accept truncated latent packet length < 100 in decode_bitstream_trustmark",
+      "test_cmd": "D:\\Project\\CRYPTOLENS\\.venv\\Scripts\\python.exe -m pytest tests/test_m04_watermark_adversarial_and_unit.py -q -x",
+      "status": "KILLED"
+    },
+    {
+      "id": "M04-PY-04",
+      "file": "src/cryptolens_ref/watermark/payload.py",
+      "description": "Bypass schema_id membership validation on decoded 4-bit version trailer",
+      "test_cmd": "D:\\Project\\CRYPTOLENS\\.venv\\Scripts\\python.exe -m pytest tests/test_m04_watermark_adversarial_and_unit.py -q -x",
+      "status": "KILLED"
+    },
+    {
+      "id": "M04-PY-05",
+      "file": "src/cryptolens_ref/watermark/payload.py",
+      "description": "Skip trailing zero-padding invariant check on sub-byte ECC payload",
+      "test_cmd": "D:\\Project\\CRYPTOLENS\\.venv\\Scripts\\python.exe -m pytest tests/test_watermark_tdd.py -q -x",
+      "status": "SURVIVED"
+    },
+    {
+      "id": "M04-PY-06",
+      "file": "src/cryptolens_ref/watermark/payload.py",
+      "description": "Treat uncorrectable BCH ECC failure as decoded locator",
+      "test_cmd": "D:\\Project\\CRYPTOLENS\\.venv\\Scripts\\python.exe -m pytest tests/test_m04_watermark_adversarial_and_unit.py -q -x",
+      "status": "KILLED"
+    },
+    {
+      "id": "M04-PY-07",
+      "file": "src/cryptolens_ref/watermark/backend.py",
+      "description": "Bypass ONNX encoder SHA-256 lockfile digest verification",
+      "test_cmd": "D:\\Project\\CRYPTOLENS\\.venv\\Scripts\\python.exe -m pytest tests/test_m04_watermark_adversarial_and_unit.py -q -x",
+      "status": "KILLED"
+    },
+    {
+      "id": "M04-PY-08",
+      "file": "src/cryptolens_ref/watermark/backend.py",
+      "description": "Bypass lockfile path traversal check escaping repository root",
+      "test_cmd": "D:\\Project\\CRYPTOLENS\\.venv\\Scripts\\python.exe -m pytest tests/test_m04_watermark_adversarial_and_unit.py -q -x",
+      "status": "KILLED"
+    },
+    {
+      "id": "M04-PY-09",
+      "file": "src/cryptolens_ref/watermark/backend.py",
+      "description": "Bypass mandatory creator_opt_in=True consent guard on encode",
+      "test_cmd": "D:\\Project\\CRYPTOLENS\\.venv\\Scripts\\python.exe -m pytest tests/test_m04_watermark_adversarial_and_unit.py -q -x",
+      "status": "KILLED"
+    },
+    {
+      "id": "M04-PY-10",
+      "file": "src/cryptolens_ref/watermark/backend.py",
+      "description": "Allow non-finite or unbounded watermark strength factor on encode",
+      "test_cmd": "D:\\Project\\CRYPTOLENS\\.venv\\Scripts\\python.exe -m pytest tests/test_m04_watermark_adversarial_and_unit.py -q -x",
+      "status": "KILLED"
+    },
+    {
+      "id": "M04-PY-11",
+      "file": "src/cryptolens_ref/watermark/backend.py",
+      "description": "Allow MAX_TOTAL_PIXELS decompression bomb bound bypass",
+      "test_cmd": "D:\\Project\\CRYPTOLENS\\.venv\\Scripts\\python.exe -m pytest tests/test_m04_watermark_adversarial_and_unit.py -q -x",
+      "status": "KILLED"
+    },
+    {
+      "id": "M04-PY-12",
+      "file": "src/cryptolens_ref/watermark/backend.py",
+      "description": "Accept NaN/Inf logits from ONNX decoder instead of failing closed",
+      "test_cmd": "D:\\Project\\CRYPTOLENS\\.venv\\Scripts\\python.exe -m pytest tests/test_m04_watermark_adversarial_and_unit.py -q -x",
+      "status": "KILLED"
+    },
+    {
+      "id": "M04-PY-13",
+      "file": "src/cryptolens_ref/watermark/backend.py",
+      "description": "Ignore calibrated logit_margin_threshold cutoff",
+      "test_cmd": "D:\\Project\\CRYPTOLENS\\.venv\\Scripts\\python.exe -m pytest tests/test_m04_watermark_adversarial_and_unit.py -q -x",
+      "status": "KILLED"
+    },
+    {
+      "id": "M04-PY-14",
+      "file": "src/cryptolens_ref/watermark/registry.py",
+      "description": "Bypass CWE-22 path traversal rejection on registry manifest_relpath",
+      "test_cmd": "D:\\Project\\CRYPTOLENS\\.venv\\Scripts\\python.exe -m pytest tests/test_m04_watermark_adversarial_and_unit.py -q -x",
+      "status": "KILLED"
+    },
+    {
+      "id": "M04-PY-15",
+      "file": "src/cryptolens_ref/watermark/registry.py",
+      "description": "Bypass creator_opt_in=True requirement in local registry registration",
+      "test_cmd": "D:\\Project\\CRYPTOLENS\\.venv\\Scripts\\python.exe -m pytest tests/test_m04_watermark_adversarial_and_unit.py -q -x",
+      "status": "KILLED"
+    },
+    {
+      "id": "M04-PY-16",
+      "file": "src/cryptolens_ref/watermark/registry.py",
+      "description": "Allow silent locator overwrite without explicit allow_ambiguity_append",
+      "test_cmd": "D:\\Project\\CRYPTOLENS\\.venv\\Scripts\\python.exe -m pytest tests/test_m04_watermark_adversarial_and_unit.py -q -x",
+      "status": "KILLED"
+    },
+    {
+      "id": "M04-PY-17",
+      "file": "src/cryptolens_ref/watermark/registry.py",
+      "description": "Skip internal record_sha256 integrity verification during registry lookup",
+      "test_cmd": "D:\\Project\\CRYPTOLENS\\.venv\\Scripts\\python.exe -m pytest tests/test_m04_watermark_adversarial_and_unit.py -q -x",
+      "status": "KILLED"
+    },
+    {
+      "id": "M04-PY-18",
+      "file": "src/cryptolens_ref/watermark/registry.py",
+      "description": "Treat untrusted/rogue CA recovered manifests as trusted",
+      "test_cmd": "D:\\Project\\CRYPTOLENS\\.venv\\Scripts\\python.exe -m pytest tests/test_m04_watermark_adversarial_and_unit.py -q -x",
+      "status": "KILLED"
+    },
+    {
+      "id": "M04-PY-19",
+      "file": "src/cryptolens_ref/watermark/reporting.py",
+      "description": "Upgrade failed registry integrity recovery to VALID/RECOVERED_PROVENANCE_VALIDATED",
+      "test_cmd": "D:\\Project\\CRYPTOLENS\\.venv\\Scripts\\python.exe -m pytest tests/test_m04_watermark_adversarial_and_unit.py -q -x",
+      "status": "KILLED"
+    },
+    {
+      "id": "M04-PY-20",
+      "file": "src/cryptolens_ref/reconciliation.py",
+      "description": "Allow FAILED watermark check to fall back into NO_WATERMARK_DETECTED",
+      "test_cmd": "D:\\Project\\CRYPTOLENS\\.venv\\Scripts\\python.exe -m pytest tests/differential/test_watermark_policy_parity.py -q -x",
+      "status": "KILLED"
+    },
+    {
+      "id": "M04-RS-01",
+      "file": "crates/cryptolens-policy/src/reconcile.rs",
+      "description": "Accept high empirical_fpr > watermark_max_fpr inside eval_watermark",
+      "test_cmd": "cargo test -p cryptolens-policy --test watermark_reconciliation_tests",
+      "status": "KILLED"
+    },
+    {
+      "id": "M04-RS-02",
+      "file": "crates/cryptolens-policy/src/reconcile.rs",
+      "description": "Fail to surface AI_WATERMARK_DETECTED for ai_generated watermark_kind",
+      "test_cmd": "cargo test -p cryptolens-policy --test watermark_reconciliation_tests",
+      "status": "KILLED"
+    },
+    {
+      "id": "M04-RS-03",
+      "file": "crates/cryptolens-policy/src/reconcile.rs",
+      "description": "Collapse FAILED watermark backend into NO_WATERMARK_DETECTED",
+      "test_cmd": "cargo test -p cryptolens-policy --test watermark_reconciliation_tests",
+      "status": "KILLED"
+    },
+    {
+      "id": "M04-RS-04",
+      "file": "crates/cryptolens-policy/src/reconcile.rs",
+      "description": "Suppress CF-07 watermark vs C2PA locator conflict",
+      "test_cmd": "cargo test -p cryptolens-policy --test watermark_reconciliation_tests",
+      "status": "KILLED"
+    },
+    {
+      "id": "M04-RS-05",
+      "file": "crates/cryptolens-policy/src/reconcile.rs",
+      "description": "Suppress explicit WATERMARK_PROVENANCE_CONFLICT conflict detection",
+      "test_cmd": "cargo test -p cryptolens-policy --test watermark_reconciliation_tests",
+      "status": "KILLED"
+    },
+    {
+      "id": "M04-RS-06",
+      "file": "crates/cryptolens-policy/src/reconcile.rs",
+      "description": "Suppress CF-07 conflict when locator_hex mismatches declared_soft_binding_locator",
+      "test_cmd": "cargo test -p cryptolens-policy --test watermark_reconciliation_tests",
+      "status": "KILLED"
+    },
+    {
+      "id": "M04-RS-07",
+      "file": "crates/cryptolens-policy/src/reconcile.rs",
+      "description": "Emit single-ID malformed CF-07 violating minItems>=2 schema constraint",
+      "test_cmd": "cargo test -p cryptolens-policy --test watermark_reconciliation_tests",
+      "status": "KILLED"
+    },
+    {
+      "id": "M04-RS-08",
+      "file": "crates/cryptolens-policy/src/reconcile.rs",
+      "description": "Drop UNTRUSTED_SIGNER escalation for REFERENCE_RECORD_UNTRUSTED recovered watermark",
+      "test_cmd": "cargo test -p cryptolens-policy --test watermark_reconciliation_tests",
+      "status": "KILLED"
+    },
+    {
+      "id": "M04-RS-09",
+      "file": "crates/cryptolens-policy/src/reconcile.rs",
+      "description": "Drop UNTRUSTED_SIGNER label addition when recovered watermark record is untrusted",
+      "test_cmd": "cargo test -p cryptolens-policy --test watermark_reconciliation_tests",
+      "status": "KILLED"
+    },
+    {
+      "id": "M04-RS-10",
+      "file": "crates/cryptolens-policy/src/reconcile.rs",
+      "description": "Drop INV-WM-06 ambiguity decision trace & limitation check",
+      "test_cmd": "cargo test -p cryptolens-policy --test watermark_reconciliation_tests",
+      "status": "KILLED"
+    },
+    {
+      "id": "M04-RS-11",
+      "file": "crates/cryptolens-policy/src/reconcile.rs",
+      "description": "Drop INV-WM-04 historical provenance recovery trace",
+      "test_cmd": "cargo test -p cryptolens-policy --test watermark_reconciliation_tests",
+      "status": "KILLED"
+    },
+    {
+      "id": "M04-RS-12",
+      "file": "crates/cryptolens-policy/src/reconcile.rs",
+      "description": "Allow offline_strict mode to accept watermark records with network_egress_allowed=true",
+      "test_cmd": "cargo test -p cryptolens-policy --test watermark_reconciliation_tests",
+      "status": "KILLED"
+    },
+    {
+      "id": "M04-RS-13",
+      "file": "crates/cryptolens-policy/src/reconcile.rs",
+      "description": "Allow CF-02 broken-crypto vs watermark conflict to vanish",
+      "test_cmd": "cargo test -p cryptolens-policy --test watermark_reconciliation_tests",
+      "status": "KILLED"
+    },
+    {
+      "id": "M04-RS-14",
+      "file": "crates/cryptolens-policy/src/reconcile.rs",
+      "description": "Drop AI watermark inclusion in CF-01 human capture vs AI conflict",
+      "test_cmd": "cargo test -p cryptolens-policy --test watermark_reconciliation_tests",
+      "status": "KILLED"
+    }
+  ]
+}

@@ -1,0 +1,79 @@
+{
+  "schema_version": "cryptolens.verification_evidence.v1",
+  "mission": "Mission 04: SIGNUM",
+  "recorded_at_utc": "2026-12-09T10:50:00Z",
+  "test_counts": {
+    "mission_03_baseline_total": 329,
+    "mission_03_baseline_python": 171,
+    "mission_03_baseline_rust": 158,
+    "python_passed": 265,
+    "rust_passed": 195,
+    "total_passed": 460,
+    "net_new_tests": 131
+  },
+  "python_coverage": {
+    "total_statements": 1784,
+    "missed_statements": 93,
+    "total_branches": 708,
+    "partial_branches": 80,
+    "combined_coverage_pct": 93,
+    "reconciliation_coverage_pct": 99
+  },
+  "rust_workspace_suites": {
+    "cryptolens_fixtures_adversarial_corpus_tests": 43,
+    "cryptolens_fixtures_signing_sidecar_wasm_parity_tests": 14,
+    "cryptolens_fixtures_spatial_adversarial_corpus_tests": 42,
+    "cryptolens_policy_policy_comprehensive": 5,
+    "cryptolens_policy_policy_tdd": 4,
+    "cryptolens_policy_spatial_reconciliation_tests": 5,
+    "cryptolens_policy_watermark_reconciliation_tests": 37,
+    "cryptolens_provenance_adversarial_assurance": 10,
+    "cryptolens_provenance_provenance_tdd": 3,
+    "cryptolens_provenance_spatial_c2pa_tests": 3,
+    "cryptolens_spatial_spatial_comprehensive": 14,
+    "cryptolens_spatial_spatial_properties_and_fuzz": 3,
+    "cryptolens_spatial_spatial_tdd": 5,
+    "cryptolens_types_types_tdd": 7
+  },
+  "mutation_campaign": {
+    "artifact": "reports/mission-04/watermark-mutation-results.json",
+    "total_mutants": 34,
+    "killed": 33,
+    "survived": 1,
+    "invalid": 0,
+    "kill_rate_non_invalid": 0.9706,
+    "surviving_mutant_note": "M04-PY-05 (sub-byte trailing zero-padding invariant in decode_bitstream_trustmark)"
+  },
+  "model_lock": {
+    "lockfile": "models/model-lock.json",
+    "encoder_sha256": "sha256:19b3d1b25836130ffd78775a8f61539f993375d1823ef0e59ba5b8dffb4f892d",
+    "encoder_bytes": 17312208,
+    "decoder_sha256": "sha256:ee3268f057c9dabef680e169302f5973d0589feea86189ed229a896cc3aa88df",
+    "decoder_bytes": 47401222,
+    "verify_only_exit_code": 0
+  },
+  "experiments": {
+    "classical_baseline": "6/6 matched (BER 0.0 PNG/JPEG Q95; small_dimension_rejected=true)",
+    "calibration": "cal split N=12 pos/18 neg froze margin=5.794; held-out N=20 pos/30 neg -> TPR=1.0 [0.8316,1.0], FPR=0.0 [0.0,0.1157]",
+    "robustness_54": "16 families x 54 conditions -> TrustMark Q 47/54 (87.0%), Classical DCT-QIM 19/54 (35.2%), clean PSNR 44.64 dB, SSIM 0.9943, transplantation defeated by 16/16 spatial mismatch, peak RSS 651.64 MiB",
+    "hybrid_signing_and_recovery": "5 modes + stripped JPEG Q90 -> RESOLVED_SINGLE / RECOVERED_PROVENANCE_VALIDATED / candidate_matches_reference_bytes=false / 0 disk keys",
+    "onnx_and_browser_probe": "CPUExecutionProvider thread parity 0.0 diff / 0 flips; FP16 input diff 0.004105 / 0 flips; Chromium wasm_supported=true, wasm_simd_probe=true, webgpu_api_present=true, adapter_acquired=false",
+    "offline_privacy_canary": "0 outbound HTTP requests; creator_opt_in=True enforced; 0 key/path leaks"
+  },
+  "skills_and_gravitas": {
+    "total_skills_validated": 71,
+    "skills_passed": 71,
+    "skills_failed": 0,
+    "benign_warnings": 1,
+    "skill_activation_scenarios_passed": 12,
+    "central_skills_count_preserved": 31,
+    "gravitas_core_detected": true,
+    "gravitas_core_sha256": "88a85aeccbd02ac996c45f0e1918b10e1207142f11e120d88a3ab1d0c2b0ead0"
+  },
+  "cargo_supply_chain": {
+    "fmt_check": "PASS",
+    "clippy_all_targets_deny_warnings": "PASS",
+    "audit_un_suppressed": "RUSTSEC-2023-0071 (rsa 0.9.10 via c2pa_raw_crypto 0.3.0), RUSTSEC-2026-0543 (chrono warning), RUSTSEC-2024-0370 (proc-macro-error warning)",
+    "deny_check": "advisories FAILED (RUSTSEC-2023-0071 retained unsuppressed), bans FAILED (transitive duplicates), licenses ok, sources ok"
+  }
+}
