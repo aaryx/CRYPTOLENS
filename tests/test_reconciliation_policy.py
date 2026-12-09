@@ -154,3 +154,17 @@ def test_permutation_invariance(order):
     assert base["primary_summary"] == perm["primary_summary"]
     assert base["conflicts"] == perm["conflicts"]
     assert base["abstention"] == perm["abstention"]
+
+
+def test_uncalibrated_watermark_and_historical_ingredient_failure_trace():
+    # Cover valid watermark without empirical_fpr (branch 43->45) and ancestor failure trace
+    rep = reconcile([
+        mk("e1", EvidenceClass.CRYPTOGRAPHIC_FACT, "c2pa.hard_binding", VerificationStatus.VALID),
+        mk("e2", EvidenceClass.TRUST_POLICY_OBSERVATION, "pki.x509", VerificationStatus.VALID, TrustStatus.TRUSTED_VERIFIED),
+        mk("e3", EvidenceClass.SIGNER_ASSERTION, "c2pa.ingredient_history_validation", VerificationStatus.INVALID),
+        mk("e4", EvidenceClass.WATERMARK_OUTPUT, "wm.provenance", VerificationStatus.VALID, attrs={"watermark_kind": "provenance_id"}),
+    ], POLICY)
+    validate_report_dict(rep)
+    assert rep["primary_summary"] == "VERIFIED_PROVENANCE"
+    assert rep["axes"]["watermark_evidence"] == "PROVENANCE_WATERMARK_DETECTED"
+    assert any("c2pa.ingredient_history_validation" in line for line in rep["decision_trace"])

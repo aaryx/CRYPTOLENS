@@ -1,0 +1,47 @@
+{
+  "schema_version": "1.0.0",
+  "private_keys_on_disk": 0,
+  "cases": {
+    "intact_self": {
+      "combined_summary": "VERIFIED_PROVENANCE",
+      "spatial_proof": "ALL_TILES_INTACT",
+      "mismatched_coords": []
+    },
+    "tampered_unsigned_candidate_vs_trusted_ref": {
+      "candidate_c2pa_summary": "NO_PROVENANCE",
+      "reference_c2pa_summary": "VERIFIED_PROVENANCE",
+      "combined_summary": "SPATIAL_INTEGRITY_VIOLATION",
+      "spatial_proof": "SPATIAL_VIOLATION_LOCALIZED",
+      "mismatched_coords": [
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    "substituted_sidecar_rejected": {
+      "combined_summary": "NO_PROVENANCE",
+      "spatial_proof": "PROOF_MISSING_OR_MALFORMED",
+      "spatial_map_present": false
+    },
+    "untrusted_reference_signer": {
+      "combined_summary": "UNTRUSTED_SIGNER",
+      "labels": [
+        "UNTRUSTED_SIGNER",
+        "NO_PROVENANCE"
+      ],
+      "spatial_proof": "ALL_TILES_INTACT"
+    },
+    "partial_selective_proof": {
+      "authenticated_tile_count": 2,
+      "unknown_tile_count": 14,
+      "mismatched_coords": [
+        [
+          0,
+          0
+        ]
+      ],
+      "spatial_coverage": 0.125
+    }
+  }
+}

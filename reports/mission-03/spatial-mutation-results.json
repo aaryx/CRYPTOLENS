@@ -1,0 +1,200 @@
+{
+  "mutants_total": 32,
+  "mutants_killed": 32,
+  "mutants_survived": 0,
+  "kill_rate_pct": 100.0,
+  "results": [
+    {
+      "mutant_id": "MUT-SP01",
+      "file": "crates/cryptolens-spatial/src/merkle.rs",
+      "killed": true,
+      "returncode": 101
+    },
+    {
+      "mutant_id": "MUT-SP02",
+      "file": "crates/cryptolens-spatial/src/merkle.rs",
+      "killed": true,
+      "returncode": 101
+    },
+    {
+      "mutant_id": "MUT-SP03",
+      "file": "crates/cryptolens-spatial/src/merkle.rs",
+      "killed": true,
+      "returncode": 101
+    },
+    {
+      "mutant_id": "MUT-SP04",
+      "file": "crates/cryptolens-spatial/src/merkle.rs",
+      "killed": true,
+      "returncode": 101
+    },
+    {
+      "mutant_id": "MUT-SP05",
+      "file": "crates/cryptolens-spatial/src/merkle.rs",
+      "killed": true,
+      "returncode": 101
+    },
+    {
+      "mutant_id": "MUT-SP06",
+      "file": "crates/cryptolens-spatial/src/merkle.rs",
+      "killed": true,
+      "returncode": 101
+    },
+    {
+      "mutant_id": "MUT-SP07",
+      "file": "crates/cryptolens-spatial/src/merkle.rs",
+      "killed": true,
+      "returncode": 101
+    },
+    {
+      "mutant_id": "MUT-SP08",
+      "file": "crates/cryptolens-spatial/src/merkle.rs",
+      "killed": true,
+      "returncode": 101
+    },
+    {
+      "mutant_id": "MUT-SP09",
+      "file": "crates/cryptolens-spatial/src/merkle.rs",
+      "killed": true,
+      "returncode": 101
+    },
+    {
+      "mutant_id": "MUT-SP10",
+      "file": "crates/cryptolens-spatial/src/merkle.rs",
+      "killed": true,
+      "returncode": 101
+    },
+    {
+      "mutant_id": "MUT-SP11",
+      "file": "crates/cryptolens-spatial/src/merkle.rs",
+      "killed": true,
+      "returncode": 101
+    },
+    {
+      "mutant_id": "MUT-SP12",
+      "file": "crates/cryptolens-spatial/src/localize.rs",
+      "killed": true,
+      "returncode": 101
+    },
+    {
+      "mutant_id": "MUT-SP13",
+      "file": "crates/cryptolens-spatial/src/localize.rs",
+      "killed": true,
+      "returncode": 101
+    },
+    {
+      "mutant_id": "MUT-SP14",
+      "file": "crates/cryptolens-spatial/src/localize.rs",
+      "killed": true,
+      "returncode": 101
+    },
+    {
+      "mutant_id": "MUT-SP15",
+      "file": "crates/cryptolens-spatial/src/localize.rs",
+      "killed": true,
+      "returncode": 101
+    },
+    {
+      "mutant_id": "MUT-SP16",
+      "file": "crates/cryptolens-spatial/src/localize.rs",
+      "killed": true,
+      "returncode": 101
+    },
+    {
+      "mutant_id": "MUT-SP17",
+      "file": "crates/cryptolens-spatial/src/localize.rs",
+      "killed": true,
+      "returncode": 101
+    },
+    {
+      "mutant_id": "MUT-SP18",
+      "file": "crates/cryptolens-spatial/src/localize.rs",
+      "killed": true,
+      "returncode": 101
+    },
+    {
+      "mutant_id": "MUT-SP19",
+      "file": "crates/cryptolens-spatial/src/localize.rs",
+      "killed": true,
+      "returncode": 101
+    },
+    {
+      "mutant_id": "MUT-SP20",
+      "file": "crates/cryptolens-spatial/src/localize.rs",
+      "killed": true,
+      "returncode": 101
+    },
+    {
+      "mutant_id": "MUT-SP21",
+      "file": "crates/cryptolens-spatial/src/canonical.rs",
+      "killed": true,
+      "returncode": 101
+    },
+    {
+      "mutant_id": "MUT-SP22",
+      "file": "crates/cryptolens-spatial/src/canonical.rs",
+      "killed": true,
+      "returncode": 101
+    },
+    {
+      "mutant_id": "MUT-SP23",
+      "file": "crates/cryptolens-spatial/src/canonical.rs",
+      "killed": true,
+      "returncode": 101
+    },
+    {
+      "mutant_id": "MUT-SP24",
+      "file": "crates/cryptolens-spatial/src/canonical.rs",
+      "killed": true,
+      "returncode": 101
+    },
+    {
+      "mutant_id": "MUT-SP25",
+      "file": "crates/cryptolens-spatial/src/canonical.rs",
+      "killed": true,
+      "returncode": 101
+    },
+    {
+      "mutant_id": "MUT-SP26",
+      "file": "crates/cryptolens-provenance/src/spatial_c2pa.rs",
+      "killed": true,
+      "returncode": 101
+    },
+    {
+      "mutant_id": "MUT-SP27",
+      "file": "crates/cryptolens-provenance/src/spatial_c2pa.rs",
+      "killed": true,
+      "returncode": 101
+    },
+    {
+      "mutant_id": "MUT-SP28",
+      "file": "crates/cryptolens-provenance/src/spatial_c2pa.rs",
+      "killed": true,
+      "returncode": 101
+    },
+    {
+      "mutant_id": "MUT-SP29",
+      "file": "crates/cryptolens-policy/src/reconcile.rs",
+      "killed": true,
+      "returncode": 101
+    },
+    {
+      "mutant_id": "MUT-SP30",
+      "file": "crates/cryptolens-policy/src/reconcile.rs",
+      "killed": true,
+      "returncode": 101
+    },
+    {
+      "mutant_id": "MUT-SP31",
+      "file": "crates/cryptolens-policy/src/reconcile.rs",
+      "killed": true,
+      "returncode": 101
+    },
+    {
+      "mutant_id": "MUT-SP32",
+      "file": "crates/cryptolens-policy/src/reconcile.rs",
+      "killed": true,
+      "returncode": 101
+    }
+  ]
+}

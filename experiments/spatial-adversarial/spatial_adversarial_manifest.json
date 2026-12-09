@@ -1,0 +1,1108 @@
+{
+  "schema_version": "1.0.0",
+  "total_variants": 44,
+  "all_passed": true,
+  "private_keys_on_disk": 0,
+  "variants": [
+    {
+      "variant_id": "SP-01",
+      "name": "intact_control",
+      "family": "control",
+      "source_id": "src_a",
+      "seed": 4101,
+      "candidate_sha256": "sha256:8c5e3d911287a444b1628684f12cd4f3ccd7955ce638fbc68b61f880281238d6",
+      "expected_tile_mask": [],
+      "observed_exit": 0,
+      "observed_mismatched": [],
+      "observed_invalid_proofs": 0,
+      "observed_unknown": 0,
+      "observed_root_only_unloc": false,
+      "observed_geom_ok": true,
+      "passed_expectation": true
+    },
+    {
+      "variant_id": "SP-02",
+      "name": "single_pixel_lsb_flip",
+      "family": "local_edit",
+      "source_id": "src_a",
+      "seed": 4102,
+      "candidate_sha256": "sha256:6e8dac07aeeb64d606012bf0509428efdccf91fd010f0fcd00a6961f9fdbebc8",
+      "expected_tile_mask": [
+        [
+          0,
+          0
+        ]
+      ],
+      "observed_exit": 0,
+      "observed_mismatched": [
+        [
+          0,
+          0
+        ]
+      ],
+      "observed_invalid_proofs": 0,
+      "observed_unknown": 0,
+      "observed_root_only_unloc": false,
+      "observed_geom_ok": true,
+      "passed_expectation": true
+    },
+    {
+      "variant_id": "SP-03",
+      "name": "single_tile_patch",
+      "family": "local_edit",
+      "source_id": "src_a",
+      "seed": 4103,
+      "candidate_sha256": "sha256:084d32b0054755d3315420447a3bc96c3af2d72b8291a6b5f5389b96448dec26",
+      "expected_tile_mask": [
+        [
+          1,
+          2
+        ]
+      ],
+      "observed_exit": 0,
+      "observed_mismatched": [
+        [
+          1,
+          2
+        ]
+      ],
+      "observed_invalid_proofs": 0,
+      "observed_unknown": 0,
+      "observed_root_only_unloc": false,
+      "observed_geom_ok": true,
+      "passed_expectation": true
+    },
+    {
+      "variant_id": "SP-04",
+      "name": "multi_tile_edit",
+      "family": "local_edit",
+      "source_id": "src_a",
+      "seed": 4104,
+      "candidate_sha256": "sha256:4b9e09e4de085fa0a41a911766d6e2a3da16d9d3204a07440486286ca0f98339",
+      "expected_tile_mask": [
+        [
+          0,
+          0
+        ],
+        [
+          3,
+          3
+        ]
+      ],
+      "observed_exit": 0,
+      "observed_mismatched": [
+        [
+          0,
+          0
+        ],
+        [
+          3,
+          3
+        ]
+      ],
+      "observed_invalid_proofs": 0,
+      "observed_unknown": 0,
+      "observed_root_only_unloc": false,
+      "observed_geom_ok": true,
+      "passed_expectation": true
+    },
+    {
+      "variant_id": "SP-05",
+      "name": "boundary_straddling_4tiles",
+      "family": "local_edit",
+      "source_id": "src_a",
+      "seed": 4105,
+      "candidate_sha256": "sha256:a8952de22cf1ea9cad17e70ec4e9cb631e627f9ca4e36247662fa13a00beb970",
+      "expected_tile_mask": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "observed_exit": 0,
+      "observed_mismatched": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "observed_invalid_proofs": 0,
+      "observed_unknown": 0,
+      "observed_root_only_unloc": false,
+      "observed_geom_ok": true,
+      "passed_expectation": true
+    },
+    {
+      "variant_id": "SP-06",
+      "name": "object_insertion",
+      "family": "semantic_edit",
+      "source_id": "src_a",
+      "seed": 4106,
+      "candidate_sha256": "sha256:042a5fb3159a7936e0b7c0f8be855323e9d5fd7e0b741939032fe40d66e3a18c",
+      "expected_tile_mask": [
+        [
+          2,
+          2
+        ]
+      ],
+      "observed_exit": 0,
+      "observed_mismatched": [
+        [
+          2,
+          2
+        ]
+      ],
+      "observed_invalid_proofs": 0,
+      "observed_unknown": 0,
+      "observed_root_only_unloc": false,
+      "observed_geom_ok": true,
+      "passed_expectation": true
+    },
+    {
+      "variant_id": "SP-07",
+      "name": "object_removal_infill",
+      "family": "semantic_edit",
+      "source_id": "src_a",
+      "seed": 4107,
+      "candidate_sha256": "sha256:7902b7906a28b778acc12e085aec06719ef5ec28399c5d181bf3bc1f51ab1b8e",
+      "expected_tile_mask": [
+        [
+          1,
+          1
+        ]
+      ],
+      "observed_exit": 0,
+      "observed_mismatched": [
+        [
+          1,
+          1
+        ]
+      ],
+      "observed_invalid_proofs": 0,
+      "observed_unknown": 0,
+      "observed_root_only_unloc": false,
+      "observed_geom_ok": true,
+      "passed_expectation": true
+    },
+    {
+      "variant_id": "SP-08",
+      "name": "copy_move_clone",
+      "family": "semantic_edit",
+      "source_id": "src_a",
+      "seed": 4108,
+      "candidate_sha256": "sha256:3e6191974c708f33c83408f54b5fce08525fcd53115da8b2b988a8ecaeb0cbf3",
+      "expected_tile_mask": [
+        [
+          2,
+          2
+        ]
+      ],
+      "observed_exit": 0,
+      "observed_mismatched": [
+        [
+          2,
+          2
+        ]
+      ],
+      "observed_invalid_proofs": 0,
+      "observed_unknown": 0,
+      "observed_root_only_unloc": false,
+      "observed_geom_ok": true,
+      "passed_expectation": true
+    },
+    {
+      "variant_id": "SP-09",
+      "name": "cross_image_splice",
+      "family": "semantic_edit",
+      "source_id": "src_a",
+      "seed": 4109,
+      "candidate_sha256": "sha256:d27b24b624e8537972e14da31db36b396e924a5f5f345afb8ca4c5bf2d94e3c4",
+      "expected_tile_mask": [
+        [
+          0,
+          2
+        ]
+      ],
+      "observed_exit": 0,
+      "observed_mismatched": [
+        [
+          0,
+          2
+        ]
+      ],
+      "observed_invalid_proofs": 0,
+      "observed_unknown": 0,
+      "observed_root_only_unloc": false,
+      "observed_geom_ok": true,
+      "passed_expectation": true
+    },
+    {
+      "variant_id": "SP-10",
+      "name": "local_recoloring",
+      "family": "semantic_edit",
+      "source_id": "src_a",
+      "seed": 4110,
+      "candidate_sha256": "sha256:0d9528636ec65067171df81984c95c85f07097e820347803359c361edd509869",
+      "expected_tile_mask": [
+        [
+          3,
+          0
+        ]
+      ],
+      "observed_exit": 0,
+      "observed_mismatched": [
+        [
+          3,
+          0
+        ]
+      ],
+      "observed_invalid_proofs": 0,
+      "observed_unknown": 0,
+      "observed_root_only_unloc": false,
+      "observed_geom_ok": true,
+      "passed_expectation": true
+    },
+    {
+      "variant_id": "SP-11",
+      "name": "image_wide_recoloring",
+      "family": "global_edit",
+      "source_id": "src_a",
+      "seed": 4111,
+      "candidate_sha256": "sha256:3ba68f5a0a643cfce352e9b4ef4e8b5d75e70b480c75f106b694db8b5a031d60",
+      "expected_tile_mask": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          3,
+          3
+        ]
+      ],
+      "observed_exit": 0,
+      "observed_mismatched": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          3,
+          3
+        ]
+      ],
+      "observed_invalid_proofs": 0,
+      "observed_unknown": 0,
+      "observed_root_only_unloc": false,
+      "observed_geom_ok": true,
+      "passed_expectation": true
+    },
+    {
+      "variant_id": "SP-12",
+      "name": "alpha_channel_mod",
+      "family": "alpha_edit",
+      "source_id": "src_a",
+      "seed": 4112,
+      "candidate_sha256": "sha256:dd28cf915fbabb5a12367ab98dbb3033e0fb6ceca46f375302d275983464a8d6",
+      "expected_tile_mask": [
+        [
+          0,
+          3
+        ]
+      ],
+      "observed_exit": 0,
+      "observed_mismatched": [
+        [
+          0,
+          3
+        ]
+      ],
+      "observed_invalid_proofs": 0,
+      "observed_unknown": 0,
+      "observed_root_only_unloc": false,
+      "observed_geom_ok": true,
+      "passed_expectation": true
+    },
+    {
+      "variant_id": "SP-13",
+      "name": "benign_png_metadata_and_zlib_reencode",
+      "family": "benign_metadata",
+      "source_id": "src_a",
+      "seed": 4113,
+      "candidate_sha256": "sha256:b69332bb48c5c746ea8971a62eaf1054cda40877c1d92f450196a7e80728ad54",
+      "expected_tile_mask": [],
+      "observed_exit": 0,
+      "observed_mismatched": [],
+      "observed_invalid_proofs": 0,
+      "observed_unknown": 0,
+      "observed_root_only_unloc": false,
+      "observed_geom_ok": true,
+      "passed_expectation": true
+    },
+    {
+      "variant_id": "SP-14",
+      "name": "exif_orientation_tag_desync_rot90",
+      "family": "orientation_edit",
+      "source_id": "src_a",
+      "seed": 4114,
+      "candidate_sha256": "sha256:3d7f16b23c34f02a674f25048267bed5fc691a16aa51fe2b80348ea798464208",
+      "expected_tile_mask": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          3,
+          3
+        ]
+      ],
+      "observed_exit": 0,
+      "observed_mismatched": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          3,
+          3
+        ]
+      ],
+      "observed_invalid_proofs": 0,
+      "observed_unknown": 0,
+      "observed_root_only_unloc": false,
+      "observed_geom_ok": true,
+      "passed_expectation": true
+    },
+    {
+      "variant_id": "SP-15",
+      "name": "edge_rectangular_97x73_tile32_intact",
+      "family": "geometry_edge",
+      "source_id": "src_a",
+      "seed": 4115,
+      "candidate_sha256": "sha256:7e5c30527f739a8b92a62a996bd0a5b0b99971dcef633c1b32f37c11dd0ba4e3",
+      "expected_tile_mask": [],
+      "observed_exit": 0,
+      "observed_mismatched": [],
+      "observed_invalid_proofs": 0,
+      "observed_unknown": 0,
+      "observed_root_only_unloc": false,
+      "observed_geom_ok": true,
+      "passed_expectation": true
+    },
+    {
+      "variant_id": "SP-16",
+      "name": "jpeg_recompression_q95_profile_mismatch",
+      "family": "benign_recompress",
+      "source_id": "src_a",
+      "seed": 4116,
+      "candidate_sha256": "sha256:4102fa15e091999635a52b99c75db6937040430f507bae1fc5d5ac8e2c4a393a",
+      "expected_tile_mask": [],
+      "observed_exit": 0,
+      "observed_mismatched": [],
+      "observed_invalid_proofs": 0,
+      "observed_unknown": 16,
+      "observed_root_only_unloc": false,
+      "observed_geom_ok": false,
+      "passed_expectation": true
+    },
+    {
+      "variant_id": "SP-17",
+      "name": "jpeg_recompression_q60_profile_mismatch",
+      "family": "benign_recompress",
+      "source_id": "src_a",
+      "seed": 4117,
+      "candidate_sha256": "sha256:ba810f8d6dd29882e17debd2b969407fd11b2f89588212ab38242b8804c0c252",
+      "expected_tile_mask": [],
+      "observed_exit": 0,
+      "observed_mismatched": [],
+      "observed_invalid_proofs": 0,
+      "observed_unknown": 16,
+      "observed_root_only_unloc": false,
+      "observed_geom_ok": false,
+      "passed_expectation": true
+    },
+    {
+      "variant_id": "SP-18",
+      "name": "resized_64x64_incompatible_geom",
+      "family": "geometry_edit",
+      "source_id": "src_a",
+      "seed": 4118,
+      "candidate_sha256": "sha256:37a852b1c0ca35440f985132a0f70336e7eac1d35beaacf384ff60a0536aa037",
+      "expected_tile_mask": [],
+      "observed_exit": 0,
+      "observed_mismatched": [],
+      "observed_invalid_proofs": 0,
+      "observed_unknown": 16,
+      "observed_root_only_unloc": false,
+      "observed_geom_ok": false,
+      "passed_expectation": true
+    },
+    {
+      "variant_id": "SP-19",
+      "name": "cropped_1px_127x128_incompatible_geom",
+      "family": "geometry_edit",
+      "source_id": "src_a",
+      "seed": 4119,
+      "candidate_sha256": "sha256:278e06b681f372a4e3c64145923e705d1d20400bbac3091b1f3d7c99204cbecd",
+      "expected_tile_mask": [],
+      "observed_exit": 0,
+      "observed_mismatched": [],
+      "observed_invalid_proofs": 0,
+      "observed_unknown": 16,
+      "observed_root_only_unloc": false,
+      "observed_geom_ok": false,
+      "passed_expectation": true
+    },
+    {
+      "variant_id": "SP-20",
+      "name": "center_crop_96x96_incompatible_geom",
+      "family": "geometry_edit",
+      "source_id": "src_a",
+      "seed": 4120,
+      "candidate_sha256": "sha256:75c2868321b101262ce1e7a1a7d65183d626cc388a27a91a7e380df0d56e6ad8",
+      "expected_tile_mask": [],
+      "observed_exit": 0,
+      "observed_mismatched": [],
+      "observed_invalid_proofs": 0,
+      "observed_unknown": 16,
+      "observed_root_only_unloc": false,
+      "observed_geom_ok": false,
+      "passed_expectation": true
+    },
+    {
+      "variant_id": "SP-21",
+      "name": "apng_actl_multiframe_rejected",
+      "family": "malformed_bounds",
+      "source_id": "src_a",
+      "seed": 4121,
+      "candidate_sha256": "sha256:eee89d12ab4686d43933da7997df79dba582894c71426c031f964dc011a11574",
+      "expected_tile_mask": [],
+      "observed_exit": 1,
+      "observed_mismatched": null,
+      "observed_invalid_proofs": null,
+      "observed_unknown": null,
+      "observed_root_only_unloc": null,
+      "observed_geom_ok": null,
+      "passed_expectation": true
+    },
+    {
+      "variant_id": "SP-22",
+      "name": "webp_unsupported_container",
+      "family": "unsupported_format",
+      "source_id": "src_a",
+      "seed": 4122,
+      "candidate_sha256": "sha256:892528de950e2722939850ce6a6726d7d954aea44677e9a106065dbd818b6cae",
+      "expected_tile_mask": [],
+      "observed_exit": 1,
+      "observed_mismatched": null,
+      "observed_invalid_proofs": null,
+      "observed_unknown": null,
+      "observed_root_only_unloc": null,
+      "observed_geom_ok": null,
+      "passed_expectation": true
+    },
+    {
+      "variant_id": "SP-23",
+      "name": "png_ihdr_pixel_bomb_100k",
+      "family": "parser_bounds",
+      "source_id": "src_a",
+      "seed": 4123,
+      "candidate_sha256": "sha256:1c6dfc47b60d305afa15ef6176d491fcb23e47926d8d35b01c369168994a0b56",
+      "expected_tile_mask": [],
+      "observed_exit": 1,
+      "observed_mismatched": null,
+      "observed_invalid_proofs": null,
+      "observed_unknown": null,
+      "observed_root_only_unloc": null,
+      "observed_geom_ok": null,
+      "passed_expectation": true
+    },
+    {
+      "variant_id": "SP-24",
+      "name": "extension_mismatch_png_as_jpg",
+      "family": "parser_bounds",
+      "source_id": "src_a",
+      "seed": 4124,
+      "candidate_sha256": "sha256:8c5e3d911287a444b1628684f12cd4f3ccd7955ce638fbc68b61f880281238d6",
+      "expected_tile_mask": [],
+      "observed_exit": 1,
+      "observed_mismatched": null,
+      "observed_invalid_proofs": null,
+      "observed_unknown": null,
+      "observed_root_only_unloc": null,
+      "observed_geom_ok": null,
+      "passed_expectation": true
+    },
+    {
+      "variant_id": "SP-25",
+      "name": "truncated_png_no_iend",
+      "family": "parser_bounds",
+      "source_id": "src_a",
+      "seed": 4125,
+      "candidate_sha256": "sha256:27e477fad77eb6e45410ce8e4454af37646aa940062ffab914166352e96130d7",
+      "expected_tile_mask": [],
+      "observed_exit": 1,
+      "observed_mismatched": null,
+      "observed_invalid_proofs": null,
+      "observed_unknown": null,
+      "observed_root_only_unloc": null,
+      "observed_geom_ok": null,
+      "passed_expectation": true
+    },
+    {
+      "variant_id": "SP-26",
+      "name": "below_min_dimension_8x8",
+      "family": "parser_bounds",
+      "source_id": "src_a",
+      "seed": 4126,
+      "candidate_sha256": "sha256:aafb76d09552b37031104c4a197fb2858af4be0c784a73e231c10857c4098000",
+      "expected_tile_mask": [],
+      "observed_exit": 1,
+      "observed_mismatched": null,
+      "observed_invalid_proofs": null,
+      "observed_unknown": null,
+      "observed_root_only_unloc": null,
+      "observed_geom_ok": null,
+      "passed_expectation": true
+    },
+    {
+      "variant_id": "SP-27",
+      "name": "root_only_broken_unlocalizable",
+      "family": "proof_mode",
+      "source_id": "src_a",
+      "seed": 4130,
+      "observed_exit": 0,
+      "observed_mismatched": [],
+      "observed_invalid_proofs": 0,
+      "observed_unknown": 16,
+      "observed_root_only_unloc": true,
+      "passed_expectation": true
+    },
+    {
+      "variant_id": "SP-28",
+      "name": "wrong_merkle_root_full_leaves",
+      "family": "proof_attack",
+      "source_id": "src_a",
+      "seed": 4130,
+      "observed_exit": 0,
+      "observed_mismatched": [],
+      "observed_invalid_proofs": 16,
+      "observed_unknown": 0,
+      "observed_root_only_unloc": false,
+      "passed_expectation": true
+    },
+    {
+      "variant_id": "SP-29",
+      "name": "wrong_leaf_hash_selective",
+      "family": "proof_attack",
+      "source_id": "src_a",
+      "seed": 4130,
+      "observed_exit": 0,
+      "observed_mismatched": [],
+      "observed_invalid_proofs": 1,
+      "observed_unknown": 14,
+      "observed_root_only_unloc": false,
+      "passed_expectation": true
+    },
+    {
+      "variant_id": "SP-30",
+      "name": "wrong_coordinate_selective",
+      "family": "proof_attack",
+      "source_id": "src_a",
+      "seed": 4130,
+      "observed_exit": 0,
+      "observed_mismatched": [],
+      "observed_invalid_proofs": 1,
+      "observed_unknown": 15,
+      "observed_root_only_unloc": false,
+      "passed_expectation": true
+    },
+    {
+      "variant_id": "SP-31",
+      "name": "wrong_reference_id_binding",
+      "family": "proof_attack",
+      "source_id": "src_a",
+      "seed": 4130,
+      "observed_exit": 0,
+      "observed_mismatched": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          3,
+          3
+        ]
+      ],
+      "observed_invalid_proofs": 0,
+      "observed_unknown": 0,
+      "observed_root_only_unloc": false,
+      "passed_expectation": true
+    },
+    {
+      "variant_id": "SP-32",
+      "name": "modified_dimensions_in_commitment",
+      "family": "proof_attack",
+      "source_id": "src_a",
+      "seed": 4130,
+      "observed_exit": 0,
+      "observed_mismatched": [],
+      "observed_invalid_proofs": 0,
+      "observed_unknown": 16,
+      "observed_root_only_unloc": false,
+      "passed_expectation": true
+    },
+    {
+      "variant_id": "SP-33",
+      "name": "reordered_full_leaves",
+      "family": "proof_attack",
+      "source_id": "src_a",
+      "seed": 4130,
+      "observed_exit": 0,
+      "observed_mismatched": [],
+      "observed_invalid_proofs": 16,
+      "observed_unknown": 0,
+      "observed_root_only_unloc": false,
+      "passed_expectation": true
+    },
+    {
+      "variant_id": "SP-34",
+      "name": "missing_leaf_hashes_list",
+      "family": "proof_attack",
+      "source_id": "src_a",
+      "seed": 4130,
+      "observed_exit": 1,
+      "observed_mismatched": null,
+      "observed_invalid_proofs": null,
+      "observed_unknown": null,
+      "observed_root_only_unloc": null,
+      "passed_expectation": true
+    },
+    {
+      "variant_id": "SP-35",
+      "name": "partial_selective_leaves_14_unknown",
+      "family": "proof_mode",
+      "source_id": "src_a",
+      "seed": 4130,
+      "observed_exit": 0,
+      "observed_mismatched": [
+        [
+          0,
+          0
+        ]
+      ],
+      "observed_invalid_proofs": 0,
+      "observed_unknown": 14,
+      "observed_root_only_unloc": false,
+      "passed_expectation": true
+    },
+    {
+      "variant_id": "SP-36",
+      "name": "duplicate_selective_coord_rejected",
+      "family": "proof_attack",
+      "source_id": "src_a",
+      "seed": 4130,
+      "observed_exit": 1,
+      "observed_mismatched": null,
+      "observed_invalid_proofs": null,
+      "observed_unknown": null,
+      "observed_root_only_unloc": null,
+      "passed_expectation": true
+    },
+    {
+      "variant_id": "SP-37",
+      "name": "truncated_audit_path",
+      "family": "proof_attack",
+      "source_id": "src_a",
+      "seed": 4130,
+      "observed_exit": 0,
+      "observed_mismatched": [],
+      "observed_invalid_proofs": 1,
+      "observed_unknown": 15,
+      "observed_root_only_unloc": false,
+      "passed_expectation": true
+    },
+    {
+      "variant_id": "SP-38",
+      "name": "flipped_sibling_side_L_R",
+      "family": "proof_attack",
+      "source_id": "src_a",
+      "seed": 4130,
+      "observed_exit": 0,
+      "observed_mismatched": [],
+      "observed_invalid_proofs": 1,
+      "observed_unknown": 15,
+      "observed_root_only_unloc": false,
+      "passed_expectation": true
+    },
+    {
+      "variant_id": "SP-39",
+      "name": "oversized_audit_path_33_rejected",
+      "family": "proof_attack",
+      "source_id": "src_a",
+      "seed": 4130,
+      "observed_exit": 1,
+      "observed_mismatched": null,
+      "observed_invalid_proofs": null,
+      "observed_unknown": null,
+      "observed_root_only_unloc": null,
+      "passed_expectation": true
+    },
+    {
+      "variant_id": "SP-40",
+      "name": "excessive_tree_size_header_rejected",
+      "family": "proof_attack",
+      "source_id": "src_a",
+      "seed": 4130,
+      "observed_exit": 1,
+      "observed_mismatched": null,
+      "observed_invalid_proofs": null,
+      "observed_unknown": null,
+      "observed_root_only_unloc": null,
+      "passed_expectation": true
+    },
+    {
+      "variant_id": "SP-41",
+      "name": "out_of_bounds_selective_coord_rejected",
+      "family": "proof_attack",
+      "source_id": "src_a",
+      "seed": 4130,
+      "observed_exit": 1,
+      "observed_mismatched": null,
+      "observed_invalid_proofs": null,
+      "observed_unknown": null,
+      "observed_root_only_unloc": null,
+      "passed_expectation": true
+    },
+    {
+      "variant_id": "SP-42",
+      "name": "sidecar_from_unrelated_image_b_rejected",
+      "family": "c2pa_spatial",
+      "source_id": "src_a",
+      "seed": 4142,
+      "observed_axis": "PROOF_MISSING_OR_MALFORMED",
+      "passed_expectation": true
+    },
+    {
+      "variant_id": "SP-43",
+      "name": "untrusted_signed_reference_downgrades",
+      "family": "c2pa_spatial",
+      "source_id": "src_a",
+      "seed": 4143,
+      "observed_summary": "UNTRUSTED_SIGNER",
+      "passed_expectation": true
+    },
+    {
+      "variant_id": "SP-44",
+      "name": "attacker_self_signed_reference_and_candidate",
+      "family": "c2pa_spatial",
+      "source_id": "src_a",
+      "seed": 4144,
+      "observed_summary": "UNTRUSTED_SIGNER",
+      "passed_expectation": true
+    }
+  ]
+}

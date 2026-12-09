@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0.0",
+  "vectors": {
+    "sp01_intact.png": {
+      "commitment": {
+        "schema_version": "cryptolens.spatial_commitment.v1",
+        "protocol_version": "cryptolens.spatial.merkle.v1",
+        "canonical_profile_id": "rgba8-exif-baked-lossless-v1",
+        "hash_alg": "sha256",
+        "reference_id": "sha256:1399c03311ba065af9d22c28b11406e683c7ac0e8364e1b33d66451fa7035e95",
+        "width": 128,
+        "height": 128,
+        "pixel_format": "RGBA8",
+        "tile_w": 32,
+        "tile_h": 32,
+        "rows": 4,
+        "cols": 4,
+        "tree_size": 16,
+        "merkle_root": "sha256:1c2cdede9462b92e08ef6d2ee6e06027656687b013633fcac827b2140c71dedf",
+        "icc_present": false,
+        "exif_orientation_baked": 1
+      },
+      "first_leaf": "sha256:829059a6b36636afb4adb591a064b30e099b36b9943bfa70c9f798e4abe9b78b",
+      "last_leaf": "sha256:2120b9d1032744d433ef6bae45ce3cf3126708389560fcf341c34b0e9eb4484b"
+    },
+    "src_c_97x73.png": {
+      "commitment": {
+        "schema_version": "cryptolens.spatial_commitment.v1",
+        "protocol_version": "cryptolens.spatial.merkle.v1",
+        "canonical_profile_id": "rgba8-exif-baked-lossless-v1",
+        "hash_alg": "sha256",
+        "reference_id": "sha256:749cf178b8c176e0c34b7ed99e18b346cf901d736d37f4389ce1b217bb5ddc23",
+        "width": 97,
+        "height": 73,
+        "pixel_format": "RGBA8",
+        "tile_w": 32,
+        "tile_h": 32,
+        "rows": 3,
+        "cols": 4,
+        "tree_size": 12,
+        "merkle_root": "sha256:ac33b4d161e3146848f5dfa42fa02adc69edec69e99fbabe1d562bf332adda7e",
+        "icc_present": false,
+        "exif_orientation_baked": 1
+      },
+      "first_leaf": "sha256:afa02537b6ea9361518ee17e3a12334c33e7219497d701927efcfc882c8aaacf",
+      "last_leaf": "sha256:e03b1dcf5cfdf652385954170d2bf1b3726b9bd76df11d02e13950dc7aa00ca4"
+    }
+  }
+}

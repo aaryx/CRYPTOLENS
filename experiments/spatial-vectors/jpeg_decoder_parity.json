@@ -1,0 +1,17 @@
+{
+  "schema_version": "1.0.0",
+  "jpeg_decoders": {
+    "sp16_jpg95.jpg": {
+      "rust_zune_root": "sha256:7e3464d4dd8fcc78e555711ed0f65e7a34c0fae3fd4a29ffc77592645776f575",
+      "python_pillow_root": "sha256:993bec6474aca7aa930e1e2b7fa1a351d73e73eb2730d06d79c3fc1f1136613c",
+      "roots_match_across_jpeg_decoders": false,
+      "profile_bound": "rgba8-exif-baked-zune-jpeg-v1"
+    },
+    "sp17_jpg60.jpg": {
+      "rust_zune_root": "sha256:b50c4c0216bc9341b058f9fa87dad254ad2a8d6fc60913d4e0839aab89d11e23",
+      "python_pillow_root": "sha256:31f604d03c31441a6c08200a984120b0b92166271f1e41fd56721d31de75dc69",
+      "roots_match_across_jpeg_decoders": false,
+      "profile_bound": "rgba8-exif-baked-zune-jpeg-v1"
+    }
+  }
+}
