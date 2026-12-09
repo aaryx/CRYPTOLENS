@@ -1,0 +1,105 @@
+{
+  "schema_version": "1.0.0",
+  "available_ort_providers": [
+    "AzureExecutionProvider",
+    "CPUExecutionProvider"
+  ],
+  "encoder_graph": {
+    "ir_version": 8,
+    "opsets": [
+      "ai.onnx:17"
+    ],
+    "node_count": 172,
+    "unique_ops": [
+      "Add",
+      "Cast",
+      "Concat",
+      "Constant",
+      "ConstantOfShape",
+      "Conv",
+      "Gemm",
+      "Mul",
+      "Pad",
+      "Relu",
+      "Reshape",
+      "Resize",
+      "Sigmoid",
+      "Slice",
+      "Tanh",
+      "Transpose"
+    ],
+    "op_counts": {
+      "Add": 1,
+      "Cast": 9,
+      "Concat": 11,
+      "Constant": 60,
+      "ConstantOfShape": 6,
+      "Conv": 18,
+      "Gemm": 1,
+      "Mul": 12,
+      "Pad": 6,
+      "Relu": 5,
+      "Reshape": 13,
+      "Resize": 5,
+      "Sigmoid": 12,
+      "Slice": 6,
+      "Tanh": 1,
+      "Transpose": 6
+    }
+  },
+  "decoder_graph": {
+    "ir_version": 8,
+    "opsets": [
+      "ai.onnx:17"
+    ],
+    "node_count": 132,
+    "unique_ops": [
+      "Add",
+      "Cast",
+      "Concat",
+      "Constant",
+      "Conv",
+      "Flatten",
+      "Gemm",
+      "GlobalAveragePool",
+      "MaxPool",
+      "Relu",
+      "Resize",
+      "Shape",
+      "Slice"
+    ],
+    "op_counts": {
+      "Add": 16,
+      "Cast": 2,
+      "Concat": 1,
+      "Constant": 4,
+      "Conv": 53,
+      "Flatten": 1,
+      "Gemm": 1,
+      "GlobalAveragePool": 1,
+      "MaxPool": 1,
+      "Relu": 49,
+      "Resize": 1,
+      "Shape": 1,
+      "Slice": 1
+    }
+  },
+  "cpu_thread_parity": {
+    "max_abs_logit_diff_1_vs_4": 0.0,
+    "bit_flips_1_vs_4": 0,
+    "fp16_input_max_abs_logit_diff": 0.004105,
+    "fp16_input_bit_flips": 0
+  },
+  "browser_webgpu_wasm_probe": {
+    "wasm_supported": true,
+    "wasm_simd_probe": true,
+    "webgpu_api_present": true,
+    "adapter_acquired": false,
+    "adapter_info": null,
+    "is_fallback_adapter": null,
+    "device_created": false,
+    "device_lost_wired": false,
+    "browser_binary": "chrome.exe",
+    "chrome_exit_code": 0
+  }
+}

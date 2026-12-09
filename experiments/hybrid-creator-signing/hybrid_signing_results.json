@@ -1,0 +1,40 @@
+{
+  "schema_version": "1.0.0",
+  "locator_hex": "1fa14458a8f8",
+  "modes": {
+    "watermark_only": {
+      "detected": true,
+      "locator_hex": "1fa14458a8f8",
+      "c2pa_present": false,
+      "spatial_commitment_present": false
+    },
+    "c2pa_only": {
+      "c2pa_trusted": true,
+      "failures": []
+    },
+    "spatial_only": {
+      "matching_tiles": 16,
+      "total_tiles": 16
+    },
+    "watermark_plus_c2pa": {
+      "c2pa_trusted": true,
+      "failures": [],
+      "watermark_preserved": true
+    },
+    "full_hybrid_wm_c2pa_spatial": {
+      "c2pa_trusted": true,
+      "watermark_preserved_after_signing": true,
+      "spatial_all_tiles_intact": true,
+      "rust_cli_combined_summary": "VERIFIED_PROVENANCE",
+      "rust_cli_spatial_axis": "ALL_TILES_INTACT"
+    }
+  },
+  "offline_recovery_after_strip_jpeg_q90": {
+    "stripped_jpeg_q90_watermark_recovered": true,
+    "registry_resolution_status": "RESOLVED_SINGLE",
+    "recovered_provenance_status": "RECOVERED_PROVENANCE_VALIDATED",
+    "recovered_reference_sig_valid": true,
+    "candidate_matches_reference_bytes": false
+  },
+  "private_keys_persisted": 0
+}

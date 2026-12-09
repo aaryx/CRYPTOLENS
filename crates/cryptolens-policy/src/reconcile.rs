@@ -163,7 +163,9 @@ fn eval_watermark(records: &[EvidenceRecord], policy: &PolicyConfig) -> &'static
         || wms.iter().all(|r| {
             matches!(
                 r.verification_status,
-                VerificationStatus::Unsupported | VerificationStatus::Unavailable
+                VerificationStatus::Unsupported
+                    | VerificationStatus::Unavailable
+                    | VerificationStatus::Failed
             )
         })
     {
@@ -520,6 +522,76 @@ pub fn reconcile(
         ));
     }
 
+    let declared_locators: BTreeSet<&str> = ordered
+        .iter()
+        .filter(|r| {
+            matches!(
+                r.evidence_class,
+                EvidenceClass::CryptographicFact | EvidenceClass::SignerAssertion
+            ) && r.verification_status == VerificationStatus::Valid
+        })
+        .filter_map(|r| {
+            r.attributes
+                .get("declared_soft_binding_locator")
+                .and_then(|v| v.as_str())
+        })
+        .collect();
+    let wm_loc_conflicts: Vec<String> = ordered
+        .iter()
+        .filter(|r| {
+            r.evidence_class == EvidenceClass::WatermarkOutput
+                && (r.attributes.get("watermark_state").and_then(|v| v.as_str())
+                    == Some("WATERMARK_PROVENANCE_CONFLICT")
+                    || (r.verification_status == VerificationStatus::Valid
+                        && !declared_locators.is_empty()
+                        && r.attributes
+                            .get("locator_hex")
+                            .and_then(|v| v.as_str())
+                            .is_some_and(|loc| !declared_locators.contains(loc))))
+        })
+        .map(|r| r.evidence_id.clone())
+        .collect();
+    if !wm_loc_conflicts.is_empty() {
+        let mut ids: Vec<String> = ordered
+            .iter()
+            .filter(|r| {
+                matches!(
+                    r.evidence_class,
+                    EvidenceClass::CryptographicFact | EvidenceClass::SignerAssertion
+                ) && r
+                    .attributes
+                    .get("declared_soft_binding_locator")
+                    .and_then(|v| v.as_str())
+                    .is_some()
+            })
+            .map(|r| r.evidence_id.clone())
+            .collect();
+        ids.extend(wm_loc_conflicts);
+        if ids.len() < 2 {
+            for r in &ordered {
+                if !ids.contains(&r.evidence_id)
+                    && matches!(
+                        r.evidence_class,
+                        EvidenceClass::CryptographicFact
+                            | EvidenceClass::SignerAssertion
+                            | EvidenceClass::SpatialIntegrityProof
+                    )
+                {
+                    ids.push(r.evidence_id.clone());
+                }
+            }
+        }
+        if ids.len() >= 2 {
+            conflicts.push(make_conflict(
+                "cf-07-wm-c2pa",
+                "CF-07_WATERMARK_C2PA_LOCATOR_MISMATCH",
+                ids,
+                "HIGH",
+                "Decoded pixel watermark locator contradicts declared C2PA soft-binding or active provenance assertion.",
+            ));
+        }
+    }
+
     let ops: Vec<&EvidenceRecord> = ordered
         .iter()
         .filter(|r| r.evidence_class == EvidenceClass::OperationalState)
@@ -560,7 +632,18 @@ pub fn reconcile(
                     | TrustStatus::Expired
             )
     });
-    if has_untrusted_spatial_ref && !labels.iter().any(|l| l == "UNTRUSTED_SIGNER") {
+    let has_untrusted_recovered_wm = ordered.iter().any(|r| {
+        r.evidence_class == EvidenceClass::WatermarkOutput
+            && (r.attributes.get("watermark_state").and_then(|v| v.as_str())
+                == Some("REFERENCE_RECORD_UNTRUSTED")
+                || r.attributes
+                    .get("recovered_reference_status")
+                    .and_then(|v| v.as_str())
+                    == Some("REFERENCE_RECORD_UNTRUSTED"))
+    });
+    if (has_untrusted_spatial_ref || has_untrusted_recovered_wm)
+        && !labels.iter().any(|l| l == "UNTRUSTED_SIGNER")
+    {
         labels.push("UNTRUSTED_SIGNER".to_string());
     }
     if matches!(
@@ -652,6 +735,23 @@ pub fn reconcile(
             && r.verification_status == VerificationStatus::Invalid
     });
 
+    let has_ambiguous_wm = ordered.iter().any(|r| {
+        r.evidence_class == EvidenceClass::WatermarkOutput
+            && (r.attributes.get("watermark_state").and_then(|v| v.as_str())
+                == Some("IDENTIFIER_AMBIGUOUS")
+                || r.attributes
+                    .get("registry_resolution_status")
+                    .and_then(|v| v.as_str())
+                    == Some("IDENTIFIER_AMBIGUOUS"))
+    });
+    let has_recovered_wm = ordered.iter().any(|r| {
+        r.evidence_class == EvidenceClass::WatermarkOutput
+            && matches!(
+                r.attributes.get("watermark_state").and_then(|v| v.as_str()),
+                Some("RECOVERED_PROVENANCE_VALIDATED" | "CURRENT_ASSET_BINDING_MISMATCH")
+            )
+    });
+
     let mut trace = vec![
         format!(
             "Evaluated {} typed evidence records under policy {} ({:?}).",
@@ -670,6 +770,18 @@ pub fn reconcile(
     if has_historical_ingredient_failure {
         trace.push(
             "Recorded historical ancestor ingredient validation failure (c2pa.ingredient_history_validation); active asset signature evaluated independently."
+                .to_string(),
+        );
+    }
+    if has_ambiguous_wm {
+        trace.push(
+            "Watermark locator matched multiple registry candidates (IDENTIFIER_AMBIGUOUS); withholding single-reference attribution (INV-WM-06)."
+                .to_string(),
+        );
+    }
+    if has_recovered_wm {
+        trace.push(
+            "Recovered historical provenance via offline watermark lookup; current asset hard-binding evaluated independently (INV-WM-04)."
                 .to_string(),
         );
     }
@@ -698,6 +810,18 @@ pub fn reconcile(
     if has_untrusted_spatial_ref {
         limitations.push(
             "Spatial integrity reference came from an untrusted or unverified signer (INV-SP-06)."
+                .to_string(),
+        );
+    }
+    if has_untrusted_recovered_wm {
+        limitations.push(
+            "Watermark registry recovered historical credentials from an untrusted or unverified signer (INV-WM-04)."
+                .to_string(),
+        );
+    }
+    if has_ambiguous_wm {
+        limitations.push(
+            "Decoded watermark locator matched ambiguous local registry entries; provenance attribution withheld (INV-WM-06)."
                 .to_string(),
         );
     }

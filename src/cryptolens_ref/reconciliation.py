@@ -35,7 +35,10 @@ def _eval_watermark(records: list[EvidenceRecord], policy: PolicyConfig) -> str:
     wms = [r for r in records if r.evidence_class == EvidenceClass.WATERMARK_OUTPUT]
     if not wms:
         return "WATERMARK_UNSUPPORTED_OR_NOT_RUN"
-    if all(r.verification_status in (VerificationStatus.UNSUPPORTED, VerificationStatus.UNAVAILABLE) for r in wms):
+    if all(
+        r.verification_status in (VerificationStatus.UNSUPPORTED, VerificationStatus.UNAVAILABLE, VerificationStatus.FAILED)
+        for r in wms
+    ):
         return "WATERMARK_UNSUPPORTED_OR_NOT_RUN"
     for r in wms:
         if r.verification_status == VerificationStatus.VALID:
@@ -185,6 +188,51 @@ def reconcile(records: list[EvidenceRecord], policy: PolicyConfig) -> dict[str, 
             "Multiple whole-asset spatial proof evaluators disagree (VALID vs INVALID).",
         ))
 
+    # Watermark vs declared C2PA soft-binding locator conflict (CF-07, Scenario B)
+    declared_locators = {
+        str(r.attributes["declared_soft_binding_locator"])
+        for r in ordered
+        if r.evidence_class in (EvidenceClass.CRYPTOGRAPHIC_FACT, EvidenceClass.SIGNER_ASSERTION)
+        and r.verification_status == VerificationStatus.VALID
+        and r.attributes.get("declared_soft_binding_locator")
+    }
+    wm_loc_records = [
+        r for r in ordered
+        if r.evidence_class == EvidenceClass.WATERMARK_OUTPUT
+        and (
+            r.attributes.get("watermark_state") == "WATERMARK_PROVENANCE_CONFLICT"
+            or (
+                r.verification_status == VerificationStatus.VALID
+                and r.attributes.get("locator_hex")
+                and declared_locators
+                and str(r.attributes["locator_hex"]) not in declared_locators
+            )
+        )
+    ]
+    if wm_loc_records:
+        c2pa_sb_ids = [
+            r.evidence_id for r in ordered
+            if r.evidence_class in (EvidenceClass.CRYPTOGRAPHIC_FACT, EvidenceClass.SIGNER_ASSERTION)
+            and r.attributes.get("declared_soft_binding_locator")
+        ]
+        conflict_ids = c2pa_sb_ids + [r.evidence_id for r in wm_loc_records]
+        if len(conflict_ids) < 2:
+            for r in ordered:
+                if r.evidence_id not in conflict_ids and r.evidence_class in (
+                    EvidenceClass.CRYPTOGRAPHIC_FACT,
+                    EvidenceClass.SIGNER_ASSERTION,
+                    EvidenceClass.SPATIAL_INTEGRITY_PROOF,
+                ):
+                    conflict_ids.append(r.evidence_id)
+        if len(conflict_ids) >= 2:
+            conflicts.append(make_conflict(
+                "cf-07-wm-c2pa",
+                "CF-07_WATERMARK_C2PA_LOCATOR_MISMATCH",
+                conflict_ids,
+                "HIGH",
+                "Decoded pixel watermark locator contradicts declared C2PA soft-binding or active provenance assertion.",
+            ))
+
     # Non-mutually-exclusive label construction
     labels: list[str] = []
     abstain_reasons: list[str] = []
@@ -212,7 +260,15 @@ def reconcile(records: list[EvidenceRecord], policy: PolicyConfig) -> dict[str, 
         )
         for r in ordered
     )
-    if has_untrusted_spatial_ref and "UNTRUSTED_SIGNER" not in labels:
+    has_untrusted_recovered_wm = any(
+        r.evidence_class == EvidenceClass.WATERMARK_OUTPUT
+        and (
+            r.attributes.get("watermark_state") == "REFERENCE_RECORD_UNTRUSTED"
+            or r.attributes.get("recovered_reference_status") == "REFERENCE_RECORD_UNTRUSTED"
+        )
+        for r in ordered
+    )
+    if (has_untrusted_spatial_ref or has_untrusted_recovered_wm) and "UNTRUSTED_SIGNER" not in labels:
         labels.append("UNTRUSTED_SIGNER")
     if spatial_proof in ("SPATIAL_VIOLATION_LOCALIZED", "ROOT_ONLY_BROKEN_UNLOCALIZABLE"):
         labels.append("SPATIAL_INTEGRITY_VIOLATION")
@@ -264,6 +320,20 @@ def reconcile(records: list[EvidenceRecord], policy: PolicyConfig) -> dict[str, 
         for r in ordered
     )
 
+    has_ambiguous_wm = any(
+        r.evidence_class == EvidenceClass.WATERMARK_OUTPUT
+        and (
+            r.attributes.get("watermark_state") == "IDENTIFIER_AMBIGUOUS"
+            or r.attributes.get("registry_resolution_status") == "IDENTIFIER_AMBIGUOUS"
+        )
+        for r in ordered
+    )
+    has_recovered_wm = any(
+        r.evidence_class == EvidenceClass.WATERMARK_OUTPUT
+        and r.attributes.get("watermark_state") in ("RECOVERED_PROVENANCE_VALIDATED", "CURRENT_ASSET_BINDING_MISMATCH")
+        for r in ordered
+    )
+
     trace.extend([
         f"Axes: provenance={provenance_status}, trust={signer_trust}, integrity={content_integrity}, spatial={spatial_proof}, watermark={watermark_evidence}, forensic={forensic_suspicion}.",
         f"Detected {len(conflicts)} conflict(s); abstained={abstained}; primary_summary={primary_summary}.",
@@ -272,10 +342,22 @@ def reconcile(records: list[EvidenceRecord], policy: PolicyConfig) -> dict[str, 
         trace.append(
             "Recorded historical ancestor ingredient validation failure (c2pa.ingredient_history_validation); active asset signature evaluated independently."
         )
+    if has_ambiguous_wm:
+        trace.append(
+            "Watermark locator matched multiple registry candidates (IDENTIFIER_AMBIGUOUS); withholding single-reference attribution (INV-WM-06)."
+        )
+    if has_recovered_wm:
+        trace.append(
+            "Recovered historical provenance via offline watermark lookup; current asset hard-binding evaluated independently (INV-WM-04)."
+        )
 
     extra_lims = []
     if has_untrusted_spatial_ref:
         extra_lims.append("Spatial integrity reference came from an untrusted or unverified signer (INV-SP-06).")
+    if has_untrusted_recovered_wm:
+        extra_lims.append("Watermark registry recovered historical credentials from an untrusted or unverified signer (INV-WM-04).")
+    if has_ambiguous_wm:
+        extra_lims.append("Decoded watermark locator matched ambiguous local registry entries; provenance attribution withheld (INV-WM-06).")
     if any(
         r.evidence_class == EvidenceClass.SPATIAL_INTEGRITY_PROOF
         and isinstance(r.attributes.get("spatial_coverage"), (int, float))

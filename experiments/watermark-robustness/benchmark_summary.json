@@ -1,0 +1,119 @@
+{
+  "schema_version": "1.0.0",
+  "transformation_families": 16,
+  "controlled_conditions": 54,
+  "trustmark_q_clean_quality": {
+    "psnr_db": 44.64,
+    "ssim": 0.9943,
+    "max_delta": 10
+  },
+  "classical_dct_clean_quality": {
+    "psnr_db": 43.82,
+    "ssim": 0.9975,
+    "max_delta": 8
+  },
+  "trustmark_q_exact_recovered_count": 47,
+  "classical_dct_exact_recovered_count": 19,
+  "transplantation_simulation": {
+    "residual_extracted_and_re_injected_detected": true,
+    "re_injected_locator_matches_victim": true,
+    "spatial_commitment_mismatched_tiles": 16,
+    "spatial_commitment_total_tiles": 16,
+    "note": "Demonstrates white-box residual transplantation risk (INV-WM-01) and spatial commitment exposure of mismatched image bytes (ALL 16 tiles fail)."
+  },
+  "strength_sweep": [
+    {
+      "strength": 0.5,
+      "stego_psnr_db": 50.23,
+      "stego_ssim": 0.9984,
+      "max_pixel_delta": 5,
+      "jpeg75_recovered": false,
+      "jpeg75_ber": null,
+      "blur12_recovered": true,
+      "blur12_ber": 0.0
+    },
+    {
+      "strength": 0.75,
+      "stego_psnr_db": 47.02,
+      "stego_ssim": 0.9967,
+      "max_pixel_delta": 8,
+      "jpeg75_recovered": true,
+      "jpeg75_ber": 0.0,
+      "blur12_recovered": true,
+      "blur12_ber": 0.0
+    },
+    {
+      "strength": 1.0,
+      "stego_psnr_db": 44.64,
+      "stego_ssim": 0.9943,
+      "max_pixel_delta": 10,
+      "jpeg75_recovered": true,
+      "jpeg75_ber": 0.0,
+      "blur12_recovered": true,
+      "blur12_ber": 0.0
+    },
+    {
+      "strength": 1.25,
+      "stego_psnr_db": 42.76,
+      "stego_ssim": 0.9913,
+      "max_pixel_delta": 13,
+      "jpeg75_recovered": true,
+      "jpeg75_ber": 0.0,
+      "blur12_recovered": true,
+      "blur12_ber": 0.0
+    },
+    {
+      "strength": 1.5,
+      "stego_psnr_db": 41.21,
+      "stego_ssim": 0.9877,
+      "max_pixel_delta": 16,
+      "jpeg75_recovered": true,
+      "jpeg75_ber": 0.0,
+      "blur12_recovered": true,
+      "blur12_ber": 0.0
+    }
+  ],
+  "latency_scaling": [
+    {
+      "dim": "128x128",
+      "detected_margin_gate_of_5": 5,
+      "detected_bch_only_of_5": 5,
+      "median_logit_margin": 8.028,
+      "encode_median_ms": 104.58,
+      "encode_p95_ms": 121.48,
+      "decode_median_ms": 39.36,
+      "decode_p95_ms": 44.01
+    },
+    {
+      "dim": "256x256",
+      "detected_margin_gate_of_5": 5,
+      "detected_bch_only_of_5": 5,
+      "median_logit_margin": 11.158,
+      "encode_median_ms": 108.06,
+      "encode_p95_ms": 112.74,
+      "decode_median_ms": 38.02,
+      "decode_p95_ms": 42.02
+    },
+    {
+      "dim": "512x512",
+      "detected_margin_gate_of_5": 5,
+      "detected_bch_only_of_5": 5,
+      "median_logit_margin": 11.762,
+      "encode_median_ms": 126.06,
+      "encode_p95_ms": 217.84,
+      "decode_median_ms": 37.65,
+      "decode_p95_ms": 40.83
+    },
+    {
+      "dim": "1024x1024",
+      "detected_margin_gate_of_5": 5,
+      "detected_bch_only_of_5": 5,
+      "median_logit_margin": 6.499,
+      "encode_median_ms": 187.05,
+      "encode_p95_ms": 198.43,
+      "decode_median_ms": 32.31,
+      "decode_p95_ms": 43.35
+    }
+  ],
+  "peak_process_rss_mib": 651.64
+}

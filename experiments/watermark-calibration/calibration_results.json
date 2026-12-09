@@ -1,0 +1,65 @@
+{
+  "schema_version": "1.0.0",
+  "calibration_split": {
+    "n_pos": 12,
+    "n_unwatermarked_neg": 12,
+    "n_cross_algorithm_neg": 6,
+    "pos_detected": 12,
+    "pos_exact_locator": 12,
+    "tpr": 1.0,
+    "tpr_ci95": [
+      0.7354,
+      1.0
+    ],
+    "mean_ber": 0.0,
+    "neg_false_positives": 0,
+    "cross_false_positives": 0,
+    "combined_fpr": 0.0,
+    "combined_fpr_ci95": [
+      0.0,
+      0.1853
+    ],
+    "pos_margin_min_median_max": [
+      10.939,
+      11.58,
+      11.865
+    ],
+    "neg_margin_min_median_max": [
+      0.062,
+      0.139,
+      0.649
+    ]
+  },
+  "frozen_logit_margin_threshold": 5.794,
+  "heldout_eval_split": {
+    "n_pos": 20,
+    "n_unwatermarked_neg": 20,
+    "n_cross_algorithm_neg": 10,
+    "pos_detected": 20,
+    "pos_exact_locator": 20,
+    "tpr": 1.0,
+    "tpr_ci95": [
+      0.8316,
+      1.0
+    ],
+    "mean_ber": 0.0,
+    "neg_false_positives": 0,
+    "cross_false_positives": 0,
+    "combined_fpr": 0.0,
+    "combined_fpr_ci95": [
+      0.0,
+      0.1157
+    ],
+    "pos_margin_min_median_max": [
+      10.885,
+      11.454,
+      11.828
+    ],
+    "neg_margin_min_median_max": [
+      0.039,
+      0.116,
+      0.36
+    ]
+  },
+  "statistical_resolution_note": "Held-out negative pool has N=30; even 0 observed false positives yields a 95% upper confidence bound of 0.1157, so sub-1e-3 FPR is NOT claimed."
+}

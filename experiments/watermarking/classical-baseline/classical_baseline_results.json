@@ -1,0 +1,91 @@
+{
+  "schema_version": "1.0.0",
+  "baseline_algorithm": "cryptolens.dct_qim.v1",
+  "small_dimension_rejected": true,
+  "cases": [
+    {
+      "case_id": "CB-01",
+      "texture": "high_texture",
+      "size": "256x256",
+      "mode": "RGB",
+      "container": "PNG",
+      "detected": true,
+      "exact_locator_match": true,
+      "ber": 0.0,
+      "psnr_db": 43.82,
+      "ssim": 0.9975,
+      "encode_ms": 10.89,
+      "decode_ms": 7.5
+    },
+    {
+      "case_id": "CB-02",
+      "texture": "high_texture",
+      "size": "256x256",
+      "mode": "RGB",
+      "container": "JPEG_Q95",
+      "detected": true,
+      "exact_locator_match": true,
+      "ber": 0.0,
+      "psnr_db": 29.32,
+      "ssim": 0.7022,
+      "encode_ms": 8.55,
+      "decode_ms": 7.16
+    },
+    {
+      "case_id": "CB-03",
+      "texture": "low_texture",
+      "size": "256x256",
+      "mode": "RGB",
+      "container": "PNG",
+      "detected": true,
+      "exact_locator_match": true,
+      "ber": 0.0,
+      "psnr_db": 44.95,
+      "ssim": 0.9903,
+      "encode_ms": 8.69,
+      "decode_ms": 6.49
+    },
+    {
+      "case_id": "CB-04",
+      "texture": "high_texture",
+      "size": "128x128",
+      "mode": "RGB",
+      "container": "PNG",
+      "detected": true,
+      "exact_locator_match": true,
+      "ber": 0.0,
+      "psnr_db": 42.27,
+      "ssim": 0.9934,
+      "encode_ms": 7.13,
+      "decode_ms": 5.83
+    },
+    {
+      "case_id": "CB-05",
+      "texture": "high_texture",
+      "size": "512x512",
+      "mode": "RGB",
+      "container": "PNG",
+      "detected": true,
+      "exact_locator_match": true,
+      "ber": 0.0,
+      "psnr_db": 44.28,
+      "ssim": 0.9984,
+      "encode_ms": 12.0,
+      "decode_ms": 11.06
+    },
+    {
+      "case_id": "CB-06",
+      "texture": "high_texture",
+      "size": "256x256",
+      "mode": "L",
+      "container": "PNG",
+      "detected": true,
+      "exact_locator_match": true,
+      "ber": 0.0,
+      "psnr_db": 51.77,
+      "ssim": 0.9974,
+      "encode_ms": 10.15,
+      "decode_ms": 7.88
+    }
+  ]
+}
