@@ -410,6 +410,12 @@ fn corrupted_ingredient_history_failure_is_surfaced_without_silently_hiding_behi
         .iter()
         .any(|r| r.evidence_id == "c2pa-ingredient-history-failure"
             && r.verification_status == VerificationStatus::Invalid));
+    assert_eq!(out.report.primary_summary, "VERIFIED_PROVENANCE");
+    assert!(out
+        .report
+        .decision_trace
+        .iter()
+        .any(|t| t.contains("c2pa.ingredient_history_validation")));
 }
 
 proptest! {

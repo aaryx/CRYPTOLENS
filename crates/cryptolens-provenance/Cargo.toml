@@ -9,6 +9,7 @@ workspace = true
 
 [dependencies]
 cryptolens-types.workspace = true
+cryptolens-spatial.workspace = true
 cryptolens-policy.workspace = true
 c2pa.workspace = true
 serde.workspace = true

@@ -1,8 +1,7 @@
-"""Runs the real browser WASM C2PA verification probe inside headless Chrome (M02-T16)."""
+"""Runs the real browser WASM C2PA + Spatial verification probe inside headless Chrome."""
 
 from __future__ import annotations
 
-import functools
 import http.server
 import json
 import re
@@ -13,6 +12,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 PROBE_DIR = Path(__file__).resolve().parent
 ADV_DIR = ROOT / "experiments/c2pa-adversarial"
+SPATIAL_ADV_DIR = ROOT / "experiments/spatial-adversarial"
 OUT_JSON = PROBE_DIR / "wasm_probe_results.json"
 CHROME = Path(r"C:\Program Files\Google\Chrome\Application\chrome.exe")
 
@@ -22,6 +22,9 @@ class MultiRootHandler(http.server.SimpleHTTPRequestHandler):
         clean = path.split("?", 1)[0].split("#", 1)[0]
         if clean.startswith("/fixtures/") or clean.startswith("/anchors/"):
             return str(ADV_DIR / clean.lstrip("/"))
+        if clean.startswith("/spatial-fixtures/"):
+            rel = clean[len("/spatial-fixtures/"):]
+            return str(SPATIAL_ADV_DIR / "fixtures" / rel)
         return str(PROBE_DIR / clean.lstrip("/"))
 
     def log_message(self, format, *args):
@@ -45,7 +48,7 @@ def main() -> None:
                 "--headless=new",
                 "--disable-gpu",
                 "--no-sandbox",
-                "--virtual-time-budget=6000",
+                "--virtual-time-budget=8000",
                 "--dump-dom",
                 f"http://127.0.0.1:{port}/index.html",
             ],
@@ -61,16 +64,23 @@ def main() -> None:
     m_res = re.search(r'<pre id="result">(.*?)</pre>', proc.stdout, re.S)
     status = m_status.group(1).strip() if m_status else "MISSING_STATUS"
     raw_res = m_res.group(1).strip() if m_res else "{}"
+    payload = json.loads(raw_res) if status == "DONE" else {"raw": raw_res, "stderr": proc.stderr[:400]}
 
     out = {
-        "schema_version": "1.0.0",
+        "schema_version": "1.1.0",
         "chrome_exit_code": proc.returncode,
         "wasm_binary_bytes": wasm_file.stat().st_size,
         "probe_status": status,
-        "browser_results": json.loads(raw_res) if status == "DONE" else {"raw": raw_res, "stderr": proc.stderr[:400]},
+        "browser_results": payload.get("c2pa", payload) if status == "DONE" else payload,
+        "spatial_browser_results": payload.get("spatial", {}) if status == "DONE" else {},
     }
     OUT_JSON.write_text(json.dumps(out, indent=2), encoding="utf-8")
-    print(json.dumps({"probe_status": status, "wasm_bytes": out["wasm_binary_bytes"], "cases": list(out["browser_results"].keys())}))
+    print(json.dumps({
+        "probe_status": status,
+        "wasm_bytes": out["wasm_binary_bytes"],
+        "c2pa_cases": list(out["browser_results"].keys()),
+        "spatial_cases": list(out["spatial_browser_results"].keys()),
+    }))
 
 
 if __name__ == "__main__":

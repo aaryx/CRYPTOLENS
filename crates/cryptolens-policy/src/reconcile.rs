@@ -549,6 +549,20 @@ pub fn reconcile(
     if matches!(signer_trust, "UNTRUSTED_SIGNER" | "EXPIRED_WITHOUT_TSA") {
         labels.push("UNTRUSTED_SIGNER".to_string());
     }
+    let has_untrusted_spatial_ref = ordered.iter().any(|r| {
+        r.evidence_class == EvidenceClass::SpatialIntegrityProof
+            && matches!(
+                r.trust_status,
+                TrustStatus::Untrusted
+                    | TrustStatus::SelfAsserted
+                    | TrustStatus::Unknown
+                    | TrustStatus::Revoked
+                    | TrustStatus::Expired
+            )
+    });
+    if has_untrusted_spatial_ref && !labels.iter().any(|l| l == "UNTRUSTED_SIGNER") {
+        labels.push("UNTRUSTED_SIGNER".to_string());
+    }
     if matches!(
         spatial_proof,
         "SPATIAL_VIOLATION_LOCALIZED" | "ROOT_ONLY_BROKEN_UNLOCALIZABLE"
@@ -632,7 +646,13 @@ pub fn reconcile(
         .unwrap_or("INSUFFICIENT_EVIDENCE")
         .to_string();
 
-    let trace = vec![
+    let has_historical_ingredient_failure = ordered.iter().any(|r| {
+        r.evidence_class == EvidenceClass::SignerAssertion
+            && r.claim_type == "c2pa.ingredient_history_validation"
+            && r.verification_status == VerificationStatus::Invalid
+    });
+
+    let mut trace = vec![
         format!(
             "Evaluated {} typed evidence records under policy {} ({:?}).",
             ordered.len(),
@@ -647,6 +667,12 @@ pub fn reconcile(
             conflicts.len()
         ),
     ];
+    if has_historical_ingredient_failure {
+        trace.push(
+            "Recorded historical ancestor ingredient validation failure (c2pa.ingredient_history_validation); active asset signature evaluated independently."
+                .to_string(),
+        );
+    }
 
     let mut limitations = vec![
         "Automated media verification cannot establish real-world truthfulness of depicted scenes (Rule 6)."
@@ -666,6 +692,24 @@ pub fn reconcile(
     if spatial_proof == "ROOT_ONLY_BROKEN_UNLOCALIZABLE" {
         limitations.push(
             "ROOT_ONLY spatial verification lacks authenticated tile leaf hashes or sibling proofs and cannot localize modified regions."
+                .to_string(),
+        );
+    }
+    if has_untrusted_spatial_ref {
+        limitations.push(
+            "Spatial integrity reference came from an untrusted or unverified signer (INV-SP-06)."
+                .to_string(),
+        );
+    }
+    if ordered.iter().any(|r| {
+        r.evidence_class == EvidenceClass::SpatialIntegrityProof
+            && r.attributes
+                .get("spatial_coverage")
+                .and_then(serde_json::Value::as_f64)
+                .is_some_and(|cov| cov < 1.0 && cov > 0.0)
+    }) {
+        limitations.push(
+            "Partial spatial proof covered only queried tiles; remaining tiles carry UNKNOWN_REGION status (INV-SP-03)."
                 .to_string(),
         );
     }

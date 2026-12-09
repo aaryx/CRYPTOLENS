@@ -68,7 +68,7 @@ pub struct C2paVerificationOutput {
     pub warnings: Vec<String>,
 }
 
-fn build_c2pa_context(options: &C2paInspectOptions) -> Result<Context, CryptolensError> {
+pub(crate) fn build_c2pa_context(options: &C2paInspectOptions) -> Result<Context, CryptolensError> {
     if options.mode != ExecutionMode::OnlineAuthorized {
         // Explicit fail-closed offline configuration: OCSP and remote manifests strictly disabled.
     }

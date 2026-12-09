@@ -75,6 +75,8 @@ pub fn build_provenance_graph(
                 }
             } else if !STANDARD_ACTIONS_LABELS.contains(&alabel)
                 && !alabel.starts_with("c2pa.ingredient")
+                && alabel != "org.cryptolens.spatial.commitment"
+                && alabel != "org.cryptolens.spatial.commitment.v1"
             {
                 unsupported_assertions.push(alabel.to_string());
             }

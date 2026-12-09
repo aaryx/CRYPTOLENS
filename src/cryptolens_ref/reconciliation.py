@@ -201,6 +201,19 @@ def reconcile(records: list[EvidenceRecord], policy: PolicyConfig) -> dict[str, 
         labels.append("INVALID_PROVENANCE")
     if signer_trust in ("UNTRUSTED_SIGNER", "EXPIRED_WITHOUT_TSA"):
         labels.append("UNTRUSTED_SIGNER")
+    has_untrusted_spatial_ref = any(
+        r.evidence_class == EvidenceClass.SPATIAL_INTEGRITY_PROOF
+        and r.trust_status in (
+            TrustStatus.UNTRUSTED,
+            TrustStatus.SELF_ASSERTED,
+            TrustStatus.UNKNOWN,
+            TrustStatus.REVOKED,
+            TrustStatus.EXPIRED,
+        )
+        for r in ordered
+    )
+    if has_untrusted_spatial_ref and "UNTRUSTED_SIGNER" not in labels:
+        labels.append("UNTRUSTED_SIGNER")
     if spatial_proof in ("SPATIAL_VIOLATION_LOCALIZED", "ROOT_ONLY_BROKEN_UNLOCALIZABLE"):
         labels.append("SPATIAL_INTEGRITY_VIOLATION")
     if conflicts:
@@ -223,8 +236,7 @@ def reconcile(records: list[EvidenceRecord], policy: PolicyConfig) -> dict[str, 
     abstained = len(abstain_reasons) > 0
     if abstained:
         labels.append("ABSTAIN")
-        if "INSUFFICIENT_EVIDENCE" not in labels:
-            labels.append("INSUFFICIENT_EVIDENCE")
+        labels.append("INSUFFICIENT_EVIDENCE")
 
     if not labels:
         labels.append("INSUFFICIENT_EVIDENCE")
@@ -245,12 +257,32 @@ def reconcile(records: list[EvidenceRecord], policy: PolicyConfig) -> dict[str, 
     ]
     primary_summary = next((p for p in precedence if p in labels), "INSUFFICIENT_EVIDENCE")
 
+    has_historical_ingredient_failure = any(
+        r.evidence_class == EvidenceClass.SIGNER_ASSERTION
+        and r.claim_type == "c2pa.ingredient_history_validation"
+        and r.verification_status == VerificationStatus.INVALID
+        for r in ordered
+    )
+
     trace.extend([
         f"Axes: provenance={provenance_status}, trust={signer_trust}, integrity={content_integrity}, spatial={spatial_proof}, watermark={watermark_evidence}, forensic={forensic_suspicion}.",
         f"Detected {len(conflicts)} conflict(s); abstained={abstained}; primary_summary={primary_summary}.",
     ])
+    if has_historical_ingredient_failure:
+        trace.append(
+            "Recorded historical ancestor ingredient validation failure (c2pa.ingredient_history_validation); active asset signature evaluated independently."
+        )
 
     extra_lims = []
+    if has_untrusted_spatial_ref:
+        extra_lims.append("Spatial integrity reference came from an untrusted or unverified signer (INV-SP-06).")
+    if any(
+        r.evidence_class == EvidenceClass.SPATIAL_INTEGRITY_PROOF
+        and isinstance(r.attributes.get("spatial_coverage"), (int, float))
+        and 0.0 < float(r.attributes["spatial_coverage"]) < 1.0
+        for r in ordered
+    ):
+        extra_lims.append("Partial spatial proof covered only queried tiles; remaining tiles carry UNKNOWN_REGION status (INV-SP-03).")
     for r in ordered:
         extra_lims.extend(r.limitations)
     limitations = build_limitations(

@@ -1,7 +1,7 @@
 {
-  "schema_version": "1.0.0",
+  "schema_version": "1.1.0",
   "chrome_exit_code": 0,
-  "wasm_binary_bytes": 7896880,
+  "wasm_binary_bytes": 6267480,
   "probe_status": "DONE",
   "browser_results": {
     "signed_trusted": {
@@ -31,6 +31,34 @@
       "signer_trust": "NOT_APPLICABLE",
       "asset_id": "sha256:c4b1d0ff1000db3f826feccd1997bf62ea58ca29f6e8e05b69fe6665e86ffb12",
       "failure_codes": []
+    }
+  },
+  "spatial_browser_results": {
+    "spatial_png_intact": {
+      "geometry_compatible": true,
+      "mismatching_tile_count": 0,
+      "mismatched_coords": []
+    },
+    "spatial_png_tampered": {
+      "geometry_compatible": true,
+      "mismatching_tile_count": 1,
+      "mismatched_coords": [
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    "spatial_png_rect_97x73": {
+      "rows": 3,
+      "cols": 4,
+      "total_tiles": 12,
+      "mismatching_tile_count": 0
+    },
+    "spatial_jpeg_zune_commit": {
+      "profile_id": "rgba8-exif-baked-zune-jpeg-v1",
+      "merkle_root": "sha256:7e3464d4dd8fcc78e555711ed0f65e7a34c0fae3fd4a29ffc77592645776f575",
+      "tree_size": 16
     }
   }
 }

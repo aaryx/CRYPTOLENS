@@ -4,6 +4,7 @@ pub mod c2pa_adapter;
 pub mod graph;
 pub mod ingestion;
 pub mod signing;
+pub mod spatial_c2pa;
 pub mod status_map;
 
 pub use c2pa_adapter::{
@@ -12,4 +13,9 @@ pub use c2pa_adapter::{
 pub use graph::build_provenance_graph;
 pub use ingestion::{inspect_media_bytes, IngestedAsset, MediaFormat};
 pub use signing::{sign_research_asset, ResearchSigningInput};
+pub use spatial_c2pa::{
+    extract_signed_spatial_assertion, sign_research_asset_with_spatial_commitment,
+    verify_candidate_against_c2pa_reference, CandidateVsReferenceOutcome, SignedSpatialAssertion,
+    SpatialSigningInput, SPATIAL_ASSERTION_LABEL,
+};
 pub use status_map::{map_validation_code, MappedStatus};

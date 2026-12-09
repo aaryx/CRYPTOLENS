@@ -1,17 +1,22 @@
 <!doctype html>
 <html lang="en">
-<head><meta charset="utf-8"><title>CRYPTOLENS WASM C2PA Probe</title></head>
+<head><meta charset="utf-8"><title>CRYPTOLENS WASM Provenance & Spatial Probe</title></head>
 <body>
 <div id="status">RUNNING</div>
 <pre id="result"></pre>
 <script type="module">
-import init, { verify_c2pa_in_wasm } from './pkg/cryptolens_wasm_probe.js';
+import init, { verify_c2pa_in_wasm, commit_spatial_in_wasm, verify_spatial_in_wasm } from './pkg/cryptolens_wasm_probe.js';
+
+async function fetchBytes(url) {
+  const resp = await fetch(url);
+  if (!resp.ok) throw new Error(`HTTP ${resp.status} for ${url}`);
+  return new Uint8Array(await resp.arrayBuffer());
+}
 
 async function main() {
   try {
     await init();
-    const anchorResp = await fetch('/anchors/research_ca_public.crt');
-    const anchorPem = await anchorResp.text();
+    const anchorPem = await (await fetch('/anchors/research_ca_public.crt')).text();
 
     const cases = [
       { id: 'signed_trusted', url: '/fixtures/03_signed_trusted_research.jpg', pem: anchorPem },
@@ -22,10 +27,8 @@ async function main() {
 
     const results = {};
     for (const c of cases) {
-      const resp = await fetch(c.url);
-      const buf = new Uint8Array(await resp.arrayBuffer());
-      const outJson = verify_c2pa_in_wasm(buf, c.pem);
-      const parsed = JSON.parse(outJson);
+      const buf = await fetchBytes(c.url);
+      const parsed = JSON.parse(verify_c2pa_in_wasm(buf, c.pem));
       results[c.id] = {
         primary_summary: parsed.report?.primary_summary,
         signer_trust: parsed.report?.axes?.signer_trust,
@@ -34,8 +37,40 @@ async function main() {
       };
     }
 
+    // Spatial cases inside real browser WASM runtime
+    const proofFullText = await (await fetch('/spatial-fixtures/proof_a_full.json')).text();
+    const proofRectText = await (await fetch('/spatial-fixtures/proof_rect_full.json')).text();
+    const spIntact = JSON.parse(verify_spatial_in_wasm(await fetchBytes('/spatial-fixtures/sp01_intact.png'), 'png', proofFullText));
+    const spTampered = JSON.parse(verify_spatial_in_wasm(await fetchBytes('/spatial-fixtures/sp02_1px.png'), 'png', proofFullText));
+    const spRect = JSON.parse(verify_spatial_in_wasm(await fetchBytes('/spatial-fixtures/src_c_97x73.png'), 'png', proofRectText));
+    const spJpegCommit = JSON.parse(commit_spatial_in_wasm(await fetchBytes('/spatial-fixtures/sp16_jpg95.jpg'), 'jpg', 32, 32));
+
+    const spatialResults = {
+      spatial_png_intact: {
+        geometry_compatible: spIntact.geometry_compatible,
+        mismatching_tile_count: spIntact.mismatching_tile_count,
+        mismatched_coords: spIntact.mismatched_coords
+      },
+      spatial_png_tampered: {
+        geometry_compatible: spTampered.geometry_compatible,
+        mismatching_tile_count: spTampered.mismatching_tile_count,
+        mismatched_coords: spTampered.mismatched_coords
+      },
+      spatial_png_rect_97x73: {
+        rows: spRect.rows,
+        cols: spRect.cols,
+        total_tiles: spRect.total_tiles,
+        mismatching_tile_count: spRect.mismatching_tile_count
+      },
+      spatial_jpeg_zune_commit: {
+        profile_id: spJpegCommit.commitment?.canonical_profile_id,
+        merkle_root: spJpegCommit.commitment?.merkle_root,
+        tree_size: spJpegCommit.commitment?.tree_size
+      }
+    };
+
     document.getElementById('status').textContent = 'DONE';
-    document.getElementById('result').textContent = JSON.stringify(results);
+    document.getElementById('result').textContent = JSON.stringify({ c2pa: results, spatial: spatialResults });
   } catch (err) {
     document.getElementById('status').textContent = 'ERROR';
     document.getElementById('result').textContent = String(err);
