@@ -1,0 +1,13 @@
+# CRYPTOLENS Spatial Security Invariants (`M03-T04`)
+
+All Rust (`crates/cryptolens-spatial`, `crates/cryptolens-policy`), Python (`cryptolens_ref`), and WASM implementations MUST enforce these non-negotiable invariants under property-based and mutation tests:
+
+1. **`INV-SP-01 (No Root-Only Localization)`**: A commitment with `mode == ROOT_ONLY` MUST NEVER populate modified or unchanged tile coordinates. A broken root MUST resolve to `ROOT_ONLY_BROKEN_UNLOCALIZABLE`.
+2. **`INV-SP-02 (Proof Before Comparison)`**: In `SELECTIVE_AUTHENTICATED_PROOFS`, inclusion proof verification against the trusted `merkle_root` MUST pass BEFORE comparing `candidate_leaf_hash` to `reference_leaf_hash`. A failing or unauthenticated proof MUST produce `INVALID_PROOF`, NEVER `VERIFIED_REFERENCE_MISMATCH` and NEVER `VERIFIED_UNCHANGED`.
+3. **`INV-SP-03 (Unknowns Stay Unknown)`**: Omitted or unqueried tiles in `SELECTIVE_AUTHENTICATED_PROOFS` MUST be reported as `UNKNOWN_REGION`, NEVER coerced into `VERIFIED_UNCHANGED`.
+4. **`INV-SP-04 (Full Geometry & Context Binding)`**: Changing any of `reference_id`, `canonical_profile_id`, `width`, `height`, `pixel_format`, `tile_w`, `tile_h`, `row`, `col`, `actual_tile_w`, `actual_tile_h`, or `tree_size` MUST change the leaf digest even when raw tile pixel bytes are identical.
+5. **`INV-SP-05 (No Duplicate-Leaf Malleability)`**: Non-power-of-two trees MUST use `RFC 9162` split `k = 2^floor(log2(n-1))` without right-sibling leaf duplication. Both `tree_size` and exact path direction/bit verification must match.
+6. **`INV-SP-06 (Trust Separation)`**: Valid Merkle root/proof verification over an *untrusted* or *unverified* reference commitment MUST NOT elevate overall provenance status to trusted unchanged (`UNTRUSTED_SIGNER` / reference trust status remains visible).
+7. **`INV-SP-07 (Transformation Honesty)`**: Benign re-encoding (JPEG recompression), geometric edits (crop/resize/rotate changing pixel dimensions or sampling grids), and exact pixel edits break exact digests alike; `VERIFIED_REFERENCE_MISMATCH` proves only pixel-grid divergence relative to `canonical_profile_id`, NOT malicious human intent (`Rule 9`).
+8. **`INV-SP-08 (Tile Granularity Discipline)`**: A `VERIFIED_REFERENCE_MISMATCH` on tile `(r, c)` proves at least 1 byte in that `(actual_w x actual_h)` tile changed, never pixel-level segmentation inside the tile.
+9. **`INV-SP-09 (Fail-Closed Bounds)`**: Decompression bombs, integer overflows on `width * height * bpp` (including `wasm32` `usize`), `tile_size == 0`, duplicate proof coordinates, or `audit_path.len() > 32` MUST fail cleanly before large heap allocations.

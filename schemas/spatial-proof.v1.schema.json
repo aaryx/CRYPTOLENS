@@ -1,0 +1,55 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://cryptolens.local/schemas/spatial-proof.v1.schema.json",
+  "title": "CRYPTOLENS Spatial Proof Bundle v1",
+  "description": "Explicit mode-separated spatial verification proof bundle preventing root-only localization illusions and unauthenticated mismatch framing.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "commitment",
+    "proof_mode"
+  ],
+  "properties": {
+    "schema_version": { "const": "cryptolens.spatial_proof.v1" },
+    "commitment": { "$ref": "https://cryptolens.local/schemas/spatial-commitment.v1.schema.json" },
+    "proof_mode": {
+      "type": "string",
+      "enum": [
+        "ROOT_ONLY",
+        "FULL_AUTHENTICATED_LEAVES",
+        "SELECTIVE_AUTHENTICATED_PROOFS"
+      ]
+    },
+    "leaf_hashes": {
+      "type": "array",
+      "items": { "type": "string", "pattern": "^sha256:[0-9a-f]{64}$" }
+    },
+    "selective_proofs": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["row", "col", "reference_leaf_hash", "audit_path"],
+        "properties": {
+          "row": { "type": "integer", "minimum": 0 },
+          "col": { "type": "integer", "minimum": 0 },
+          "reference_leaf_hash": { "type": "string", "pattern": "^sha256:[0-9a-f]{64}$" },
+          "audit_path": {
+            "type": "array",
+            "maxItems": 32,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["side", "sibling_hash"],
+              "properties": {
+                "side": { "type": "string", "enum": ["L", "R"] },
+                "sibling_hash": { "type": "string", "pattern": "^sha256:[0-9a-f]{64}$" }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

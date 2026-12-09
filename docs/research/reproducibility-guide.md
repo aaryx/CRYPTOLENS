@@ -76,3 +76,34 @@ wasm-pack build --target web --no-opt
 Pop-Location
 .\.venv\Scripts\python.exe .\experiments\wasm-c2pa-probe\run_browser_wasm_probe.py
 ```
+
+## 5. Mission 03 SPATIUM Reproduction Commands (Spatial Integrity, Parity, Benchmark & Privacy)
+
+```powershell
+$env:PATH = "$env:USERPROFILE\.cargo\bin;$env:PATH"
+
+# 1. Full Rust workspace checks + Python suite with branch coverage
+cargo fmt --all --check
+cargo clippy --workspace --all-targets -- -D warnings
+cargo test --workspace
+.\.venv\Scripts\python.exe -m pytest tests -v --cov=cryptolens_ref --cov-branch
+
+# 2. 44-variant spatial adversarial corpus & C2PA spatial signing experiments (ephemeral keys)
+.\.venv\Scripts\python.exe .\experiments\spatial-signing\run_spatial_signing_experiment.py
+.\.venv\Scripts\python.exe .\experiments\spatial-adversarial\build_spatial_adversarial_corpus.py
+
+# 3. Multi-tile benchmark (8x8..128x128 + 2048x1536 memory ceiling) & trade-off figure
+.\.venv\Scripts\python.exe .\experiments\spatial-benchmark\run_spatial_benchmark.py
+
+# 4. Native/Python/WASM cross-language parity & JPEG zune-jpeg vs Pillow check
+Push-Location experiments\wasm-c2pa-probe
+wasm-pack build --target web --no-opt
+Pop-Location
+.\.venv\Scripts\python.exe .\experiments\wasm-c2pa-probe\run_browser_wasm_probe.py
+.\.venv\Scripts\python.exe -m pytest tests\differential -v
+
+# 5. Native OS-level spatial offline loopback HTTP canary
+cargo build --release -p cryptolens-fixtures
+.\.venv\Scripts\python.exe .\experiments\native-privacy\run_spatial_offline_canary.py
+```
+
