@@ -1,11 +1,13 @@
+import argparse
 import hashlib
 import json
 import re
+import sys
 from datetime import datetime, timezone
 from pathlib import Path
 import yaml
 
-ROOT = Path(r"D:\Project\CRYPTOLENS")
+ROOT = Path(__file__).resolve().parents[1]
 SKILLS_DIR = ROOT / ".agents" / "skills"
 LOCK_PATH = ROOT / "skills.lock.json"
 
@@ -117,9 +119,44 @@ for sdir in sorted(SKILLS_DIR.iterdir()):
         "warnings": warnings,
     })
 
-# Update skills.lock.json to include custom skills and static validation status
+parser = argparse.ArgumentParser(description="Validate CRYPTOLENS local skills and lockfile.")
+parser.add_argument("--check", action="store_true", help="Read-only CI mode: verify hashes match skills.lock.json without rewriting files.")
+cli_args = parser.parse_args()
+
 lock = json.loads(LOCK_PATH.read_text(encoding="utf-8"))
 by_name = {s["skill_name"]: s for s in lock["installed_skills"] if s.get("source_kind") != "custom"}
+custom_map = {s["skill_name"]: s for s in lock["installed_skills"] if s.get("source_kind") == "custom"}
+
+passed = sum(1 for r in results if r["status"] == "PASS")
+failed = sum(1 for r in results if r["status"] == "FAIL")
+warned = sum(1 for r in results if r["warnings"])
+summary = {
+    "total_skills": len(results),
+    "passed": passed,
+    "failed": failed,
+    "with_warnings": warned,
+    "results": [{k: v for k, v in r.items() if k != "description"} for r in results],
+}
+
+if cli_args.check:
+    hash_mismatches = []
+    for r in results:
+        entry = custom_map.get(r["dir"]) if r["is_custom"] else by_name.get(r["dir"])
+        if entry is None:
+            hash_mismatches.append(f"missing lock entry: {r['dir']}")
+        elif entry.get("sha256_dir") != r["sha256_dir"]:
+            hash_mismatches.append(f"sha256_dir mismatch for {r['dir']}: locked={entry.get('sha256_dir')} actual={r['sha256_dir']}")
+    print(json.dumps({k: summary[k] for k in ("total_skills", "passed", "failed", "with_warnings")}, indent=2))
+    for r in results:
+        if r["errors"] or r["warnings"]:
+            print(f"  {r['dir']}: status={r['status']} errors={r['errors']} warnings={r['warnings']}")
+    if failed > 0 or hash_mismatches:
+        for hm in hash_mismatches:
+            print(f"  LOCK ERROR: {hm}", file=sys.stderr)
+        sys.exit(1)
+    sys.exit(0)
+
+# Update skills.lock.json to include custom skills and static validation status
 now_iso = datetime.now(timezone.utc).isoformat()
 
 for r in results:
@@ -154,16 +191,6 @@ lock["installed_count"] = len(lock["installed_skills"])
 lock["generated_at"] = now_iso
 LOCK_PATH.write_text(json.dumps(lock, indent=2), encoding="utf-8")
 
-passed = sum(1 for r in results if r["status"] == "PASS")
-failed = sum(1 for r in results if r["status"] == "FAIL")
-warned = sum(1 for r in results if r["warnings"])
-summary = {
-    "total_skills": len(results),
-    "passed": passed,
-    "failed": failed,
-    "with_warnings": warned,
-    "results": [{k: v for k, v in r.items() if k != "description"} for r in results],
-}
 print(json.dumps({k: summary[k] for k in ("total_skills", "passed", "failed", "with_warnings")}, indent=2))
 for r in results:
     if r["errors"] or r["warnings"]:

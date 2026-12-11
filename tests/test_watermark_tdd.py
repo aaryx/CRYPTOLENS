@@ -82,6 +82,8 @@ def test_classical_dct_qim_roundtrip_and_bounds():
 
 
 def test_real_trustmark_onnx_offline_encode_decode_and_tamper_lock_rejection(tmp_path: Path):
+    if not (REPO_ROOT / "models" / "trustmark" / "encoder_Q.onnx").exists():
+        pytest.skip("optional external TrustMark ONNX artifacts not present in CI")
     backend = OfflineTrustMarkOnnxBackend.from_lockfile(REPO_ROOT / "models" / "model-lock.json", repo_root=REPO_ROOT)
     assert backend.encoder_sha256.startswith("sha256:")
     assert backend.decoder_sha256.startswith("sha256:")

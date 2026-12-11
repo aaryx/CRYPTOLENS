@@ -48,3 +48,16 @@ Do not pretend to have loaded a skill. Do not silently substitute a generic skil
 18. **Rule 18:** Pin reviewed dependencies and model artifacts (SHA-256).
 19. **Rule 19:** Do not make unsupported production-readiness claims.
 20. **Rule 20:** Do not proceed into unauthorized future missions.
+
+## Permanent GitHub Publication Policy
+
+1. Inspect local and remote Git state before starting (`git status`, `git ls-remote`, `gh auth status`).
+2. Verify the authorized target repository (`aaryx/CRYPTOLENS`) and authenticated GitHub account (`aaryx`); never invent author emails, impersonate accounts, or rewrite history destructively.
+3. Implement the mission and run all applicable Rust, Python, schema, parity, mutation, and skill validation gates.
+4. Audit repository history and tracked trees for secrets, private keys, personal paths/media, binary weights, and license boundaries (`reports/publication/`).
+5. Update `README.md`, Mermaid diagrams, `CHANGELOG.md`, `NOTICE`, `CITATION.cff`, and research documentation using verified numbers only.
+6. Create descriptive, logically scoped commits preserving historical mission provenance.
+7. Push authorized publication-safe commits using standard fast-forward / non-destructive Git workflows (`never --force`, never bypass branch protections).
+8. Verify remote commit hashes match local `HEAD` and `origin/main`.
+9. Inspect GitHub Actions workflow runs and report exact commit URLs and CI statuses (including disclosed upstream advisories or skipped optional tests).
+10. Document remaining research/security blockers transparently and never claim verified publication until remotely observed.

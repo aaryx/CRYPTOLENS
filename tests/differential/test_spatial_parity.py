@@ -5,6 +5,7 @@ from __future__ import annotations
 import io
 import json
 import subprocess
+import sys
 from pathlib import Path
 
 import numpy as np
@@ -21,7 +22,10 @@ from cryptolens_ref.spatial import (
 )
 
 ROOT = Path(__file__).resolve().parents[2]
-RUST_BIN = ROOT / "target" / "release" / "cryptolens-fixtures.exe"
+_EXE_NAME = "cryptolens-fixtures.exe" if sys.platform == "win32" else "cryptolens-fixtures"
+RUST_BIN = ROOT / "target" / "release" / _EXE_NAME
+if not RUST_BIN.exists():
+    RUST_BIN = ROOT / "target" / "debug" / _EXE_NAME
 VEC_OUT = ROOT / "experiments/spatial-vectors/vectors.json"
 JPEG_PARITY_OUT = ROOT / "experiments/spatial-vectors/jpeg_decoder_parity.json"
 WASM_JSON = ROOT / "experiments/wasm-c2pa-probe/wasm_probe_results.json"

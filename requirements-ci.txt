@@ -1,0 +1,17 @@
+# Pinned CI dependencies for model-independent tests and verification scripts
+attrs==26.1.0
+c2pa-python==0.39.1
+cryptography==51.0.1
+hypothesis==6.170.32
+jsonschema==4.26.0
+numpy==2.5.5
+onnx==1.23.2
+onnxruntime==1.32.0
+opencv-python-headless==5.1.0.95
+pillow==13.0.0
+pytest==9.2.0
+pytest-cov==7.1.0
+PyYAML==6.0.4
+requests==2.34.2
+scikit-learn==1.9.1
+scipy==1.18.1

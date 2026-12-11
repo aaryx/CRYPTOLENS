@@ -130,6 +130,8 @@ def test_registry_rejects_local_metadata_relabeling_even_when_sha256_recomputed(
 
 
 def test_transplantation_and_resolution_attenuation_under_frozen_policy():
+    if not (REPO_ROOT / "models" / "trustmark" / "encoder_Q.onnx").exists():
+        pytest.skip("optional external TrustMark ONNX artifacts not present in CI")
     tm = OfflineTrustMarkOnnxBackend.from_lockfile(
         REPO_ROOT / "models" / "model-lock.json", repo_root=REPO_ROOT, logit_margin_threshold=5.794
     )

@@ -2,7 +2,7 @@ import json
 import re
 from pathlib import Path
 
-ROOT = Path(r"D:\Project\CRYPTOLENS")
+ROOT = Path(__file__).resolve().parents[1]
 SKILLS_DIR = ROOT / ".agents" / "skills"
 ROUTING_PATH = ROOT / "skills" / "SKILL_ROUTING.md"
 

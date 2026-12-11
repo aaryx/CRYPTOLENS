@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import json
 import subprocess
+import sys
 import tempfile
 from pathlib import Path
 
@@ -24,9 +25,10 @@ from cryptolens_ref.reconciliation import reconcile
 from cryptolens_ref.serialization import canonical_json, validate_report_dict
 
 ROOT = Path(__file__).resolve().parents[2]
-RUST_BIN = ROOT / "target" / "release" / "cryptolens-fixtures.exe"
+_EXE_NAME = "cryptolens-fixtures.exe" if sys.platform == "win32" else "cryptolens-fixtures"
+RUST_BIN = ROOT / "target" / "release" / _EXE_NAME
 if not RUST_BIN.exists():
-    RUST_BIN = ROOT / "target" / "debug" / "cryptolens-fixtures.exe"
+    RUST_BIN = ROOT / "target" / "debug" / _EXE_NAME
 
 ASSET = "sha256:" + "a" * 64
 ENV = ExecutionEnvironment(mode="offline_strict", network_egress_allowed=False, runtime="diff-oracle-1.0")

@@ -56,6 +56,8 @@ ASSET_ONE = "sha256:" + "1" * 64
 
 @pytest.fixture(scope="module")
 def trustmark_backend() -> OfflineTrustMarkOnnxBackend:
+    if not (REPO_ROOT / "models" / "trustmark" / "encoder_Q.onnx").exists():
+        pytest.skip("optional external TrustMark ONNX artifacts not present in CI")
     return OfflineTrustMarkOnnxBackend.from_lockfile(REPO_ROOT / "models" / "model-lock.json", repo_root=REPO_ROOT)
 
 
@@ -189,6 +191,8 @@ def test_onnx_nan_and_unexpected_shape_logits_fail_closed(monkeypatch, trustmark
 
 
 def test_onnx_zero_network_egress_under_socket_block(monkeypatch):
+    if not (REPO_ROOT / "models" / "trustmark" / "encoder_Q.onnx").exists():
+        pytest.skip("optional external TrustMark ONNX artifacts not present in CI")
     def _deny_net(*_a, **_k):
         raise AssertionError("Network socket access attempted during offline watermark execution")
 
