@@ -30,7 +30,7 @@ REL_LINK_RE = re.compile(r"\[[^\]]+\]\(([^)#?\s]+)\)")
 
 def dir_sha256(path: Path) -> str:
     h = hashlib.sha256()
-    for p in sorted(path.rglob("*")):
+    for p in sorted(path.rglob("*"), key=lambda x: x.relative_to(path).as_posix()):
         if p.is_file() and "__pycache__" not in p.parts:
             rel = p.relative_to(path).as_posix()
             h.update(rel.encode("utf-8"))
@@ -42,7 +42,7 @@ def dir_sha256(path: Path) -> str:
 def dir_sha256_lf(path: Path) -> str:
     """Line-ending normalized SHA-256 (CRLF -> LF on text files without NUL) for Linux/Windows CI parity."""
     h = hashlib.sha256()
-    for p in sorted(path.rglob("*")):
+    for p in sorted(path.rglob("*"), key=lambda x: x.relative_to(path).as_posix()):
         if p.is_file() and "__pycache__" not in p.parts:
             rel = p.relative_to(path).as_posix()
             raw = p.read_bytes()

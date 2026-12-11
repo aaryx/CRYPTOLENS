@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
   "project": "CRYPTOLENS",
-  "generated_at": "2026-12-11T15:51:03.115082+00:00",
+  "generated_at": "2026-12-11T16:01:15.602136+00:00",
   "central_library_path": "D:\\Project\\Skills",
   "central_skills_reused": [],
   "installed_count": 71,
@@ -15,7 +15,7 @@
       "upstream_source_dir": "plugins/testing-handbook-skills/skills/address-sanitizer",
       "local_path": ".agents/skills/address-sanitizer",
       "license": "CC-BY-SA-4.0",
-      "sha256_dir": "c35d3dc09f32c75abeed51db33aea6448eeab2cf9295b7ca0e7bc30ff99a3583",
+      "sha256_dir": "e4367a7687f93f70f418e28cc0e42c3059889e378f87e60e37dd3d3829a6b527",
       "acquired_at": "2026-12-07T13:12:27.025219+00:00",
       "dependencies": [],
       "supported_environments": [
@@ -28,7 +28,7 @@
       "activation_test_status": "routing_tested_static",
       "update_policy": "pinned_commit_manual_review",
       "static_validation_status": "PASS",
-      "sha256_dir_lf": "b1e3164f240faad8af555e763ae88e995c77924375af46a3f9e5bb22a10fcb77"
+      "sha256_dir_lf": "94cd10a67bec10e73964ef026f6727156a39affd8c6794dd93e0b9019d111b0d"
     },
     {
       "skill_name": "agentic-actions-auditor",
@@ -39,7 +39,7 @@
       "upstream_source_dir": "plugins/agentic-actions-auditor/skills/agentic-actions-auditor",
       "local_path": ".agents/skills/agentic-actions-auditor",
       "license": "CC-BY-SA-4.0",
-      "sha256_dir": "774c5d0aa79ecc3741a8539b6934a9dc1a8886588a73a0d4231ec580e8f04145",
+      "sha256_dir": "3e4e7273ef95ecdd8e3e46d4b6cdf94e1b0f3ec557532601aedf9b7b1bb359bd",
       "acquired_at": "2026-12-07T13:12:27.025219+00:00",
       "dependencies": [],
       "supported_environments": [
@@ -52,7 +52,7 @@
       "activation_test_status": "routing_tested_static",
       "update_policy": "pinned_commit_manual_review",
       "static_validation_status": "PASS",
-      "sha256_dir_lf": "7eea64acb4b7c09a1e1376422f41c921a58058daf6a4698e55d170c16f780f71"
+      "sha256_dir_lf": "38f8865840e528967efa1db3bbd5b2c2a2416e75dc289efff3dd2bcb54e84027"
     },
     {
       "skill_name": "audit-context-building",
@@ -63,7 +63,7 @@
       "upstream_source_dir": "plugins/audit-context-building/skills/audit-context-building",
       "local_path": ".agents/skills/audit-context-building",
       "license": "CC-BY-SA-4.0",
-      "sha256_dir": "4bba217a919f1e9ed41682a630503025c9bbe1c004269aa6bc3ee96f4b305102",
+      "sha256_dir": "aaa46d554e4caa1b7b4b831cec9b14c8d1c48eafb857f4e410c6c66c2da533cf",
       "acquired_at": "2026-12-07T13:12:27.025219+00:00",
       "dependencies": [],
       "supported_environments": [
@@ -76,7 +76,7 @@
       "activation_test_status": "routing_tested_static",
       "update_policy": "pinned_commit_manual_review",
       "static_validation_status": "PASS",
-      "sha256_dir_lf": "1c368e1d5e67f0cafaf42adf6d776da4982be65ded38fe4ae607834cb68d68f8"
+      "sha256_dir_lf": "4d24d550e852b9a300e560ffa43531decd9f2ed6d572502dbbeb40ef055ead5f"
     },
     {
       "skill_name": "brainstorming",
@@ -87,7 +87,7 @@
       "upstream_source_dir": "skills/brainstorming",
       "local_path": ".agents/skills/brainstorming",
       "license": "MIT",
-      "sha256_dir": "ea5d831fc92364d70e2b3a63330f34e65e3c86fa7d51a6d500a50ee928182889",
+      "sha256_dir": "502b4756b734348316e2f4dbc2d872cd487a96fcabe3cfbcd276ed18e9b0611d",
       "acquired_at": "2026-12-07T13:12:27.025219+00:00",
       "dependencies": [],
       "supported_environments": [
@@ -104,7 +104,7 @@
       "activation_test_status": "routing_tested_static",
       "update_policy": "pinned_commit_manual_review",
       "static_validation_status": "PASS",
-      "sha256_dir_lf": "5d51604e4a5cb03bc3a9ac03926715ebe4a186971290c9434c534d63358b85cd"
+      "sha256_dir_lf": "a95ce90f18a892b8c1cb6e5d91cc6948329a2a9b14ae47ce808b7bd383ac8ab7"
     },
     {
       "skill_name": "cargo-fuzz",
@@ -115,7 +115,7 @@
       "upstream_source_dir": "plugins/testing-handbook-skills/skills/cargo-fuzz",
       "local_path": ".agents/skills/cargo-fuzz",
       "license": "CC-BY-SA-4.0",
-      "sha256_dir": "46f90171427911a175e0fafe5c47d855d9a45897b44c1841507e7de601192c81",
+      "sha256_dir": "f3df24583ab33eac440b134514260abb1b145f5e87c2116ee18931bd04892a7e",
       "acquired_at": "2026-12-07T13:12:27.025219+00:00",
       "dependencies": [],
       "supported_environments": [
@@ -128,7 +128,7 @@
       "activation_test_status": "routing_tested_static",
       "update_policy": "pinned_commit_manual_review",
       "static_validation_status": "PASS",
-      "sha256_dir_lf": "8435d6bb98c609b499df2647bc256e6e8dbdda241c73a3c10ec366685415605b"
+      "sha256_dir_lf": "db2c56351955044bca21ac8ec9ad2691158af05a1ab524a72978e5f1d98db182"
     },
     {
       "skill_name": "citation-management",
@@ -139,7 +139,7 @@
       "upstream_source_dir": "skills/citation-management",
       "local_path": ".agents/skills/citation-management",
       "license": "MIT",
-      "sha256_dir": "aada6d75dd5946536318274d3f506360df6a499d7f7a732aa1d04e822282763d",
+      "sha256_dir": "7ce0f15ac5c06c70c79dd09218d6f77e76477d2deeb1f108163042a8ae18da15",
       "acquired_at": "2026-12-07T13:12:27.025219+00:00",
       "dependencies": [],
       "supported_environments": [
@@ -161,7 +161,7 @@
       "activation_test_status": "routing_tested_static",
       "update_policy": "pinned_commit_manual_review",
       "static_validation_status": "PASS",
-      "sha256_dir_lf": "274e08b23bd26c2bf48b451e5c51b842c6f0f2e2d01f301c72ce40eec796d249"
+      "sha256_dir_lf": "faa1702bcd5d453d764646a6858a52457571172b393e6c57329bc3f654c9362f"
     },
     {
       "skill_name": "codeql",
@@ -172,7 +172,7 @@
       "upstream_source_dir": "plugins/static-analysis/skills/codeql",
       "local_path": ".agents/skills/codeql",
       "license": "CC-BY-SA-4.0",
-      "sha256_dir": "6bd30e9c855e47fc38e58f9967e995fb596bf3d9a2fe27d79c0c55519d2b2055",
+      "sha256_dir": "7be3dfbd81f9504de347d6f338b2b41cd0b025ec8e00afc2df4266b9937f78fe",
       "acquired_at": "2026-12-07T13:12:27.025219+00:00",
       "dependencies": [],
       "supported_environments": [
@@ -201,7 +201,7 @@
       "activation_test_status": "routing_tested_static",
       "update_policy": "pinned_commit_manual_review",
       "static_validation_status": "PASS",
-      "sha256_dir_lf": "ee132d289258a5135b81b81b42742c05ee4ea1ab306db3f89b13f14d60654bb3"
+      "sha256_dir_lf": "444a69d81379a518d0e3410004edb46844676f773b2c5f1bd1abdc3439ca2fa9"
     },
     {
       "skill_name": "constant-time-analysis",
@@ -212,7 +212,7 @@
       "upstream_source_dir": "plugins/constant-time-analysis/skills/constant-time-analysis",
       "local_path": ".agents/skills/constant-time-analysis",
       "license": "CC-BY-SA-4.0",
-      "sha256_dir": "056d0af8524a1db4d315d7ccab95d8f73bc59ad4e8d0819149980a6ff1ba5ad6",
+      "sha256_dir": "c00c239a62ffdbe6edb595e0ef7d00673e3dea23e9b6e8fb7dbe537b1d2fdc6b",
       "acquired_at": "2026-12-07T13:12:27.025219+00:00",
       "dependencies": [],
       "supported_environments": [
@@ -225,7 +225,7 @@
       "activation_test_status": "routing_tested_static",
       "update_policy": "pinned_commit_manual_review",
       "static_validation_status": "PASS",
-      "sha256_dir_lf": "66058b1d518c0c9df6d89632016dca9c37a909c7c46572c580c40d3556526948"
+      "sha256_dir_lf": "94de5350ba481c80e4d63c4bd752caf4af4ce10202f9b98e96a357f3a8f2814a"
     },
     {
       "skill_name": "constant-time-testing",
@@ -236,7 +236,7 @@
       "upstream_source_dir": "plugins/testing-handbook-skills/skills/constant-time-testing",
       "local_path": ".agents/skills/constant-time-testing",
       "license": "CC-BY-SA-4.0",
-      "sha256_dir": "02e47c2524944fe476ee5b7b6184567516c59101b61008705d51ec1b2e854f84",
+      "sha256_dir": "4407aad80e1e9df2f0c2d74414ecc9f27ba153362ae585d7cf7d6494160e2fcf",
       "acquired_at": "2026-12-07T13:12:27.025219+00:00",
       "dependencies": [],
       "supported_environments": [
@@ -249,7 +249,7 @@
       "activation_test_status": "routing_tested_static",
       "update_policy": "pinned_commit_manual_review",
       "static_validation_status": "PASS",
-      "sha256_dir_lf": "df81bfbf27dfcf06f11505327001d6ffa9e233f330150291904668365f4d20dc"
+      "sha256_dir_lf": "86ad9accecd8a7f3127aaec1199998f256773df6707fe931f60b033017f45196"
     },
     {
       "skill_name": "coverage-analysis",
@@ -260,7 +260,7 @@
       "upstream_source_dir": "plugins/testing-handbook-skills/skills/coverage-analysis",
       "local_path": ".agents/skills/coverage-analysis",
       "license": "CC-BY-SA-4.0",
-      "sha256_dir": "8d2d011c23fd86f32cf2867e0fcc26b9b464289da1deda400dbf010ee170f37d",
+      "sha256_dir": "da7ffd3a119700a1600d657e3077e57eb6ea2a862ac5bbd741f809eeed225995",
       "acquired_at": "2026-12-07T13:12:27.025219+00:00",
       "dependencies": [],
       "supported_environments": [
@@ -273,7 +273,7 @@
       "activation_test_status": "routing_tested_static",
       "update_policy": "pinned_commit_manual_review",
       "static_validation_status": "PASS",
-      "sha256_dir_lf": "b34ec2528a043a2efe20cf634ff326b1617254ccc9808020530be369fb1c1d9d"
+      "sha256_dir_lf": "16c84ad3478563909a72d529727ca8e2227df9dfa1d910a96324b2be2a9da99c"
     },
     {
       "skill_name": "cryptolens-adversarial-testing",
@@ -286,7 +286,7 @@
       "license": "MIT",
       "sha256_dir": "19b3d293b175d4460e905f85b686ac29d8913305799ed69e97c8240127163404",
       "sha256_dir_lf": "19b3d293b175d4460e905f85b686ac29d8913305799ed69e97c8240127163404",
-      "acquired_at": "2026-12-11T15:51:03.115082+00:00",
+      "acquired_at": "2026-12-11T16:01:15.602136+00:00",
       "dependencies": [],
       "supported_environments": [
         "antigravity",
@@ -310,7 +310,7 @@
       "license": "MIT",
       "sha256_dir": "b4085b1d90ddb1fea359fb5497844121e3a71d8b4af726a1af92559108d9c3bb",
       "sha256_dir_lf": "b4085b1d90ddb1fea359fb5497844121e3a71d8b4af726a1af92559108d9c3bb",
-      "acquired_at": "2026-12-11T15:51:03.115082+00:00",
+      "acquired_at": "2026-12-11T16:01:15.602136+00:00",
       "dependencies": [],
       "supported_environments": [
         "antigravity",
@@ -334,7 +334,7 @@
       "license": "MIT",
       "sha256_dir": "07ab3243e66e320b8440a238136309dafeca34cbc13a519c1523e5f74be3c79e",
       "sha256_dir_lf": "07ab3243e66e320b8440a238136309dafeca34cbc13a519c1523e5f74be3c79e",
-      "acquired_at": "2026-12-11T15:51:03.115082+00:00",
+      "acquired_at": "2026-12-11T16:01:15.602136+00:00",
       "dependencies": [],
       "supported_environments": [
         "antigravity",
@@ -358,7 +358,7 @@
       "license": "MIT",
       "sha256_dir": "01ccde3d51475e24a1627519f69ac4868c5db8860c96b1f6ded015d287af83a2",
       "sha256_dir_lf": "01ccde3d51475e24a1627519f69ac4868c5db8860c96b1f6ded015d287af83a2",
-      "acquired_at": "2026-12-11T15:51:03.115082+00:00",
+      "acquired_at": "2026-12-11T16:01:15.602136+00:00",
       "dependencies": [],
       "supported_environments": [
         "antigravity",
@@ -382,7 +382,7 @@
       "license": "MIT",
       "sha256_dir": "cdb562e45c2c22d50f5cfdefeb3fe4e5d0b5ed329bea41cac962a7d41c6630ef",
       "sha256_dir_lf": "cdb562e45c2c22d50f5cfdefeb3fe4e5d0b5ed329bea41cac962a7d41c6630ef",
-      "acquired_at": "2026-12-11T15:51:03.115082+00:00",
+      "acquired_at": "2026-12-11T16:01:15.602136+00:00",
       "dependencies": [],
       "supported_environments": [
         "antigravity",
@@ -406,7 +406,7 @@
       "license": "MIT",
       "sha256_dir": "ecb7aa69655100780df7bf2883edd9d626ba5e23c93c0496e59ab5d16d871265",
       "sha256_dir_lf": "ecb7aa69655100780df7bf2883edd9d626ba5e23c93c0496e59ab5d16d871265",
-      "acquired_at": "2026-12-11T15:51:03.115082+00:00",
+      "acquired_at": "2026-12-11T16:01:15.602136+00:00",
       "dependencies": [],
       "supported_environments": [
         "antigravity",
@@ -430,7 +430,7 @@
       "license": "MIT",
       "sha256_dir": "cfbab9df22f2b2bf75a59bce9a20a1dab36305ba06f5449ccf6e078911d65e43",
       "sha256_dir_lf": "cfbab9df22f2b2bf75a59bce9a20a1dab36305ba06f5449ccf6e078911d65e43",
-      "acquired_at": "2026-12-11T15:51:03.115082+00:00",
+      "acquired_at": "2026-12-11T16:01:15.602136+00:00",
       "dependencies": [],
       "supported_environments": [
         "antigravity",
@@ -454,7 +454,7 @@
       "license": "MIT",
       "sha256_dir": "b61268e078916711afd109d30749fe2a950340aa18285e15a75bdf16ec750268",
       "sha256_dir_lf": "b61268e078916711afd109d30749fe2a950340aa18285e15a75bdf16ec750268",
-      "acquired_at": "2026-12-11T15:51:03.115082+00:00",
+      "acquired_at": "2026-12-11T16:01:15.602136+00:00",
       "dependencies": [],
       "supported_environments": [
         "antigravity",
@@ -478,7 +478,7 @@
       "license": "MIT",
       "sha256_dir": "54970b5a41f4d147f3eb9f691b4b8154fa85473b3dc94c0b1290f2b45180cd86",
       "sha256_dir_lf": "54970b5a41f4d147f3eb9f691b4b8154fa85473b3dc94c0b1290f2b45180cd86",
-      "acquired_at": "2026-12-11T15:51:03.115082+00:00",
+      "acquired_at": "2026-12-11T16:01:15.602136+00:00",
       "dependencies": [],
       "supported_environments": [
         "antigravity",
@@ -502,7 +502,7 @@
       "license": "MIT",
       "sha256_dir": "5a6dd9da1bd1da305ceeb8039c905a5a4e9bf4a42dba1b73dbb4be74b744fe20",
       "sha256_dir_lf": "5a6dd9da1bd1da305ceeb8039c905a5a4e9bf4a42dba1b73dbb4be74b744fe20",
-      "acquired_at": "2026-12-11T15:51:03.115082+00:00",
+      "acquired_at": "2026-12-11T16:01:15.602136+00:00",
       "dependencies": [],
       "supported_environments": [
         "antigravity",
@@ -526,7 +526,7 @@
       "license": "MIT",
       "sha256_dir": "b666de48c313774909964b988f34ddeb00a42c040e7717dacbc1ccc9b1b1b22b",
       "sha256_dir_lf": "b666de48c313774909964b988f34ddeb00a42c040e7717dacbc1ccc9b1b1b22b",
-      "acquired_at": "2026-12-11T15:51:03.115082+00:00",
+      "acquired_at": "2026-12-11T16:01:15.602136+00:00",
       "dependencies": [],
       "supported_environments": [
         "antigravity",
@@ -550,7 +550,7 @@
       "license": "MIT",
       "sha256_dir": "eaba22ba03942c1212fbb41a6db57123e0532be1a78b7cd8fa0ffb4a9ef87473",
       "sha256_dir_lf": "eaba22ba03942c1212fbb41a6db57123e0532be1a78b7cd8fa0ffb4a9ef87473",
-      "acquired_at": "2026-12-11T15:51:03.115082+00:00",
+      "acquired_at": "2026-12-11T16:01:15.602136+00:00",
       "dependencies": [],
       "supported_environments": [
         "antigravity",
@@ -574,7 +574,7 @@
       "license": "MIT",
       "sha256_dir": "fc0e7987d590e271c137b52e155faff04b3852c23f7f798564e8e04370d1a432",
       "sha256_dir_lf": "fc0e7987d590e271c137b52e155faff04b3852c23f7f798564e8e04370d1a432",
-      "acquired_at": "2026-12-11T15:51:03.115082+00:00",
+      "acquired_at": "2026-12-11T16:01:15.602136+00:00",
       "dependencies": [],
       "supported_environments": [
         "antigravity",
@@ -598,7 +598,7 @@
       "license": "MIT",
       "sha256_dir": "d6fee0038c33aef4f485aaa74bdcc712d82704b5a3204807bafa8e9982f25f74",
       "sha256_dir_lf": "d6fee0038c33aef4f485aaa74bdcc712d82704b5a3204807bafa8e9982f25f74",
-      "acquired_at": "2026-12-11T15:51:03.115082+00:00",
+      "acquired_at": "2026-12-11T16:01:15.602136+00:00",
       "dependencies": [],
       "supported_environments": [
         "antigravity",
@@ -622,7 +622,7 @@
       "license": "MIT",
       "sha256_dir": "d37f71e96c1e899adb631953d1be4dc4fffe0df33541761ba7a8eea7e3076433",
       "sha256_dir_lf": "d37f71e96c1e899adb631953d1be4dc4fffe0df33541761ba7a8eea7e3076433",
-      "acquired_at": "2026-12-11T15:51:03.115082+00:00",
+      "acquired_at": "2026-12-11T16:01:15.602136+00:00",
       "dependencies": [],
       "supported_environments": [
         "antigravity",
@@ -646,7 +646,7 @@
       "license": "MIT",
       "sha256_dir": "83c72f531eea56c10e28011afcae3d0cd3fa906edaf14c632c7cce2a86e3aeee",
       "sha256_dir_lf": "83c72f531eea56c10e28011afcae3d0cd3fa906edaf14c632c7cce2a86e3aeee",
-      "acquired_at": "2026-12-11T15:51:03.115082+00:00",
+      "acquired_at": "2026-12-11T16:01:15.602136+00:00",
       "dependencies": [],
       "supported_environments": [
         "antigravity",
@@ -670,7 +670,7 @@
       "license": "MIT",
       "sha256_dir": "c52628029245e22016cd4484c3be2ca32505adc7f74bbf3e85bac5164f4869d2",
       "sha256_dir_lf": "c52628029245e22016cd4484c3be2ca32505adc7f74bbf3e85bac5164f4869d2",
-      "acquired_at": "2026-12-11T15:51:03.115082+00:00",
+      "acquired_at": "2026-12-11T16:01:15.602136+00:00",
       "dependencies": [],
       "supported_environments": [
         "antigravity",
@@ -694,7 +694,7 @@
       "license": "MIT",
       "sha256_dir": "8434abafd932f32128cc83bb7e5d999388dd7384cf178af2831074430796c700",
       "sha256_dir_lf": "8434abafd932f32128cc83bb7e5d999388dd7384cf178af2831074430796c700",
-      "acquired_at": "2026-12-11T15:51:03.115082+00:00",
+      "acquired_at": "2026-12-11T16:01:15.602136+00:00",
       "dependencies": [],
       "supported_environments": [
         "antigravity",
@@ -718,7 +718,7 @@
       "license": "MIT",
       "sha256_dir": "e8527fb39cb49742362b6d82118c1b02e034531b5c38b107230b4e326a275bab",
       "sha256_dir_lf": "e8527fb39cb49742362b6d82118c1b02e034531b5c38b107230b4e326a275bab",
-      "acquired_at": "2026-12-11T15:51:03.115082+00:00",
+      "acquired_at": "2026-12-11T16:01:15.602136+00:00",
       "dependencies": [],
       "supported_environments": [
         "antigravity",
@@ -742,7 +742,7 @@
       "license": "MIT",
       "sha256_dir": "052ccf143f3e87de91a215677a7d360db3767296990f8dfa761d0a56664950df",
       "sha256_dir_lf": "052ccf143f3e87de91a215677a7d360db3767296990f8dfa761d0a56664950df",
-      "acquired_at": "2026-12-11T15:51:03.115082+00:00",
+      "acquired_at": "2026-12-11T16:01:15.602136+00:00",
       "dependencies": [],
       "supported_environments": [
         "antigravity",
@@ -764,7 +764,7 @@
       "upstream_source_dir": "plugins/differential-review/skills/differential-review",
       "local_path": ".agents/skills/differential-review",
       "license": "CC-BY-SA-4.0",
-      "sha256_dir": "31e94dbcc97f571ce2d4fb28aa72d66711aaf5b3e1dea0ed4475d39f9a051b78",
+      "sha256_dir": "c990f3870fb3e57779289381d9a29d461f9d3b3a289f86b5fa914eec906cb1ba",
       "acquired_at": "2026-12-07T13:12:27.025219+00:00",
       "dependencies": [],
       "supported_environments": [
@@ -777,7 +777,7 @@
       "activation_test_status": "routing_tested_static",
       "update_policy": "pinned_commit_manual_review",
       "static_validation_status": "PASS",
-      "sha256_dir_lf": "bbf79f1c5a500decc8d8cf30b95b5b2caba290ca686b0cdb2c5a696a5aa98d31"
+      "sha256_dir_lf": "d902028579ed290bb2b3a4263b52005bcb0fca47c567261677b7d5557da99676"
     },
     {
       "skill_name": "executing-plans",
@@ -788,7 +788,7 @@
       "upstream_source_dir": "skills/executing-plans",
       "local_path": ".agents/skills/executing-plans",
       "license": "MIT",
-      "sha256_dir": "3aa949fed1fab774a506b91a3574783e52f82218bfb18f4ae2421e50dc93b967",
+      "sha256_dir": "008ddf72dfb2e71cdc2da10f247bd48bc25992bd65679a4e368da7a828ea12bb",
       "acquired_at": "2026-12-07T13:12:27.025219+00:00",
       "dependencies": [],
       "supported_environments": [
@@ -801,7 +801,7 @@
       "activation_test_status": "routing_tested_static",
       "update_policy": "pinned_commit_manual_review",
       "static_validation_status": "PASS",
-      "sha256_dir_lf": "2220a130cc66c37e46870c44cb53d80fdb35d254f1ba1395106167041e06ad1b"
+      "sha256_dir_lf": "9a8cfb953b7251a6a7ecb5ccf89fe2645b7009bf618eaa9e222d728d2933b29a"
     },
     {
       "skill_name": "experimental-design",
@@ -812,7 +812,7 @@
       "upstream_source_dir": "skills/experimental-design",
       "local_path": ".agents/skills/experimental-design",
       "license": "MIT",
-      "sha256_dir": "506534eaf67162e4998d6ec89387150560081c05fb692d693157a3b04be0ee33",
+      "sha256_dir": "7ff8d796204f6acbca934cbe8e9a44a8cff30de48b83328117723b08d630cbf1",
       "acquired_at": "2026-12-07T13:12:27.025219+00:00",
       "dependencies": [],
       "supported_environments": [
@@ -828,7 +828,7 @@
       "activation_test_status": "routing_tested_static",
       "update_policy": "pinned_commit_manual_review",
       "static_validation_status": "PASS",
-      "sha256_dir_lf": "4c2bf7902e8232553a20fa0586c715e594a5ac20ac3f4dafd3a69094e23de700"
+      "sha256_dir_lf": "c202131384dbea10587ae02cca23d10ef3fee330d575cbf860cee79ea6b5f001"
     },
     {
       "skill_name": "exploratory-data-analysis",
@@ -839,7 +839,7 @@
       "upstream_source_dir": "skills/exploratory-data-analysis",
       "local_path": ".agents/skills/exploratory-data-analysis",
       "license": "MIT",
-      "sha256_dir": "0a20b81443d185e6f31aa8094035b0c14a94994fe52be44c0e3ff6a970388c74",
+      "sha256_dir": "88f7df5a71fcf6b6b484d9a60fa7d21b61c011e6f3601e75bc3ba1697b61dfa6",
       "acquired_at": "2026-12-07T13:12:27.025219+00:00",
       "dependencies": [],
       "supported_environments": [
@@ -866,7 +866,7 @@
       "activation_test_status": "routing_tested_static",
       "update_policy": "pinned_commit_manual_review",
       "static_validation_status": "PASS",
-      "sha256_dir_lf": "a418d4b6502fd07ce48a35f3cbb33157a5a9f3e1c2c6906c0024a005c24d1300"
+      "sha256_dir_lf": "73b748079633ed9a8169421806bca0b6ada0187110add54e7dec3189705f4042"
     },
     {
       "skill_name": "fp-check",
@@ -877,7 +877,7 @@
       "upstream_source_dir": "plugins/fp-check/skills/fp-check",
       "local_path": ".agents/skills/fp-check",
       "license": "CC-BY-SA-4.0",
-      "sha256_dir": "e3ea2d41e6a0c129ced8452699e44c56ea9c5b04b25d3b081183ebc893bda843",
+      "sha256_dir": "6922bbbd09c4f86111b01f7264434f66c229320725dc31af0b72bc4ec30aa126",
       "acquired_at": "2026-12-07T13:12:27.025219+00:00",
       "dependencies": [],
       "supported_environments": [
@@ -890,7 +890,7 @@
       "activation_test_status": "routing_tested_static",
       "update_policy": "pinned_commit_manual_review",
       "static_validation_status": "PASS",
-      "sha256_dir_lf": "34fd0da9553663222cff6acda79881a9d277bb7429dceda76af3590c2fa1c3af"
+      "sha256_dir_lf": "81a6c2dd8d92d145eaa76f982272bc568b59e7d0ee8ddf006fe4b7d175e26bd2"
     },
     {
       "skill_name": "fuzzing-dictionary",
@@ -901,7 +901,7 @@
       "upstream_source_dir": "plugins/testing-handbook-skills/skills/fuzzing-dictionary",
       "local_path": ".agents/skills/fuzzing-dictionary",
       "license": "CC-BY-SA-4.0",
-      "sha256_dir": "5d2268947524a001f0999ca912265bca258145fbfdb15c0543714a3cc7722cb7",
+      "sha256_dir": "40f18fc53efed987b005fa1cf63d9740fbe0ff844d1e3b46d938d3d980f27de2",
       "acquired_at": "2026-12-07T13:12:27.025219+00:00",
       "dependencies": [],
       "supported_environments": [
@@ -914,7 +914,7 @@
       "activation_test_status": "routing_tested_static",
       "update_policy": "pinned_commit_manual_review",
       "static_validation_status": "PASS",
-      "sha256_dir_lf": "d2263dcd8e83bb4592fe4bb6a9dfaaddf02e23d23badf496eca63a0d8e9483a1"
+      "sha256_dir_lf": "71dfe6e02805a724e0ef3eb44dfcf79876ea4ce7ad5cf81676f914f705c99a16"
     },
     {
       "skill_name": "gravitas",
@@ -925,7 +925,7 @@
       "upstream_source_dir": "skills/gravitas",
       "local_path": ".agents/skills/gravitas",
       "license": "MIT",
-      "sha256_dir": "c3fa8937931a355f5f8151c7b5b321766c224f6f9eada7bc2e17f8220d63086a",
+      "sha256_dir": "4b587b8fc1fa6d30c95101e0c63f27d08d27a763ee531339287a34d3b6c2158c",
       "acquired_at": "2026-12-07T13:12:27.025219+00:00",
       "dependencies": [
         "python>=3.9",
@@ -948,7 +948,7 @@
       "activation_test_status": "routing_tested_static",
       "update_policy": "pinned_commit_manual_review",
       "static_validation_status": "PASS",
-      "sha256_dir_lf": "ff9c983ae0755651e177ca8933f117d0e5583ff2c19dee91d8dcf15037f3e688"
+      "sha256_dir_lf": "4dfbbd859f651fbe584995a66cdf1eb091f63b45bd8175e5f08172b2b781e9c7"
     },
     {
       "skill_name": "gravitas-highstakes",
@@ -987,7 +987,7 @@
       "upstream_source_dir": "plugins/testing-handbook-skills/skills/harness-writing",
       "local_path": ".agents/skills/harness-writing",
       "license": "CC-BY-SA-4.0",
-      "sha256_dir": "83cd247a8f5b51ec1d9435457af948bb1931f55e290f7678872e495748076587",
+      "sha256_dir": "8b24ae97ea8b3e027476922457de5ce2c5b9caa1d19bfc46c5970b4c1f58b0bd",
       "acquired_at": "2026-12-07T13:12:27.025219+00:00",
       "dependencies": [],
       "supported_environments": [
@@ -1000,7 +1000,7 @@
       "activation_test_status": "routing_tested_static",
       "update_policy": "pinned_commit_manual_review",
       "static_validation_status": "PASS",
-      "sha256_dir_lf": "a8939c747134d36bedf119bc549a01c4a48b9e6477d6a9f3ae21154cc3a55eb4"
+      "sha256_dir_lf": "ceacd011b75ac5534cb1472e068aa912eeb125ee3d3b24fb9de7b044b5cabc00"
     },
     {
       "skill_name": "hypothesis-generation",
@@ -1011,7 +1011,7 @@
       "upstream_source_dir": "skills/hypothesis-generation",
       "local_path": ".agents/skills/hypothesis-generation",
       "license": "MIT",
-      "sha256_dir": "4c9ada17edd9bb7e865b1f3118831ee10b47059ba933172feea2dd70562318a3",
+      "sha256_dir": "8f66402da4318f41a76238fb9aaa7d158f5057ab211e85babc958b7958292d96",
       "acquired_at": "2026-12-07T13:12:27.025219+00:00",
       "dependencies": [],
       "supported_environments": [
@@ -1033,7 +1033,7 @@
       "activation_test_status": "routing_tested_static",
       "update_policy": "pinned_commit_manual_review",
       "static_validation_status": "PASS",
-      "sha256_dir_lf": "f2f8a0fb4017710bb5a20a66e09f18536cb1af02d63051545a51fe80a6b57b5a"
+      "sha256_dir_lf": "57685b8ff2085048980300c62789e523be7a89bc55648c3f93fe3d34fac155ce"
     },
     {
       "skill_name": "libfuzzer",
@@ -1044,7 +1044,7 @@
       "upstream_source_dir": "plugins/testing-handbook-skills/skills/libfuzzer",
       "local_path": ".agents/skills/libfuzzer",
       "license": "CC-BY-SA-4.0",
-      "sha256_dir": "e1cb052dc20a53d80ccfa5a9f4baa0a327fdd015ba69ec7b60c86c3dae5e1b86",
+      "sha256_dir": "75cb491558e538c975fc84975419a635316bd16ec13ee60eb268a2a30b920d95",
       "acquired_at": "2026-12-07T13:12:27.025219+00:00",
       "dependencies": [],
       "supported_environments": [
@@ -1057,7 +1057,7 @@
       "activation_test_status": "routing_tested_static",
       "update_policy": "pinned_commit_manual_review",
       "static_validation_status": "PASS",
-      "sha256_dir_lf": "d69e401a63640c5a8169536ed05ba30ba3505b917b9f0fe7a31f762faab05110"
+      "sha256_dir_lf": "8a42b1ffc2663ba7ecfd1ccbe15ffb1e251c66795781208c2f889c7ab2fa14ab"
     },
     {
       "skill_name": "literature-review",
@@ -1068,7 +1068,7 @@
       "upstream_source_dir": "skills/literature-review",
       "local_path": ".agents/skills/literature-review",
       "license": "MIT",
-      "sha256_dir": "28dd3540763bd3d5267d76ae72a7821c14c323636eb232c9301d17bfc9dbaa4b",
+      "sha256_dir": "0a1d75ca432706ce6e7b9187e5284f3633c4785937da87457882ffbeb0b53582",
       "acquired_at": "2026-12-07T13:12:27.025219+00:00",
       "dependencies": [],
       "supported_environments": [
@@ -1087,7 +1087,7 @@
       "activation_test_status": "routing_tested_static",
       "update_policy": "pinned_commit_manual_review",
       "static_validation_status": "PASS",
-      "sha256_dir_lf": "a1ceb6b0d2c64fb48fd478c9522397c22270e709ba361d8a0423117cb15d3547"
+      "sha256_dir_lf": "91d5dca2e529a48273e1b10ded713a1679c5b211406384786aa012b21e665b5f"
     },
     {
       "skill_name": "mutation-testing",
@@ -1098,7 +1098,7 @@
       "upstream_source_dir": "plugins/mutation-testing/skills/mutation-testing",
       "local_path": ".agents/skills/mutation-testing",
       "license": "CC-BY-SA-4.0",
-      "sha256_dir": "ec06c4f8213a8cc6663fd14fac36d7fc683c0b5b176b5a786e96232aa3b7a6b3",
+      "sha256_dir": "10952968047bccad54cb14201462df1fe829cdcc1cd08e93960502a03467b150",
       "acquired_at": "2026-12-07T13:12:27.025219+00:00",
       "dependencies": [],
       "supported_environments": [
@@ -1111,7 +1111,7 @@
       "activation_test_status": "routing_tested_static",
       "update_policy": "pinned_commit_manual_review",
       "static_validation_status": "PASS",
-      "sha256_dir_lf": "06e482daf7685c632290ef30c55b49fab686f46bb7e1f10711e2cf64f0dd60be"
+      "sha256_dir_lf": "d3d7e8ffc5e87de339ad413092e8a4275cb2ee2b32308ef42791b238c4d77583"
     },
     {
       "skill_name": "ossfuzz",
@@ -1122,7 +1122,7 @@
       "upstream_source_dir": "plugins/testing-handbook-skills/skills/ossfuzz",
       "local_path": ".agents/skills/ossfuzz",
       "license": "CC-BY-SA-4.0",
-      "sha256_dir": "d7c9d63035873a648a5051a7a1f249fc3cb2bde8101cf8d424d64f29bb84d925",
+      "sha256_dir": "86a2ccb1648b1374c8a148bc3ee16af62cbe95c3029c5d6da4b13dfa34a719d6",
       "acquired_at": "2026-12-07T13:12:27.025219+00:00",
       "dependencies": [],
       "supported_environments": [
@@ -1135,7 +1135,7 @@
       "activation_test_status": "routing_tested_static",
       "update_policy": "pinned_commit_manual_review",
       "static_validation_status": "PASS",
-      "sha256_dir_lf": "ad7c3fe770448493af234d49e21454bcf5ac6a45408370737a731eb42b8ed26a"
+      "sha256_dir_lf": "d1514b9b3910f65dbdb53f850fb0bc24cf97efb2b7b700e0808f0f22c3080e59"
     },
     {
       "skill_name": "peer-review",
@@ -1146,7 +1146,7 @@
       "upstream_source_dir": "skills/peer-review",
       "local_path": ".agents/skills/peer-review",
       "license": "MIT",
-      "sha256_dir": "76508fbf7f5666dbb088706516c33020c9ba64a9e3958c141855af89e7cc1fcc",
+      "sha256_dir": "d4c0ad4a389ab6032d6ef114124fa727b8441b233645709ffcde38d335147291",
       "acquired_at": "2026-12-07T13:12:27.025219+00:00",
       "dependencies": [],
       "supported_environments": [
@@ -1168,7 +1168,7 @@
       "activation_test_status": "routing_tested_static",
       "update_policy": "pinned_commit_manual_review",
       "static_validation_status": "PASS",
-      "sha256_dir_lf": "e21ebf9618ad635212487003f0f88f9fb17fe5eb8efa516b918e256aa924a449"
+      "sha256_dir_lf": "ab6f1b281f3d5823865a927f15dc5c9d0b37136699db0e2d2d8b5098029e55d2"
     },
     {
       "skill_name": "property-based-testing",
@@ -1179,7 +1179,7 @@
       "upstream_source_dir": "plugins/property-based-testing/skills/property-based-testing",
       "local_path": ".agents/skills/property-based-testing",
       "license": "CC-BY-SA-4.0",
-      "sha256_dir": "989f0de7fc2ea08a0c48d88b97ae1d707d31a36552e2ae5d863884832b16da63",
+      "sha256_dir": "55d97eb35109c0cd69c7d959364499999b66c70d2945b2f63855a99707d06e05",
       "acquired_at": "2026-12-07T13:12:27.025219+00:00",
       "dependencies": [],
       "supported_environments": [
@@ -1192,7 +1192,7 @@
       "activation_test_status": "routing_tested_static",
       "update_policy": "pinned_commit_manual_review",
       "static_validation_status": "PASS",
-      "sha256_dir_lf": "7e177edef9fc7841073547db68e3ebdfe1aad4c294ca71a7397d900d20c5b66a"
+      "sha256_dir_lf": "3bf05aa8714fe8d69656b55350805b4abb0eb3b037fec98fc0e25622cce27b3c"
     },
     {
       "skill_name": "receiving-code-review",
@@ -1227,7 +1227,7 @@
       "upstream_source_dir": "skills/requesting-code-review",
       "local_path": ".agents/skills/requesting-code-review",
       "license": "MIT",
-      "sha256_dir": "5dee4cbc1cf1ca6d023995665575a0dbdc2a1803f765439f55707ad09d7bc536",
+      "sha256_dir": "67a41cce1e81168397a38520cb4f3ec4c117cdc86cee831cbad7ed4e2468496f",
       "acquired_at": "2026-12-07T13:12:27.025219+00:00",
       "dependencies": [],
       "supported_environments": [
@@ -1240,7 +1240,7 @@
       "activation_test_status": "routing_tested_static",
       "update_policy": "pinned_commit_manual_review",
       "static_validation_status": "PASS",
-      "sha256_dir_lf": "5dee4cbc1cf1ca6d023995665575a0dbdc2a1803f765439f55707ad09d7bc536"
+      "sha256_dir_lf": "67a41cce1e81168397a38520cb4f3ec4c117cdc86cee831cbad7ed4e2468496f"
     },
     {
       "skill_name": "research-lookup",
@@ -1251,7 +1251,7 @@
       "upstream_source_dir": "skills/research-lookup",
       "local_path": ".agents/skills/research-lookup",
       "license": "MIT",
-      "sha256_dir": "c86eb0c41957693d9d85cf6e8cc1ce1c3bca04dff404375ec26a332721bbff77",
+      "sha256_dir": "411167344c368b54fbb227319989fbbf69ab7fcbc24ca9573f10effde712d646",
       "acquired_at": "2026-12-07T13:12:27.025219+00:00",
       "dependencies": [],
       "supported_environments": [
@@ -1267,7 +1267,7 @@
       "activation_test_status": "routing_tested_static",
       "update_policy": "pinned_commit_manual_review",
       "static_validation_status": "PASS",
-      "sha256_dir_lf": "10be389dd030eda0c66512e5febd21f8b3d5530aebe891ef442bb4bc3657109c"
+      "sha256_dir_lf": "7d59787dc72c4a13b9b69804cb43aace73ff3e4c258a3918cbae9eee8b1443c0"
     },
     {
       "skill_name": "rust-best-practices",
@@ -1278,7 +1278,7 @@
       "upstream_source_dir": ".agents/skills/rust-best-practices",
       "local_path": ".agents/skills/rust-best-practices",
       "license": "MIT",
-      "sha256_dir": "4e66c38d3dff36678fc726d5d845666fa220f22caac52e5d7a34738c2d203bd5",
+      "sha256_dir": "a5268629c266c3a53fb1d72cf5ef424703981e135e530a1d2f662a13c3c94f48",
       "acquired_at": "2026-12-07T13:12:27.025219+00:00",
       "dependencies": [],
       "supported_environments": [
@@ -1291,7 +1291,7 @@
       "activation_test_status": "routing_tested_static",
       "update_policy": "pinned_commit_manual_review",
       "static_validation_status": "PASS",
-      "sha256_dir_lf": "af88cb46958097492f496e85bc87757b99af22f3bf1d494c78fcbcfbe97a3228"
+      "sha256_dir_lf": "df5b86541fa87beabf48525330a92d70a0bb5557d1ccadb1d187ef3374de348e"
     },
     {
       "skill_name": "rust-review",
@@ -1326,7 +1326,7 @@
       "upstream_source_dir": "plugins/static-analysis/skills/sarif-parsing",
       "local_path": ".agents/skills/sarif-parsing",
       "license": "CC-BY-SA-4.0",
-      "sha256_dir": "e0e8a08fb81eaf7b21560e15ddc64ae9df282d480b281e80edb125ef9c404c4a",
+      "sha256_dir": "7c6669abbe562117b988b072cd7691affc2c45e2b0987f175fc901f50502345b",
       "acquired_at": "2026-12-07T13:12:27.025219+00:00",
       "dependencies": [],
       "supported_environments": [
@@ -1342,7 +1342,7 @@
       "activation_test_status": "routing_tested_static",
       "update_policy": "pinned_commit_manual_review",
       "static_validation_status": "PASS",
-      "sha256_dir_lf": "88a50ceb1a759b7b9265d7eda45dae9a5a47c5d4ec2ba4218cacf31b7b93473e"
+      "sha256_dir_lf": "8092ebf3a644302acae28a6cff5c1b4307008abdbde7c53db3faffafc8bdc48b"
     },
     {
       "skill_name": "scientific-brainstorming",
@@ -1353,7 +1353,7 @@
       "upstream_source_dir": "skills/scientific-brainstorming",
       "local_path": ".agents/skills/scientific-brainstorming",
       "license": "MIT",
-      "sha256_dir": "6f621f789a5d6f6d7d78f088754ce197f7637c0098a4008af8e4f7e70e8106eb",
+      "sha256_dir": "7fe635791c8014945328a3c6730f42e99ad78fb88c67ec260a485136c81b507c",
       "acquired_at": "2026-12-07T13:12:27.025219+00:00",
       "dependencies": [],
       "supported_environments": [
@@ -1371,7 +1371,7 @@
       "activation_test_status": "routing_tested_static",
       "update_policy": "pinned_commit_manual_review",
       "static_validation_status": "PASS",
-      "sha256_dir_lf": "21e79c8e3483e9b1bf19d3713ab33d3a5e4a806f08734a41fc0cc5d37e5f4b01"
+      "sha256_dir_lf": "8c52a73bb4afb08ecd3a255f1a8930da512b7446806627ca96a680e4ed6be3a2"
     },
     {
       "skill_name": "scientific-critical-thinking",
@@ -1382,7 +1382,7 @@
       "upstream_source_dir": "skills/scientific-critical-thinking",
       "local_path": ".agents/skills/scientific-critical-thinking",
       "license": "MIT",
-      "sha256_dir": "eb7ea017d95622d8a86193d53a9a1516173c86c3f0870e5010da89c9360d7fbe",
+      "sha256_dir": "3594568cd88184e379599f5c31e215687fb8a7060511e6168336917fcf02dc38",
       "acquired_at": "2026-12-07T13:12:27.025219+00:00",
       "dependencies": [],
       "supported_environments": [
@@ -1395,7 +1395,7 @@
       "activation_test_status": "routing_tested_static",
       "update_policy": "pinned_commit_manual_review",
       "static_validation_status": "PASS",
-      "sha256_dir_lf": "2c19a2f1dfe11ecece29498aec68def7b30289c00ba4c2dd6477fb849ca32d63"
+      "sha256_dir_lf": "3213c64d92aa6d0f64ba1d18c825037ea634155e76a003f5cec4be5203395198"
     },
     {
       "skill_name": "scientific-visualization",
@@ -1406,7 +1406,7 @@
       "upstream_source_dir": "skills/scientific-visualization",
       "local_path": ".agents/skills/scientific-visualization",
       "license": "MIT",
-      "sha256_dir": "c892232147b840933445862b55b8a5008e34cf7e08ee904e1f786df311947d86",
+      "sha256_dir": "63ee581e0149b5fbb997174bf081b9d784ee65ed4ef33aa0ab7ae2c42ac7f3e9",
       "acquired_at": "2026-12-07T13:12:27.025219+00:00",
       "dependencies": [],
       "supported_environments": [
@@ -1428,7 +1428,7 @@
       "activation_test_status": "routing_tested_static",
       "update_policy": "pinned_commit_manual_review",
       "static_validation_status": "PASS",
-      "sha256_dir_lf": "f9349f966879f8e141cf03ecb28e0c87c0375f00cac5b913872ead665a4470fe"
+      "sha256_dir_lf": "e623607b16d0de31bdad1184f38555b07849af43e7f4d092d6e7823edb58c6c1"
     },
     {
       "skill_name": "scientific-writing",
@@ -1439,7 +1439,7 @@
       "upstream_source_dir": "skills/scientific-writing",
       "local_path": ".agents/skills/scientific-writing",
       "license": "MIT",
-      "sha256_dir": "a91e56f8e868ed679d43b32344e2331273e44b3f0f1fe93797073504a5f67465",
+      "sha256_dir": "57e1bf32cca2d91dfafc35edd339f780da97887d0918302cb416f6147bac7331",
       "acquired_at": "2026-12-07T13:12:27.025219+00:00",
       "dependencies": [],
       "supported_environments": [
@@ -1462,7 +1462,7 @@
       "activation_test_status": "routing_tested_static",
       "update_policy": "pinned_commit_manual_review",
       "static_validation_status": "PASS",
-      "sha256_dir_lf": "81839cf0e00f9ab3ae914a3466a30941ab43c8504976f17409aa2cef82b41ce5"
+      "sha256_dir_lf": "e78c75a3c5ec04249aeffdd0e2b73381916c0e53a445678c168d72bce31d3ca8"
     },
     {
       "skill_name": "semgrep",
@@ -1473,7 +1473,7 @@
       "upstream_source_dir": "plugins/static-analysis/skills/semgrep",
       "local_path": ".agents/skills/semgrep",
       "license": "CC-BY-SA-4.0",
-      "sha256_dir": "068f48ba6c6ac5b8e82e482680dd1da50be69cb59351d4588d38e0246b61d6cc",
+      "sha256_dir": "c1b16df81eeef9dafb2db2d65cf28dcddab36193a81d500207539422edb0fd02",
       "acquired_at": "2026-12-07T13:12:27.025219+00:00",
       "dependencies": [],
       "supported_environments": [
@@ -1490,7 +1490,7 @@
       "activation_test_status": "routing_tested_static",
       "update_policy": "pinned_commit_manual_review",
       "static_validation_status": "PASS",
-      "sha256_dir_lf": "c4484d96989ac77f219b32dd59d7d31406c60e1be444448c630d02d6a8cef9b8"
+      "sha256_dir_lf": "a90d501c2c2e4fd4c817dfd15044bc8f7481e5c69dc9781fd4dc9d2c98a2fa4d"
     },
     {
       "skill_name": "semgrep-rule-creator",
@@ -1501,7 +1501,7 @@
       "upstream_source_dir": "plugins/semgrep-rule-creator/skills/semgrep-rule-creator",
       "local_path": ".agents/skills/semgrep-rule-creator",
       "license": "CC-BY-SA-4.0",
-      "sha256_dir": "bcfca4fa0b907e18e73c8b935895250301e899dbef6a181bb49fed1f29825eed",
+      "sha256_dir": "ce9598db0d23e68e44218f805508fa66ddf6b3416c98ed9a5f59c088ad5afc8e",
       "acquired_at": "2026-12-07T13:12:27.025219+00:00",
       "dependencies": [],
       "supported_environments": [
@@ -1514,7 +1514,7 @@
       "activation_test_status": "routing_tested_static",
       "update_policy": "pinned_commit_manual_review",
       "static_validation_status": "PASS",
-      "sha256_dir_lf": "e44e2672de9bd13a2c21bbeedfe7f3f5b217f2f0dee86a956a99717ddd03496d"
+      "sha256_dir_lf": "a6d65c4516060b5baeb6c8c94da485bb1ef43a8f6c9a9c2a364fdd3ca4f3e942"
     },
     {
       "skill_name": "sharp-edges",
@@ -1525,7 +1525,7 @@
       "upstream_source_dir": "plugins/sharp-edges/skills/sharp-edges",
       "local_path": ".agents/skills/sharp-edges",
       "license": "CC-BY-SA-4.0",
-      "sha256_dir": "d8f9dc9053f2826fa7743a3069c41eb0754d4368b9dc404c887f5110bd088a8f",
+      "sha256_dir": "7d70e02c384bcbd2171f80032bdff77ecae6592254acce728c8fb2b5022615ce",
       "acquired_at": "2026-12-07T13:12:27.025219+00:00",
       "dependencies": [],
       "supported_environments": [
@@ -1538,7 +1538,7 @@
       "activation_test_status": "routing_tested_static",
       "update_policy": "pinned_commit_manual_review",
       "static_validation_status": "PASS",
-      "sha256_dir_lf": "1a0e7055c6f8926eb5079e0868c7fde7857de9faa909e1c43fc520f56d5f1404"
+      "sha256_dir_lf": "abaa0b6a67b157b4e532ae3d72870605698c5e3ebb01d2d4300873a03519972a"
     },
     {
       "skill_name": "skill-creator",
@@ -1549,7 +1549,7 @@
       "upstream_source_dir": "skills/skill-creator",
       "local_path": ".agents/skills/skill-creator",
       "license": "Apache-2.0 (skill-creator/LICENSE.txt)",
-      "sha256_dir": "6974841d8748d3bc4afd0dde724c4e78a6fd9eeac340f8ab650824a3685c9071",
+      "sha256_dir": "538265d240126cdf940dc96d8c6b488193b608a138ad43ec656a737c779d7a00",
       "acquired_at": "2026-12-07T13:12:27.025219+00:00",
       "dependencies": [],
       "supported_environments": [
@@ -1573,7 +1573,7 @@
       "activation_test_status": "routing_tested_static",
       "update_policy": "pinned_commit_manual_review",
       "static_validation_status": "PASS",
-      "sha256_dir_lf": "91bc06ad92300f87b16dae75ccf5681bcd3f4dd01ac8f1f553f613cede05e5d0"
+      "sha256_dir_lf": "412558e2d4103a965f8bd319273797a4787f1d4635c2b16f1df0d77d7e0680f4"
     },
     {
       "skill_name": "statistical-analysis",
@@ -1584,7 +1584,7 @@
       "upstream_source_dir": "skills/statistical-analysis",
       "local_path": ".agents/skills/statistical-analysis",
       "license": "MIT",
-      "sha256_dir": "99c9c6d590de192755a0e10d38fa0bdfc7fb57aed4eabf87a63c81169d82b7b5",
+      "sha256_dir": "19437b409467ea70ef71e34206479c5a4220fe39f0cd4e1671d61e2e872a78f3",
       "acquired_at": "2026-12-07T13:12:27.025219+00:00",
       "dependencies": [],
       "supported_environments": [
@@ -1599,7 +1599,7 @@
       "activation_test_status": "routing_tested_static",
       "update_policy": "pinned_commit_manual_review",
       "static_validation_status": "PASS",
-      "sha256_dir_lf": "a8e296297d6ce4130b16548ec933f42a66279304586d751eb8e219feba3b5caf"
+      "sha256_dir_lf": "454ac9804fa7bd4edd9765f0b1a7be2b0172547f227ddcbbe3520142e702c652"
     },
     {
       "skill_name": "statistical-power",
@@ -1610,7 +1610,7 @@
       "upstream_source_dir": "skills/statistical-power",
       "local_path": ".agents/skills/statistical-power",
       "license": "MIT",
-      "sha256_dir": "53be969f47353d3ca335e5144db76e6bbb1fc2ffec6fb274d0988d8a2281712d",
+      "sha256_dir": "5d4f295692e6eed552526fe18352eaa79e9eb2490e2b77730f36ceb3d3c24bf6",
       "acquired_at": "2026-12-07T13:12:27.025219+00:00",
       "dependencies": [],
       "supported_environments": [
@@ -1626,7 +1626,7 @@
       "activation_test_status": "routing_tested_static",
       "update_policy": "pinned_commit_manual_review",
       "static_validation_status": "PASS",
-      "sha256_dir_lf": "39d01b072937b8b502a0466e77e91564a0536d6f117331099f1959096370254a"
+      "sha256_dir_lf": "a5efcae7db03a0bf56512e62895ff381beeace534d970abf72e026520b903fc4"
     },
     {
       "skill_name": "supply-chain-risk-auditor",
@@ -1637,7 +1637,7 @@
       "upstream_source_dir": "plugins/supply-chain-risk-auditor/skills/supply-chain-risk-auditor",
       "local_path": ".agents/skills/supply-chain-risk-auditor",
       "license": "CC-BY-SA-4.0",
-      "sha256_dir": "d8007cb3f56da6224d02d3af5461c3ef8a338c0c3c5e74fd047206c98560d882",
+      "sha256_dir": "c5787d6d9cf69f14a5a29d859f8b3818c56ec2a3d00fa876cd72d05780f579f1",
       "acquired_at": "2026-12-07T13:12:27.025219+00:00",
       "dependencies": [],
       "supported_environments": [
@@ -1659,7 +1659,7 @@
       "activation_test_status": "routing_tested_static",
       "update_policy": "pinned_commit_manual_review",
       "static_validation_status": "PASS",
-      "sha256_dir_lf": "ad5616e852864fbb9c6fbad96e7d2b27eee0f627cd9efdcc3d42a0c5a9227080"
+      "sha256_dir_lf": "fdc5974ff2ef5ede0ca3b5cd4e7b6e9cbf0bcbd7b71a6d59e1789184596a0f01"
     },
     {
       "skill_name": "systematic-debugging",
@@ -1670,7 +1670,7 @@
       "upstream_source_dir": "skills/systematic-debugging",
       "local_path": ".agents/skills/systematic-debugging",
       "license": "MIT",
-      "sha256_dir": "b678dc0592c6aeb0956943a2b0b36c95cd887cb0178ca753e2c75ab313a2dc42",
+      "sha256_dir": "91ba6f70076fba9e8868162fd9b53fd35ef9bfe5a9469d683c4ed2bf82c906e4",
       "acquired_at": "2026-12-07T13:12:27.025219+00:00",
       "dependencies": [],
       "supported_environments": [
@@ -1686,7 +1686,7 @@
       "activation_test_status": "routing_tested_static",
       "update_policy": "pinned_commit_manual_review",
       "static_validation_status": "PASS",
-      "sha256_dir_lf": "b678dc0592c6aeb0956943a2b0b36c95cd887cb0178ca753e2c75ab313a2dc42"
+      "sha256_dir_lf": "91ba6f70076fba9e8868162fd9b53fd35ef9bfe5a9469d683c4ed2bf82c906e4"
     },
     {
       "skill_name": "test-driven-development",
@@ -1745,7 +1745,7 @@
       "upstream_source_dir": "plugins/variant-analysis/skills/variant-analysis",
       "local_path": ".agents/skills/variant-analysis",
       "license": "CC-BY-SA-4.0",
-      "sha256_dir": "19f3e19f1770934e758918948904908522c4ab4f40440cda546696632abdc81c",
+      "sha256_dir": "46b5b6418ba1bbce9e332051f5f0608712bc111c44d623d70f40613c3414533c",
       "acquired_at": "2026-12-07T13:12:27.025219+00:00",
       "dependencies": [],
       "supported_environments": [
@@ -1758,7 +1758,7 @@
       "activation_test_status": "routing_tested_static",
       "update_policy": "pinned_commit_manual_review",
       "static_validation_status": "PASS",
-      "sha256_dir_lf": "7f21ff839247ce04012a3489d3b2b363d04f15f20d91e7ef8838a0d7f99eca26"
+      "sha256_dir_lf": "9ea22f1057b7466233c50d6d342494f4f11c56a4dd5ae011f0a36c7d47c8d950"
     },
     {
       "skill_name": "verification-before-completion",
@@ -1817,7 +1817,7 @@
       "upstream_source_dir": "skills/writing-skills",
       "local_path": ".agents/skills/writing-skills",
       "license": "MIT",
-      "sha256_dir": "ec6c92bc9fcf237c93d8af18b1535176aa1ecb3c8d9b60d2b86624a760b0decf",
+      "sha256_dir": "7e09a131fc45a9a8a523d97628f657fcc32533596e1fe96950ec0ad3ad8f6775",
       "acquired_at": "2026-12-07T13:12:27.025219+00:00",
       "dependencies": [],
       "supported_environments": [
@@ -1832,7 +1832,7 @@
       "activation_test_status": "routing_tested_static",
       "update_policy": "pinned_commit_manual_review",
       "static_validation_status": "PASS",
-      "sha256_dir_lf": "8d672f97a205792023ce86722ce89177488d0a56e7cf90976e2b1c999b73d0ee"
+      "sha256_dir_lf": "5bd460b13a343f4561b21da9a63a059ab69d76953cf88d76850a21a298cfc727"
     },
     {
       "skill_name": "wycheproof",
@@ -1843,7 +1843,7 @@
       "upstream_source_dir": "plugins/testing-handbook-skills/skills/wycheproof",
       "local_path": ".agents/skills/wycheproof",
       "license": "CC-BY-SA-4.0",
-      "sha256_dir": "1be4f112d78b0ac4c1b2203117a8506a8e4195bbb6db6e2cf16caacabb19b3e8",
+      "sha256_dir": "216e4a5921497d0dd58faf101615c9043b0f6b690308e97f2c939a853af9ca1a",
       "acquired_at": "2026-12-07T13:12:27.025219+00:00",
       "dependencies": [],
       "supported_environments": [
@@ -1856,7 +1856,7 @@
       "activation_test_status": "routing_tested_static",
       "update_policy": "pinned_commit_manual_review",
       "static_validation_status": "PASS",
-      "sha256_dir_lf": "fb02277d550da2126ef4e4ebc750388a40769ef917ae649a6172f5587224eccb"
+      "sha256_dir_lf": "ef66801f98c7f6a8f88cd16d90cffeba5d2cc62699656a7d24d0e46b7b9c70d2"
     }
   ],
   "unavailable_or_expanded": [
