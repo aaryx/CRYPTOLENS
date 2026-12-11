@@ -38,6 +38,21 @@ def dir_sha256(path: Path) -> str:
             h.update(hashlib.sha256(p.read_bytes()).digest())
     return h.hexdigest()
 
+
+def dir_sha256_lf(path: Path) -> str:
+    """Line-ending normalized SHA-256 (CRLF -> LF on UTF-8 text files) for Linux/Windows CI parity."""
+    h = hashlib.sha256()
+    for p in sorted(path.rglob("*")):
+        if p.is_file() and "__pycache__" not in p.parts:
+            rel = p.relative_to(path).as_posix()
+            raw = p.read_bytes()
+            if p.suffix.lower() in (".md", ".py", ".sh", ".json", ".yaml", ".yml", ".txt", ".ql", ".sarif"):
+                raw = raw.replace(b"\r\n", b"\n")
+            h.update(rel.encode("utf-8"))
+            h.update(b"\0")
+            h.update(hashlib.sha256(raw).digest())
+    return h.hexdigest()
+
 def parse_frontmatter(text: str):
     if not text.startswith("---"):
         return None, "missing_frontmatter"
@@ -114,6 +129,7 @@ for sdir in sorted(SKILLS_DIR.iterdir()):
         "desc_len": len(desc),
         "is_custom": sdir.name.startswith("cryptolens-"),
         "sha256_dir": dir_sha256(sdir),
+        "sha256_dir_lf": dir_sha256_lf(sdir),
         "status": "FAIL" if errors else "PASS",
         "errors": errors,
         "warnings": warnings,
@@ -144,6 +160,9 @@ if cli_args.check:
         entry = custom_map.get(r["dir"]) if r["is_custom"] else by_name.get(r["dir"])
         if entry is None:
             hash_mismatches.append(f"missing lock entry: {r['dir']}")
+        elif entry.get("sha256_dir_lf"):
+            if entry.get("sha256_dir_lf") != r["sha256_dir_lf"]:
+                hash_mismatches.append(f"sha256_dir_lf mismatch for {r['dir']}: locked={entry.get('sha256_dir_lf')} actual={r['sha256_dir_lf']}")
         elif entry.get("sha256_dir") != r["sha256_dir"]:
             hash_mismatches.append(f"sha256_dir mismatch for {r['dir']}: locked={entry.get('sha256_dir')} actual={r['sha256_dir']}")
     print(json.dumps({k: summary[k] for k in ("total_skills", "passed", "failed", "with_warnings")}, indent=2))
@@ -162,6 +181,7 @@ now_iso = datetime.now(timezone.utc).isoformat()
 for r in results:
     if r["dir"] in by_name:
         by_name[r["dir"]]["sha256_dir"] = r["sha256_dir"]
+        by_name[r["dir"]]["sha256_dir_lf"] = r["sha256_dir_lf"]
         by_name[r["dir"]]["static_validation_status"] = r["status"]
         by_name[r["dir"]]["activation_test_status"] = "routing_tested_static"
     elif r["is_custom"]:
@@ -175,6 +195,7 @@ for r in results:
             "local_path": f".agents/skills/{r['dir']}",
             "license": "MIT",
             "sha256_dir": r["sha256_dir"],
+            "sha256_dir_lf": r["sha256_dir_lf"],
             "acquired_at": now_iso,
             "dependencies": [],
             "supported_environments": ["antigravity", "agentskills-v1"],

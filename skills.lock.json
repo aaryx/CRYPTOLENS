@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
   "project": "CRYPTOLENS",
-  "generated_at": "2026-12-11T14:29:09.410482+00:00",
+  "generated_at": "2026-12-11T15:21:46.637802+00:00",
   "central_library_path": "D:\\Project\\Skills",
   "central_skills_reused": [],
   "installed_count": 71,
@@ -27,7 +27,8 @@
       "security_review_status": "reviewed_clean",
       "activation_test_status": "routing_tested_static",
       "update_policy": "pinned_commit_manual_review",
-      "static_validation_status": "PASS"
+      "static_validation_status": "PASS",
+      "sha256_dir_lf": "39ad930f55a41d11805f7f36a72825f0cbe35dfccb8bc0328fc13f3a9e10a505"
     },
     {
       "skill_name": "agentic-actions-auditor",
@@ -50,7 +51,8 @@
       "security_review_status": "reviewed_reference_examples_only",
       "activation_test_status": "routing_tested_static",
       "update_policy": "pinned_commit_manual_review",
-      "static_validation_status": "PASS"
+      "static_validation_status": "PASS",
+      "sha256_dir_lf": "18f98ee78d77c0a7c21e990ca5727dc277489bfab19a2ff663500013a0d44078"
     },
     {
       "skill_name": "audit-context-building",
@@ -73,7 +75,8 @@
       "security_review_status": "reviewed_clean",
       "activation_test_status": "routing_tested_static",
       "update_policy": "pinned_commit_manual_review",
-      "static_validation_status": "PASS"
+      "static_validation_status": "PASS",
+      "sha256_dir_lf": "0a5ece8499b44cd8f31168d56d716decc70233a814ea7c109d33fbe9c2123429"
     },
     {
       "skill_name": "brainstorming",
@@ -100,7 +103,8 @@
       "security_review_status": "reviewed_clean",
       "activation_test_status": "routing_tested_static",
       "update_policy": "pinned_commit_manual_review",
-      "static_validation_status": "PASS"
+      "static_validation_status": "PASS",
+      "sha256_dir_lf": "ea5d831fc92364d70e2b3a63330f34e65e3c86fa7d51a6d500a50ee928182889"
     },
     {
       "skill_name": "cargo-fuzz",
@@ -123,7 +127,8 @@
       "security_review_status": "reviewed_clean",
       "activation_test_status": "routing_tested_static",
       "update_policy": "pinned_commit_manual_review",
-      "static_validation_status": "PASS"
+      "static_validation_status": "PASS",
+      "sha256_dir_lf": "3625e2618019415a11a8658307fbbcb005c8cfe9a18de9d213acdfc5b31998a0"
     },
     {
       "skill_name": "citation-management",
@@ -155,7 +160,8 @@
       "security_review_status": "reviewed_clean",
       "activation_test_status": "routing_tested_static",
       "update_policy": "pinned_commit_manual_review",
-      "static_validation_status": "PASS"
+      "static_validation_status": "PASS",
+      "sha256_dir_lf": "8fcd6abeb68c390918262cab4ed0a4dac7d243519062044458c223bea36a0e0d"
     },
     {
       "skill_name": "codeql",
@@ -194,7 +200,8 @@
       "security_review_status": "reviewed_clean",
       "activation_test_status": "routing_tested_static",
       "update_policy": "pinned_commit_manual_review",
-      "static_validation_status": "PASS"
+      "static_validation_status": "PASS",
+      "sha256_dir_lf": "4c795ab3e05a722160f595d5f63807ba8bf64ef8c12b875052413484895699ba"
     },
     {
       "skill_name": "constant-time-analysis",
@@ -217,7 +224,8 @@
       "security_review_status": "reviewed_clean",
       "activation_test_status": "routing_tested_static",
       "update_policy": "pinned_commit_manual_review",
-      "static_validation_status": "PASS"
+      "static_validation_status": "PASS",
+      "sha256_dir_lf": "b7be571a16cbcc5b25947a380a19469e2ec37fd19249d3841e84c232d2641b1a"
     },
     {
       "skill_name": "constant-time-testing",
@@ -240,7 +248,8 @@
       "security_review_status": "reviewed_clean",
       "activation_test_status": "routing_tested_static",
       "update_policy": "pinned_commit_manual_review",
-      "static_validation_status": "PASS"
+      "static_validation_status": "PASS",
+      "sha256_dir_lf": "931a4b86858c407f5a258fc2439ae377c78e2493c2a0d3f01f7e57121805b92b"
     },
     {
       "skill_name": "coverage-analysis",
@@ -263,7 +272,8 @@
       "security_review_status": "reviewed_clean",
       "activation_test_status": "routing_tested_static",
       "update_policy": "pinned_commit_manual_review",
-      "static_validation_status": "PASS"
+      "static_validation_status": "PASS",
+      "sha256_dir_lf": "132a4465f1af9bda4690438306731e36f0fb7b993b0a47ffd984e84edfd36d61"
     },
     {
       "skill_name": "cryptolens-adversarial-testing",
@@ -275,7 +285,8 @@
       "local_path": ".agents/skills/cryptolens-adversarial-testing",
       "license": "MIT",
       "sha256_dir": "19b3d293b175d4460e905f85b686ac29d8913305799ed69e97c8240127163404",
-      "acquired_at": "2026-12-11T14:29:09.410482+00:00",
+      "sha256_dir_lf": "19b3d293b175d4460e905f85b686ac29d8913305799ed69e97c8240127163404",
+      "acquired_at": "2026-12-11T15:21:46.637802+00:00",
       "dependencies": [],
       "supported_environments": [
         "antigravity",
@@ -298,7 +309,8 @@
       "local_path": ".agents/skills/cryptolens-applied-cryptography",
       "license": "MIT",
       "sha256_dir": "b4085b1d90ddb1fea359fb5497844121e3a71d8b4af726a1af92559108d9c3bb",
-      "acquired_at": "2026-12-11T14:29:09.410482+00:00",
+      "sha256_dir_lf": "b4085b1d90ddb1fea359fb5497844121e3a71d8b4af726a1af92559108d9c3bb",
+      "acquired_at": "2026-12-11T15:21:46.637802+00:00",
       "dependencies": [],
       "supported_environments": [
         "antigravity",
@@ -321,7 +333,8 @@
       "local_path": ".agents/skills/cryptolens-browser-security",
       "license": "MIT",
       "sha256_dir": "07ab3243e66e320b8440a238136309dafeca34cbc13a519c1523e5f74be3c79e",
-      "acquired_at": "2026-12-11T14:29:09.410482+00:00",
+      "sha256_dir_lf": "07ab3243e66e320b8440a238136309dafeca34cbc13a519c1523e5f74be3c79e",
+      "acquired_at": "2026-12-11T15:21:46.637802+00:00",
       "dependencies": [],
       "supported_environments": [
         "antigravity",
@@ -344,7 +357,8 @@
       "local_path": ".agents/skills/cryptolens-c2pa-provenance",
       "license": "MIT",
       "sha256_dir": "01ccde3d51475e24a1627519f69ac4868c5db8860c96b1f6ded015d287af83a2",
-      "acquired_at": "2026-12-11T14:29:09.410482+00:00",
+      "sha256_dir_lf": "01ccde3d51475e24a1627519f69ac4868c5db8860c96b1f6ded015d287af83a2",
+      "acquired_at": "2026-12-11T15:21:46.637802+00:00",
       "dependencies": [],
       "supported_environments": [
         "antigravity",
@@ -367,7 +381,8 @@
       "local_path": ".agents/skills/cryptolens-dataset-governance",
       "license": "MIT",
       "sha256_dir": "cdb562e45c2c22d50f5cfdefeb3fe4e5d0b5ed329bea41cac962a7d41c6630ef",
-      "acquired_at": "2026-12-11T14:29:09.410482+00:00",
+      "sha256_dir_lf": "cdb562e45c2c22d50f5cfdefeb3fe4e5d0b5ed329bea41cac962a7d41c6630ef",
+      "acquired_at": "2026-12-11T15:21:46.637802+00:00",
       "dependencies": [],
       "supported_environments": [
         "antigravity",
@@ -390,7 +405,8 @@
       "local_path": ".agents/skills/cryptolens-evidence-fusion",
       "license": "MIT",
       "sha256_dir": "ecb7aa69655100780df7bf2883edd9d626ba5e23c93c0496e59ab5d16d871265",
-      "acquired_at": "2026-12-11T14:29:09.410482+00:00",
+      "sha256_dir_lf": "ecb7aa69655100780df7bf2883edd9d626ba5e23c93c0496e59ab5d16d871265",
+      "acquired_at": "2026-12-11T15:21:46.637802+00:00",
       "dependencies": [],
       "supported_environments": [
         "antigravity",
@@ -413,7 +429,8 @@
       "local_path": ".agents/skills/cryptolens-evidence-reporting",
       "license": "MIT",
       "sha256_dir": "cfbab9df22f2b2bf75a59bce9a20a1dab36305ba06f5449ccf6e078911d65e43",
-      "acquired_at": "2026-12-11T14:29:09.410482+00:00",
+      "sha256_dir_lf": "cfbab9df22f2b2bf75a59bce9a20a1dab36305ba06f5449ccf6e078911d65e43",
+      "acquired_at": "2026-12-11T15:21:46.637802+00:00",
       "dependencies": [],
       "supported_environments": [
         "antigravity",
@@ -436,7 +453,8 @@
       "local_path": ".agents/skills/cryptolens-image-forensics",
       "license": "MIT",
       "sha256_dir": "b61268e078916711afd109d30749fe2a950340aa18285e15a75bdf16ec750268",
-      "acquired_at": "2026-12-11T14:29:09.410482+00:00",
+      "sha256_dir_lf": "b61268e078916711afd109d30749fe2a950340aa18285e15a75bdf16ec750268",
+      "acquired_at": "2026-12-11T15:21:46.637802+00:00",
       "dependencies": [],
       "supported_environments": [
         "antigravity",
@@ -459,7 +477,8 @@
       "local_path": ".agents/skills/cryptolens-media-parser-security",
       "license": "MIT",
       "sha256_dir": "54970b5a41f4d147f3eb9f691b4b8154fa85473b3dc94c0b1290f2b45180cd86",
-      "acquired_at": "2026-12-11T14:29:09.410482+00:00",
+      "sha256_dir_lf": "54970b5a41f4d147f3eb9f691b4b8154fa85473b3dc94c0b1290f2b45180cd86",
+      "acquired_at": "2026-12-11T15:21:46.637802+00:00",
       "dependencies": [],
       "supported_environments": [
         "antigravity",
@@ -482,7 +501,8 @@
       "local_path": ".agents/skills/cryptolens-model-governance",
       "license": "MIT",
       "sha256_dir": "5a6dd9da1bd1da305ceeb8039c905a5a4e9bf4a42dba1b73dbb4be74b744fe20",
-      "acquired_at": "2026-12-11T14:29:09.410482+00:00",
+      "sha256_dir_lf": "5a6dd9da1bd1da305ceeb8039c905a5a4e9bf4a42dba1b73dbb4be74b744fe20",
+      "acquired_at": "2026-12-11T15:21:46.637802+00:00",
       "dependencies": [],
       "supported_environments": [
         "antigravity",
@@ -505,7 +525,8 @@
       "local_path": ".agents/skills/cryptolens-onnx-inference",
       "license": "MIT",
       "sha256_dir": "b666de48c313774909964b988f34ddeb00a42c040e7717dacbc1ccc9b1b1b22b",
-      "acquired_at": "2026-12-11T14:29:09.410482+00:00",
+      "sha256_dir_lf": "b666de48c313774909964b988f34ddeb00a42c040e7717dacbc1ccc9b1b1b22b",
+      "acquired_at": "2026-12-11T15:21:46.637802+00:00",
       "dependencies": [],
       "supported_environments": [
         "antigravity",
@@ -528,7 +549,8 @@
       "local_path": ".agents/skills/cryptolens-pki-trust-policy",
       "license": "MIT",
       "sha256_dir": "eaba22ba03942c1212fbb41a6db57123e0532be1a78b7cd8fa0ffb4a9ef87473",
-      "acquired_at": "2026-12-11T14:29:09.410482+00:00",
+      "sha256_dir_lf": "eaba22ba03942c1212fbb41a6db57123e0532be1a78b7cd8fa0ffb4a9ef87473",
+      "acquired_at": "2026-12-11T15:21:46.637802+00:00",
       "dependencies": [],
       "supported_environments": [
         "antigravity",
@@ -551,7 +573,8 @@
       "local_path": ".agents/skills/cryptolens-privacy-engineering",
       "license": "MIT",
       "sha256_dir": "fc0e7987d590e271c137b52e155faff04b3852c23f7f798564e8e04370d1a432",
-      "acquired_at": "2026-12-11T14:29:09.410482+00:00",
+      "sha256_dir_lf": "fc0e7987d590e271c137b52e155faff04b3852c23f7f798564e8e04370d1a432",
+      "acquired_at": "2026-12-11T15:21:46.637802+00:00",
       "dependencies": [],
       "supported_environments": [
         "antigravity",
@@ -574,7 +597,8 @@
       "local_path": ".agents/skills/cryptolens-reproducibility",
       "license": "MIT",
       "sha256_dir": "d6fee0038c33aef4f485aaa74bdcc712d82704b5a3204807bafa8e9982f25f74",
-      "acquired_at": "2026-12-11T14:29:09.410482+00:00",
+      "sha256_dir_lf": "d6fee0038c33aef4f485aaa74bdcc712d82704b5a3204807bafa8e9982f25f74",
+      "acquired_at": "2026-12-11T15:21:46.637802+00:00",
       "dependencies": [],
       "supported_environments": [
         "antigravity",
@@ -597,7 +621,8 @@
       "local_path": ".agents/skills/cryptolens-research-integrity",
       "license": "MIT",
       "sha256_dir": "d37f71e96c1e899adb631953d1be4dc4fffe0df33541761ba7a8eea7e3076433",
-      "acquired_at": "2026-12-11T14:29:09.410482+00:00",
+      "sha256_dir_lf": "d37f71e96c1e899adb631953d1be4dc4fffe0df33541761ba7a8eea7e3076433",
+      "acquired_at": "2026-12-11T15:21:46.637802+00:00",
       "dependencies": [],
       "supported_environments": [
         "antigravity",
@@ -620,7 +645,8 @@
       "local_path": ".agents/skills/cryptolens-spatial-integrity",
       "license": "MIT",
       "sha256_dir": "83c72f531eea56c10e28011afcae3d0cd3fa906edaf14c632c7cce2a86e3aeee",
-      "acquired_at": "2026-12-11T14:29:09.410482+00:00",
+      "sha256_dir_lf": "83c72f531eea56c10e28011afcae3d0cd3fa906edaf14c632c7cce2a86e3aeee",
+      "acquired_at": "2026-12-11T15:21:46.637802+00:00",
       "dependencies": [],
       "supported_environments": [
         "antigravity",
@@ -643,7 +669,8 @@
       "local_path": ".agents/skills/cryptolens-tamper-localization",
       "license": "MIT",
       "sha256_dir": "c52628029245e22016cd4484c3be2ca32505adc7f74bbf3e85bac5164f4869d2",
-      "acquired_at": "2026-12-11T14:29:09.410482+00:00",
+      "sha256_dir_lf": "c52628029245e22016cd4484c3be2ca32505adc7f74bbf3e85bac5164f4869d2",
+      "acquired_at": "2026-12-11T15:21:46.637802+00:00",
       "dependencies": [],
       "supported_environments": [
         "antigravity",
@@ -666,7 +693,8 @@
       "local_path": ".agents/skills/cryptolens-video-forensics",
       "license": "MIT",
       "sha256_dir": "8434abafd932f32128cc83bb7e5d999388dd7384cf178af2831074430796c700",
-      "acquired_at": "2026-12-11T14:29:09.410482+00:00",
+      "sha256_dir_lf": "8434abafd932f32128cc83bb7e5d999388dd7384cf178af2831074430796c700",
+      "acquired_at": "2026-12-11T15:21:46.637802+00:00",
       "dependencies": [],
       "supported_environments": [
         "antigravity",
@@ -689,7 +717,8 @@
       "local_path": ".agents/skills/cryptolens-wasm-webgpu",
       "license": "MIT",
       "sha256_dir": "e8527fb39cb49742362b6d82118c1b02e034531b5c38b107230b4e326a275bab",
-      "acquired_at": "2026-12-11T14:29:09.410482+00:00",
+      "sha256_dir_lf": "e8527fb39cb49742362b6d82118c1b02e034531b5c38b107230b4e326a275bab",
+      "acquired_at": "2026-12-11T15:21:46.637802+00:00",
       "dependencies": [],
       "supported_environments": [
         "antigravity",
@@ -712,7 +741,8 @@
       "local_path": ".agents/skills/cryptolens-watermarking",
       "license": "MIT",
       "sha256_dir": "052ccf143f3e87de91a215677a7d360db3767296990f8dfa761d0a56664950df",
-      "acquired_at": "2026-12-11T14:29:09.410482+00:00",
+      "sha256_dir_lf": "052ccf143f3e87de91a215677a7d360db3767296990f8dfa761d0a56664950df",
+      "acquired_at": "2026-12-11T15:21:46.637802+00:00",
       "dependencies": [],
       "supported_environments": [
         "antigravity",
@@ -746,7 +776,8 @@
       "security_review_status": "reviewed_clean",
       "activation_test_status": "routing_tested_static",
       "update_policy": "pinned_commit_manual_review",
-      "static_validation_status": "PASS"
+      "static_validation_status": "PASS",
+      "sha256_dir_lf": "3b9480ececf84f9061841d1d21dd489d464cb63544f849bb5d8b4cb441df92ca"
     },
     {
       "skill_name": "executing-plans",
@@ -769,7 +800,8 @@
       "security_review_status": "reviewed_clean",
       "activation_test_status": "routing_tested_static",
       "update_policy": "pinned_commit_manual_review",
-      "static_validation_status": "PASS"
+      "static_validation_status": "PASS",
+      "sha256_dir_lf": "3aa949fed1fab774a506b91a3574783e52f82218bfb18f4ae2421e50dc93b967"
     },
     {
       "skill_name": "experimental-design",
@@ -795,7 +827,8 @@
       "security_review_status": "reviewed_clean",
       "activation_test_status": "routing_tested_static",
       "update_policy": "pinned_commit_manual_review",
-      "static_validation_status": "PASS"
+      "static_validation_status": "PASS",
+      "sha256_dir_lf": "4c2bf7902e8232553a20fa0586c715e594a5ac20ac3f4dafd3a69094e23de700"
     },
     {
       "skill_name": "exploratory-data-analysis",
@@ -832,7 +865,8 @@
       "security_review_status": "reviewed_clean",
       "activation_test_status": "routing_tested_static",
       "update_policy": "pinned_commit_manual_review",
-      "static_validation_status": "PASS"
+      "static_validation_status": "PASS",
+      "sha256_dir_lf": "a418d4b6502fd07ce48a35f3cbb33157a5a9f3e1c2c6906c0024a005c24d1300"
     },
     {
       "skill_name": "fp-check",
@@ -855,7 +889,8 @@
       "security_review_status": "reviewed_clean",
       "activation_test_status": "routing_tested_static",
       "update_policy": "pinned_commit_manual_review",
-      "static_validation_status": "PASS"
+      "static_validation_status": "PASS",
+      "sha256_dir_lf": "011edfe37420c58d6774d0d4d4321f06a47eeeeb0d6d3f281e67fda439997f64"
     },
     {
       "skill_name": "fuzzing-dictionary",
@@ -878,7 +913,8 @@
       "security_review_status": "reviewed_clean",
       "activation_test_status": "routing_tested_static",
       "update_policy": "pinned_commit_manual_review",
-      "static_validation_status": "PASS"
+      "static_validation_status": "PASS",
+      "sha256_dir_lf": "cfb8e5f84c283115cf972c2c66fe282736bdd6c494a69e28020285b7762bedcb"
     },
     {
       "skill_name": "gravitas",
@@ -911,7 +947,8 @@
       "security_review_status": "reviewed_clean",
       "activation_test_status": "routing_tested_static",
       "update_policy": "pinned_commit_manual_review",
-      "static_validation_status": "PASS"
+      "static_validation_status": "PASS",
+      "sha256_dir_lf": "ff9c983ae0755651e177ca8933f117d0e5583ff2c19dee91d8dcf15037f3e688"
     },
     {
       "skill_name": "gravitas-highstakes",
@@ -938,7 +975,8 @@
       "security_review_status": "reviewed_clean",
       "activation_test_status": "routing_tested_static",
       "update_policy": "pinned_commit_manual_review",
-      "static_validation_status": "PASS"
+      "static_validation_status": "PASS",
+      "sha256_dir_lf": "64c8e5215bed4e8bba874b1ec6bed0eb2689e8b0f3b23e7b6ea85913b8964d64"
     },
     {
       "skill_name": "harness-writing",
@@ -961,7 +999,8 @@
       "security_review_status": "reviewed_clean",
       "activation_test_status": "routing_tested_static",
       "update_policy": "pinned_commit_manual_review",
-      "static_validation_status": "PASS"
+      "static_validation_status": "PASS",
+      "sha256_dir_lf": "b380b97b1014e32adb425021fe06fada4ef612235f92976ab8ab44303f9cc168"
     },
     {
       "skill_name": "hypothesis-generation",
@@ -993,7 +1032,8 @@
       "security_review_status": "reviewed_clean",
       "activation_test_status": "routing_tested_static",
       "update_policy": "pinned_commit_manual_review",
-      "static_validation_status": "PASS"
+      "static_validation_status": "PASS",
+      "sha256_dir_lf": "b6c25bd259227ed68353ef7d05ffa2bf152e518fcd725038412c8b7e4a56bfa2"
     },
     {
       "skill_name": "libfuzzer",
@@ -1016,7 +1056,8 @@
       "security_review_status": "reviewed_clean",
       "activation_test_status": "routing_tested_static",
       "update_policy": "pinned_commit_manual_review",
-      "static_validation_status": "PASS"
+      "static_validation_status": "PASS",
+      "sha256_dir_lf": "c3cfc17df36636b2342cb0d08d9cce65bbd273faf02eadb29698ea55e3c20cdf"
     },
     {
       "skill_name": "literature-review",
@@ -1045,7 +1086,8 @@
       "security_review_status": "reviewed_clean",
       "activation_test_status": "routing_tested_static",
       "update_policy": "pinned_commit_manual_review",
-      "static_validation_status": "PASS"
+      "static_validation_status": "PASS",
+      "sha256_dir_lf": "a1ceb6b0d2c64fb48fd478c9522397c22270e709ba361d8a0423117cb15d3547"
     },
     {
       "skill_name": "mutation-testing",
@@ -1068,7 +1110,8 @@
       "security_review_status": "reviewed_clean",
       "activation_test_status": "routing_tested_static",
       "update_policy": "pinned_commit_manual_review",
-      "static_validation_status": "PASS"
+      "static_validation_status": "PASS",
+      "sha256_dir_lf": "db7d0c4d98569d2298890a830ccd2276617ef0d34e706f3d30dab9d91a0ac661"
     },
     {
       "skill_name": "ossfuzz",
@@ -1091,7 +1134,8 @@
       "security_review_status": "reviewed_clean",
       "activation_test_status": "routing_tested_static",
       "update_policy": "pinned_commit_manual_review",
-      "static_validation_status": "PASS"
+      "static_validation_status": "PASS",
+      "sha256_dir_lf": "686b881ecf79be63a29332c50cd60f31e19dbefc49f1d28dd6ea255d6454dcdb"
     },
     {
       "skill_name": "peer-review",
@@ -1123,7 +1167,8 @@
       "security_review_status": "reviewed_clean",
       "activation_test_status": "routing_tested_static",
       "update_policy": "pinned_commit_manual_review",
-      "static_validation_status": "PASS"
+      "static_validation_status": "PASS",
+      "sha256_dir_lf": "ec505598d21cbba49f7c13ef7b8229ecc8ec63f2d4716fcf931545a9337ce0ea"
     },
     {
       "skill_name": "property-based-testing",
@@ -1146,7 +1191,8 @@
       "security_review_status": "reviewed_clean",
       "activation_test_status": "routing_tested_static",
       "update_policy": "pinned_commit_manual_review",
-      "static_validation_status": "PASS"
+      "static_validation_status": "PASS",
+      "sha256_dir_lf": "cfd9155b4f0b61d75ec5f32fe072cafbad82b6047fd50d4b4bed65308007ba6a"
     },
     {
       "skill_name": "receiving-code-review",
@@ -1169,7 +1215,8 @@
       "security_review_status": "reviewed_clean",
       "activation_test_status": "routing_tested_static",
       "update_policy": "pinned_commit_manual_review",
-      "static_validation_status": "PASS"
+      "static_validation_status": "PASS",
+      "sha256_dir_lf": "1d0d60ec64d5413fa57ec19fc6d334b60107e8b73fc3782138eb1884a80240e5"
     },
     {
       "skill_name": "requesting-code-review",
@@ -1192,7 +1239,8 @@
       "security_review_status": "reviewed_clean",
       "activation_test_status": "routing_tested_static",
       "update_policy": "pinned_commit_manual_review",
-      "static_validation_status": "PASS"
+      "static_validation_status": "PASS",
+      "sha256_dir_lf": "5dee4cbc1cf1ca6d023995665575a0dbdc2a1803f765439f55707ad09d7bc536"
     },
     {
       "skill_name": "research-lookup",
@@ -1218,7 +1266,8 @@
       "security_review_status": "reviewed_clean",
       "activation_test_status": "routing_tested_static",
       "update_policy": "pinned_commit_manual_review",
-      "static_validation_status": "PASS"
+      "static_validation_status": "PASS",
+      "sha256_dir_lf": "10be389dd030eda0c66512e5febd21f8b3d5530aebe891ef442bb4bc3657109c"
     },
     {
       "skill_name": "rust-best-practices",
@@ -1241,7 +1290,8 @@
       "security_review_status": "reviewed_clean",
       "activation_test_status": "routing_tested_static",
       "update_policy": "pinned_commit_manual_review",
-      "static_validation_status": "PASS"
+      "static_validation_status": "PASS",
+      "sha256_dir_lf": "af88cb46958097492f496e85bc87757b99af22f3bf1d494c78fcbcfbe97a3228"
     },
     {
       "skill_name": "rust-review",
@@ -1264,7 +1314,8 @@
       "security_review_status": "reviewed_clean",
       "activation_test_status": "routing_tested_static",
       "update_policy": "pinned_commit_manual_review",
-      "static_validation_status": "PASS"
+      "static_validation_status": "PASS",
+      "sha256_dir_lf": "afc6faa4730737a89ea9d916baa4b74553c54c6e3caabfa7dc10a89a9b6fa51b"
     },
     {
       "skill_name": "sarif-parsing",
@@ -1290,7 +1341,8 @@
       "security_review_status": "reviewed_clean",
       "activation_test_status": "routing_tested_static",
       "update_policy": "pinned_commit_manual_review",
-      "static_validation_status": "PASS"
+      "static_validation_status": "PASS",
+      "sha256_dir_lf": "a480f869a5a9874fb44c8d3765384f99e52258452e5f26f77e554db43890d890"
     },
     {
       "skill_name": "scientific-brainstorming",
@@ -1318,7 +1370,8 @@
       "security_review_status": "reviewed_clean",
       "activation_test_status": "routing_tested_static",
       "update_policy": "pinned_commit_manual_review",
-      "static_validation_status": "PASS"
+      "static_validation_status": "PASS",
+      "sha256_dir_lf": "21e79c8e3483e9b1bf19d3713ab33d3a5e4a806f08734a41fc0cc5d37e5f4b01"
     },
     {
       "skill_name": "scientific-critical-thinking",
@@ -1341,7 +1394,8 @@
       "security_review_status": "reviewed_clean",
       "activation_test_status": "routing_tested_static",
       "update_policy": "pinned_commit_manual_review",
-      "static_validation_status": "PASS"
+      "static_validation_status": "PASS",
+      "sha256_dir_lf": "2c19a2f1dfe11ecece29498aec68def7b30289c00ba4c2dd6477fb849ca32d63"
     },
     {
       "skill_name": "scientific-visualization",
@@ -1373,7 +1427,8 @@
       "security_review_status": "reviewed_clean",
       "activation_test_status": "routing_tested_static",
       "update_policy": "pinned_commit_manual_review",
-      "static_validation_status": "PASS"
+      "static_validation_status": "PASS",
+      "sha256_dir_lf": "ce472ac77aa39dd879e066c4df0496eff4bdf52e25fac03077a300202857fe10"
     },
     {
       "skill_name": "scientific-writing",
@@ -1406,7 +1461,8 @@
       "security_review_status": "reviewed_clean",
       "activation_test_status": "routing_tested_static",
       "update_policy": "pinned_commit_manual_review",
-      "static_validation_status": "PASS"
+      "static_validation_status": "PASS",
+      "sha256_dir_lf": "bcbe05701e9f02270673e27d42164f659652a417c046536906cb2d11d0d6bc0a"
     },
     {
       "skill_name": "semgrep",
@@ -1433,7 +1489,8 @@
       "security_review_status": "reviewed_clean",
       "activation_test_status": "routing_tested_static",
       "update_policy": "pinned_commit_manual_review",
-      "static_validation_status": "PASS"
+      "static_validation_status": "PASS",
+      "sha256_dir_lf": "73d927a0a9d358e0ebc3d1be7c3e017a41fba3cb4f90892fb00333afc527e244"
     },
     {
       "skill_name": "semgrep-rule-creator",
@@ -1456,7 +1513,8 @@
       "security_review_status": "reviewed_clean",
       "activation_test_status": "routing_tested_static",
       "update_policy": "pinned_commit_manual_review",
-      "static_validation_status": "PASS"
+      "static_validation_status": "PASS",
+      "sha256_dir_lf": "7a8b38765ece6fc20f0d575b26aa9dc78c576caa045118cc1a1d0a133f8be935"
     },
     {
       "skill_name": "sharp-edges",
@@ -1479,7 +1537,8 @@
       "security_review_status": "reviewed_reference_examples_only",
       "activation_test_status": "routing_tested_static",
       "update_policy": "pinned_commit_manual_review",
-      "static_validation_status": "PASS"
+      "static_validation_status": "PASS",
+      "sha256_dir_lf": "db99fdd27f2dcffa365ae4df385ea8adbc4274502c6dc693357d94f417f84cc6"
     },
     {
       "skill_name": "skill-creator",
@@ -1513,7 +1572,8 @@
       "security_review_status": "reviewed_clean",
       "activation_test_status": "routing_tested_static",
       "update_policy": "pinned_commit_manual_review",
-      "static_validation_status": "PASS"
+      "static_validation_status": "PASS",
+      "sha256_dir_lf": "ab8a44b091d74be295bd1310847f9e6de812def902df3cb42e88ce15d20f682d"
     },
     {
       "skill_name": "statistical-analysis",
@@ -1538,7 +1598,8 @@
       "security_review_status": "reviewed_clean",
       "activation_test_status": "routing_tested_static",
       "update_policy": "pinned_commit_manual_review",
-      "static_validation_status": "PASS"
+      "static_validation_status": "PASS",
+      "sha256_dir_lf": "a8e296297d6ce4130b16548ec933f42a66279304586d751eb8e219feba3b5caf"
     },
     {
       "skill_name": "statistical-power",
@@ -1564,7 +1625,8 @@
       "security_review_status": "reviewed_clean",
       "activation_test_status": "routing_tested_static",
       "update_policy": "pinned_commit_manual_review",
-      "static_validation_status": "PASS"
+      "static_validation_status": "PASS",
+      "sha256_dir_lf": "39d01b072937b8b502a0466e77e91564a0536d6f117331099f1959096370254a"
     },
     {
       "skill_name": "supply-chain-risk-auditor",
@@ -1596,7 +1658,8 @@
       "security_review_status": "reviewed_clean",
       "activation_test_status": "routing_tested_static",
       "update_policy": "pinned_commit_manual_review",
-      "static_validation_status": "PASS"
+      "static_validation_status": "PASS",
+      "sha256_dir_lf": "5efd9e307bde8054d1b381aca0464ee98c0d1d6cbf0a1c077a98e1acea69ae2a"
     },
     {
       "skill_name": "systematic-debugging",
@@ -1622,7 +1685,8 @@
       "security_review_status": "reviewed_clean",
       "activation_test_status": "routing_tested_static",
       "update_policy": "pinned_commit_manual_review",
-      "static_validation_status": "PASS"
+      "static_validation_status": "PASS",
+      "sha256_dir_lf": "b678dc0592c6aeb0956943a2b0b36c95cd887cb0178ca753e2c75ab313a2dc42"
     },
     {
       "skill_name": "test-driven-development",
@@ -1645,7 +1709,8 @@
       "security_review_status": "reviewed_clean",
       "activation_test_status": "routing_tested_static",
       "update_policy": "pinned_commit_manual_review",
-      "static_validation_status": "PASS"
+      "static_validation_status": "PASS",
+      "sha256_dir_lf": "4ca95bd3f3736de5e5069a7628d2761a5d16afd65c1b7d380e253a978ce6be04"
     },
     {
       "skill_name": "using-git-worktrees",
@@ -1668,7 +1733,8 @@
       "security_review_status": "reviewed_clean",
       "activation_test_status": "routing_tested_static",
       "update_policy": "pinned_commit_manual_review",
-      "static_validation_status": "PASS"
+      "static_validation_status": "PASS",
+      "sha256_dir_lf": "fc34ee551c9a5bfea120500399170b4f4a147f5e599c2ab658dd1410f5007304"
     },
     {
       "skill_name": "variant-analysis",
@@ -1691,7 +1757,8 @@
       "security_review_status": "reviewed_clean",
       "activation_test_status": "routing_tested_static",
       "update_policy": "pinned_commit_manual_review",
-      "static_validation_status": "PASS"
+      "static_validation_status": "PASS",
+      "sha256_dir_lf": "eb6fd34b6312336843c7d926c572e792a2817a198cd5a2b2180a4d43f23c868a"
     },
     {
       "skill_name": "verification-before-completion",
@@ -1714,7 +1781,8 @@
       "security_review_status": "reviewed_clean",
       "activation_test_status": "routing_tested_static",
       "update_policy": "pinned_commit_manual_review",
-      "static_validation_status": "PASS"
+      "static_validation_status": "PASS",
+      "sha256_dir_lf": "fc484bd3e36289c1c62a8c54750d035e1b479a981638f87b3015f3ceaccc5160"
     },
     {
       "skill_name": "writing-plans",
@@ -1737,7 +1805,8 @@
       "security_review_status": "reviewed_clean",
       "activation_test_status": "routing_tested_static",
       "update_policy": "pinned_commit_manual_review",
-      "static_validation_status": "PASS"
+      "static_validation_status": "PASS",
+      "sha256_dir_lf": "e134213556f4c4f34c7c7c6ce1c5304b578c5b86ba25e9ae6e2d673e4cf6e075"
     },
     {
       "skill_name": "writing-skills",
@@ -1762,7 +1831,8 @@
       "security_review_status": "reviewed_clean",
       "activation_test_status": "routing_tested_static",
       "update_policy": "pinned_commit_manual_review",
-      "static_validation_status": "PASS"
+      "static_validation_status": "PASS",
+      "sha256_dir_lf": "ec6c92bc9fcf237c93d8af18b1535176aa1ecb3c8d9b60d2b86624a760b0decf"
     },
     {
       "skill_name": "wycheproof",
@@ -1785,7 +1855,8 @@
       "security_review_status": "reviewed_clean",
       "activation_test_status": "routing_tested_static",
       "update_policy": "pinned_commit_manual_review",
-      "static_validation_status": "PASS"
+      "static_validation_status": "PASS",
+      "sha256_dir_lf": "663da90ab9cdb087c6ed4c6af4c0d4eb1b8310475645686fde32522a8e306083"
     }
   ],
   "unavailable_or_expanded": [
