@@ -156,4 +156,24 @@ cargo test --workspace
 .\.venv\Scripts\python.exe -m pytest tests -v --cov=cryptolens_ref --cov-branch
 ```
 
+## 8. Mission 06 NEXUS Reproduction Commands (Paraconsistent Fusion v2, Casebook, Calibration Audit & Mutation)
+
+```powershell
+# 1. Verify LOO-Cluster-CV passive calibration remediation + watermark resolution strata (requires local models)
+.\.venv\Scripts\python.exe .\experiments\forensics-benchmark\run_m06_calibration_audit.py
+
+# 2. Rebuild 66-scenario cross-signal casebook and execute 8 baselines + 7 ablations + E2E runtime/memory
+.\.venv\Scripts\python.exe .\experiments\hybrid-fusion\build_adversarial_casebook.py
+.\.venv\Scripts\python.exe .\experiments\hybrid-fusion\run_hybrid_ablation_pilot.py
+
+# 3. Compute confirmatory Mission 07 power & MDE bounds (N>=150..200)
+.\.venv\Scripts\python.exe .\experiments\hybrid-fusion\compute_m07_power.py
+
+# 4. Run 32-mutant security campaign + Python/Rust v2 differential parity + invariant suites
+cargo build --release -p cryptolens-fixtures
+.\.venv\Scripts\python.exe .\scripts\run_m06_mutation_campaign.py
+.\.venv\Scripts\python.exe -m pytest tests -rs --cov=cryptolens_ref --cov-branch
+```
+
+
 

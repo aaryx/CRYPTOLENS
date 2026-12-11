@@ -1,0 +1,353 @@
+{
+  "schema_version": "cryptolens.mutation_campaign.v1",
+  "mission": "M06",
+  "total_mutants": 32,
+  "killed": 32,
+  "survived": 0,
+  "kill_rate": 1.0,
+  "mutants": [
+    {
+      "mutant_id": "M06-PY-01",
+      "file": "cryptolens_ref/dependency_graph.py",
+      "severity": "CRITICAL",
+      "description": "Bypass MAX_GRAPH_NODES bound check",
+      "status": "KILLED",
+      "test_targets": [
+        "tests/test_m06_fusion_tdd.py",
+        "tests/test_m06_security_fuzz_audit.py"
+      ]
+    },
+    {
+      "mutant_id": "M06-PY-02",
+      "file": "cryptolens_ref/dependency_graph.py",
+      "severity": "CRITICAL",
+      "description": "Bypass MAX_GRAPH_EDGES bound check",
+      "status": "KILLED",
+      "test_targets": [
+        "tests/test_m06_fusion_tdd.py",
+        "tests/test_m06_security_fuzz_audit.py"
+      ]
+    },
+    {
+      "mutant_id": "M06-PY-03",
+      "file": "cryptolens_ref/dependency_graph.py",
+      "severity": "HIGH",
+      "description": "Suppress self-loop dependency rejection",
+      "status": "KILLED",
+      "test_targets": [
+        "tests/test_m06_fusion_tdd.py",
+        "tests/test_m06_security_fuzz_audit.py"
+      ]
+    },
+    {
+      "mutant_id": "M06-PY-04",
+      "file": "cryptolens_ref/dependency_graph.py",
+      "severity": "HIGH",
+      "description": "Suppress missing dependency ID recording",
+      "status": "KILLED",
+      "test_targets": [
+        "tests/test_m06_fusion_tdd.py",
+        "tests/test_m06_formal_invariants.py"
+      ]
+    },
+    {
+      "mutant_id": "M06-PY-05",
+      "file": "cryptolens_ref/dependency_graph.py",
+      "severity": "MEDIUM",
+      "description": "Suppress non-list dependency_ids validation error",
+      "status": "KILLED",
+      "test_targets": [
+        "tests/test_m06_fusion_tdd.py",
+        "tests/test_m06_security_fuzz_audit.py"
+      ]
+    },
+    {
+      "mutant_id": "M06-PY-06",
+      "file": "cryptolens_ref/dependency_graph.py",
+      "severity": "CRITICAL",
+      "description": "Suppress cycle_detected flag on back-edge discovery",
+      "status": "KILLED",
+      "test_targets": [
+        "tests/test_m06_fusion_tdd.py",
+        "tests/test_m06_formal_invariants.py"
+      ]
+    },
+    {
+      "mutant_id": "M06-PY-07",
+      "file": "cryptolens_ref/dependency_graph.py",
+      "severity": "HIGH",
+      "description": "Bypass shared_manifest_id corroboration collapse",
+      "status": "KILLED",
+      "test_targets": [
+        "tests/test_m06_fusion_tdd.py",
+        "tests/test_m06_formal_invariants.py"
+      ]
+    },
+    {
+      "mutant_id": "M06-PY-08",
+      "file": "cryptolens_ref/dependency_graph.py",
+      "severity": "HIGH",
+      "description": "Bypass shared_anchor_id corroboration collapse",
+      "status": "KILLED",
+      "test_targets": [
+        "tests/test_m06_fusion_tdd.py"
+      ]
+    },
+    {
+      "mutant_id": "M06-PY-09",
+      "file": "cryptolens_ref/dependency_graph.py",
+      "severity": "HIGH",
+      "description": "Bypass DAG parent-ancestor independence grouping",
+      "status": "KILLED",
+      "test_targets": [
+        "tests/test_m06_fusion_tdd.py",
+        "tests/test_m06_formal_invariants.py"
+      ]
+    },
+    {
+      "mutant_id": "M06-PY-10",
+      "file": "cryptolens_ref/dependency_graph.py",
+      "severity": "MEDIUM",
+      "description": "Bypass model_family grouping for correlated passive branches",
+      "status": "KILLED",
+      "test_targets": [
+        "tests/test_m06_fusion_tdd.py"
+      ]
+    },
+    {
+      "mutant_id": "M06-PY-11",
+      "file": "cryptolens_ref/dependency_graph.py",
+      "severity": "MEDIUM",
+      "description": "Drop first-member exclusion slice in collapsed_duplicate_evidence",
+      "status": "KILLED",
+      "test_targets": [
+        "tests/test_m06_fusion_tdd.py"
+      ]
+    },
+    {
+      "mutant_id": "M06-PY-12",
+      "file": "cryptolens_ref/fusion_v2.py",
+      "severity": "CRITICAL",
+      "description": "Misclassify CF-01/CF-05/CF-07 formal contradictions as non-contradictory",
+      "status": "KILLED",
+      "test_targets": [
+        "tests/test_m06_fusion_tdd.py",
+        "tests/test_m06_formal_invariants.py"
+      ]
+    },
+    {
+      "mutant_id": "M06-PY-13",
+      "file": "cryptolens_ref/fusion_v2.py",
+      "severity": "HIGH",
+      "description": "Escalate benign CF-03/CF-08 scope differences into logical contradictions",
+      "status": "KILLED",
+      "test_targets": [
+        "tests/test_m06_fusion_tdd.py"
+      ]
+    },
+    {
+      "mutant_id": "M06-PY-14",
+      "file": "cryptolens_ref/fusion_v2.py",
+      "severity": "CRITICAL",
+      "description": "Conflate BELNAP BOTH_SUPPORTED_AND_OPPOSED into SUPPORTED_ONLY",
+      "status": "KILLED",
+      "test_targets": [
+        "tests/test_m06_fusion_tdd.py",
+        "tests/test_m06_formal_invariants.py"
+      ]
+    },
+    {
+      "mutant_id": "M06-PY-15",
+      "file": "cryptolens_ref/fusion_v2.py",
+      "severity": "HIGH",
+      "description": "Break independent support deduplication (use rec.evidence_id always)",
+      "status": "KILLED",
+      "test_targets": [
+        "tests/test_m06_fusion_tdd.py",
+        "tests/test_m06_formal_invariants.py"
+      ]
+    },
+    {
+      "mutant_id": "M06-PY-16",
+      "file": "cryptolens_ref/fusion_v2.py",
+      "severity": "CRITICAL",
+      "description": "Drop AI watermark opposition against DECLARED_ORIGIN_HUMAN_CAPTURE",
+      "status": "KILLED",
+      "test_targets": [
+        "tests/test_m06_fusion_tdd.py"
+      ]
+    },
+    {
+      "mutant_id": "M06-PY-17",
+      "file": "cryptolens_ref/fusion_v2.py",
+      "severity": "HIGH",
+      "description": "Enforce false equivalence by mapping UNAVAILABLE watermark to OPPOSES",
+      "status": "KILLED",
+      "test_targets": [
+        "tests/test_m06_fusion_tdd.py",
+        "tests/test_m06_formal_invariants.py"
+      ]
+    },
+    {
+      "mutant_id": "M06-PY-18",
+      "file": "cryptolens_ref/fusion_v2.py",
+      "severity": "HIGH",
+      "description": "Ignore watermark_max_fpr threshold gate in Belnap vote",
+      "status": "KILLED",
+      "test_targets": [
+        "tests/test_m06_fusion_tdd.py",
+        "tests/test_m06_security_fuzz_audit.py"
+      ]
+    },
+    {
+      "mutant_id": "M06-PY-19",
+      "file": "cryptolens_ref/fusion_v2.py",
+      "severity": "HIGH",
+      "description": "Treat uncalibrated passive score as valid SUPPORTS vote instead of ABSTAINED",
+      "status": "KILLED",
+      "test_targets": [
+        "tests/test_m06_fusion_tdd.py"
+      ]
+    },
+    {
+      "mutant_id": "M06-PY-20",
+      "file": "cryptolens_ref/fusion_v2.py",
+      "severity": "CRITICAL",
+      "description": "Drop revoked signer from established violations list",
+      "status": "KILLED",
+      "test_targets": [
+        "tests/test_m06_fusion_tdd.py",
+        "tests/test_m06_formal_invariants.py"
+      ]
+    },
+    {
+      "mutant_id": "M06-PY-21",
+      "file": "cryptolens_ref/fusion_v2.py",
+      "severity": "CRITICAL",
+      "description": "Drop spatial proof failure from established violations list",
+      "status": "KILLED",
+      "test_targets": [
+        "tests/test_m06_fusion_tdd.py",
+        "tests/test_m06_formal_invariants.py"
+      ]
+    },
+    {
+      "mutant_id": "M06-PY-22",
+      "file": "cryptolens_ref/fusion_v2.py",
+      "severity": "CRITICAL",
+      "description": "Drop formal contradiction discrepancy from violations list",
+      "status": "KILLED",
+      "test_targets": [
+        "tests/test_m06_fusion_tdd.py",
+        "tests/test_m06_formal_invariants.py"
+      ]
+    },
+    {
+      "mutant_id": "M06-PY-23",
+      "file": "cryptolens_ref/fusion_v2.py",
+      "severity": "CRITICAL",
+      "description": "CRITICAL INVARIANT BREACH: allow abstention to override established violations",
+      "status": "KILLED",
+      "test_targets": [
+        "tests/test_m06_fusion_tdd.py",
+        "tests/test_m06_formal_invariants.py"
+      ]
+    },
+    {
+      "mutant_id": "M06-PY-24",
+      "file": "cryptolens_ref/fusion_v2.py",
+      "severity": "CRITICAL",
+      "description": "Fail-open: emit VERIFIED_PROVENANCE for untrusted signer when crypto math passes",
+      "status": "KILLED",
+      "test_targets": [
+        "tests/test_m06_fusion_tdd.py",
+        "tests/test_m06_formal_invariants.py"
+      ]
+    },
+    {
+      "mutant_id": "M06-PY-25",
+      "file": "cryptolens_ref/fusion_v2.py",
+      "severity": "HIGH",
+      "description": "Suppress ABSTAIN decision when cycle/OOD abstention reason exists",
+      "status": "KILLED",
+      "test_targets": [
+        "tests/test_m06_fusion_tdd.py",
+        "tests/test_m06_formal_invariants.py"
+      ]
+    },
+    {
+      "mutant_id": "M06-PY-26",
+      "file": "cryptolens_ref/fusion_v2.py",
+      "severity": "HIGH",
+      "description": "Fail-open passive anomaly escalation by downgrading MANIPULATION_SUSPECTED to LOW_ANOMALY_NO_PROVENANCE",
+      "status": "KILLED",
+      "test_targets": [
+        "tests/test_m06_security_fuzz_audit.py"
+      ]
+    },
+    {
+      "mutant_id": "M06-PY-27",
+      "file": "cryptolens_ref/fusion_v2.py",
+      "severity": "HIGH",
+      "description": "Suppress TP-01_REVOKED_OR_UNTRUSTED_WITH_INTACT_MATH discrepancy emission",
+      "status": "KILLED",
+      "test_targets": [
+        "tests/test_m06_fusion_tdd.py",
+        "tests/test_m06_security_fuzz_audit.py"
+      ]
+    },
+    {
+      "mutant_id": "M06-PY-28",
+      "file": "cryptolens_ref/fusion_v2.py",
+      "severity": "HIGH",
+      "description": "Suppress OP-01_CYCLIC_OR_MISSING_DEPENDENCY discrepancy emission",
+      "status": "KILLED",
+      "test_targets": [
+        "tests/test_m06_fusion_tdd.py",
+        "tests/test_m06_formal_invariants.py"
+      ]
+    },
+    {
+      "mutant_id": "M06-PY-29",
+      "file": "cryptolens_ref/fusion_v2.py",
+      "severity": "HIGH",
+      "description": "Break ambiguous watermark identifier abstention check",
+      "status": "KILLED",
+      "test_targets": [
+        "tests/test_m06_fusion_tdd.py",
+        "tests/test_m06_security_fuzz_audit.py"
+      ]
+    },
+    {
+      "mutant_id": "M06-PY-30",
+      "file": "cryptolens_ref/fusion_v2.py",
+      "severity": "HIGH",
+      "description": "Suppress CROSS_SIGNAL_DISCREPANCY escalation to CONFLICTING_EVIDENCE",
+      "status": "KILLED",
+      "test_targets": [
+        "tests/test_m06_fusion_tdd.py"
+      ]
+    },
+    {
+      "mutant_id": "M06-PY-31",
+      "file": "cryptolens_ref/fusion_v2.py",
+      "severity": "HIGH",
+      "description": "Suppress DEPENDENCY_GRAPH_ANOMALY abstention reason",
+      "status": "KILLED",
+      "test_targets": [
+        "tests/test_m06_fusion_tdd.py",
+        "tests/test_m06_formal_invariants.py"
+      ]
+    },
+    {
+      "mutant_id": "M06-PY-32",
+      "file": "cryptolens_ref/fusion_v2.py",
+      "severity": "HIGH",
+      "description": "Drop PASSIVE_ABSTAINED_OR_UNRELIABLE when passive model is INDETERMINATE",
+      "status": "KILLED",
+      "test_targets": [
+        "tests/test_m06_fusion_tdd.py"
+      ]
+    }
+  ]
+}

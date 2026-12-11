@@ -17,15 +17,15 @@
 
 ## 3. Research Status
 
-| Track | Current Status (`Mission 00` – `Mission 05: SPECTRA`, entering `Mission 06: NEXUS`) | Public Distribution Note |
+| Track | Current Status (`Mission 00` – `Mission 06: NEXUS`) | Public Distribution Note |
 |---|---|---|
 | C2PA Provenance & Offline PKI Trust | **Implemented** (`cryptolens-provenance`, `cryptolens-policy`) | Bounded JPEG/PNG ingestion + `c2pa-rs 0.92.5` + explicit trust anchors |
 | Authenticated Spatial Integrity | **Implemented** (`cryptolens-spatial`) | SHA-256 domain-separated tile Merkle trees + full/selective proofs |
 | Robust Watermark Recovery & Offline Registry | **Implemented** (`cryptolens_ref.watermark`) | BCH(100,61,5) locator + offline registry + external `TrustMark Q` ONNX |
-| Passive Forensic Localization | **Implemented (Dev/Pilot)** (`cryptolens_ref.forensics`) | Classical suite + external `SAFIRE` (permissive) / `TruFor` (nonprofit-only) ONNX |
-| Typed Four-Signal Evidence Reconciliation | **Implemented** (Python reference + Rust parity) | Deterministic multi-axis conflict rules (`CF-01`..`CF-09`), zero linear score averaging |
+| Passive Forensic Localization | **Implemented (Dev/Pilot)** (`cryptolens_ref.forensics`) | Classical suite + external `SAFIRE` (permissive) / `TruFor` (nonprofit-only) ONNX + LOO-CV `logit_temperature` calibration |
+| Paraconsistent Hybrid Evidence Fusion & Orchestrator | **Implemented (`NEXUS v2`)** (`fusion_v2`, `dependency_graph`, `orchestrator`) | Belnap 4-valued claim states, cycle-safe dependency DAG (`MAX_GRAPH_NODES=256`), asymmetric abstention, Python/Rust v2 parity |
 | Browser Inference / Chrome MV3 Extension | **Experimental / Planned** | Headless Chromium WASM C2PA/Spatial verified; hardware WebGPU `[UNVERIFIED]`; MV3 extension planned |
-| Video Temporal Forensics & Powered H1–H3 Study | **Planned** (`Mission 06` / `Mission 07`) | Pilot benchmark complete (`100` assets, `16` sources); powered `>= 150`-source study upcoming |
+| Video Temporal Forensics & Powered H1–H3 Study | **Protocol Frozen for Mission 07** | Confirmatory `N >= 150`-source protocol pre-registered (`research/methodology/mission-07-frozen-evaluation-protocol.md`) |
 
 > [!IMPORTANT]
 > CRYPTOLENS is a **research-first engine**. It does **not** ship a stable production CLI release, hosted verification API, or Chrome extension yet, and never claims cryptographic certainty of real-world event truthfulness (`Rule 6`) or courtroom admissibility (`Rule 19`).
@@ -318,7 +318,7 @@ Built via `cargo build --release -p cryptolens-fixtures` (`target/release/crypto
 ## 18. Testing Instructions
 
 ```powershell
-# Full Rust workspace checks (209 Rust tests across 5 crates)
+# Full Rust workspace checks (216 Rust tests across 5 crates)
 cargo fmt --all --check
 cargo clippy --workspace --all-targets -- -D warnings
 cargo test --workspace
@@ -326,7 +326,7 @@ cargo test --workspace
 # Build release CLI before running Python differential tests
 cargo build --release -p cryptolens-fixtures
 
-# Full Python + differential test suite (374 tests locally; external ONNX tests report SKIP if weights absent)
+# Full Python + differential test suite (506 tests locally; external ONNX tests report SKIP if weights absent)
 .\.venv\Scripts\python.exe -m pytest tests -rs -v --cov=cryptolens_ref --cov-branch
 
 # Verify 71 project skills & routing rules (read-only CI check)
@@ -336,14 +336,25 @@ cargo build --release -p cryptolens-fixtures
 
 ---
 
-## 19. Verified Experimental Results (Missions 00–05)
+## 19. Verified Experimental Results (Missions 00–06)
 
 | Milestone | Scope Verified (`[VERIFIED]`) | Key Measured Outcomes |
 |---|---|---|
 | **M01–M02 (`AXIOMA`)** | C2PA + Offline PKI + Rust Parity | `207` tests; `42` adversarial C2PA variants; `1,000` seeded parser mutations; `30/30` Rust mutants killed; `0` outbound sockets in native canary; `4/4` WASM/native parity |
 | **M03 (`SPATIUM`)** | Spatial Merkle Commitments + `c2pa-rs` Binding | `329` tests; `44` spatial adversarial fixtures; `32/32` spatial mutants killed; `5,000` deterministic mutations; `2048x1536` memory/latency benchmarked |
 | **M04 (`SIGNUM`)** | Watermarking (`TrustMark Q` ONNX + DCT-QIM + Registry) | `460` tests; TrustMark survived `47/54` robustness conditions vs `19/54` DCT-QIM; `14/14` differential watermark parity; `16/16` spatial mismatch detection under watermark transplantation |
-| **M05 (`SPECTRA`)** | Passive Forensics (Classical + `SAFIRE` + `TruFor` ONNX) | **`583` tests** (`374` Py `93%` branch cov + `209` Rust); **`54/54` parity tests**; **`32/32` M05 mutants killed (`100%`)**; `0` HTTP/socket egress across `8/8` offline stages |
+| **M05 (`SPECTRA`)** | Passive Forensics (Classical + `SAFIRE` + `TruFor` ONNX) | `583` tests (`374` Py `93%` branch cov + `209` Rust); `54/54` parity tests; `32/32` M05 mutants killed (`100%`); `0` HTTP/socket egress across `8/8` offline stages |
+| **M06 (`NEXUS`)** | Formal Belnap v2 Fusion, Orchestrator, Casebook & GitHub CI | **`722` tests** (`506` Py `92%` branch cov + `216` Rust); **`71/71` Python/Rust v2 parity tests**; **`576` exhaustive invariants**; **`32/32` M06 mutants killed (`100%`)**; **`0.0000` MVR** & **`1.0000` conflict detection** vs `0.1970` (`v1`) / `0.2879` (`c2pa_only`) across `66` adversarial scenarios (`63` clusters) |
+
+### Hybrid Fusion Pilot & Calibration Remediation (`M06`, `66` Scenarios / `63` Clusters & `LOO-Cluster-CV`)
+
+- **Hybrid Ablation Benchmark (`cryptolens_v2_nexus_abstain`):** Major Violation Rate **`0.0000`** (`95%` cluster CI `[0.00, 0.00]`), Selective Risk **`0.0385`** (`78.8%` coverage, `0.0000` FPR, `1.0000` conflict detection, `1.0000` verified-fact preservation); ablating C2PA (`0.2121` MVR), Spatial (`0.1667` MVR), Watermark (`0.1061` MVR), or Conflict Rules (`0.2121` MVR) degrades safety substantially.
+- **Unified Local E2E Orchestrator (`256x256` PNG, Ryzen 5 5600H CPU):** `classical_fast` (`94.02 ms`, `3.133 MB` traced peak Python memory); `safire_cpu` (`19,957.39 ms`, `220.133 MB` traced peak).
+- **LOO-Cluster-CV Calibration (`k=6`, `n=48`):** `logit_temperature` (`0.1952` Brier, `0.1126` ECE) and `reliability_shrunk_platt` (`0.0816` CV ECE -> `0.1332` `pilot_eval` ECE) beat uncalibrated (`0.1797 -> 0.2323` ECE). Synthetic procedural ISP images bias raw TruFor scores (`0.7658` / `0.8744` auth mean vs `0.3396` / `0.1315` natural). `TrustMark Q` `>= 1024 px` attenuates (`0/4` at `5.794` margin threshold, mean `4.659`).
+
+| Hybrid Baselines & Ablations (`M06`) | Selective Risk vs Coverage Trade-Off (`M06`) |
+|---|---|
+| ![M06 hybrid ablation comparison](./experiments/hybrid-fusion/figures/ablation_comparison.png) | ![M06 selective risk coverage tradeoff](./experiments/hybrid-fusion/figures/risk_coverage_tradeoff.png) |
 
 ### Passive Forensic Pilot Localization & Failure Modes (`M05`, `16` Source Clusters, `100` Assets)
 
@@ -376,9 +387,8 @@ cargo build --release -p cryptolens-fixtures
 
 ## 22. Development Roadmap
 
-- **Missions 00–05 (`[VERIFIED]`):** Research foundation, C2PA + PKI, spatial Merkle proofs, watermarking, and passive forensics reference engine complete.
-- **Mission 06 — NEXUS (Active):** Initial GitHub publication + DevSecOps CI, Belnap-inspired paraconsistent claim ontology, dependency graph, conflict taxonomy v2, selective abstention, unified four-signal orchestrator, differential verification, and pilot ablations.
-- **Mission 07+ (Planned):** Powered `>= 150`-source confirmatory benchmark (`H1–H3`), compact permissive localization models (`< 50 MB`), video/BMFF forensics, and hardware WebGPU / MV3 browser prototype.
+- **Missions 00–06 (`[VERIFIED]`):** Research foundation, C2PA + PKI, spatial Merkle proofs, watermarking, passive forensics, initial GitHub CI/Security publication, formal Belnap paraconsistent v2 fusion, unified four-signal orchestrator, and frozen M07 protocol complete.
+- **Mission 07+ (`[PROPOSAL]`):** Powered `>= 150`-source confirmatory benchmark (`H1–H3`), compact permissive localization models (`< 50 MB`), video/BMFF forensics, and hardware WebGPU / MV3 browser prototype.
 
 ## 23. Citation Instructions
 
