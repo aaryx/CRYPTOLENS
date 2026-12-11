@@ -1,0 +1,91 @@
+name: Reproducibility
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: repro-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  fixtures-and-docs:
+    name: Deterministic Corpus, Model Lock & Doc Link Verification
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+
+      - name: Setup Python 3.14
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: "3.14"
+
+      - name: Verify deterministic pilot and forensics dataset manifests (SHA-256)
+        run: |
+          python - <<'PY'
+          import hashlib, json, sys
+          from pathlib import Path
+
+          def sha256(p: Path) -> str:
+              return hashlib.sha256(p.read_bytes()).hexdigest()
+
+          # 1. datasets/pilot/manifest.json
+          pilot_dir = Path("datasets/pilot")
+          pilot = json.loads((pilot_dir / "manifest.json").read_text(encoding="utf-8"))
+          for r in pilot["records"]:
+              f = pilot_dir / r["file"]
+              assert f.exists(), f"Missing pilot file {f}"
+              expected = r["sha256"].replace("sha256:", "")
+              assert sha256(f) == expected, f"Pilot SHA mismatch for {f}"
+
+          # 2. datasets/forensics/manifest.json
+          for_dir = Path("datasets/forensics")
+          for_m = json.loads((for_dir / "manifest.json").read_text(encoding="utf-8"))
+          cal_src = {r["source_id"] for r in for_m["records"] if r["split"] == "calibration"}
+          eval_src = {r["source_id"] for r in for_m["records"] if r["split"] == "pilot_eval"}
+          assert cal_src.isdisjoint(eval_src), f"Source leakage detected: {cal_src & eval_src}"
+          for r in for_m["records"]:
+              f = for_dir / r["file"]
+              assert f.exists(), f"Missing forensics file {f}"
+              expected = r["sha256"].replace("sha256:", "")
+              assert sha256(f) == expected, f"Forensics SHA mismatch for {f}"
+              if r.get("mask_file"):
+                  mf = for_dir / r["mask_file"]
+                  assert mf.exists(), f"Missing mask {mf}"
+                  assert sha256(mf) == r["mask_sha256"].replace("sha256:", "")
+
+          # 3. models/model-lock.json structure without triggering binary download
+          lock = json.loads(Path("models/model-lock.json").read_text(encoding="utf-8"))
+          assert lock.get("artifacts") and lock.get("models"), "Missing model-lock sections"
+          print(f"Verified {len(pilot['records'])} pilot + {len(for_m['records'])} forensics SHA-256 digests and model-lock JSON.")
+          PY
+
+      - name: Verify relative Markdown links in root docs and README
+        run: |
+          python - <<'PY'
+          import re, sys
+          from pathlib import Path
+
+          roots = [Path("README.md"), Path("CONTRIBUTING.md"), Path("SECURITY.md"), Path("docs/architecture/README.md"), Path("docs/research/README.md")]
+          link_re = re.compile(r"!\[[^\]]*\]\(([^)#?\s]+)\)|\[[^\]]+\]\(([^)#?\s]+)\)")
+          missing = []
+          for doc in roots:
+              txt = re.sub(r"```.*?```", "", doc.read_text(encoding="utf-8"), flags=re.S)
+              for m1, m2 in link_re.findall(txt):
+                  tgt = m1 or m2
+                  if tgt.startswith(("http://", "https://", "mailto:", "#", "file:///")):
+                      continue
+                  resolved = (doc.parent / tgt).resolve()
+                  if not resolved.exists():
+                      missing.append(f"{doc} -> {tgt}")
+          if missing:
+              print("Broken relative links:", missing, file=sys.stderr)
+              sys.exit(1)
+          print(f"Verified documentation links across {len(roots)} docs cleanly.")
+          PY

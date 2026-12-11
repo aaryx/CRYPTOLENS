@@ -1,0 +1,119 @@
+name: Security
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  schedule:
+    - cron: "0 6 * * 1"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: security-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  hygiene-and-secrets:
+    name: Repository Secret & Boundary Audit
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 0
+
+      - name: Setup Python 3.14
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: "3.14"
+
+      - name: Audit tracked history for secrets, private keys, binaries, and restricted weights
+        run: |
+          python - <<'PY'
+          import os, re, subprocess, sys
+          objs = subprocess.check_output(["git", "rev-list", "--objects", "--all"], text=True).splitlines()
+          forbidden_substrings = [".venv/", "target/", "node_modules/", ".env", ".onnx", ".safetensors", ".pth", ".ckpt", ".p12", ".pfx", "trufor_research"]
+          bad = [o for o in objs if len(o.split(" ", 1)) == 2 and any(k in o.split(" ", 1)[1].lower() for k in forbidden_substrings)]
+          if bad:
+              print("FORBIDDEN ARTIFACTS IN GIT HISTORY:", bad[:10], file=sys.stderr)
+              sys.exit(1)
+          # Check HEAD tracked text files for leaked tokens or real keys
+          files = subprocess.check_output(["git", "ls-files"], text=True).splitlines()
+          token_re = re.compile(r"gh[pousr]_[A-Za-z0-9_]{20,}|AKIA[0-9A-Z]{16}")
+          for f in files:
+              if f.lower().endswith((".png", ".jpg", ".jpeg", ".webp", ".svg", ".crt")):
+                  continue
+              txt = open(f, "r", encoding="utf-8", errors="ignore").read()
+              if token_re.search(txt):
+                  print(f"Potential credential token in {f}", file=sys.stderr)
+                  sys.exit(1)
+              if "PRIVATE KEY-----" in txt and f != "crates/cryptolens-fixtures/tests/signing_sidecar_wasm_parity_tests.rs":
+                  print(f"Unexpected PRIVATE KEY marker in {f}", file=sys.stderr)
+                  sys.exit(1)
+          print(f"Secret & artifact boundary audit PASSED ({len(files)} files checked).")
+          PY
+
+  cargo-deny-policy:
+    name: Cargo Deny (Licenses, Bans, Sources)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+
+      - name: Install Rust stable
+        uses: dtolnay/rust-toolchain@d915a31d3cb64096b97269d1c7dd6373c82e7d31
+        with:
+          toolchain: stable
+
+      - name: Cache Cargo artifacts
+        uses: Swatinem/rust-cache@82a92a6e8fbeee089604da2575dc567ae9ddeaab
+
+      - name: Install cargo-deny
+        run: cargo install --locked cargo-deny
+
+      - name: Check licenses, bans, and sources
+        run: cargo deny check licenses bans sources
+
+  cargo-audit-transparent:
+    name: Cargo Audit (Unsuppressed Advisories)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+
+      - name: Install Rust stable
+        uses: dtolnay/rust-toolchain@d915a31d3cb64096b97269d1c7dd6373c82e7d31
+        with:
+          toolchain: stable
+
+      - name: Cache Cargo artifacts
+        uses: Swatinem/rust-cache@82a92a6e8fbeee089604da2575dc567ae9ddeaab
+
+      - name: Install cargo-audit
+        run: cargo install --locked cargo-audit
+
+      - name: Run unsuppressed cargo audit
+        # Upstream transitive RUSTSEC-2023-0071 (rsa), RUSTSEC-2026-0543 (chrono), RUSTSEC-2024-0370
+        # remain intentionally unsuppressed for security audit visibility.
+        run: cargo audit --deny unsound --deny yanked
+
+  sbom:
+    name: Generate SPDX SBOM
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+
+      - name: Generate repository SBOM
+        uses: anchore/sbom-action@9f7302141466aa6482940f1537e9d9f4c9af683
+        with:
+          output-file: cryptolens-sbom.spdx.json
+
+      - name: Upload SBOM artifact
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: cryptolens-spdx-sbom
+          path: cryptolens-sbom.spdx.json

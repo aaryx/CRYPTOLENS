@@ -1,0 +1,51 @@
+name: Fuzz
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "crates/**"
+      - "fuzz/**"
+      - ".github/workflows/fuzz.yml"
+  pull_request:
+    branches: [main]
+    paths:
+      - "crates/**"
+      - "fuzz/**"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: fuzz-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  libfuzzer-bounded:
+    name: Bounded Linux libFuzzer Sweep
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+
+      - name: Install Rust nightly for libFuzzer
+        uses: dtolnay/rust-toolchain@d915a31d3cb64096b97269d1c7dd6373c82e7d31
+        with:
+          toolchain: nightly
+
+      - name: Cache Cargo artifacts
+        uses: Swatinem/rust-cache@82a92a6e8fbeee089604da2575dc567ae9ddeaab
+
+      - name: Install cargo-fuzz
+        run: cargo install --locked cargo-fuzz
+
+      - name: Build fuzz targets cleanly
+        run: cargo +nightly check --manifest-path fuzz/Cargo.toml
+
+      - name: Run bounded libFuzzer campaigns (15s per target)
+        run: |
+          for target in fuzz_ingestion fuzz_c2pa_adapter fuzz_reconcile fuzz_spatial_canonical fuzz_spatial_proof; do
+            echo "=== Fuzzing $target ==="
+            cargo +nightly fuzz run "$target" -- -max_total_time=15 -rss_limit_mb=2048
+          done
