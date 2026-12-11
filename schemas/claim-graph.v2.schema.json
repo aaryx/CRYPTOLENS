@@ -1,0 +1,108 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://cryptolens.research/schemas/claim-graph.v2.schema.json",
+  "title": "CRYPTOLENS Dependency-Aware Claim & Conflict Report v2 Schema",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "policy_version",
+    "asset_id",
+    "dependency_graph",
+    "claim_states",
+    "discrepancies",
+    "selective_decision",
+    "v1_compatibility_report"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": { "const": "cryptolens.fusion_report.v2" },
+    "policy_version": { "type": "string", "minLength": 1 },
+    "asset_id": { "type": "string", "pattern": "^sha256:[0-9a-f]{64}$" },
+    "dependency_graph": {
+      "type": "object",
+      "required": ["node_count", "edge_count", "cycle_detected", "missing_dependency_ids", "invalid_dependency_ids", "shared_ancestor_groups"],
+      "additionalProperties": false,
+      "properties": {
+        "node_count": { "type": "integer", "minimum": 0 },
+        "edge_count": { "type": "integer", "minimum": 0 },
+        "cycle_detected": { "type": "boolean" },
+        "missing_dependency_ids": { "type": "array", "items": { "type": "string" } },
+        "invalid_dependency_ids": { "type": "array", "items": { "type": "string" } },
+        "shared_ancestor_groups": { "type": "object" },
+        "collapsed_duplicate_evidence": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "claim_states": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "claim_id", "predicate", "subject_id", "asset_id",
+          "temporal_scope", "spatial_scope", "epistemic_tier",
+          "belnap_state", "independent_support_count", "independent_oppose_count",
+          "raw_support_count", "raw_oppose_count", "unavailable_count",
+          "abstained_count", "source_evidence_ids", "independence_groups", "limitations"
+        ],
+        "additionalProperties": true,
+        "properties": {
+          "claim_id": { "type": "string" },
+          "predicate": { "type": "string" },
+          "subject_id": { "type": "string" },
+          "asset_id": { "type": "string", "pattern": "^sha256:[0-9a-f]{64}$" },
+          "reference_id": { "type": ["string", "null"] },
+          "temporal_scope": { "enum": ["CURRENT_ASSET", "CREATION_TIME", "HISTORICAL_INGREDIENT", "OFFLINE_POLICY_TIME"] },
+          "spatial_scope": { "enum": ["WHOLE_ASSET", "TILE_SET", "PIXEL_MASK", "METADATA_BOX", "FRAME_RANGE"] },
+          "epistemic_tier": { "type": "string" },
+          "belnap_state": { "enum": ["SUPPORTED_ONLY", "OPPOSED_ONLY", "BOTH_SUPPORTED_AND_OPPOSED", "NEITHER"] },
+          "independent_support_count": { "type": "integer", "minimum": 0 },
+          "independent_oppose_count": { "type": "integer", "minimum": 0 },
+          "raw_support_count": { "type": "integer", "minimum": 0 },
+          "raw_oppose_count": { "type": "integer", "minimum": 0 },
+          "unavailable_count": { "type": "integer", "minimum": 0 },
+          "abstained_count": { "type": "integer", "minimum": 0 },
+          "source_evidence_ids": { "type": "array", "items": { "type": "string" } },
+          "independence_groups": { "type": "array", "items": { "type": "string" } },
+          "limitations": { "type": "array", "items": { "type": "string" } }
+        }
+      }
+    },
+    "discrepancies": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["rule_code", "discrepancy_class", "severity", "is_logical_contradiction", "involved_evidence_ids", "explanation"],
+        "additionalProperties": false,
+        "properties": {
+          "rule_code": { "type": "string" },
+          "discrepancy_class": {
+            "enum": [
+              "FORMAL_CONTRADICTION",
+              "CROSS_SIGNAL_DISCREPANCY",
+              "TRUST_POLICY_VIOLATION",
+              "OPERATIONAL_INCONSISTENCY",
+              "SCOPE_DIFFERENCE_NON_CONTRADICTORY",
+              "BENIGN_COEXISTENCE"
+            ]
+          },
+          "severity": { "enum": ["CRITICAL", "HIGH", "MODERATE", "LOW"] },
+          "is_logical_contradiction": { "type": "boolean" },
+          "involved_evidence_ids": { "type": "array", "items": { "type": "string" } },
+          "explanation": { "type": "string" }
+        }
+      }
+    },
+    "selective_decision": {
+      "type": "object",
+      "required": ["decision", "coverage_eligible", "abstention_triggered", "abstention_reasons", "established_integrity_violations_preserved"],
+      "additionalProperties": false,
+      "properties": {
+        "decision": { "enum": ["VERIFIED_PROVENANCE", "UNTRUSTED_SIGNER", "INVALID_PROVENANCE", "SPATIAL_INTEGRITY_VIOLATION", "CONFLICTING_EVIDENCE", "MANIPULATION_SUSPECTED", "LOW_ANOMALY_NO_PROVENANCE", "ABSTAIN"] },
+        "coverage_eligible": { "type": "boolean" },
+        "abstention_triggered": { "type": "boolean" },
+        "abstention_reasons": { "type": "array", "items": { "type": "string" } },
+        "established_integrity_violations_preserved": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "v1_compatibility_report": { "type": "object" }
+  }
+}

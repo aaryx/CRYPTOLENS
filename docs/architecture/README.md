@@ -13,4 +13,7 @@ This directory contains the formal specifications, schemas, threat models, and a
 - **Authenticated Spatial Integrity (`M03`):** [spatial-security-invariants.md](./spatial-security-invariants.md), [c2pa-spatial-assertion.md](./c2pa-spatial-assertion.md).
 - **Watermark Recovery & Combined Signing (`M04`):** [watermark-inference-architecture.md](./watermark-inference-architecture.md), [offline-provenance-registry.md](./offline-provenance-registry.md), [research-signing-workflow.md](./research-signing-workflow.md), [watermark-security-invariants.md](./watermark-security-invariants.md).
 - **Passive Forensic Localization (`M05`):** [passive-localization-engine.md](./passive-localization-engine.md), [passive-vs-cryptographic-integration.md](./passive-vs-cryptographic-integration.md).
+- **Paraconsistent Hybrid Evidence Fusion v2 (`M06: NEXUS`):**
+  - [conflict-taxonomy-v2.md](./conflict-taxonomy-v2.md) — Explicit distinction between logical contradictions, temporal/scope differences, cross-signal discrepancies, trust violations, and operational anomalies.
+  - [formal-evidence-semantics.md](../specifications/formal-evidence-semantics.md), [claim-ontology-v2.md](../specifications/claim-ontology-v2.md), & [cross-signal-discrepancy-rules.md](../specifications/cross-signal-discrepancy-rules.md) — Belnap 4-valued claim states, bounded cycle-safe dependency DAG (`MAX_GRAPH_NODES=256`, `MAX_GRAPH_EDGES=512`), and non-concealment abstention invariants.
 - **Exploratory Alternatives:** [architecture-alternatives.md](./architecture-alternatives.md).
