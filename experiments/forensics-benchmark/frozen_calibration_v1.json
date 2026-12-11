@@ -1,0 +1,126 @@
+{
+  "schema_version": "cryptolens.forensic_calibration.v1",
+  "fit_split": "calibration",
+  "safire_single_image_cpu_sec": 18.94,
+  "detectors": {
+    "trufor_research": {
+      "detector_id": "trufor_research",
+      "platt_coef": 2.9662684766030707,
+      "platt_intercept": -1.352081587675309,
+      "image_threshold": 0.76,
+      "pixel_threshold": 0.7,
+      "abstain_band": [
+        0.7,
+        0.82
+      ],
+      "calibration_ece": 0.10221108170593728,
+      "calibration_brier": 0.1921949582814755,
+      "calibration_empirical_fpr": 0.16666666666666666,
+      "fit_sample_count": 48,
+      "fit_cluster_count": 6,
+      "fit_split": "calibration"
+    },
+    "safire_permissive": {
+      "detector_id": "safire_permissive",
+      "platt_coef": 1.4484398557068598,
+      "platt_intercept": -1.0845161985674918,
+      "image_threshold": 0.47,
+      "pixel_threshold": 0.7,
+      "abstain_band": [
+        0.41,
+        0.53
+      ],
+      "calibration_ece": 0.024867457260492304,
+      "calibration_brier": 0.24801297063208874,
+      "calibration_empirical_fpr": 0.8333333333333334,
+      "fit_sample_count": 12,
+      "fit_cluster_count": 2,
+      "fit_split": "calibration"
+    },
+    "classical_ela": {
+      "detector_id": "classical_ela",
+      "platt_coef": 8.436522722516692,
+      "platt_intercept": -1.0930556722948264,
+      "image_threshold": 0.61,
+      "pixel_threshold": 0.3,
+      "abstain_band": [
+        0.55,
+        0.67
+      ],
+      "calibration_ece": 0.08665076025124792,
+      "calibration_brier": 0.20472310894203635,
+      "calibration_empirical_fpr": 0.3333333333333333,
+      "fit_sample_count": 48,
+      "fit_cluster_count": 6,
+      "fit_split": "calibration"
+    },
+    "classical_noise": {
+      "detector_id": "classical_noise",
+      "platt_coef": 2.455910219051695,
+      "platt_intercept": -0.32023750223922914,
+      "image_threshold": 0.58,
+      "pixel_threshold": 0.3,
+      "abstain_band": [
+        0.52,
+        0.64
+      ],
+      "calibration_ece": 0.10485720818734448,
+      "calibration_brier": 0.22020535380960313,
+      "calibration_empirical_fpr": 0.3333333333333333,
+      "fit_sample_count": 48,
+      "fit_cluster_count": 6,
+      "fit_split": "calibration"
+    },
+    "classical_jpeg_block": {
+      "detector_id": "classical_jpeg_block",
+      "platt_coef": 1.9662826921496281,
+      "platt_intercept": -0.4711887983657695,
+      "image_threshold": 0.57,
+      "pixel_threshold": 0.5,
+      "abstain_band": [
+        0.51,
+        0.63
+      ],
+      "calibration_ece": 0.01482444550826122,
+      "calibration_brier": 0.22756924060447273,
+      "calibration_empirical_fpr": 0.5555555555555556,
+      "fit_sample_count": 48,
+      "fit_cluster_count": 6,
+      "fit_split": "calibration"
+    },
+    "classical_frequency": {
+      "detector_id": "classical_frequency",
+      "platt_coef": 7.2315669177276884,
+      "platt_intercept": -1.9091136032121623,
+      "image_threshold": 0.62,
+      "pixel_threshold": 0.4,
+      "abstain_band": [
+        0.56,
+        0.68
+      ],
+      "calibration_ece": 0.138074084786237,
+      "calibration_brier": 0.19427049146482808,
+      "calibration_empirical_fpr": 0.3333333333333333,
+      "fit_sample_count": 48,
+      "fit_cluster_count": 6,
+      "fit_split": "calibration"
+    },
+    "classical_copymove_orb": {
+      "detector_id": "classical_copymove_orb",
+      "platt_coef": 1.433212868087162,
+      "platt_intercept": 0.3473465657346205,
+      "image_threshold": 0.59,
+      "pixel_threshold": 0.3,
+      "abstain_band": [
+        0.53,
+        0.65
+      ],
+      "calibration_ece": 0.01845290823940863,
+      "calibration_brier": 0.22781101500394163,
+      "calibration_empirical_fpr": 0.1111111111111111,
+      "fit_sample_count": 48,
+      "fit_cluster_count": 6,
+      "fit_split": "calibration"
+    }
+  }
+}

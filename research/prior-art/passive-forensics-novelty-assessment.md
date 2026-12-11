@@ -1,0 +1,10 @@
+# CRYPTOLENS Passive Forensics Novelty & Positioning Assessment (`M05-T02`)
+
+**Primary Skills:** `cryptolens-research-integrity`, `scientific-critical-thinking`, `cryptolens-image-forensics`
+
+1. **Non-Novel Core Components (Acknowledged Prior Art):**
+   - Pixel-level manipulation localization (`TruFor`, `SAFIRE`, `CAT-Net`, `RelayFormer`, `MVSS-Net`, `IMDL-BenCo`), Noiseprint++ (`Cozzolino2019Noiseprint`), ELA/JPEG block-grid artifacts (`Verma2020DoubleJPEG`), temperature scaling (`Guo2017Calibration`), and selective classification (`Geifman2017Selective`) are **established prior art**. CRYPTOLENS does **not** claim novel CNN/Transformer architectures.
+2. **Verified Architectural & Security Gaps Addressed by CRYPTOLENS SPECTRA (`M05`):**
+   - **CWE-502 Serialization & License Bifurcation:** Upstream IMDL tools distribute arbitrary PyTorch pickle archives (`torch.load`) and blur non-commercial weight restrictions with permissive wrappers. CRYPTOLENS isolates `.safetensors` -> verified Opset 17 `.onnx` inference under `models/model-lock.json` SHA-256 governance and separates permissive core paths from `GRIP-UNINA Nonprofit` research comparisons.
+   - **Lossless Coordinate & EXIF Alignment (`M05-T07`):** Standard IMDL scripts silently stretch non-square inputs or ignore EXIF orientations `1..8`, corrupting overlay geometry and masking aspect distortions. CRYPTOLENS binds canonical preprocessing profiles and reversible inverse mappings into localization schemas.
+   - **Sub-Signal Ontological Separation & Watermark Cross-Signal Auditing (`M05-T08`, `M05-T12`, `M05-T14`):** Prior detectors return uncalibrated `[0,1]` masks frequently mistaken for proof of tampering. CRYPTOLENS explicitly distinguishes `PASSIVE_FORENSIC_ANOMALY`, `LOW_RELIABILITY_REGION`, and `UNKNOWN_REGION` from `CRYPTOGRAPHIC_REFERENCE_MISMATCH`, audits whether invisible watermarking (`TrustMark Q`) induces false alarms in passive detectors, and reconciles all four evidence classes (`C2PA`, `Spatial Merkle`, `Watermark`, `Passive`) without scalar score averaging.

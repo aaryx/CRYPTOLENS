@@ -129,4 +129,31 @@ cargo test -p cryptolens-policy --test watermark_reconciliation_tests
 .\.venv\Scripts\python.exe -m pytest tests\test_watermark_tdd.py tests\test_m04_watermark_adversarial_and_unit.py tests\differential\test_watermark_policy_parity.py -v
 ```
 
+## 7. Mission 05 SPECTRA Reproduction Commands (Passive Forensics, Calibration, Parity & Privacy)
+
+```powershell
+# 1. Verify zero-pickle SHA-256 ONNX forensic artifacts strictly offline
+.\.venv\Scripts\python.exe .\scripts\acquire_forensic_models.py --verify-only
+
+# 2. Rebuild source-disjoint forensics dev/calibration corpus & verify zero leakage
+.\.venv\Scripts\python.exe .\datasets\forensics\build_forensics_corpus.py
+
+# 3. Fit calibration strictly on calibration split & evaluate one-shot pilot_eval + plots
+.\.venv\Scripts\python.exe .\experiments\forensics-benchmark\run_forensics_benchmark.py
+
+# 4. Run 20-family adversarial transformation & TrustMark Q / C2PA interference sweep
+.\.venv\Scripts\python.exe .\experiments\forensics-benchmark\run_adversarial_forensics.py
+
+# 5. Run ONNX CPU latency/parity + Chromium WASM/WebGPU capability probe
+.\.venv\Scripts\python.exe .\experiments\onnx-forensics-probe\run_forensic_onnx_and_browser_probe.py
+
+# 6. Run OS/loopback HTTP zero-egress privacy canary (Classical + TruFor + SAFIRE + Python/Rust reconcile)
+.\.venv\Scripts\python.exe .\experiments\native-privacy\run_forensics_offline_canary.py
+
+# 7. Run 32-mutant security campaign + full 4-signal Rust/Python suites
+.\.venv\Scripts\python.exe .\scripts\run_m05_mutation_campaign.py
+cargo test --workspace
+.\.venv\Scripts\python.exe -m pytest tests -v --cov=cryptolens_ref --cov-branch
+```
+
 

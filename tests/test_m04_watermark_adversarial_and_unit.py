@@ -620,7 +620,7 @@ def _ephemeral_ca_and_leaf(org: str):
     return chain_pem, ca_pem, key_pem
 
 
-def _sign_c2pa_png_bytes(img_bytes: bytes, chain_pem: str, key_pem: str) -> bytes:
+def _sign_c2pa_png_bytes(img_bytes: bytes, chain_pem: str, key_pem: str, soft_binding_value: str | None = None) -> bytes:
     signer_info = c2pa.C2paSignerInfo(
         c2pa.C2paSigningAlg.ES256, chain_pem.encode("utf-8"), key_pem.encode("utf-8"), None
     )
@@ -629,21 +629,29 @@ def _sign_c2pa_png_bytes(img_bytes: bytes, chain_pem: str, key_pem: str) -> byte
             {"version": 1, "verify": {"verify_after_sign": False, "ocsp_fetch": False, "remote_manifest_fetch": False}}
         )
     )
+    assertions = [
+        {
+            "label": "c2pa.actions.v2",
+            "data": {
+                "actions": [
+                    {
+                        "action": "c2pa.created",
+                        "digitalSourceType": "http://cv.iptc.org/newscodes/digitalsourcetype/digitalCapture",
+                    }
+                ]
+            },
+        }
+    ]
+    if soft_binding_value is not None:
+        assertions.append(
+            {
+                "label": "c2pa.soft-binding",
+                "data": {"alg": "com.adobe.trustmark.Q", "blocks": [{"scope": {}, "value": soft_binding_value}]},
+            }
+        )
     manifest = {
         "claim_generator_info": [{"name": "CRYPTOLENS_TestSigner", "version": "0.4.0"}],
-        "assertions": [
-            {
-                "label": "c2pa.actions.v2",
-                "data": {
-                    "actions": [
-                        {
-                            "action": "c2pa.created",
-                            "digitalSourceType": "http://cv.iptc.org/newscodes/digitalsourcetype/digitalCapture",
-                        }
-                    ]
-                },
-            }
-        ],
+        "assertions": assertions,
     }
     out = io.BytesIO()
     with c2pa.Signer.from_info(signer_info) as signer:
@@ -656,14 +664,14 @@ def test_real_c2pa_recovered_record_validates_trusted_ca_vs_rogue_ca(tmp_path: P
     chain_a, ca_a, key_a = _ephemeral_ca_and_leaf("CRYPTOLENS Research Test A")
     _, ca_other, _ = _ephemeral_ca_and_leaf("Unrelated Other CA B")
     raw_png = _save_bytes(_synth(128, 128, seed=11), "PNG")
-    signed_png = _sign_c2pa_png_bytes(raw_png, chain_a, key_a)
+    pl = generate_random_locator_payload(1, 1)
+    signed_png = _sign_c2pa_png_bytes(raw_png, chain_a, key_a, soft_binding_value=pl.c2pa_soft_binding_value)
     ref_sha = "sha256:" + hashlib.sha256(signed_png).hexdigest()
 
     reg = OfflineProvenanceRegistry(tmp_path / "reg")
     mf = reg.root / "manifests" / "ref.png"
     mf.parent.mkdir(parents=True, exist_ok=True)
     mf.write_bytes(signed_png)
-    pl = generate_random_locator_payload(1, 1)
     rec = reg.register_record(
         payload=pl,
         watermark_algorithm="com.adobe.trustmark.Q",
@@ -675,7 +683,7 @@ def test_real_c2pa_recovered_record_validates_trusted_ca_vs_rogue_ca(tmp_path: P
     )
 
     # 1. Trusted CA + exact matching candidate -> RECOVERED_PROVENANCE_VALIDATED & candidate_matches_reference_bytes=True
-    r_exact = reg.verify_recovered_record(rec, candidate_asset_sha256=ref_sha, trust_anchors_pem=ca_a)
+    r_exact = reg.verify_recovered_record(rec, candidate_asset_sha256=ref_sha, trust_anchors_pem=ca_a, expected_payload=pl)
     assert r_exact.recovery_status == "RECOVERED_PROVENANCE_VALIDATED"
     assert r_exact.reference_sig_valid is True
     assert r_exact.reference_trust_status == "TRUSTED_OFFLINE_UNCHECKED"

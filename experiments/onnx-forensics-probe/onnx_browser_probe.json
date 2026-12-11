@@ -1,0 +1,73 @@
+{
+  "schema_version": "cryptolens.onnx_and_browser_probe.v1",
+  "device_constraints": {
+    "ram_gb_approx": 8,
+    "cpu": "AMD Ryzen 5 5600H",
+    "provider": "CPUExecutionProvider",
+    "intra_op_threads": 4
+  },
+  "peak_process_rss_mb": null,
+  "trufor_onnx_timing_384x512": {
+    "cold_init_plus_infer_ms": 9830.24,
+    "warm_infer_ms": [
+      5820.68,
+      5460.89,
+      5915.36
+    ],
+    "warm_median_ms": 5820.68
+  },
+  "safire_onnx_timing_1024x1024": {
+    "cold_init_plus_infer_ms": 36955.7,
+    "warm_infer_ms": 73953.12,
+    "grid_side": 6,
+    "browser_feasibility_assessment": "UNSUITABLE_FOR_UNQUANTIZED_BROWSER_WASM_CPU (~388MB FP32 ViT-B exceeds comfortable WASM extension budget; suited for native/desktop ONNX)"
+  },
+  "locked_models_parity": {
+    "trufor-research-v1": {
+      "size_bytes": 275707211,
+      "sha256": "ac7f4803fcb3c61638f493dddfdf1f35f04b2537f790c02c9dc76807701f02ad",
+      "distribution_tier": "RESEARCH_ONLY_EXCLUDED_FROM_OSS_CORE",
+      "external_data_used": false,
+      "onnx_cpu_parity_max_abs_diff": [
+        0.00016176700592041016,
+        0.0006585121154785156,
+        1.6450881958007812e-05,
+        0.0004302193410694599
+      ]
+    },
+    "safire-encoder-v1": {
+      "size_bytes": 372244497,
+      "sha256": "d97f6daa018e04cee6a93caaeec784fe67f6b46c98d3f7c0cb7c3c87eff62e93",
+      "distribution_tier": "PERMISSIVE_OPTIONAL_PLUGIN",
+      "external_data_used": false,
+      "onnx_cpu_parity_max_abs_diff": 1.6391277313232422e-06
+    },
+    "safire-decoder-v1": {
+      "size_bytes": 16483491,
+      "sha256": "8a65d08de901f0f0297082b3913eaa5061d739a4b92fab6ad39e15751be82f8b",
+      "distribution_tier": "PERMISSIVE_OPTIONAL_PLUGIN",
+      "external_data_used": false,
+      "onnx_cpu_parity_max_abs_diff": 6.031990051269531e-05
+    }
+  },
+  "browser_wasm_webgpu_probe": {
+    "status": "OK",
+    "probe": {
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+      "wasmSupported": true,
+      "crossOriginIsolated": false,
+      "deviceMemoryGb": 8,
+      "hardwareConcurrency": 12,
+      "webgpuSupportedApi": true,
+      "adapterAcquired": false,
+      "adapterInfo": null,
+      "isFallbackAdapter": null,
+      "limits": null,
+      "fallbackTriggeredToWasmCpu": true,
+      "wasmExecOk": true,
+      "softwareRendererDetected": false,
+      "hardwareGpuWebGpuVerified": false,
+      "browserBinary": "chrome.exe"
+    }
+  }
+}

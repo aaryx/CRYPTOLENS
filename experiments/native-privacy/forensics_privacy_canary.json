@@ -1,0 +1,16 @@
+{
+  "schema_version": "cryptolens.forensics_privacy_canary.v1",
+  "proxy_http_requests_observed": 0,
+  "python_socket_connect_attempts": [],
+  "zero_network_egress_verified": true,
+  "stages": {
+    "canonicalize_for_forensics": true,
+    "classical_analyzers_5": true,
+    "trufor_onnx": true,
+    "safire_onnx": true,
+    "no_local_path_leak_in_report": true,
+    "state_overlay_png": true,
+    "python_reconcile": true,
+    "rust_reconcile_offline_env": true
+  }
+}

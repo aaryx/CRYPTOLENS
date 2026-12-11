@@ -1,0 +1,331 @@
+{
+  "schema_version": "cryptolens.mutation_campaign.v1",
+  "total_mutants": 32,
+  "killed": 32,
+  "survived": 0,
+  "kill_rate": 1.0,
+  "mutants": [
+    {
+      "mutant_id": "M05-PY-01",
+      "file": "cryptolens_ref/forensics/preprocessing.py",
+      "severity": "HIGH",
+      "description": "Bypass max_encoded_bytes upper bound check",
+      "status": "KILLED",
+      "test_targets": [
+        "tests/test_forensic_runtime_security.py"
+      ]
+    },
+    {
+      "mutant_id": "M05-PY-02",
+      "file": "cryptolens_ref/forensics/preprocessing.py",
+      "severity": "CRITICAL",
+      "description": "Bypass max_pixels decompression bomb check",
+      "status": "KILLED",
+      "test_targets": [
+        "tests/test_forensic_preprocessing_tdd.py"
+      ]
+    },
+    {
+      "mutant_id": "M05-PY-03",
+      "file": "cryptolens_ref/forensics/preprocessing.py",
+      "severity": "HIGH",
+      "description": "Bypass max_width/max_height dimension cap",
+      "status": "KILLED",
+      "test_targets": [
+        "tests/test_forensic_runtime_security.py"
+      ]
+    },
+    {
+      "mutant_id": "M05-PY-04",
+      "file": "cryptolens_ref/forensics/preprocessing.py",
+      "severity": "MEDIUM",
+      "description": "Accept animated multiframe GIF silently",
+      "status": "KILLED",
+      "test_targets": [
+        "tests/test_forensic_preprocessing_tdd.py"
+      ]
+    },
+    {
+      "mutant_id": "M05-PY-05",
+      "file": "cryptolens_ref/forensics/preprocessing.py",
+      "severity": "HIGH",
+      "description": "Break EXIF orientation 6 inverse rotation (k=1 -> k=3)",
+      "status": "KILLED",
+      "test_targets": [
+        "tests/test_forensic_preprocessing_tdd.py"
+      ]
+    },
+    {
+      "mutant_id": "M05-PY-06",
+      "file": "cryptolens_ref/forensics/preprocessing.py",
+      "severity": "HIGH",
+      "description": "Break EXIF orientation 8 inverse mapping",
+      "status": "KILLED",
+      "test_targets": [
+        "tests/test_forensic_preprocessing_tdd.py"
+      ]
+    },
+    {
+      "mutant_id": "M05-PY-07",
+      "file": "cryptolens_ref/forensics/preprocessing.py",
+      "severity": "HIGH",
+      "description": "Fail to crop padded border in map_output_to_oriented",
+      "status": "KILLED",
+      "test_targets": [
+        "tests/test_forensic_preprocessing_tdd.py"
+      ]
+    },
+    {
+      "mutant_id": "M05-PY-08",
+      "file": "cryptolens_ref/forensics/preprocessing.py",
+      "severity": "MEDIUM",
+      "description": "Omit had_alpha flag on RGBA media",
+      "status": "KILLED",
+      "test_targets": [
+        "tests/test_forensic_preprocessing_tdd.py"
+      ]
+    },
+    {
+      "mutant_id": "M05-PY-09",
+      "file": "cryptolens_ref/forensics/backend.py",
+      "severity": "CRITICAL",
+      "description": "Allow RESEARCH_ONLY_EXCLUDED_FROM_OSS_CORE models without opt-in",
+      "status": "KILLED",
+      "test_targets": [
+        "tests/test_forensic_runtime_security.py"
+      ]
+    },
+    {
+      "mutant_id": "M05-PY-10",
+      "file": "cryptolens_ref/forensics/backend.py",
+      "severity": "CRITICAL",
+      "description": "Disable relative_to project root containment check (CWE-22)",
+      "status": "KILLED",
+      "test_targets": [
+        "tests/test_forensic_runtime_security.py"
+      ]
+    },
+    {
+      "mutant_id": "M05-PY-11",
+      "file": "cryptolens_ref/forensics/backend.py",
+      "severity": "CRITICAL",
+      "description": "Allow absolute local_path in model-lock.json",
+      "status": "KILLED",
+      "test_targets": [
+        "tests/test_forensic_runtime_security.py"
+      ]
+    },
+    {
+      "mutant_id": "M05-PY-12",
+      "file": "cryptolens_ref/forensics/backend.py",
+      "severity": "HIGH",
+      "description": "Skip external_data sidecar check when external_data_used == False",
+      "status": "KILLED",
+      "test_targets": [
+        "tests/test_forensic_runtime_security.py"
+      ]
+    },
+    {
+      "mutant_id": "M05-PY-13",
+      "file": "cryptolens_ref/forensics/backend.py",
+      "severity": "HIGH",
+      "description": "Skip ONNX artifact size_bytes verification",
+      "status": "KILLED",
+      "test_targets": [
+        "tests/test_forensic_runtime_security.py"
+      ]
+    },
+    {
+      "mutant_id": "M05-PY-14",
+      "file": "cryptolens_ref/forensics/backend.py",
+      "severity": "CRITICAL",
+      "description": "Skip ONNX artifact SHA-256 verification",
+      "status": "KILLED",
+      "test_targets": [
+        "tests/test_forensic_runtime_security.py"
+      ]
+    },
+    {
+      "mutant_id": "M05-PY-15",
+      "file": "cryptolens_ref/forensics/backend.py",
+      "severity": "CRITICAL",
+      "description": "Suppress NaN/Inf non-finite tensor check",
+      "status": "KILLED",
+      "test_targets": [
+        "tests/test_forensic_runtime_security.py"
+      ]
+    },
+    {
+      "mutant_id": "M05-PY-16",
+      "file": "cryptolens_ref/forensics/backend.py",
+      "severity": "MEDIUM",
+      "description": "Allow image < 32 px into TruFor inference",
+      "status": "KILLED",
+      "test_targets": [
+        "tests/test_forensic_runtime_security.py"
+      ]
+    },
+    {
+      "mutant_id": "M05-PY-17",
+      "file": "cryptolens_ref/forensics/backend.py",
+      "severity": "HIGH",
+      "description": "Accept wrong localization_logits batch dimension",
+      "status": "KILLED",
+      "test_targets": [
+        "tests/test_forensic_runtime_security.py"
+      ]
+    },
+    {
+      "mutant_id": "M05-PY-18",
+      "file": "cryptolens_ref/forensics/reliability.py",
+      "severity": "HIGH",
+      "description": "Classify low-reliability pixels as valid baseline",
+      "status": "KILLED",
+      "test_targets": [
+        "tests/test_forensic_localization_tdd.py"
+      ]
+    },
+    {
+      "mutant_id": "M05-PY-19",
+      "file": "cryptolens_ref/forensics/reliability.py",
+      "severity": "HIGH",
+      "description": "Allow anomaly flags inside low-reliability regions",
+      "status": "KILLED",
+      "test_targets": [
+        "tests/test_forensic_localization_tdd.py"
+      ]
+    },
+    {
+      "mutant_id": "M05-PY-20",
+      "file": "cryptolens_ref/forensics/localization.py",
+      "severity": "HIGH",
+      "description": "Disable abstain trigger on small images / low reliability",
+      "status": "KILLED",
+      "test_targets": [
+        "tests/test_forensic_localization_tdd.py",
+        "tests/test_forensic_runtime_security.py",
+        "tests/test_m05_comprehensive_suite.py"
+      ]
+    },
+    {
+      "mutant_id": "M05-PY-21",
+      "file": "cryptolens_ref/forensics/localization.py",
+      "severity": "CRITICAL",
+      "description": "Return PASSIVE_WITHIN_BASELINE instead of failed coverage on ANALYSIS_FAILED",
+      "status": "KILLED",
+      "test_targets": [
+        "tests/test_forensic_runtime_security.py"
+      ]
+    },
+    {
+      "mutant_id": "M05-PY-22",
+      "file": "cryptolens_ref/forensics/localization.py",
+      "severity": "HIGH",
+      "description": "Paint ANALYSIS_UNAVAILABLE pure bright green (0,255,0)",
+      "status": "KILLED",
+      "test_targets": [
+        "tests/test_forensic_runtime_security.py"
+      ]
+    },
+    {
+      "mutant_id": "M05-PY-23",
+      "file": "cryptolens_ref/forensics/reporting.py",
+      "severity": "CRITICAL",
+      "description": "Downgrade ANALYSIS_FAILED verification_status to VALID in EvidenceRecord",
+      "status": "KILLED",
+      "test_targets": [
+        "tests/test_forensic_runtime_security.py"
+      ]
+    },
+    {
+      "mutant_id": "M05-PY-24",
+      "file": "cryptolens_ref/forensics/reporting.py",
+      "severity": "CRITICAL",
+      "description": "Emit false TrustStatus.TRUSTED_VERIFIED from passive forensic report",
+      "status": "KILLED",
+      "test_targets": [
+        "tests/test_forensic_localization_tdd.py"
+      ]
+    },
+    {
+      "mutant_id": "M05-PY-25",
+      "file": "cryptolens_ref/forensics/reporting.py",
+      "severity": "CRITICAL",
+      "description": "Set evidence_class to CRYPTOGRAPHIC_FACT on passive output",
+      "status": "KILLED",
+      "test_targets": [
+        "tests/test_forensic_localization_tdd.py"
+      ]
+    },
+    {
+      "mutant_id": "M05-PY-26",
+      "file": "cryptolens_ref/forensics/calibration.py",
+      "severity": "CRITICAL",
+      "description": "Remove pilot_eval split leakage guard during fit",
+      "status": "KILLED",
+      "test_targets": [
+        "tests/test_forensic_calibration_tdd.py"
+      ]
+    },
+    {
+      "mutant_id": "M05-PY-27",
+      "file": "cryptolens_ref/forensics/calibration.py",
+      "severity": "MEDIUM",
+      "description": "Break AUROC win counting on ties",
+      "status": "KILLED",
+      "test_targets": [
+        "tests/test_forensic_calibration_tdd.py"
+      ]
+    },
+    {
+      "mutant_id": "M05-PY-28",
+      "file": "cryptolens_ref/reconciliation.py",
+      "severity": "HIGH",
+      "description": "Drop CF-08 spatial intact vs elevated passive tension detection",
+      "status": "KILLED",
+      "test_targets": [
+        "tests/differential/test_four_signal_policy_parity.py"
+      ]
+    },
+    {
+      "mutant_id": "M05-PY-29",
+      "file": "cryptolens_ref/reconciliation.py",
+      "severity": "HIGH",
+      "description": "Drop CF-09 watermark binding mismatch vs clean passive conflict",
+      "status": "KILLED",
+      "test_targets": [
+        "tests/differential/test_four_signal_policy_parity.py"
+      ]
+    },
+    {
+      "mutant_id": "M05-PY-30",
+      "file": "cryptolens_ref/reconciliation.py",
+      "severity": "HIGH",
+      "description": "Ignore localized PASSIVE_ANOMALY_OBSERVED when scalar score below threshold",
+      "status": "KILLED",
+      "test_targets": [
+        "tests/differential/test_four_signal_policy_parity.py"
+      ]
+    },
+    {
+      "mutant_id": "M05-PY-31",
+      "file": "cryptolens_ref/reconciliation.py",
+      "severity": "CRITICAL",
+      "description": "Swap precedence so ABSTAIN overrides SPATIAL_INTEGRITY_VIOLATION",
+      "status": "KILLED",
+      "test_targets": [
+        "tests/differential/test_four_signal_policy_parity.py"
+      ]
+    },
+    {
+      "mutant_id": "M05-PY-32",
+      "file": "cryptolens_ref/watermark/registry.py",
+      "severity": "CRITICAL",
+      "description": "Bypass signed c2pa.soft-binding requirement on recovered registry manifest",
+      "status": "KILLED",
+      "test_targets": [
+        "tests/test_m05_t01_remediation.py"
+      ]
+    }
+  ]
+}

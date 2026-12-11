@@ -1,0 +1,99 @@
+{
+  "schema_version": "cryptolens.mission05_verification_evidence.v1",
+  "mission": "MISSION 05: SPECTRA",
+  "executed_at": "2026-12-11",
+  "automated_test_counts": {
+    "baseline_m04_total": 460,
+    "python_tests_dir": 374,
+    "python_net_new": 109,
+    "rust_workspace_tests": 209,
+    "rust_net_new": 14,
+    "combined_total": 583,
+    "net_new_total": 123,
+    "python_branch_coverage_percent": 93,
+    "python_statements_total": 3037,
+    "python_branches_total": 1060
+  },
+  "mutation_campaign": {
+    "script": "scripts/run_m05_mutation_campaign.py",
+    "results_file": "reports/mission-05/forensics-mutation-results.json",
+    "total_mutants": 32,
+    "initial_killed": 27,
+    "final_killed": 32,
+    "kill_rate": 1.0
+  },
+  "model_artifacts": {
+    "trufor_research_v1": {
+      "local_path": "models/forensics/trufor_research_v1.onnx",
+      "size_bytes": 275707211,
+      "sha256": "ac7f4803fcb3c61638f493dddfdf1f35f04b2537f790c02c9dc76807701f02ad",
+      "tier": "RESEARCH_ONLY_EXCLUDED_FROM_OSS_CORE",
+      "external_data_used": false,
+      "verify_only_status": "OK"
+    },
+    "safire_encoder_v1": {
+      "local_path": "models/forensics/safire_encoder_v1.onnx",
+      "size_bytes": 372244497,
+      "sha256": "d97f6daa018e04cee6a93caaeec784fe67f6b46c98d3f7c0cb7c3c87eff62e93",
+      "tier": "PERMISSIVE_OPTIONAL_PLUGIN",
+      "external_data_used": false,
+      "verify_only_status": "OK"
+    },
+    "safire_decoder_v1": {
+      "local_path": "models/forensics/safire_decoder_v1.onnx",
+      "size_bytes": 16483491,
+      "sha256": "8a65d08de901f0f0297082b3913eaa5061d739a4b92fab6ad39e15751be82f8b",
+      "tier": "PERMISSIVE_OPTIONAL_PLUGIN",
+      "external_data_used": false,
+      "verify_only_status": "OK"
+    }
+  },
+  "corpus": {
+    "manifest": "datasets/forensics/manifest.json",
+    "source_clusters": 16,
+    "total_assets": 100,
+    "calibration_assets": 50,
+    "pilot_eval_assets": 50,
+    "leakage_check": "PASS (0 shared source_id, 0 shared sha256, cat/chelsea alias excluded)"
+  },
+  "benchmark_summary": {
+    "results_file": "experiments/forensics-benchmark/benchmark_results.json",
+    "trufor_pilot_eval_n48": {"auroc": 0.75, "balanced_accuracy": 0.7, "benign_edit_fpr": 0.25, "pixel_iou": 0.6877, "pixel_f1": 0.8004, "aurc": 0.1520},
+    "safire_pilot_eval_n14_subset": {"auroc": 0.5833, "balanced_accuracy": 0.6458, "benign_edit_fpr": 0.25, "pixel_iou": 0.3244, "pixel_f1": 0.6034, "pixel_auprc": 0.8903}
+  },
+  "adversarial_families_evaluated": 20,
+  "differential_parity_tests": {
+    "total_cases": 54,
+    "four_signal_cases": 15,
+    "all_passed": true
+  },
+  "privacy_canary": {
+    "file": "experiments/native-privacy/forensics_privacy_canary.json",
+    "proxy_http_requests_observed": 0,
+    "python_socket_connect_attempts": 0,
+    "zero_network_egress_verified": true
+  },
+  "browser_wasm_webgpu_probe": {
+    "browser": "HeadlessChrome/158.0.0.0",
+    "wasm_exec_ok": true,
+    "webgpu_api_present": true,
+    "adapter_acquired": false,
+    "hardware_gpu_webgpu_verified": false,
+    "fallback_triggered_to_wasm_cpu": true
+  },
+  "rust_toolchain_and_security": {
+    "cargo_fmt_check": "PASS",
+    "cargo_clippy_deny_warnings": "PASS",
+    "cargo_audit_patched": ["RUSTSEC-2026-0662"],
+    "cargo_audit_retained_unsuppressed": ["RUSTSEC-2023-0071", "RUSTSEC-2026-0543", "RUSTSEC-2024-0370"],
+    "wsl2_debian_state": "Stopped (untouched)"
+  },
+  "skills_and_gravitas": {
+    "local_skills_validated": 71,
+    "skills_passed": 71,
+    "skill_activation_scenarios": "12/12 PASS",
+    "central_skills_preserved": 31,
+    "gravitas_core_detected": true,
+    "gravitas_sha256": "88a85aeccbd02ac996c45f0e1918b10e1207142f11e120d88a3ab1d0c2b0ead0"
+  }
+}

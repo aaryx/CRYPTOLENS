@@ -1,0 +1,680 @@
+{
+  "schema_version": "cryptolens.forensics_benchmark.v1",
+  "elapsed_seconds": 1230.84,
+  "safire_single_image_cpu_sec": 18.94,
+  "figures": [
+    "experiments\\forensics-benchmark\\figures\\detector_image_comparison.png",
+    "experiments\\forensics-benchmark\\figures\\risk_coverage_curves.png",
+    "experiments\\forensics-benchmark\\figures\\qual_fsrc_06_chelsea_authentic.png",
+    "experiments\\forensics-benchmark\\figures\\qual_fsrc_06_chelsea_benign_jpeg82.png",
+    "experiments\\forensics-benchmark\\figures\\qual_fsrc_06_chelsea_copymove.png",
+    "experiments\\forensics-benchmark\\figures\\qual_fsrc_06_chelsea_splice_q60.png"
+  ],
+  "detectors": {
+    "trufor_research": {
+      "eval_count": 48,
+      "eval_cluster_count": 6,
+      "calibration": {
+        "detector_id": "trufor_research",
+        "platt_coef": 2.9662684766030707,
+        "platt_intercept": -1.352081587675309,
+        "image_threshold": 0.76,
+        "pixel_threshold": 0.7,
+        "abstain_band": [
+          0.7,
+          0.82
+        ],
+        "calibration_ece": 0.10221108170593728,
+        "calibration_brier": 0.1921949582814755,
+        "calibration_empirical_fpr": 0.16666666666666666,
+        "fit_sample_count": 48,
+        "fit_cluster_count": 6,
+        "fit_split": "calibration"
+      },
+      "image_metrics": {
+        "auroc": 0.75,
+        "auprc": 0.8482,
+        "balanced_accuracy": 0.7,
+        "f1": 0.68,
+        "tpr": 0.5667,
+        "fpr": 0.1667,
+        "benign_edit_fpr": 0.25,
+        "ece": 0.1511,
+        "brier": 0.2108,
+        "confusion_matrix": {
+          "tp": 17,
+          "tn": 15,
+          "fp": 3,
+          "fn": 13
+        },
+        "cluster_bootstrap_95ci": {
+          "auroc_ci95": {
+            "low": 0.6463,
+            "high": 0.8759
+          },
+          "f1_ci95": {
+            "low": 0.4762,
+            "high": 0.8333
+          },
+          "balanced_accuracy_ci95": {
+            "low": 0.5778,
+            "high": 0.8167
+          }
+        }
+      },
+      "risk_coverage": {
+        "aurc": 0.1520030219534406,
+        "full_coverage_risk": 0.3333333333333333,
+        "curve": [
+          {
+            "coverage": 0.5,
+            "risk": 0.166667
+          },
+          {
+            "coverage": 0.6042,
+            "risk": 0.206897
+          },
+          {
+            "coverage": 0.7083,
+            "risk": 0.264706
+          },
+          {
+            "coverage": 0.7917,
+            "risk": 0.263158
+          },
+          {
+            "coverage": 0.8958,
+            "risk": 0.27907
+          },
+          {
+            "coverage": 1.0,
+            "risk": 0.333333
+          }
+        ]
+      },
+      "pixel_metrics_manipulated": {
+        "mean_iou": 0.6877,
+        "pooled_pixel_f1": 0.8004,
+        "pixel_auprc": 0.8582,
+        "count": 30
+      },
+      "authentic_pixel_false_alarm_fraction": 0.05434,
+      "fully_synthetic_separate": {
+        "count": 2,
+        "flagged_rate": 0.0,
+        "mean_calibrated_score": 0.626,
+        "note": "Evaluated separately from pixel tampering localization; zero fabricated masks."
+      }
+    },
+    "safire_permissive": {
+      "eval_count": 14,
+      "eval_cluster_count": 2,
+      "calibration": {
+        "detector_id": "safire_permissive",
+        "platt_coef": 1.4484398557068598,
+        "platt_intercept": -1.0845161985674918,
+        "image_threshold": 0.47,
+        "pixel_threshold": 0.7,
+        "abstain_band": [
+          0.41,
+          0.53
+        ],
+        "calibration_ece": 0.024867457260492304,
+        "calibration_brier": 0.24801297063208874,
+        "calibration_empirical_fpr": 0.8333333333333334,
+        "fit_sample_count": 12,
+        "fit_cluster_count": 2,
+        "fit_split": "calibration"
+      },
+      "image_metrics": {
+        "auroc": 0.5833,
+        "auprc": 0.6614,
+        "balanced_accuracy": 0.6458,
+        "f1": 0.6667,
+        "tpr": 0.625,
+        "fpr": 0.3333,
+        "benign_edit_fpr": 0.25,
+        "ece": 0.1099,
+        "brier": 0.2532,
+        "confusion_matrix": {
+          "tp": 5,
+          "tn": 4,
+          "fp": 2,
+          "fn": 3
+        },
+        "cluster_bootstrap_95ci": {
+          "auroc_ci95": {
+            "low": 0.5556,
+            "high": 0.6
+          },
+          "f1_ci95": {
+            "low": 0.5714,
+            "high": 0.75
+          },
+          "balanced_accuracy_ci95": {
+            "low": 0.6458,
+            "high": 0.7
+          }
+        }
+      },
+      "risk_coverage": {
+        "aurc": 0.539815343386772,
+        "full_coverage_risk": 0.35714285714285715,
+        "curve": [
+          {
+            "coverage": 0.5,
+            "risk": 0.428571
+          },
+          {
+            "coverage": 0.5714,
+            "risk": 0.5
+          },
+          {
+            "coverage": 0.7143,
+            "risk": 0.4
+          },
+          {
+            "coverage": 0.7857,
+            "risk": 0.454545
+          },
+          {
+            "coverage": 0.9286,
+            "risk": 0.384615
+          },
+          {
+            "coverage": 1.0,
+            "risk": 0.357143
+          }
+        ]
+      },
+      "pixel_metrics_manipulated": {
+        "mean_iou": 0.3244,
+        "pooled_pixel_f1": 0.6034,
+        "pixel_auprc": 0.8903,
+        "count": 8
+      },
+      "authentic_pixel_false_alarm_fraction": 0.05605,
+      "fully_synthetic_separate": {
+        "count": 2,
+        "flagged_rate": 1.0,
+        "mean_calibrated_score": 0.5554,
+        "note": "Evaluated separately from pixel tampering localization; zero fabricated masks."
+      }
+    },
+    "classical_ela": {
+      "eval_count": 48,
+      "eval_cluster_count": 6,
+      "calibration": {
+        "detector_id": "classical_ela",
+        "platt_coef": 8.436522722516692,
+        "platt_intercept": -1.0930556722948264,
+        "image_threshold": 0.61,
+        "pixel_threshold": 0.3,
+        "abstain_band": [
+          0.55,
+          0.67
+        ],
+        "calibration_ece": 0.08665076025124792,
+        "calibration_brier": 0.20472310894203635,
+        "calibration_empirical_fpr": 0.3333333333333333,
+        "fit_sample_count": 48,
+        "fit_cluster_count": 6,
+        "fit_split": "calibration"
+      },
+      "image_metrics": {
+        "auroc": 0.7241,
+        "auprc": 0.832,
+        "balanced_accuracy": 0.6333,
+        "f1": 0.6667,
+        "tpr": 0.6,
+        "fpr": 0.3333,
+        "benign_edit_fpr": 0.1667,
+        "ece": 0.1207,
+        "brier": 0.2112,
+        "confusion_matrix": {
+          "tp": 18,
+          "tn": 12,
+          "fp": 6,
+          "fn": 12
+        },
+        "cluster_bootstrap_95ci": {
+          "auroc_ci95": {
+            "low": 0.7148,
+            "high": 0.7741
+          },
+          "f1_ci95": {
+            "low": 0.5217,
+            "high": 0.7742
+          },
+          "balanced_accuracy_ci95": {
+            "low": 0.5778,
+            "high": 0.6889
+          }
+        }
+      },
+      "risk_coverage": {
+        "aurc": 0.1894041051432402,
+        "full_coverage_risk": 0.375,
+        "curve": [
+          {
+            "coverage": 0.5,
+            "risk": 0.208333
+          },
+          {
+            "coverage": 0.6042,
+            "risk": 0.241379
+          },
+          {
+            "coverage": 0.7083,
+            "risk": 0.294118
+          },
+          {
+            "coverage": 0.7917,
+            "risk": 0.263158
+          },
+          {
+            "coverage": 0.8958,
+            "risk": 0.325581
+          },
+          {
+            "coverage": 1.0,
+            "risk": 0.375
+          }
+        ]
+      },
+      "pixel_metrics_manipulated": {
+        "mean_iou": 0.0882,
+        "pooled_pixel_f1": 0.1209,
+        "pixel_auprc": 0.0881,
+        "count": 30
+      },
+      "authentic_pixel_false_alarm_fraction": 0.00884,
+      "fully_synthetic_separate": {
+        "count": 2,
+        "flagged_rate": 1.0,
+        "mean_calibrated_score": 0.7117,
+        "note": "Evaluated separately from pixel tampering localization; zero fabricated masks."
+      }
+    },
+    "classical_noise": {
+      "eval_count": 48,
+      "eval_cluster_count": 6,
+      "calibration": {
+        "detector_id": "classical_noise",
+        "platt_coef": 2.455910219051695,
+        "platt_intercept": -0.32023750223922914,
+        "image_threshold": 0.58,
+        "pixel_threshold": 0.3,
+        "abstain_band": [
+          0.52,
+          0.64
+        ],
+        "calibration_ece": 0.10485720818734448,
+        "calibration_brier": 0.22020535380960313,
+        "calibration_empirical_fpr": 0.3333333333333333,
+        "fit_sample_count": 48,
+        "fit_cluster_count": 6,
+        "fit_split": "calibration"
+      },
+      "image_metrics": {
+        "auroc": 0.7648,
+        "auprc": 0.8448,
+        "balanced_accuracy": 0.6611,
+        "f1": 0.6792,
+        "tpr": 0.6,
+        "fpr": 0.2778,
+        "benign_edit_fpr": 0.3333,
+        "ece": 0.1109,
+        "brier": 0.2073,
+        "confusion_matrix": {
+          "tp": 18,
+          "tn": 13,
+          "fp": 5,
+          "fn": 12
+        },
+        "cluster_bootstrap_95ci": {
+          "auroc_ci95": {
+            "low": 0.6796,
+            "high": 0.887
+          },
+          "f1_ci95": {
+            "low": 0.5238,
+            "high": 0.8
+          },
+          "balanced_accuracy_ci95": {
+            "low": 0.5556,
+            "high": 0.7778
+          }
+        }
+      },
+      "risk_coverage": {
+        "aurc": 0.23592622536599722,
+        "full_coverage_risk": 0.3541666666666667,
+        "curve": [
+          {
+            "coverage": 0.5,
+            "risk": 0.25
+          },
+          {
+            "coverage": 0.6042,
+            "risk": 0.310345
+          },
+          {
+            "coverage": 0.7083,
+            "risk": 0.323529
+          },
+          {
+            "coverage": 0.7917,
+            "risk": 0.368421
+          },
+          {
+            "coverage": 0.8958,
+            "risk": 0.372093
+          },
+          {
+            "coverage": 1.0,
+            "risk": 0.354167
+          }
+        ]
+      },
+      "pixel_metrics_manipulated": {
+        "mean_iou": 0.2973,
+        "pooled_pixel_f1": 0.3188,
+        "pixel_auprc": 0.2319,
+        "count": 30
+      },
+      "authentic_pixel_false_alarm_fraction": 0.02189,
+      "fully_synthetic_separate": {
+        "count": 2,
+        "flagged_rate": 0.0,
+        "mean_calibrated_score": 0.4982,
+        "note": "Evaluated separately from pixel tampering localization; zero fabricated masks."
+      }
+    },
+    "classical_jpeg_block": {
+      "eval_count": 48,
+      "eval_cluster_count": 6,
+      "calibration": {
+        "detector_id": "classical_jpeg_block",
+        "platt_coef": 1.9662826921496281,
+        "platt_intercept": -0.4711887983657695,
+        "image_threshold": 0.57,
+        "pixel_threshold": 0.5,
+        "abstain_band": [
+          0.51,
+          0.63
+        ],
+        "calibration_ece": 0.01482444550826122,
+        "calibration_brier": 0.22756924060447273,
+        "calibration_empirical_fpr": 0.5555555555555556,
+        "fit_sample_count": 48,
+        "fit_cluster_count": 6,
+        "fit_split": "calibration"
+      },
+      "image_metrics": {
+        "auroc": 0.7407,
+        "auprc": 0.82,
+        "balanced_accuracy": 0.6833,
+        "f1": 0.8,
+        "tpr": 0.8667,
+        "fpr": 0.5,
+        "benign_edit_fpr": 0.4167,
+        "ece": 0.076,
+        "brier": 0.2116,
+        "confusion_matrix": {
+          "tp": 26,
+          "tn": 9,
+          "fp": 9,
+          "fn": 4
+        },
+        "cluster_bootstrap_95ci": {
+          "auroc_ci95": {
+            "low": 0.6389,
+            "high": 0.9038
+          },
+          "f1_ci95": {
+            "low": 0.7586,
+            "high": 0.8485
+          },
+          "balanced_accuracy_ci95": {
+            "low": 0.5556,
+            "high": 0.7889
+          }
+        }
+      },
+      "risk_coverage": {
+        "aurc": 0.24040528592095178,
+        "full_coverage_risk": 0.2708333333333333,
+        "curve": [
+          {
+            "coverage": 0.5,
+            "risk": 0.291667
+          },
+          {
+            "coverage": 0.6042,
+            "risk": 0.241379
+          },
+          {
+            "coverage": 0.7083,
+            "risk": 0.235294
+          },
+          {
+            "coverage": 0.7917,
+            "risk": 0.263158
+          },
+          {
+            "coverage": 0.8958,
+            "risk": 0.27907
+          },
+          {
+            "coverage": 1.0,
+            "risk": 0.270833
+          }
+        ]
+      },
+      "pixel_metrics_manipulated": {
+        "mean_iou": 0.1742,
+        "pooled_pixel_f1": 0.3141,
+        "pixel_auprc": 0.2535,
+        "count": 30
+      },
+      "authentic_pixel_false_alarm_fraction": 0.02838,
+      "fully_synthetic_separate": {
+        "count": 2,
+        "flagged_rate": 0.0,
+        "mean_calibrated_score": 0.5379,
+        "note": "Evaluated separately from pixel tampering localization; zero fabricated masks."
+      }
+    },
+    "classical_frequency": {
+      "eval_count": 48,
+      "eval_cluster_count": 6,
+      "calibration": {
+        "detector_id": "classical_frequency",
+        "platt_coef": 7.2315669177276884,
+        "platt_intercept": -1.9091136032121623,
+        "image_threshold": 0.62,
+        "pixel_threshold": 0.4,
+        "abstain_band": [
+          0.56,
+          0.68
+        ],
+        "calibration_ece": 0.138074084786237,
+        "calibration_brier": 0.19427049146482808,
+        "calibration_empirical_fpr": 0.3333333333333333,
+        "fit_sample_count": 48,
+        "fit_cluster_count": 6,
+        "fit_split": "calibration"
+      },
+      "image_metrics": {
+        "auroc": 0.7648,
+        "auprc": 0.8236,
+        "balanced_accuracy": 0.7,
+        "f1": 0.68,
+        "tpr": 0.5667,
+        "fpr": 0.1667,
+        "benign_edit_fpr": 0.1667,
+        "ece": 0.1604,
+        "brier": 0.1888,
+        "confusion_matrix": {
+          "tp": 17,
+          "tn": 15,
+          "fp": 3,
+          "fn": 13
+        },
+        "cluster_bootstrap_95ci": {
+          "auroc_ci95": {
+            "low": 0.4407,
+            "high": 0.9611
+          },
+          "f1_ci95": {
+            "low": 0.35,
+            "high": 0.8814
+          },
+          "balanced_accuracy_ci95": {
+            "low": 0.5333,
+            "high": 0.8667
+          }
+        }
+      },
+      "risk_coverage": {
+        "aurc": 0.19083223160290463,
+        "full_coverage_risk": 0.3333333333333333,
+        "curve": [
+          {
+            "coverage": 0.5,
+            "risk": 0.125
+          },
+          {
+            "coverage": 0.6042,
+            "risk": 0.172414
+          },
+          {
+            "coverage": 0.7083,
+            "risk": 0.235294
+          },
+          {
+            "coverage": 0.7917,
+            "risk": 0.263158
+          },
+          {
+            "coverage": 0.8958,
+            "risk": 0.325581
+          },
+          {
+            "coverage": 1.0,
+            "risk": 0.333333
+          }
+        ]
+      },
+      "pixel_metrics_manipulated": {
+        "mean_iou": 0.243,
+        "pooled_pixel_f1": 0.3532,
+        "pixel_auprc": 0.3684,
+        "count": 30
+      },
+      "authentic_pixel_false_alarm_fraction": 0.01713,
+      "fully_synthetic_separate": {
+        "count": 2,
+        "flagged_rate": 0.0,
+        "mean_calibrated_score": 0.2755,
+        "note": "Evaluated separately from pixel tampering localization; zero fabricated masks."
+      }
+    },
+    "classical_copymove_orb": {
+      "eval_count": 48,
+      "eval_cluster_count": 6,
+      "calibration": {
+        "detector_id": "classical_copymove_orb",
+        "platt_coef": 1.433212868087162,
+        "platt_intercept": 0.3473465657346205,
+        "image_threshold": 0.59,
+        "pixel_threshold": 0.3,
+        "abstain_band": [
+          0.53,
+          0.65
+        ],
+        "calibration_ece": 0.01845290823940863,
+        "calibration_brier": 0.22781101500394163,
+        "calibration_empirical_fpr": 0.1111111111111111,
+        "fit_sample_count": 48,
+        "fit_cluster_count": 6,
+        "fit_split": "calibration"
+      },
+      "image_metrics": {
+        "auroc": 0.5083,
+        "auprc": 0.6101,
+        "balanced_accuracy": 0.5167,
+        "f1": 0.3077,
+        "tpr": 0.2,
+        "fpr": 0.1667,
+        "benign_edit_fpr": 0.1667,
+        "ece": 0.0739,
+        "brier": 0.2422,
+        "confusion_matrix": {
+          "tp": 6,
+          "tn": 15,
+          "fp": 3,
+          "fn": 24
+        },
+        "cluster_bootstrap_95ci": {
+          "auroc_ci95": {
+            "low": 0.3833,
+            "high": 0.5667
+          },
+          "f1_ci95": {
+            "low": 0.0645,
+            "high": 0.5283
+          },
+          "balanced_accuracy_ci95": {
+            "low": 0.4667,
+            "high": 0.5667
+          }
+        }
+      },
+      "risk_coverage": {
+        "aurc": 0.4601492869770216,
+        "full_coverage_risk": 0.5625,
+        "curve": [
+          {
+            "coverage": 0.5,
+            "risk": 0.5
+          },
+          {
+            "coverage": 0.6042,
+            "risk": 0.482759
+          },
+          {
+            "coverage": 0.7083,
+            "risk": 0.558824
+          },
+          {
+            "coverage": 0.7917,
+            "risk": 0.526316
+          },
+          {
+            "coverage": 0.8958,
+            "risk": 0.534884
+          },
+          {
+            "coverage": 1.0,
+            "risk": 0.5625
+          }
+        ]
+      },
+      "pixel_metrics_manipulated": {
+        "mean_iou": 0.0131,
+        "pooled_pixel_f1": 0.03,
+        "pixel_auprc": 0.0503,
+        "count": 30
+      },
+      "authentic_pixel_false_alarm_fraction": 0.00509,
+      "fully_synthetic_separate": {
+        "count": 2,
+        "flagged_rate": 0.0,
+        "mean_calibrated_score": 0.586,
+        "note": "Evaluated separately from pixel tampering localization; zero fabricated masks."
+      }
+    }
+  }
+}
