@@ -1,6 +1,6 @@
 #![forbid(unsafe_code)]
 
-use cryptolens_policy::{reconcile, TrustPolicyConfig};
+use cryptolens_policy::{reconcile, reconcile_v2, TrustPolicyConfig};
 use cryptolens_provenance::{
     sign_research_asset, sign_research_asset_with_spatial_commitment, verify_c2pa_asset_bytes,
     verify_candidate_against_c2pa_reference, C2paInspectOptions, MediaFormat, ResearchSigningInput,
@@ -137,6 +137,25 @@ fn run_reconcile_json(args: &[String]) -> Result<(), String> {
     };
 
     let report = reconcile(&records, &policy).map_err(|e| e.to_string())?;
+    let json = canonical_json_string(&report).map_err(|e| e.to_string())?;
+    println!("{json}");
+    Ok(())
+}
+
+fn run_reconcile_v2_json(args: &[String]) -> Result<(), String> {
+    let input = find_flag(args, "--input").ok_or("missing --input <evidence.json>")?;
+    let policy_path = find_flag(args, "--policy");
+    let raw_records = std::fs::read_to_string(&input).map_err(|e| e.to_string())?;
+    let records: Vec<EvidenceRecord> =
+        serde_json::from_str(&raw_records).map_err(|e| format!("invalid records JSON: {e}"))?;
+    let policy: PolicyConfig = if let Some(pp) = policy_path {
+        let ptxt = std::fs::read_to_string(pp).map_err(|e| e.to_string())?;
+        serde_json::from_str(&ptxt).map_err(|e| format!("invalid policy JSON: {e}"))?
+    } else {
+        PolicyConfig::default()
+    };
+
+    let report = reconcile_v2(&records, &policy).map_err(|e| e.to_string())?;
     let json = canonical_json_string(&report).map_err(|e| e.to_string())?;
     println!("{json}");
     Ok(())
@@ -470,13 +489,14 @@ fn main() -> ExitCode {
         Some("verify") => run_verify(&args[1..]),
         Some("sign") => run_sign(&args[1..]),
         Some("reconcile-json") => run_reconcile_json(&args[1..]),
+        Some("reconcile-v2-json") => run_reconcile_v2_json(&args[1..]),
         Some("bench") => run_bench(&args[1..]),
         Some("spatial-commit") => run_spatial_commit(&args[1..]),
         Some("spatial-verify") => run_spatial_verify(&args[1..]),
         Some("spatial-sign") => run_spatial_sign(&args[1..]),
         Some("spatial-verify-c2pa") => run_spatial_verify_c2pa(&args[1..]),
         Some("spatial-bench") => run_spatial_bench(&args[1..]),
-        _ => Err("usage: cryptolens-fixtures <verify|sign|reconcile-json|bench|spatial-commit|spatial-verify|spatial-sign|spatial-verify-c2pa|spatial-bench> [flags]".into()),
+        _ => Err("usage: cryptolens-fixtures <verify|sign|reconcile-json|reconcile-v2-json|bench|spatial-commit|spatial-verify|spatial-sign|spatial-verify-c2pa|spatial-bench> [flags]".into()),
     };
     match res {
         Ok(()) => ExitCode::SUCCESS,
