@@ -40,13 +40,13 @@ def dir_sha256(path: Path) -> str:
 
 
 def dir_sha256_lf(path: Path) -> str:
-    """Line-ending normalized SHA-256 (CRLF -> LF on UTF-8 text files) for Linux/Windows CI parity."""
+    """Line-ending normalized SHA-256 (CRLF -> LF on text files without NUL) for Linux/Windows CI parity."""
     h = hashlib.sha256()
     for p in sorted(path.rglob("*")):
         if p.is_file() and "__pycache__" not in p.parts:
             rel = p.relative_to(path).as_posix()
             raw = p.read_bytes()
-            if p.suffix.lower() in (".md", ".py", ".sh", ".json", ".yaml", ".yml", ".txt", ".ql", ".sarif"):
+            if b"\x00" not in raw:
                 raw = raw.replace(b"\r\n", b"\n")
             h.update(rel.encode("utf-8"))
             h.update(b"\0")
