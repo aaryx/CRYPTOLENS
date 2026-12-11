@@ -1,0 +1,210 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://cryptolens.local/schemas/forensic-localization.v1.schema.json",
+  "title": "CRYPTOLENS Passive Forensic Localization Output v1",
+  "description": "Machine-readable schema for passive pixel-level tamper localization, reliability/confidence reporting, bounded failure states, and coordinate mapping under FORENSIC_CANON_V1.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "asset_sha256",
+    "model_id",
+    "model_version",
+    "distribution_tier",
+    "evidence_class",
+    "canonicalization_profile",
+    "exif_orientation",
+    "oriented_shape",
+    "native_output_shape",
+    "upsampled_for_alignment",
+    "status",
+    "image_level",
+    "spatial_summary",
+    "regions",
+    "execution_environment",
+    "limitations",
+    "non_cryptographic_notice"
+  ],
+  "properties": {
+    "schema_version": { "const": "cryptolens.forensic_localization.v1" },
+    "asset_sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+    "model_id": { "type": "string", "minLength": 1 },
+    "model_version": { "type": "string", "minLength": 1 },
+    "distribution_tier": {
+      "type": "string",
+      "enum": [
+        "OSS_CORE_CLASSICAL",
+        "PERMISSIVE_OPTIONAL_PLUGIN",
+        "RESEARCH_ONLY_EXCLUDED_FROM_OSS_CORE"
+      ]
+    },
+    "evidence_class": { "const": "PASSIVE_FORENSIC_PREDICTION" },
+    "canonicalization_profile": { "const": "FORENSIC_CANON_V1" },
+    "exif_orientation": { "type": "integer", "minimum": 1, "maximum": 8 },
+    "oriented_shape": {
+      "type": "array",
+      "prefixItems": [
+        { "type": "integer", "minimum": 1 },
+        { "type": "integer", "minimum": 1 }
+      ],
+      "minItems": 2,
+      "maxItems": 2
+    },
+    "native_output_shape": {
+      "type": "array",
+      "prefixItems": [
+        { "type": "integer", "minimum": 0 },
+        { "type": "integer", "minimum": 0 }
+      ],
+      "minItems": 2,
+      "maxItems": 2
+    },
+    "upsampled_for_alignment": { "type": "boolean" },
+    "status": {
+      "type": "string",
+      "enum": [
+        "PASSIVE_ANOMALY_OBSERVED",
+        "PASSIVE_NO_ELEVATED_ANOMALY",
+        "INDETERMINATE_ABSTAINED",
+        "UNSUPPORTED_ASSET",
+        "ANALYSIS_FAILED"
+      ]
+    },
+    "failure_reason": { "type": ["string", "null"] },
+    "image_level": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "raw_score",
+        "calibrated_score",
+        "threshold_applied",
+        "calibrated",
+        "calibration_method",
+        "uncertainty_state",
+        "decision_label"
+      ],
+      "properties": {
+        "raw_score": { "type": ["number", "null"], "minimum": 0.0, "maximum": 1.0 },
+        "calibrated_score": { "type": ["number", "null"], "minimum": 0.0, "maximum": 1.0 },
+        "threshold_applied": { "type": ["number", "null"], "minimum": 0.0, "maximum": 1.0 },
+        "calibrated": { "type": "boolean" },
+        "calibration_method": { "type": ["string", "null"] },
+        "uncertainty_state": {
+          "type": "string",
+          "enum": [
+            "CONFIDENT_IN_DOMAIN",
+            "ABSTAIN_LOW_RELIABILITY",
+            "ABSTAIN_SMALL_IMAGE",
+            "ABSTAIN_TRANSPARENCY_ALPHA",
+            "ABSTAIN_FAILURE_OR_UNSUPPORTED"
+          ]
+        },
+        "decision_label": {
+          "type": "string",
+          "enum": [
+            "PASSIVE_ANOMALY_FLAGGED",
+            "PASSIVE_WITHIN_BASELINE",
+            "ABSTAIN",
+            "UNSUPPORTED",
+            "FAILED"
+          ]
+        }
+      }
+    },
+    "spatial_summary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "valid_coverage_fraction",
+        "low_reliability_fraction",
+        "unknown_fraction",
+        "anomaly_fraction",
+        "mean_reliability",
+        "max_pixel_anomaly",
+        "pixel_threshold",
+        "state_legend"
+      ],
+      "properties": {
+        "valid_coverage_fraction": { "type": "number", "minimum": 0.0, "maximum": 1.0 },
+        "low_reliability_fraction": { "type": "number", "minimum": 0.0, "maximum": 1.0 },
+        "unknown_fraction": { "type": "number", "minimum": 0.0, "maximum": 1.0 },
+        "anomaly_fraction": { "type": "number", "minimum": 0.0, "maximum": 1.0 },
+        "mean_reliability": { "type": ["number", "null"], "minimum": 0.0, "maximum": 1.0 },
+        "max_pixel_anomaly": { "type": ["number", "null"], "minimum": 0.0, "maximum": 1.0 },
+        "pixel_threshold": { "type": ["number", "null"], "minimum": 0.0, "maximum": 1.0 },
+        "state_legend": {
+          "type": "object",
+          "additionalProperties": { "type": "string" }
+        }
+      }
+    },
+    "regions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "region_id",
+          "state",
+          "bbox_xyxy",
+          "pixel_area",
+          "area_fraction",
+          "mean_anomaly",
+          "mean_reliability",
+          "peak_anomaly"
+        ],
+        "properties": {
+          "region_id": { "type": "string", "minLength": 1 },
+          "state": {
+            "type": "string",
+            "enum": [
+              "PASSIVE_FORENSIC_ANOMALY",
+              "LOW_RELIABILITY_REGION",
+              "UNKNOWN_REGION"
+            ]
+          },
+          "bbox_xyxy": {
+            "type": "array",
+            "prefixItems": [
+              { "type": "integer", "minimum": 0 },
+              { "type": "integer", "minimum": 0 },
+              { "type": "integer", "minimum": 1 },
+              { "type": "integer", "minimum": 1 }
+            ],
+            "minItems": 4,
+            "maxItems": 4
+          },
+          "pixel_area": { "type": "integer", "minimum": 1 },
+          "area_fraction": { "type": "number", "minimum": 0.0, "maximum": 1.0 },
+          "mean_anomaly": { "type": ["number", "null"], "minimum": 0.0, "maximum": 1.0 },
+          "mean_reliability": { "type": ["number", "null"], "minimum": 0.0, "maximum": 1.0 },
+          "peak_anomaly": { "type": ["number", "null"], "minimum": 0.0, "maximum": 1.0 }
+        }
+      }
+    },
+    "artifact_hashes": {
+      "type": "object",
+      "additionalProperties": { "type": "string" }
+    },
+    "execution_environment": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["mode", "network_egress_allowed", "provider", "offline_verified"],
+      "properties": {
+        "mode": { "type": "string" },
+        "network_egress_allowed": { "const": false },
+        "provider": { "type": "string" },
+        "offline_verified": { "type": "boolean" }
+      }
+    },
+    "limitations": {
+      "type": "array",
+      "items": { "type": "string" },
+      "minItems": 1
+    },
+    "non_cryptographic_notice": {
+      "type": "string",
+      "minLength": 10
+    }
+  }
+}

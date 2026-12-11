@@ -17,7 +17,7 @@ from typing import Any
 
 import jsonschema
 
-from .payload import WatermarkPayloadV1
+from .payload import WatermarkPayloadV1, parse_raw_bitstring
 
 REPO_ROOT = Path(__file__).resolve().parents[3]
 REG_SCHEMA_PATH = REPO_ROOT / "schemas" / "watermark-registry-record.v1.schema.json"
@@ -215,6 +215,8 @@ class OfflineProvenanceRegistry:
         *,
         candidate_asset_sha256: str,
         trust_anchors_pem: str | None = None,
+        expected_payload: WatermarkPayloadV1 | None = None,
+        require_signed_soft_binding: bool = True,
     ) -> RecoveredProvenanceResult:
         """Verifies integrity & C2PA signature of a recovered local reference manifest strictly offline."""
         try:
@@ -305,6 +307,62 @@ class OfflineProvenanceRegistry:
                 candidate_matches_reference_bytes=candidate_matches,
                 warnings=("Recovered reference manifest failed C2PA signature or hard-binding validation.",),
             )
+
+        # Verify that the decoded watermark identifier is cryptographically bound inside a signed
+        # `c2pa.soft-binding` assertion of the active manifest rather than relying solely on
+        # unkeyed local registry metadata (`record_sha256` / `manifest_sha256` are attacker-replaceable).
+        active_label = store.get("active_manifest")
+        active_manifest = store.get("manifests", {}).get(active_label, {}) if active_label else {}
+        sb_assertions = [
+            a
+            for a in active_manifest.get("assertions", [])
+            if isinstance(a, dict) and str(a.get("label", "")).startswith("c2pa.soft-binding")
+        ]
+        bound_match = False
+        saw_parseable_sb = False
+        for sb in sb_assertions:
+            data = sb.get("data", {})
+            if not isinstance(data, dict) or data.get("alg") != record["watermark_algorithm"]:
+                continue
+            for blk in data.get("blocks", []):
+                val = blk.get("value") if isinstance(blk, dict) else None
+                if not isinstance(val, str) or "*" not in val:
+                    continue
+                schema_part, bits_part = val.split("*", 1)
+                try:
+                    parsed_bound = parse_raw_bitstring(bits_part, int(schema_part))
+                except (ValueError, TypeError):
+                    continue
+                saw_parseable_sb = True
+                matches_record = (
+                    parsed_bound.protocol_version == record["protocol_version"]
+                    and parsed_bound.namespace_id == record["namespace_id"]
+                    and parsed_bound.locator_hex == record["locator_hex"]
+                )
+                matches_expected = expected_payload is None or parsed_bound == expected_payload
+                if matches_record and matches_expected:
+                    bound_match = True
+                    break
+            if bound_match:
+                break
+
+        if require_signed_soft_binding and not bound_match:
+            err_code = (
+                "registry.softBinding.locatorMismatch"
+                if saw_parseable_sb
+                else "registry.softBinding.missingSignedBinding"
+            )
+            return RecoveredProvenanceResult(
+                recovery_status="REGISTRY_INTEGRITY_FAILED",
+                reference_sig_valid=False,
+                reference_trust_status="UNTRUSTED",
+                reference_validation_codes=codes + (err_code,),
+                candidate_matches_reference_bytes=candidate_matches,
+                warnings=(
+                    "Decoded watermark identifier is NOT bound inside signed active C2PA `c2pa.soft-binding` assertions; local unkeyed registry hashes cannot authenticate provenance binding.",
+                ),
+            )
+
         if has_untrusted:
             return RecoveredProvenanceResult(
                 recovery_status="REFERENCE_RECORD_UNTRUSTED",

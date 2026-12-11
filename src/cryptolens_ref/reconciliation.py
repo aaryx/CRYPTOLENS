@@ -63,10 +63,20 @@ def _eval_passive(records: list[EvidenceRecord], policy: PolicyConfig) -> str:
         return "NOT_RUN"
     elevated = False
     for r in passive:
-        if r.verification_status == VerificationStatus.VALID and r.calibration and r.calibration.score is not None:
-            thresh = r.calibration.threshold_applied if r.calibration.threshold_applied is not None else policy.passive_suspicion_threshold
-            if r.calibration.score >= thresh:
-                elevated = True
+        loc_elevated = r.attributes.get("localization_status") == "PASSIVE_ANOMALY_OBSERVED"
+        if r.verification_status == VerificationStatus.VALID and (
+            loc_elevated
+            or (
+                r.calibration
+                and r.calibration.score is not None
+                and r.calibration.score >= (
+                    r.calibration.threshold_applied
+                    if r.calibration.threshold_applied is not None
+                    else policy.passive_suspicion_threshold
+                )
+            )
+        ):
+            elevated = True
         elif r.verification_status == VerificationStatus.INVALID:
             elevated = True
     return "ELEVATED_ANOMALY_CALIBRATED" if elevated else "LOW_ANOMALY"
@@ -122,13 +132,24 @@ def reconcile(records: list[EvidenceRecord], policy: PolicyConfig) -> dict[str, 
     clean_passive_ids = [
         r.evidence_id for r in ordered
         if r.evidence_class == EvidenceClass.PASSIVE_FORENSIC_PREDICTION
+        and r.verification_status == VerificationStatus.VALID
+        and r.attributes.get("localization_status") != "PASSIVE_ANOMALY_OBSERVED"
         and r.calibration and r.calibration.score is not None
         and r.calibration.score < (r.calibration.threshold_applied if r.calibration.threshold_applied is not None else policy.passive_suspicion_threshold)
     ]
     elevated_passive_ids = [
         r.evidence_id for r in ordered
         if r.evidence_class == EvidenceClass.PASSIVE_FORENSIC_PREDICTION
-        and ((r.calibration and r.calibration.score is not None and r.calibration.score >= (r.calibration.threshold_applied if r.calibration.threshold_applied is not None else policy.passive_suspicion_threshold)) or r.verification_status == VerificationStatus.INVALID)
+        and (
+            r.verification_status == VerificationStatus.INVALID
+            or (
+                r.verification_status == VerificationStatus.VALID
+                and (
+                    r.attributes.get("localization_status") == "PASSIVE_ANOMALY_OBSERVED"
+                    or (r.calibration and r.calibration.score is not None and r.calibration.score >= (r.calibration.threshold_applied if r.calibration.threshold_applied is not None else policy.passive_suspicion_threshold))
+                )
+            )
+        )
     ]
 
     if provenance_status == "VERIFIED_BINDING" and claims_human and watermark_evidence == "AI_WATERMARK_DETECTED":
@@ -232,6 +253,35 @@ def reconcile(records: list[EvidenceRecord], policy: PolicyConfig) -> dict[str, 
                 "HIGH",
                 "Decoded pixel watermark locator contradicts declared C2PA soft-binding or active provenance assertion.",
             ))
+
+    if spatial_proof == "ALL_TILES_INTACT" and forensic_suspicion == "ELEVATED_ANOMALY_CALIBRATED":
+        sp_ok_ids = [
+            r.evidence_id for r in ordered
+            if r.evidence_class == EvidenceClass.SPATIAL_INTEGRITY_PROOF
+            and r.verification_status == VerificationStatus.VALID
+        ]
+        if sp_ok_ids and elevated_passive_ids:
+            conflicts.append(make_conflict(
+                "cf-08-spatial-passive",
+                "CF-08_SPATIAL_INTACT_VS_PASSIVE_ANOMALY",
+                sp_ok_ids + elevated_passive_ids,
+                "MODERATE",
+                "Authenticated spatial tile integrity verified intact while passive forensics flagged an elevated statistical anomaly (possible benign transform or passive false positive).",
+            ))
+
+    wm_mismatch_ids = [
+        r.evidence_id for r in ordered
+        if r.evidence_class == EvidenceClass.WATERMARK_OUTPUT
+        and r.attributes.get("watermark_state") == "CURRENT_ASSET_BINDING_MISMATCH"
+    ]
+    if wm_mismatch_ids and clean_passive_ids:
+        conflicts.append(make_conflict(
+            "cf-09-wm-passive",
+            "CF-09_WATERMARK_BINDING_MISMATCH_VS_CLEAN_PASSIVE",
+            wm_mismatch_ids + clean_passive_ids,
+            "HIGH",
+            "Watermark provenance recovery found current asset hash mismatch while passive forensics showed low anomaly.",
+        ))
 
     # Non-mutually-exclusive label construction
     labels: list[str] = []

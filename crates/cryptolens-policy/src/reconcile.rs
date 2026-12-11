@@ -217,16 +217,26 @@ fn eval_passive(records: &[EvidenceRecord], policy: &PolicyConfig) -> &'static s
     }
     let mut elevated = false;
     for r in passive {
+        let loc_elevated = r
+            .attributes
+            .get("localization_status")
+            .and_then(|v| v.as_str())
+            == Some("PASSIVE_ANOMALY_OBSERVED");
         if r.verification_status == VerificationStatus::Valid {
-            if let Some(score) = r.calibration.as_ref().and_then(|c| c.score) {
-                let thresh = r
-                    .calibration
+            if loc_elevated
+                || r.calibration
                     .as_ref()
-                    .and_then(|c| c.threshold_applied)
-                    .unwrap_or(policy.passive_suspicion_threshold);
-                if score >= thresh {
-                    elevated = true;
-                }
+                    .and_then(|c| c.score)
+                    .is_some_and(|score| {
+                        let thresh = r
+                            .calibration
+                            .as_ref()
+                            .and_then(|c| c.threshold_applied)
+                            .unwrap_or(policy.passive_suspicion_threshold);
+                        score >= thresh
+                    })
+            {
+                elevated = true;
             }
         } else if r.verification_status == VerificationStatus::Invalid {
             elevated = true;
@@ -356,6 +366,11 @@ pub fn reconcile(
         .iter()
         .filter(|r| {
             r.evidence_class == EvidenceClass::PassiveForensicPrediction
+                && r.verification_status == VerificationStatus::Valid
+                && r.attributes
+                    .get("localization_status")
+                    .and_then(|v| v.as_str())
+                    != Some("PASSIVE_ANOMALY_OBSERVED")
                 && r.calibration
                     .as_ref()
                     .and_then(|c| c.score)
@@ -375,17 +390,23 @@ pub fn reconcile(
         .filter(|r| {
             r.evidence_class == EvidenceClass::PassiveForensicPrediction
                 && (r.verification_status == VerificationStatus::Invalid
-                    || r.calibration
-                        .as_ref()
-                        .and_then(|c| c.score)
-                        .is_some_and(|s| {
-                            let t = r
-                                .calibration
+                    || (r.verification_status == VerificationStatus::Valid
+                        && (r
+                            .attributes
+                            .get("localization_status")
+                            .and_then(|v| v.as_str())
+                            == Some("PASSIVE_ANOMALY_OBSERVED")
+                            || r.calibration
                                 .as_ref()
-                                .and_then(|c| c.threshold_applied)
-                                .unwrap_or(policy.passive_suspicion_threshold);
-                            s >= t
-                        }))
+                                .and_then(|c| c.score)
+                                .is_some_and(|s| {
+                                    let t = r
+                                        .calibration
+                                        .as_ref()
+                                        .and_then(|c| c.threshold_applied)
+                                        .unwrap_or(policy.passive_suspicion_threshold);
+                                    s >= t
+                                }))))
         })
         .map(|r| r.evidence_id.clone())
         .collect();
@@ -590,6 +611,48 @@ pub fn reconcile(
                 "Decoded pixel watermark locator contradicts declared C2PA soft-binding or active provenance assertion.",
             ));
         }
+    }
+
+    if spatial_proof == "ALL_TILES_INTACT" && forensic_suspicion == "ELEVATED_ANOMALY_CALIBRATED" {
+        let mut ids: Vec<String> = ordered
+            .iter()
+            .filter(|r| {
+                r.evidence_class == EvidenceClass::SpatialIntegrityProof
+                    && r.verification_status == VerificationStatus::Valid
+            })
+            .map(|r| r.evidence_id.clone())
+            .collect();
+        if !ids.is_empty() && !elevated_passive_ids.is_empty() {
+            ids.extend(elevated_passive_ids.clone());
+            conflicts.push(make_conflict(
+                "cf-08-spatial-passive",
+                "CF-08_SPATIAL_INTACT_VS_PASSIVE_ANOMALY",
+                ids,
+                "MODERATE",
+                "Authenticated spatial tile integrity verified intact while passive forensics flagged an elevated statistical anomaly (possible benign transform or passive false positive).",
+            ));
+        }
+    }
+
+    let wm_mismatch_ids: Vec<String> = ordered
+        .iter()
+        .filter(|r| {
+            r.evidence_class == EvidenceClass::WatermarkOutput
+                && r.attributes.get("watermark_state").and_then(|v| v.as_str())
+                    == Some("CURRENT_ASSET_BINDING_MISMATCH")
+        })
+        .map(|r| r.evidence_id.clone())
+        .collect();
+    if !wm_mismatch_ids.is_empty() && !clean_passive_ids.is_empty() {
+        let mut ids = wm_mismatch_ids;
+        ids.extend(clean_passive_ids.clone());
+        conflicts.push(make_conflict(
+            "cf-09-wm-passive",
+            "CF-09_WATERMARK_BINDING_MISMATCH_VS_CLEAN_PASSIVE",
+            ids,
+            "HIGH",
+            "Watermark provenance recovery found current asset hash mismatch while passive forensics showed low anomaly.",
+        ));
     }
 
     let ops: Vec<&EvidenceRecord> = ordered

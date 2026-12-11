@@ -105,5 +105,165 @@
         "external_data_used": false
       }
     }
+  ],
+  "models": [
+    {
+      "model_id": "trufor-research-v1",
+      "subsystem": "passive_forensics",
+      "role": "research_only_localization_and_reliability",
+      "distribution_tier": "RESEARCH_ONLY_EXCLUDED_FROM_OSS_CORE",
+      "upstream_repo": "https://github.com/grip-unina/TruFor",
+      "upstream_commit": "ae54475df6f41a491d7615100feb19263dec13f7",
+      "weights_origin_repo": "https://huggingface.co/alastorid/TruFor-Swift-MLX",
+      "source_checkpoint_sha256": "ac1d90e329a72e0d66e8665e123a19e94bfae3209c3ef8a4f9ca3b91578c7844",
+      "source_safetensors_sha256": "3b2c7146303e984c43b51f26e38d093c8b2ebba9a13e41bb029a98aa5b29783c",
+      "local_path": "models/forensics/trufor_research_v1.onnx",
+      "license_file": "third-party/forensic_models/trufor/LICENSE.txt",
+      "format": "onnx",
+      "opset_version": 17,
+      "external_data_used": false,
+      "size_bytes": 275707211,
+      "sha256": "ac7f4803fcb3c61638f493dddfdf1f35f04b2537f790c02c9dc76807701f02ad",
+      "code_license": "GRIP-UNINA Informational/Nonprofit Only (+ MIT CMX components)",
+      "weight_license": "GRIP-UNINA Informational/Nonprofit Only",
+      "commercial_distribution_allowed": false,
+      "zero_pickle_acquisition": true,
+      "onnx_cpu_parity_max_abs_diff": [
+        0.00016176700592041016,
+        0.0006585121154785156,
+        1.6450881958007812e-05,
+        0.0004302193410694599
+      ],
+      "inputs": [
+        {
+          "name": "rgb",
+          "shape": [
+            1,
+            3,
+            "height",
+            "width"
+          ],
+          "dtype": "float32",
+          "normalization": "uint8_div_256_nchw"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "localization_logits",
+          "shape": [
+            1,
+            2,
+            "height",
+            "width"
+          ]
+        },
+        {
+          "name": "confidence_logits",
+          "shape": [
+            1,
+            1,
+            "height",
+            "width"
+          ]
+        },
+        {
+          "name": "detection_logit",
+          "shape": [
+            1,
+            1
+          ]
+        },
+        {
+          "name": "noiseprint",
+          "shape": [
+            1,
+            3,
+            "height",
+            "width"
+          ]
+        }
+      ]
+    },
+    {
+      "model_id": "safire-encoder-v1",
+      "subsystem": "passive_forensics",
+      "role": "permissive_image_encoder",
+      "distribution_tier": "PERMISSIVE_OPTIONAL_PLUGIN",
+      "upstream_repo": "https://github.com/mjkwon2021/SAFIRE",
+      "upstream_commit": "ec2af6af8c789fb6359493a3e352f89c6fd8107f",
+      "weights_origin_repo": "https://huggingface.co/alastorid/SAFIRE-Swift-MLX",
+      "source_checkpoint_sha256": "65bdf6880380162d57f77d71b3fd367c3f16aebca316f942a821da16e9225b12",
+      "source_safetensors_sha256": "88477a26fe3f6c5e4569ecb4b7b73b6db6a92adac093dd66641ee2e464dde62f",
+      "local_path": "models/forensics/safire_encoder_v1.onnx",
+      "license_file": "third-party/forensic_models/safire/LICENSE_CC_BY_4.0.txt",
+      "format": "onnx",
+      "opset_version": 17,
+      "external_data_used": false,
+      "size_bytes": 372244497,
+      "sha256": "d97f6daa018e04cee6a93caaeec784fe67f6b46c98d3f7c0cb7c3c87eff62e93",
+      "code_license": "Apache-2.0",
+      "weight_license": "CC-BY-4.0",
+      "commercial_distribution_allowed": true,
+      "zero_pickle_acquisition": true,
+      "onnx_cpu_parity_max_abs_diff": 1.6391277313232422e-06,
+      "inputs": [
+        {
+          "name": "image_nchw",
+          "shape": [
+            1,
+            3,
+            1024,
+            1024
+          ],
+          "dtype": "float32",
+          "normalization": "imagenet_0_255_sam"
+        },
+        {
+          "name": "hfp_nchw",
+          "shape": [
+            1,
+            3,
+            1024,
+            1024
+          ],
+          "dtype": "float32",
+          "normalization": "fft2_highpass_r0.25"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "image_embeddings",
+          "shape": [
+            1,
+            256,
+            64,
+            64
+          ]
+        }
+      ]
+    },
+    {
+      "model_id": "safire-decoder-v1",
+      "subsystem": "passive_forensics",
+      "role": "permissive_prompt_mask_decoder",
+      "distribution_tier": "PERMISSIVE_OPTIONAL_PLUGIN",
+      "upstream_repo": "https://github.com/mjkwon2021/SAFIRE",
+      "upstream_commit": "ec2af6af8c789fb6359493a3e352f89c6fd8107f",
+      "weights_origin_repo": "https://huggingface.co/alastorid/SAFIRE-Swift-MLX",
+      "source_checkpoint_sha256": "65bdf6880380162d57f77d71b3fd367c3f16aebca316f942a821da16e9225b12",
+      "source_safetensors_sha256": "88477a26fe3f6c5e4569ecb4b7b73b6db6a92adac093dd66641ee2e464dde62f",
+      "local_path": "models/forensics/safire_decoder_v1.onnx",
+      "license_file": "third-party/forensic_models/safire/LICENSE_CC_BY_4.0.txt",
+      "format": "onnx",
+      "opset_version": 17,
+      "external_data_used": false,
+      "size_bytes": 16483491,
+      "sha256": "8a65d08de901f0f0297082b3913eaa5061d739a4b92fab6ad39e15751be82f8b",
+      "code_license": "Apache-2.0",
+      "weight_license": "CC-BY-4.0",
+      "commercial_distribution_allowed": true,
+      "zero_pickle_acquisition": true,
+      "onnx_cpu_parity_max_abs_diff": 6.031990051269531e-05
+    }
   ]
 }
