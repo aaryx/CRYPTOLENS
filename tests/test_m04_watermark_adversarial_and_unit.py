@@ -827,6 +827,8 @@ def test_real_trustmark_onnx_encode_decode_across_all_ecc_schemas(trustmark_back
 
 
 def test_trustmark_sha256_tamper_rejected_max_pixels_and_logit_threshold_cutoff(tmp_path: Path):
+    if not (REPO_ROOT / "models" / "trustmark" / "encoder_Q.onnx").exists():
+        pytest.skip("optional external TrustMark ONNX artifacts not present in CI")
     lock = json.loads((REPO_ROOT / "models" / "model-lock.json").read_text(encoding="utf-8"))
     bad_lock = dict(lock)
     bad_lock["artifacts"] = [dict(lock["artifacts"][0], sha256="sha256:" + "f" * 64), lock["artifacts"][1]]

@@ -194,7 +194,8 @@ class OfflineForensicOnnxBackend:
             )
 
         rel = entry.get("local_path", "")
-        if not rel or Path(rel).is_absolute():
+        norm_rel = rel.replace("\\", "/") if isinstance(rel, str) else ""
+        if not rel or norm_rel.startswith("/") or ":" in norm_rel or ".." in norm_rel.split("/") or Path(rel).is_absolute():
             raise OfflineModelLockError("MODEL_PATH_TRAVERSAL", f"Invalid model path {rel!r}")
         resolved = (self.project_root / rel).resolve()
         try:

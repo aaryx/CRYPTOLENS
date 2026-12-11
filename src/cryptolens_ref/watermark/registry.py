@@ -61,7 +61,8 @@ class OfflineProvenanceRegistry:
         self.root.mkdir(parents=True, exist_ok=True)
 
     def _safe_resolve_relpath(self, relpath: str) -> Path:
-        if not relpath or relpath.startswith(("/", "\\")) or ":" in relpath or ".." in Path(relpath).parts:
+        norm = relpath.replace("\\", "/") if isinstance(relpath, str) else ""
+        if not relpath or norm.startswith("/") or ":" in norm or ".." in norm.split("/"):
             raise ValueError(f"Path traversal or unsafe absolute path rejected: {relpath!r}")
         resolved = (self.root / relpath).resolve()
         if not resolved.is_relative_to(self.root):
