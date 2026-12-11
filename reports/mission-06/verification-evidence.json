@@ -1,0 +1,82 @@
+{
+  "schema_version": "cryptolens.verification_evidence.v1",
+  "mission": "Mission 06: NEXUS",
+  "verified_at_utc": "2026-12-11T16:28:00Z",
+  "code_head_verified": "03d7fe2",
+  "repository_url": "https://github.com/aaryx/CRYPTOLENS",
+  "automated_tests": {
+    "baseline_m05_total": 583,
+    "m06_rust_tests_passed": 216,
+    "m06_python_tests_passed_local_with_onnx": 506,
+    "m06_python_tests_skipped_local": 0,
+    "m06_total_automated_tests": 722,
+    "net_new_tests_over_m05": 139,
+    "python_combined_branch_coverage_percent": 92,
+    "python_total_statements": 3585,
+    "python_total_branches": 1330,
+    "v2_differential_parity_tests": 71
+  },
+  "mutation_testing": {
+    "artifact": "reports/mission-06/nexus-mutation-results.json",
+    "total_mutants": 32,
+    "killed": 32,
+    "survived": 0,
+    "kill_rate": 1.0
+  },
+  "calibration_remediation": {
+    "artifact": "experiments/forensics-benchmark/frozen_calibration_m06_v2.json",
+    "selected_method": "logit_temperature",
+    "calibration_loo_cv_brier_uncalibrated": 0.2047,
+    "calibration_loo_cv_brier_logit_temp": 0.1952,
+    "calibration_loo_cv_ece_rel_shrunk_platt": 0.0816,
+    "pilot_eval_ece_rel_shrunk_platt": 0.1332,
+    "trustmark_detected_256_512": "12/12",
+    "trustmark_detected_1024": "0/4"
+  },
+  "hybrid_casebook_and_ablations": {
+    "artifact": "experiments/hybrid-fusion/hybrid_ablation_results_m06.json",
+    "scenarios": 66,
+    "independent_source_clusters": 63,
+    "archetypes": 26,
+    "v2_mvr": 0.0,
+    "v2_coverage": 0.7879,
+    "v2_selective_risk": 0.0385,
+    "v2_conflict_detection_rate": 1.0,
+    "v2_fpr": 0.0,
+    "v2_fnr": 0.05,
+    "e2e_classical_fast_ms": 94.02,
+    "e2e_safire_cpu_ms": 19957.39
+  },
+  "skills_and_security": {
+    "skills_total": 71,
+    "skills_passed": 71,
+    "skills_failed": 0,
+    "activation_scenarios_passed": 12,
+    "cargo_deny_status": "pass",
+    "cargo_audit_disclosed_unsuppressed": [
+      "RUSTSEC-2023-0071",
+      "RUSTSEC-2026-0543",
+      "RUSTSEC-2024-0370"
+    ],
+    "secret_and_binary_scan_files_checked": 1331,
+    "unintended_secrets_or_binaries": 0
+  },
+  "github_actions_verified": {
+    "ci_run_id": 48822796403,
+    "ci_status": "success",
+    "ci_ubuntu_python_passed": 483,
+    "ci_ubuntu_python_skipped_optional_onnx": 23,
+    "ci_windows_python_passed": 483,
+    "ci_windows_python_skipped_optional_onnx": 23,
+    "ci_rust_llvm_cov_line_percent": 76.79,
+    "reproducibility_run_id": 48822796548,
+    "reproducibility_status": "success",
+    "fuzz_run_id": 48816579460,
+    "fuzz_status": "success",
+    "security_run_id": 48822796477,
+    "security_cargo_deny": "success",
+    "security_secret_audit": "success",
+    "security_sbom": "success",
+    "security_cargo_audit_expected_advisory_exit": 1
+  }
+}
