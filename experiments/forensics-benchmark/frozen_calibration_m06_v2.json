@@ -1,0 +1,92 @@
+{
+  "schema_version": "cryptolens.forensic_calibration.v2",
+  "selected_method": "logit_temperature",
+  "selection_criterion": "lowest_calibration_loo_source_cluster_brier_no_eval_leakage",
+  "platt_linear": {
+    "coef": 2.966268,
+    "intercept": -1.352082
+  },
+  "logit_temperature": {
+    "inv_temp": 0.5,
+    "bias": -0.05
+  },
+  "reliability_shrinkage_gamma": 0.5,
+  "calibration_loo_cv": {
+    "uncalibrated": {
+      "loo_cv_ece": 0.1797,
+      "loo_cv_brier": 0.2047,
+      "loo_cv_auroc": 0.7741,
+      "beats_uncalibrated_brier": false
+    },
+    "platt_linear": {
+      "loo_cv_ece": 0.0944,
+      "loo_cv_brier": 0.2005,
+      "loo_cv_auroc": 0.7241,
+      "beats_uncalibrated_brier": true
+    },
+    "logit_temperature": {
+      "loo_cv_ece": 0.1126,
+      "loo_cv_brier": 0.1952,
+      "loo_cv_auroc": 0.7574,
+      "beats_uncalibrated_brier": true
+    },
+    "reliability_shrunk_platt": {
+      "loo_cv_ece": 0.0816,
+      "loo_cv_brier": 0.1982,
+      "loo_cv_auroc": 0.7296,
+      "beats_uncalibrated_brier": true
+    }
+  },
+  "one_shot_pilot_eval_comparison": {
+    "uncalibrated": {
+      "eval_ece": 0.2323,
+      "eval_brier": 0.2481
+    },
+    "platt_linear": {
+      "eval_ece": 0.1511,
+      "eval_brier": 0.2108
+    },
+    "logit_temperature": {
+      "eval_ece": 0.1512,
+      "eval_brier": 0.2114
+    },
+    "reliability_shrunk_platt": {
+      "eval_ece": 0.1332,
+      "eval_brier": 0.2078
+    }
+  },
+  "domain_shift_strata": {
+    "natural_or_public_cal_auth_mean": 0.3396,
+    "natural_or_public_eval_auth_mean": 0.1315,
+    "procedural_isp_cal_auth_mean": 0.7658,
+    "procedural_isp_eval_auth_mean": 0.8744
+  },
+  "watermark_resolution_attenuation": {
+    "256x256": {
+      "n": 4,
+      "detected_at_5.794": 4,
+      "mean_margin": 10.872,
+      "min_margin": 10.73
+    },
+    "384x384": {
+      "n": 4,
+      "detected_at_5.794": 4,
+      "mean_margin": 11.093,
+      "min_margin": 10.519
+    },
+    "512x512": {
+      "n": 4,
+      "detected_at_5.794": 4,
+      "mean_margin": 11.745,
+      "min_margin": 11.374
+    },
+    "1024x1024": {
+      "n": 4,
+      "detected_at_5.794": 0,
+      "mean_margin": 4.659,
+      "min_margin": 3.751
+    }
+  },
+  "elapsed_seconds": 256.42,
+  "config_sha256": "sha256:2ad5adb8a1dbd11c0dfc9cb078074ef92fa367caed6487df1814a4ee61a28ee8"
+}

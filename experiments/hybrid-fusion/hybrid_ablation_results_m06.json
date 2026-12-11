@@ -1,0 +1,558 @@
+{
+  "schema_version": "cryptolens.hybrid_ablation_results.v1",
+  "casebook_summary": {
+    "schema_version": "cryptolens.adversarial_casebook.v2",
+    "total_scenarios": 66,
+    "unique_source_clusters": 63,
+    "archetypes": [
+      "broken_c2pa_clean_passive",
+      "conflicting_passive_detectors",
+      "cycle_plus_hard_violation",
+      "dependency_cycle_abstain",
+      "derived_double_count",
+      "e2e_pixel_intact",
+      "e2e_pixel_tamper",
+      "expired_signer_no_tsa",
+      "hard_violation_plus_ood",
+      "insufficient_evidence",
+      "passive_ood_abstain",
+      "revoked_signer",
+      "spatial_cross_image_replay",
+      "spatial_root_only_violation",
+      "stripped_blur_evasion",
+      "stripped_high_passive",
+      "untrusted_signer",
+      "valid_c2pa_ai_wm_clash",
+      "valid_c2pa_benign_passive_fp",
+      "valid_c2pa_clean",
+      "valid_c2pa_failed_parent",
+      "wm_ambiguous_collision",
+      "wm_binding_mismatch_cf09",
+      "wm_c2pa_locator_mismatch",
+      "wm_recovered_spatial_match",
+      "wm_transplantation"
+    ]
+  },
+  "baselines": [
+    {
+      "method": "c2pa_only",
+      "n_scenarios": 66,
+      "n_clusters": 63,
+      "latency_total_ms": 2.471,
+      "latency_per_scenario_ms": 0.0374,
+      "metrics": {
+        "mvr": 0.2879,
+        "coverage": 0.4848,
+        "selective_risk": 0.25,
+        "abstention_rate": 0.5152,
+        "conflict_detection_rate": 0.0,
+        "verified_fact_preservation": 1.0,
+        "fpr": 0.0,
+        "fnr": 0.125
+      },
+      "ci_95_cluster_bootstrap": {
+        "mvr": [
+          0.1875,
+          0.3906
+        ],
+        "selective_risk": [
+          0.1176,
+          0.4167
+        ],
+        "conflict_detection_rate": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "method": "spatial_only",
+      "n_scenarios": 66,
+      "n_clusters": 63,
+      "latency_total_ms": 2.409,
+      "latency_per_scenario_ms": 0.0365,
+      "metrics": {
+        "mvr": 0.2424,
+        "coverage": 0.3333,
+        "selective_risk": 0.0,
+        "abstention_rate": 0.6667,
+        "conflict_detection_rate": 0.0,
+        "verified_fact_preservation": 1.0,
+        "fpr": 0.0,
+        "fnr": 0.0
+      },
+      "ci_95_cluster_bootstrap": {
+        "mvr": [
+          0.1493,
+          0.3582
+        ],
+        "selective_risk": [
+          0.0,
+          0.0
+        ],
+        "conflict_detection_rate": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "method": "watermark_only",
+      "n_scenarios": 66,
+      "n_clusters": 63,
+      "latency_total_ms": 2.425,
+      "latency_per_scenario_ms": 0.0367,
+      "metrics": {
+        "mvr": 0.4091,
+        "coverage": 0.197,
+        "selective_risk": 0.6923,
+        "abstention_rate": 0.803,
+        "conflict_detection_rate": 0.0,
+        "verified_fact_preservation": 1.0,
+        "fpr": 0.0,
+        "fnr": 0.225
+      },
+      "ci_95_cluster_bootstrap": {
+        "mvr": [
+          0.3016,
+          0.5233
+        ],
+        "selective_risk": [
+          0.4,
+          1.0
+        ],
+        "conflict_detection_rate": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "method": "passive_forensic_only",
+      "n_scenarios": 66,
+      "n_clusters": 63,
+      "latency_total_ms": 2.376,
+      "latency_per_scenario_ms": 0.036,
+      "metrics": {
+        "mvr": 0.4091,
+        "coverage": 0.8333,
+        "selective_risk": 0.6727,
+        "abstention_rate": 0.1667,
+        "conflict_detection_rate": 0.0,
+        "verified_fact_preservation": 1.0,
+        "fpr": 0.4737,
+        "fnr": 0.475
+      },
+      "ci_95_cluster_bootstrap": {
+        "mvr": [
+          0.3016,
+          0.5233
+        ],
+        "selective_risk": [
+          0.537,
+          0.8
+        ],
+        "conflict_detection_rate": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "method": "simple_rule_based_fusion",
+      "n_scenarios": 66,
+      "n_clusters": 63,
+      "latency_total_ms": 2.723,
+      "latency_per_scenario_ms": 0.0413,
+      "metrics": {
+        "mvr": 0.1212,
+        "coverage": 0.6667,
+        "selective_risk": 0.3182,
+        "abstention_rate": 0.3333,
+        "conflict_detection_rate": 0.0,
+        "verified_fact_preservation": 1.0,
+        "fpr": 0.75,
+        "fnr": 0.125
+      },
+      "ci_95_cluster_bootstrap": {
+        "mvr": [
+          0.058,
+          0.2121
+        ],
+        "selective_risk": [
+          0.2,
+          0.4419
+        ],
+        "conflict_detection_rate": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "method": "calibrated_statistical_fusion",
+      "n_scenarios": 66,
+      "n_clusters": 63,
+      "latency_total_ms": 2.741,
+      "latency_per_scenario_ms": 0.0415,
+      "metrics": {
+        "mvr": 0.2879,
+        "coverage": 0.7879,
+        "selective_risk": 0.5385,
+        "abstention_rate": 0.2121,
+        "conflict_detection_rate": 0.0,
+        "verified_fact_preservation": 1.0,
+        "fpr": 0.4118,
+        "fnr": 0.4
+      },
+      "ci_95_cluster_bootstrap": {
+        "mvr": [
+          0.1875,
+          0.3906
+        ],
+        "selective_risk": [
+          0.4038,
+          0.6786
+        ],
+        "conflict_detection_rate": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "method": "cryptolens_v1_reconcile",
+      "n_scenarios": 66,
+      "n_clusters": 63,
+      "latency_total_ms": 5.321,
+      "latency_per_scenario_ms": 0.0806,
+      "metrics": {
+        "mvr": 0.197,
+        "coverage": 0.8485,
+        "selective_risk": 0.1786,
+        "abstention_rate": 0.1515,
+        "conflict_detection_rate": 0.6429,
+        "verified_fact_preservation": 1.0,
+        "fpr": 0.0,
+        "fnr": 0.0
+      },
+      "ci_95_cluster_bootstrap": {
+        "mvr": [
+          0.1045,
+          0.2924
+        ],
+        "selective_risk": [
+          0.0862,
+          0.2857
+        ],
+        "conflict_detection_rate": [
+          0.4686,
+          0.8148
+        ]
+      }
+    },
+    {
+      "method": "cryptolens_v2_nexus_abstain",
+      "n_scenarios": 66,
+      "n_clusters": 63,
+      "latency_total_ms": 8.368,
+      "latency_per_scenario_ms": 0.1268,
+      "metrics": {
+        "mvr": 0.0,
+        "coverage": 0.7879,
+        "selective_risk": 0.0385,
+        "abstention_rate": 0.2121,
+        "conflict_detection_rate": 1.0,
+        "verified_fact_preservation": 1.0,
+        "fpr": 0.0,
+        "fnr": 0.05
+      },
+      "ci_95_cluster_bootstrap": {
+        "mvr": [
+          0.0,
+          0.0
+        ],
+        "selective_risk": [
+          0.0,
+          0.1
+        ],
+        "conflict_detection_rate": [
+          1.0,
+          1.0
+        ]
+      }
+    }
+  ],
+  "ablations": [
+    {
+      "method": "ablation_without_c2pa",
+      "n_scenarios": 66,
+      "n_clusters": 63,
+      "latency_total_ms": 9.673,
+      "latency_per_scenario_ms": 0.1466,
+      "metrics": {
+        "mvr": 0.2121,
+        "coverage": 0.7121,
+        "selective_risk": 0.4468,
+        "abstention_rate": 0.2879,
+        "conflict_detection_rate": 0.3214,
+        "verified_fact_preservation": 1.0,
+        "fpr": 0.5455,
+        "fnr": 0.375
+      },
+      "ci_95_cluster_bootstrap": {
+        "mvr": [
+          0.123,
+          0.3281
+        ],
+        "selective_risk": [
+          0.3111,
+          0.587
+        ],
+        "conflict_detection_rate": [
+          0.1429,
+          0.5
+        ]
+      }
+    },
+    {
+      "method": "ablation_without_spatial",
+      "n_scenarios": 66,
+      "n_clusters": 63,
+      "latency_total_ms": 10.607,
+      "latency_per_scenario_ms": 0.1607,
+      "metrics": {
+        "mvr": 0.1667,
+        "coverage": 0.7576,
+        "selective_risk": 0.22,
+        "abstention_rate": 0.2424,
+        "conflict_detection_rate": 0.8929,
+        "verified_fact_preservation": 1.0,
+        "fpr": 0.0,
+        "fnr": 0.05
+      },
+      "ci_95_cluster_bootstrap": {
+        "mvr": [
+          0.0794,
+          0.2572
+        ],
+        "selective_risk": [
+          0.1153,
+          0.34
+        ],
+        "conflict_detection_rate": [
+          0.7778,
+          1.0
+        ]
+      }
+    },
+    {
+      "method": "ablation_without_watermark",
+      "n_scenarios": 66,
+      "n_clusters": 63,
+      "latency_total_ms": 14.53,
+      "latency_per_scenario_ms": 0.2202,
+      "metrics": {
+        "mvr": 0.1061,
+        "coverage": 0.8182,
+        "selective_risk": 0.1667,
+        "abstention_rate": 0.1818,
+        "conflict_detection_rate": 0.75,
+        "verified_fact_preservation": 1.0,
+        "fpr": 0.0,
+        "fnr": 0.225
+      },
+      "ci_95_cluster_bootstrap": {
+        "mvr": [
+          0.0441,
+          0.1818
+        ],
+        "selective_risk": [
+          0.0755,
+          0.2692
+        ],
+        "conflict_detection_rate": [
+          0.5882,
+          0.8966
+        ]
+      }
+    },
+    {
+      "method": "ablation_without_passive",
+      "n_scenarios": 66,
+      "n_clusters": 63,
+      "latency_total_ms": 9.122,
+      "latency_per_scenario_ms": 0.1382,
+      "metrics": {
+        "mvr": 0.0303,
+        "coverage": 0.7576,
+        "selective_risk": 0.04,
+        "abstention_rate": 0.2424,
+        "conflict_detection_rate": 0.4286,
+        "verified_fact_preservation": 1.0,
+        "fpr": 0.0,
+        "fnr": 0.05
+      },
+      "ci_95_cluster_bootstrap": {
+        "mvr": [
+          0.0,
+          0.0758
+        ],
+        "selective_risk": [
+          0.0,
+          0.1001
+        ],
+        "conflict_detection_rate": [
+          0.25,
+          0.6154
+        ]
+      }
+    },
+    {
+      "method": "ablation_without_dependency_graph",
+      "n_scenarios": 66,
+      "n_clusters": 63,
+      "latency_total_ms": 11.197,
+      "latency_per_scenario_ms": 0.1697,
+      "metrics": {
+        "mvr": 0.0,
+        "coverage": 0.8333,
+        "selective_risk": 0.0364,
+        "abstention_rate": 0.1667,
+        "conflict_detection_rate": 0.8929,
+        "verified_fact_preservation": 1.0,
+        "fpr": 0.0,
+        "fnr": 0.05
+      },
+      "ci_95_cluster_bootstrap": {
+        "mvr": [
+          0.0,
+          0.0
+        ],
+        "selective_risk": [
+          0.0,
+          0.0943
+        ],
+        "conflict_detection_rate": [
+          0.76,
+          1.0
+        ]
+      }
+    },
+    {
+      "method": "ablation_without_abstention",
+      "n_scenarios": 66,
+      "n_clusters": 63,
+      "latency_total_ms": 10.124,
+      "latency_per_scenario_ms": 0.1534,
+      "metrics": {
+        "mvr": 0.0,
+        "coverage": 1.0,
+        "selective_risk": 0.0606,
+        "abstention_rate": 0.0,
+        "conflict_detection_rate": 1.0,
+        "verified_fact_preservation": 1.0,
+        "fpr": 0.0,
+        "fnr": 0.1
+      },
+      "ci_95_cluster_bootstrap": {
+        "mvr": [
+          0.0,
+          0.0
+        ],
+        "selective_risk": [
+          0.0145,
+          0.1212
+        ],
+        "conflict_detection_rate": [
+          1.0,
+          1.0
+        ]
+      }
+    },
+    {
+      "method": "ablation_without_conflict_aware",
+      "n_scenarios": 66,
+      "n_clusters": 63,
+      "latency_total_ms": 2.697,
+      "latency_per_scenario_ms": 0.0409,
+      "metrics": {
+        "mvr": 0.2121,
+        "coverage": 1.0,
+        "selective_risk": 0.2879,
+        "abstention_rate": 0.0,
+        "conflict_detection_rate": 0.0,
+        "verified_fact_preservation": 1.0,
+        "fpr": 0.1304,
+        "fnr": 0.325
+      },
+      "ci_95_cluster_bootstrap": {
+        "mvr": [
+          0.1194,
+          0.3125
+        ],
+        "selective_risk": [
+          0.1846,
+          0.3913
+        ],
+        "conflict_detection_rate": [
+          0.0,
+          0.0
+        ]
+      }
+    }
+  ],
+  "e2e_orchestrator_runtime": {
+    "classical_fast": {
+      "total_latency_ms": 94.02,
+      "peak_python_traced_mb": 3.133,
+      "decision": "SPATIAL_INTEGRITY_VIOLATION",
+      "stage_diagnostics": {
+        "ingestion": {
+          "bytes": 181187,
+          "ext": "png",
+          "asset_id": "sha256:fe4180eda4fb25a304e996c8ea51d6ac9c581d51275f88eab761ab1d8cfb21e6"
+        },
+        "c2pa": {
+          "status": "NO_PROVENANCE",
+          "record_count": 1,
+          "ms": 23.6
+        },
+        "spatial": {
+          "status": "SPATIAL_MISMATCH",
+          "ms": 12.5
+        },
+        "passive": {
+          "mode": "classical",
+          "ms": 56.36
+        }
+      }
+    },
+    "safire_cpu": {
+      "total_latency_ms": 19957.39,
+      "peak_python_traced_mb": 220.133,
+      "decision": "SPATIAL_INTEGRITY_VIOLATION",
+      "stage_diagnostics": {
+        "ingestion": {
+          "bytes": 181187,
+          "ext": "png",
+          "asset_id": "sha256:fe4180eda4fb25a304e996c8ea51d6ac9c581d51275f88eab761ab1d8cfb21e6"
+        },
+        "c2pa": {
+          "status": "NO_PROVENANCE",
+          "record_count": 1,
+          "ms": 21.91
+        },
+        "spatial": {
+          "status": "SPATIAL_MISMATCH",
+          "ms": 10.61
+        },
+        "passive": {
+          "mode": "safire",
+          "localization_status": "PASSIVE_ANOMALY_OBSERVED",
+          "ms": 19338.25
+        }
+      }
+    }
+  }
+}
