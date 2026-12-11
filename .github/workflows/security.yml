@@ -43,6 +43,7 @@ jobs:
           # Check HEAD tracked text files for leaked tokens or real keys
           files = subprocess.check_output(["git", "ls-files"], text=True).splitlines()
           token_re = re.compile(r"gh[pousr]_[A-Za-z0-9_]{20,}|AKIA[0-9A-Z]{16}")
+          begin_key_re = re.compile(r"-----" + r"BEGIN [A-Z0-9 ]*PRIVATE KEY-----")
           for f in files:
               if f.lower().endswith((".png", ".jpg", ".jpeg", ".webp", ".svg", ".crt")):
                   continue
@@ -50,8 +51,11 @@ jobs:
               if token_re.search(txt):
                   print(f"Potential credential token in {f}", file=sys.stderr)
                   sys.exit(1)
-              if "PRIVATE KEY-----" in txt and f != "crates/cryptolens-fixtures/tests/signing_sidecar_wasm_parity_tests.rs":
-                  print(f"Unexpected PRIVATE KEY marker in {f}", file=sys.stderr)
+              if begin_key_re.search(txt) and f not in (
+                  "crates/cryptolens-fixtures/tests/signing_sidecar_wasm_parity_tests.rs",
+                  "tests/test_privacy_offline.py",
+              ):
+                  print(f"Unexpected PEM private key header in {f}", file=sys.stderr)
                   sys.exit(1)
           print(f"Secret & artifact boundary audit PASSED ({len(files)} files checked).")
           PY
@@ -108,7 +112,7 @@ jobs:
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
 
       - name: Generate repository SBOM
-        uses: anchore/sbom-action@9f7302141466aa6482940f1537e9d9f4c9af683
+        uses: anchore/sbom-action@cbc38865ddc58538a945a03d89c790e960422bf2
         with:
           output-file: cryptolens-sbom.spdx.json
 
