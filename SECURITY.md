@@ -1,19 +1,24 @@
 # CRYPTOLENS Security Policy
 
-## Scope & Security Posture
+## Scope & Current Research Status
 
-CRYPTOLENS is currently in **Mission 00** (research foundation and feasibility verification). No production CLI, library, or browser extension has been released.
+CRYPTOLENS has completed **Missions 00–05 (SPECTRA)** as an open-source research framework and experimental reference engine (`cryptolens-ref` Python + five Rust workspace crates). **No stable production library, CLI release, or browser extension has been shipped yet.**
 
 ## Core Security Principles
 
 1. **Untrusted Input Assumption**: All media files (JPEG, PNG, WebP, MP4/MOV), JUMBF boxes, X.509 certificates, and model artifacts are treated as potentially adversarial.
-2. **Bounded Parsing**: Media ingestion enforces strict file size, pixel count, decompression ratio, container box depth, and execution time limits (`cryptolens-media-parser-security`).
-3. **Zero Default Network Leakage**: Media verification must operate offline by default. Automatic fetching of remote C2PA manifest URIs, OCSP/CRL/AIA endpoints, or external soft-binding registries is prohibited without explicit user opt-in (`cryptolens-privacy-engineering`).
-4. **Safe Deserialization**: Untrusted PyTorch/pickle checkpoints (`.pt`/`.pth`) are banned from runtime inference paths (`CWE-502`). Reviewed inference targets `.onnx` or `.safetensors` with pinned SHA-256 digests (`cryptolens-model-governance`).
-5. **Test Key Isolation**: Mission 00 and benchmark fixtures use strictly marked non-production test keys (`*.test`) never trusted by production PKI policies.
-6. **Skill Supply-Chain Control**: Upstream agent skills are pinned by exact commit SHA, inspected for scripts and prompt-injection risks, and hash-locked in `skills.lock.json`.
+2. **Bounded Parsing**: Media ingestion enforces strict file size, pixel count, decompression ratio, container box depth, and execution limits (`cryptolens-media-parser-security`).
+3. **Zero Default Network Leakage**: Media verification operates strictly offline by default (`strict_offline`). Automatic fetching of remote C2PA manifest URIs, OCSP/CRL/AIA endpoints, or external soft-binding registries is prohibited without explicit opt-in (`cryptolens-privacy-engineering`).
+4. **Safe Deserialization (`CWE-502`)**: Untrusted PyTorch/pickle checkpoints (`.pt`/`.pth`) are banned from runtime inference paths. Runtime inference uses inspected `.onnx` / `.safetensors` artifacts with SHA-256 verification (`models/model-lock.json`).
+5. **Signed Binding Enforcement (`SEC-M05-01`)**: Watermark-recovered provenance registry lookups require cryptographic agreement between the decoded locator and the active manifest's signed `c2pa.soft-binding` assertion.
+6. **Test Key Isolation**: Benchmark and adversarial fixtures use strictly isolated `*.test` certificates never trusted by explicit user or production trust policies.
+7. **Transparent Advisory Disclosure**: Unresolved transitive advisories (`RUSTSEC-2023-0071` in `rsa`, `RUSTSEC-2026-0543` in `chrono`, `RUSTSEC-2024-0370` in `proc-macro-error`) remain unsuppressed in `deny.toml` and CI security audits.
+
+## Reporting a Vulnerability
+
+Please report suspected security defects privately via GitHub **Security Advisories** (`https://github.com/aaryx/CRYPTOLENS/security/advisories/new`) or by opening a minimal non-exploit coordination issue requesting private contact with `@aaryx`. Do not publish unpatched exploits, private media, or credentials in public issues or pull requests.
 
 ## Prohibited Actions
 
-- No unauthorized scanning, probing, or attacking of public endpoints, certificate authorities, or third-party platforms.
-- No committing private keys, credentials, API tokens, or raw third-party datasets to version control.
+- No scanning, probing, or attacking public endpoints, CAs, or third-party platforms.
+- No committing private keys, credentials, API tokens, or restricted third-party datasets/weights to version control.

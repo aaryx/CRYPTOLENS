@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "If you use CRYPTOLENS or its research artifacts, please cite it using the metadata below."
+title: "CRYPTOLENS: A Privacy-Preserving Hybrid Framework for Digital Media Provenance Verification and Tamper Localization Using Applied Cryptography and Computer Vision"
+type: software
+authors:
+  - family-names: Singh
+    given-names: Aaryan
+repository-code: "https://github.com/aaryx/CRYPTOLENS"
+url: "https://github.com/aaryx/CRYPTOLENS"
+license: Apache-2.0
+keywords:
+  - digital-media-provenance
+  - c2pa
+  - tamper-localization
+  - merkle-trees
+  - digital-watermarking
+  - image-forensics
+  - paraconsistent-evidence-fusion
+  - rust
+  - privacy-preserving

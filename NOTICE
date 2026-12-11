@@ -1,0 +1,43 @@
+CRYPTOLENS
+Copyright 2026 Aaryan Singh
+
+This project as a whole is licensed under the Apache License, Version 2.0 (see LICENSE),
+with component-specific and third-party notices detailed below.
+
+1. Core CRYPTOLENS Authored Components
+-------------------------------------
+- Rust workspace crates under `crates/*`: dual-licensed under `MIT OR Apache-2.0`.
+- Python reference engine (`src/cryptolens_ref/*`), research artifacts, and custom
+  `.agents/skills/cryptolens-*` skills: `MIT` or `Apache-2.0`.
+
+2. Third-Party Agent Skills (`.agents/skills/` & `skills.lock.json`)
+---------------------------------------------------------------------
+Upstream skills under `.agents/skills/` retain their respective original licenses:
+- `anthropic` (`skill-creator`): Apache License 2.0 (`LICENSE.txt` preserved in skill dir).
+- `K-Dense-AI` (`scientific-agent-skills`), `obra` (`superpowers`), `apollographql`
+  (`rust-best-practices`), and `udaysharmadev` (`gravitas`, `gravitas-highstakes`):
+  MIT License.
+- `trailofbits` (`skills`, commit `149d7b21f406`): Creative Commons Attribution-ShareAlike
+  4.0 International (`CC-BY-SA-4.0`). Users redistributing the Trail of Bits skill files
+  must comply with CC-BY-SA-4.0 attribution and share-alike terms for those skill files.
+
+3. Excluded Neural Model Weights (Not Bundled in Repository)
+------------------------------------------------------------
+No pretrained ONNX, SafeTensors, or PyTorch weights are distributed in Git history:
+- Adobe TrustMark Variant Q (`github.com/adobe/trustmark`, MIT): acquired separately via
+  `scripts/acquire_watermark_models.py`.
+- SAFIRE (`github.com/mjkwon2021/SAFIRE`, code Apache-2.0; weights CC-BY-4.0 by Kwon
+  et al.): optional user-acquired external plugin via `scripts/acquire_forensic_models.py`.
+- TruFor (`github.com/grip-unina/TruFor`): strictly GRIP-UNINA Informational / Nonprofit
+  Research Only; excluded from core open-source and commercial distributions.
+
+4. Research Fixtures & Sample Imagery Attribution
+-------------------------------------------------
+- Standard test fixtures derive from deterministic procedural generation (CC0-1.0) and
+  `scikit-image` (`BSD-3-Clause`) sample imagery:
+  - NASA / SpaceX / CMMI public-domain imagery (`astronaut`, `hubble_deep_field`,
+    `rocket`, `immunohistochemistry`), CC0 imagery (`chelsea`, `coffee`, `retina`),
+    and Middlebury 2014 stereo pair (`stereo_motorcycle_left`, D. Scharstein et al.,
+    GCPR 2014, academic/research attribution retained).
+- All `.crt` files under `experiments/` are public X.509 certificates for non-production
+  `*.test` domains used solely for deterministic adversarial test fixtures.

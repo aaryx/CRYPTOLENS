@@ -1,0 +1,16 @@
+# CRYPTOLENS Architecture Index
+
+This directory contains the formal specifications, schemas, threat models, and architectural decision records guiding CRYPTOLENS across Missions 00–05.
+
+## Core System Design
+- [reference-engine-architecture.md](./reference-engine-architecture.md) — Python reference oracle and schema validation architecture (`M01`).
+- [rust-workspace-adr.md](./rust-workspace-adr.md) — Modular Rust workspace boundaries (`cryptolens-types`, `cryptolens-policy`, `cryptolens-provenance`, `cryptolens-spatial`, `cryptolens-fixtures`) (`M02`).
+- [evidence-ontology.md](./evidence-ontology.md) & [evidence-semantics.md](./evidence-semantics.md) — Seven epistemic evidence classes and Draft 2020-12 schema semantics (`M01`).
+- [formal-reconciliation-policy.md](./formal-reconciliation-policy.md), [conflict-resolution-matrix.md](./conflict-resolution-matrix.md), & [reconciliation-invariants.md](./reconciliation-invariants.md) — Deterministic multi-axis conflict-aware evidence reconciliation (`M01`–`M05`).
+
+## Subsystem Architectures & Security Invariants
+- **C2PA & Offline PKI Trust (`M02`):** [c2pa-adapter.md](./c2pa-adapter.md), [offline-trust-policy.md](./offline-trust-policy.md), [trust-store-management.md](./trust-store-management.md), [cryptographic-audit-reporting.md](./cryptographic-audit-reporting.md), [wasm-c2pa-feasibility.md](./wasm-c2pa-feasibility.md).
+- **Authenticated Spatial Integrity (`M03`):** [spatial-security-invariants.md](./spatial-security-invariants.md), [c2pa-spatial-assertion.md](./c2pa-spatial-assertion.md).
+- **Watermark Recovery & Combined Signing (`M04`):** [watermark-inference-architecture.md](./watermark-inference-architecture.md), [offline-provenance-registry.md](./offline-provenance-registry.md), [research-signing-workflow.md](./research-signing-workflow.md), [watermark-security-invariants.md](./watermark-security-invariants.md).
+- **Passive Forensic Localization (`M05`):** [passive-localization-engine.md](./passive-localization-engine.md), [passive-vs-cryptographic-integration.md](./passive-vs-cryptographic-integration.md).
+- **Exploratory Alternatives:** [architecture-alternatives.md](./architecture-alternatives.md).
