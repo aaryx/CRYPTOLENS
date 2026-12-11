@@ -2,7 +2,7 @@
 attrs==26.1.0
 c2pa-python==0.39.1
 cryptography==51.0.1
-hypothesis==6.170.32
+hypothesis==6.170.33
 jsonschema==4.26.0
 numpy==2.5.5
 onnx==1.23.2
