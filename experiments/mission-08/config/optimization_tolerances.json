@@ -1,0 +1,25 @@
+{
+  "schema_version": "cryptolens.m08_optimization_tolerances.v1",
+  "predeclared_at": "2026-12-13",
+  "purpose": "Predeclared numerical tolerance budgets checked strictly on disjoint Mission 08 dev corpus prior to accepting any ONNX optimization or quantization candidate.",
+  "tolerances": {
+    "trustmark_q_decoder": {
+      "max_logit_mae": 0.5,
+      "max_bit_error_rate_delta": 0.01,
+      "min_message_recovery_agreement": 0.99,
+      "min_detection_verdict_agreement": 0.98
+    },
+    "trufor_research_v1": {
+      "max_image_score_mae": 0.05,
+      "max_pixel_map_mae": 0.05,
+      "max_pixel_auroc_drop": 0.02,
+      "max_pixel_f1_drop": 0.03,
+      "max_pixel_iou_drop": 0.03
+    },
+    "safire_vit_b_adaptor": {
+      "max_image_score_mae": 0.05,
+      "max_pixel_map_mae": 0.05,
+      "max_pixel_f1_drop": 0.03
+    }
+  }
+}

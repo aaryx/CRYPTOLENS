@@ -1,0 +1,556 @@
+{
+  "schema_version": "cryptolens.m08_model_memory_bench.v1",
+  "artifacts": [
+    {
+      "role": "trustmark_fp32_ref",
+      "path": "decoder_Q.onnx",
+      "size_mb": 45.205,
+      "sha256": "sha256:ee3268f057c9dabef680e169302f5973d0589feea86189ed229a896cc3aa88df",
+      "ir_version": 8,
+      "opsets": [
+        [
+          "ai.onnx",
+          17
+        ]
+      ],
+      "node_count": 132,
+      "initializer_count": 108,
+      "top_ops": {
+        "Conv": 53,
+        "Relu": 49,
+        "Add": 16,
+        "Constant": 4,
+        "Cast": 2,
+        "Concat": 1,
+        "Flatten": 1,
+        "Gemm": 1
+      }
+    },
+    {
+      "role": "trustmark_fp32_ort_opt",
+      "path": "decoder_Q_ort_opt.onnx",
+      "size_mb": 90.383,
+      "sha256": "sha256:6001e35b104df3a1fe296301fab44bca8d9e81d6cc207912455746d31ecd5c06",
+      "ir_version": 8,
+      "opsets": [
+        [
+          "ai.onnx",
+          17
+        ],
+        [
+          "com.microsoft.nchwc",
+          1
+        ],
+        [
+          "ai.onnx.ml",
+          5
+        ],
+        [
+          "ai.onnx.training",
+          1
+        ],
+        [
+          "ai.onnx.preview",
+          1
+        ],
+        [
+          "ai.onnx.preview.training",
+          1
+        ],
+        [
+          "com.microsoft.experimental",
+          1
+        ],
+        [
+          "com.microsoft",
+          1
+        ],
+        [
+          "org.pytorch.aten",
+          1
+        ]
+      ],
+      "node_count": 60,
+      "initializer_count": 109,
+      "top_ops": {
+        "Conv": 53,
+        "Cast": 1,
+        "Flatten": 1,
+        "Gemm": 1,
+        "GlobalAveragePool": 1,
+        "MaxPool": 1,
+        "ReorderOutput": 1,
+        "Resize": 1
+      }
+    },
+    {
+      "role": "trustmark_int8_dyn",
+      "path": "decoder_Q_int8_dyn.onnx",
+      "size_mb": 45.022,
+      "sha256": "sha256:d6137933a6116c6da3898582cef1715fa8457762f95d7161ed07ed7c80883109",
+      "ir_version": 8,
+      "opsets": [
+        [
+          "ai.onnx",
+          17
+        ]
+      ],
+      "node_count": 137,
+      "initializer_count": 110,
+      "top_ops": {
+        "Conv": 53,
+        "Relu": 49,
+        "Add": 17,
+        "Constant": 4,
+        "Cast": 3,
+        "Mul": 2,
+        "Concat": 1,
+        "DynamicQuantizeLinear": 1
+      }
+    },
+    {
+      "role": "trufor_fp32_ref",
+      "path": "trufor_research_v1.onnx",
+      "size_mb": 262.935,
+      "sha256": "sha256:ac7f4803fcb3c61638f493dddfdf1f35f04b2537f790c02c9dc76807701f02ad",
+      "ir_version": 8,
+      "opsets": [
+        [
+          "ai.onnx",
+          17
+        ]
+      ],
+      "node_count": 5391,
+      "initializer_count": 858,
+      "top_ops": {
+        "Constant": 1701,
+        "Unsqueeze": 713,
+        "Concat": 344,
+        "Transpose": 324,
+        "Add": 318,
+        "Gather": 314,
+        "Reshape": 301,
+        "Shape": 294
+      }
+    },
+    {
+      "role": "trufor_int8_dyn",
+      "path": "trufor_research_v1_int8_dyn.onnx",
+      "size_mb": 119.344,
+      "sha256": "sha256:7e9a5c8b1181350dd44c71d8d796c8830c28e9275bd283bbf0792ca7140abc95",
+      "ir_version": 8,
+      "opsets": [
+        [
+          "ai.onnx",
+          17
+        ]
+      ],
+      "node_count": 6199,
+      "initializer_count": 1262,
+      "top_ops": {
+        "Constant": 1701,
+        "Unsqueeze": 713,
+        "Mul": 560,
+        "Concat": 344,
+        "Add": 328,
+        "Transpose": 324,
+        "Gather": 314,
+        "Reshape": 301
+      }
+    },
+    {
+      "role": "safire_enc_fp32_ref",
+      "path": "safire_encoder_v1.onnx",
+      "size_mb": 355.0,
+      "sha256": "sha256:d97f6daa018e04cee6a93caaeec784fe67f6b46c98d3f7c0cb7c3c87eff62e93",
+      "ir_version": 8,
+      "opsets": [
+        [
+          "ai.onnx",
+          17
+        ]
+      ],
+      "node_count": 3423,
+      "initializer_count": 199,
+      "top_ops": {
+        "Constant": 1216,
+        "Unsqueeze": 467,
+        "Cast": 264,
+        "Add": 208,
+        "Mul": 168,
+        "Concat": 139,
+        "Reshape": 132,
+        "Gather": 128
+      }
+    },
+    {
+      "role": "safire_dec_fp32_ref",
+      "path": "safire_decoder_v1.onnx",
+      "size_mb": 15.72,
+      "sha256": "sha256:8a65d08de901f0f0297082b3913eaa5061d739a4b92fab6ad39e15751be82f8b",
+      "ir_version": 8,
+      "opsets": [
+        [
+          "ai.onnx",
+          17
+        ]
+      ],
+      "node_count": 1001,
+      "initializer_count": 136,
+      "top_ops": {
+        "Constant": 297,
+        "Shape": 96,
+        "Gather": 95,
+        "Unsqueeze": 89,
+        "Add": 65,
+        "MatMul": 49,
+        "Cast": 46,
+        "Concat": 37
+      }
+    }
+  ],
+  "isolated_worker_benchmarks": {
+    "tm_fp32": {
+      "task": "tm_fp32",
+      "load_ms": 202.58,
+      "latency_stats_ms": {
+        "mean": 30.8784,
+        "median": 30.7375,
+        "p95": 35.4373,
+        "ci95_low": 26.8406,
+        "ci95_high": 33.1891
+      },
+      "logit_mae": 0.0,
+      "max_abs_err": 0.0,
+      "bit_error_rate_delta": 0.0,
+      "message_recovery_agreement": 1.0,
+      "detection_verdict_agreement": 1.0,
+      "passes_predeclared_tolerance": true,
+      "tracemalloc_peak_mb": 2.725,
+      "os_memory": {
+        "platform": "win32_GetProcessMemoryInfo",
+        "working_set_mb": 0.0,
+        "peak_working_set_mb": 0.0,
+        "private_bytes_mb": 0.0,
+        "peak_commit_mb": 0.0
+      }
+    },
+    "tm_ort_opt": {
+      "task": "tm_ort_opt",
+      "load_ms": 74.99,
+      "latency_stats_ms": {
+        "mean": 38.1996,
+        "median": 37.8393,
+        "p95": 44.2103,
+        "ci95_low": 34.695,
+        "ci95_high": 43.1793
+      },
+      "logit_mae": 0.0,
+      "max_abs_err": 0.0,
+      "bit_error_rate_delta": 0.0,
+      "message_recovery_agreement": 1.0,
+      "detection_verdict_agreement": 1.0,
+      "passes_predeclared_tolerance": true,
+      "tracemalloc_peak_mb": 2.731,
+      "os_memory": {
+        "platform": "win32_GetProcessMemoryInfo",
+        "working_set_mb": 0.0,
+        "peak_working_set_mb": 0.0,
+        "private_bytes_mb": 0.0,
+        "peak_commit_mb": 0.0
+      }
+    },
+    "tm_int8": {
+      "task": "tm_int8",
+      "skipped": true,
+      "passes_predeclared_tolerance": false,
+      "rejection_reason": "ONNXRuntime quantization/load rejected: [ONNXRuntimeError] : 10 : INVALID_GRAPH : Load model from D:\\Project\\CRYPTOLENS\\data\\raw\\m08_optimized_models\\decoder_Q_int8_dyn.onnx failed:This is an invalid model. Type Error: Type 'tensor(float16)' of input parameter (/decoder/Flatten_output_0) of operator (DynamicQuantizeLinear) in node (/decoder/Flatten_output_0_QuantizeLinear) is invalid."
+    },
+    "trufor_base": {
+      "task": "trufor_base",
+      "latency_stats_ms": {
+        "mean": 7923.3274,
+        "median": 7864.8678,
+        "p95": 8236.5835,
+        "ci95_low": 7820.6526,
+        "ci95_high": 7969.9295
+      },
+      "image_auroc": 1.0,
+      "mean_pixel_f1": 0.9906,
+      "mean_pixel_iou": 0.9814,
+      "mean_pixel_auroc": 1.0,
+      "scores": [
+        0.0287,
+        0.96964,
+        0.01103,
+        0.99973,
+        0.28952,
+        0.99915,
+        0.17355,
+        0.99713,
+        0.18743,
+        0.99648,
+        0.03365,
+        0.99996
+      ],
+      "mean_map_vals": [
+        0.01003,
+        0.09028,
+        0.01837,
+        0.08927,
+        0.15281,
+        0.09197,
+        0.03169,
+        0.08884,
+        0.12118,
+        0.09875,
+        0.0861,
+        0.08866
+      ],
+      "tracemalloc_peak_mb": 27.241,
+      "os_memory": {
+        "platform": "win32_GetProcessMemoryInfo",
+        "working_set_mb": 0.0,
+        "peak_working_set_mb": 0.0,
+        "private_bytes_mb": 0.0,
+        "peak_commit_mb": 0.0
+      }
+    },
+    "trufor_tuned": {
+      "task": "trufor_tuned",
+      "latency_stats_ms": {
+        "mean": 6268.3742,
+        "median": 6253.7367,
+        "p95": 6381.2372,
+        "ci95_low": 6215.9044,
+        "ci95_high": 6313.0165
+      },
+      "image_auroc": 1.0,
+      "mean_pixel_f1": 0.9906,
+      "mean_pixel_iou": 0.9814,
+      "mean_pixel_auroc": 1.0,
+      "scores": [
+        0.0287,
+        0.96963,
+        0.01103,
+        0.99973,
+        0.28952,
+        0.99915,
+        0.17355,
+        0.99713,
+        0.18742,
+        0.99648,
+        0.03365,
+        0.99996
+      ],
+      "mean_map_vals": [
+        0.01003,
+        0.09028,
+        0.01837,
+        0.08927,
+        0.15281,
+        0.09197,
+        0.03169,
+        0.08884,
+        0.12118,
+        0.09875,
+        0.0861,
+        0.08866
+      ],
+      "tracemalloc_peak_mb": 27.237,
+      "os_memory": {
+        "platform": "win32_GetProcessMemoryInfo",
+        "working_set_mb": 0.0,
+        "peak_working_set_mb": 0.0,
+        "private_bytes_mb": 0.0,
+        "peak_commit_mb": 0.0
+      },
+      "accuracy_vs_fp32_ref": {
+        "image_score_mae": 0.0,
+        "pixel_map_mae": 0.0,
+        "pixel_auroc_drop": 0.0,
+        "pixel_f1_drop": 0.0,
+        "pixel_iou_drop": 0.0,
+        "passes_predeclared_tolerance": true
+      }
+    },
+    "trufor_int8": {
+      "task": "trufor_int8",
+      "latency_stats_ms": {
+        "mean": 5383.783,
+        "median": 5368.091,
+        "p95": 5505.1891,
+        "ci95_low": 5340.6828,
+        "ci95_high": 5386.5426
+      },
+      "image_auroc": 1.0,
+      "mean_pixel_f1": 0.9907,
+      "mean_pixel_iou": 0.9817,
+      "mean_pixel_auroc": 1.0,
+      "scores": [
+        0.02925,
+        0.95715,
+        0.01098,
+        0.99956,
+        0.2682,
+        0.99879,
+        0.17051,
+        0.9952,
+        0.16314,
+        0.99263,
+        0.03571,
+        0.99994
+      ],
+      "mean_map_vals": [
+        0.01018,
+        0.08993,
+        0.02165,
+        0.08925,
+        0.15538,
+        0.09205,
+        0.03522,
+        0.08901,
+        0.12635,
+        0.09867,
+        0.09802,
+        0.08864
+      ],
+      "tracemalloc_peak_mb": 27.242,
+      "os_memory": {
+        "platform": "win32_GetProcessMemoryInfo",
+        "working_set_mb": 0.0,
+        "peak_working_set_mb": 0.0,
+        "private_bytes_mb": 0.0,
+        "peak_commit_mb": 0.0
+      },
+      "accuracy_vs_fp32_ref": {
+        "image_score_mae": 0.00584,
+        "pixel_map_mae": 0.00228,
+        "pixel_auroc_drop": 0.0,
+        "pixel_f1_drop": -0.0001,
+        "pixel_iou_drop": -0.0003,
+        "passes_predeclared_tolerance": true
+      }
+    },
+    "trufor_highres_tiling": {
+      "task": "trufor_highres_tiling",
+      "highres_peripheral_checks": [
+        {
+          "item_id": "m08_dev_000_highres",
+          "center_crop_512_score": 0.039,
+          "tiled_max_score": 0.9992,
+          "tiled_latency_ms": 100214.39,
+          "tile_count": 20,
+          "tiled_pixel_f1": 0.93,
+          "tiled_pixel_iou": 0.8691,
+          "tiled_pixel_auroc": 1.0
+        },
+        {
+          "item_id": "m08_dev_001_highres",
+          "center_crop_512_score": 0.0304,
+          "tiled_max_score": 0.9395,
+          "tiled_latency_ms": 107626.57,
+          "tile_count": 20,
+          "tiled_pixel_f1": 0.8094,
+          "tiled_pixel_iou": 0.6799,
+          "tiled_pixel_auroc": 0.9998
+        }
+      ],
+      "medium_direct_vs_tiled_map_mae": 0.0012,
+      "medium_direct_vs_tiled_f1_delta": 0.0005,
+      "tracemalloc_peak_mb": 262.438,
+      "os_memory": {
+        "platform": "win32_GetProcessMemoryInfo",
+        "working_set_mb": 0.0,
+        "peak_working_set_mb": 0.0,
+        "private_bytes_mb": 0.0,
+        "peak_commit_mb": 0.0
+      }
+    },
+    "safire_base": {
+      "task": "safire_base",
+      "latency_stats_ms": {
+        "mean": 88494.0631,
+        "median": 100849.5786,
+        "p95": 122118.3984,
+        "ci95_low": 40151.0101,
+        "ci95_high": 124481.6006
+      },
+      "mean_pixel_f1": 0.8879,
+      "scores": [
+        0.05476,
+        0.52346,
+        0.2737,
+        0.84245
+      ],
+      "tracemalloc_peak_mb": 222.145,
+      "os_memory": {
+        "platform": "win32_GetProcessMemoryInfo",
+        "working_set_mb": 0.0,
+        "peak_working_set_mb": 0.0,
+        "private_bytes_mb": 0.0,
+        "peak_commit_mb": 0.0
+      }
+    },
+    "safire_tuned": {
+      "task": "safire_tuned",
+      "latency_stats_ms": {
+        "mean": 16395.6295,
+        "median": 16514.3246,
+        "p95": 16553.8574,
+        "ci95_low": 16114.3139,
+        "ci95_high": 16558.2499
+      },
+      "mean_pixel_f1": 0.8879,
+      "scores": [
+        0.05476,
+        0.52346,
+        0.2737,
+        0.84245
+      ],
+      "tracemalloc_peak_mb": 222.146,
+      "os_memory": {
+        "platform": "win32_GetProcessMemoryInfo",
+        "working_set_mb": 0.0,
+        "peak_working_set_mb": 0.0,
+        "private_bytes_mb": 0.0,
+        "peak_commit_mb": 0.0
+      }
+    },
+    "seq_vs_residency": {
+      "task": "seq_vs_residency",
+      "tracemalloc_peak_mb": 17.338,
+      "os_memory": {
+        "platform": "win32_GetProcessMemoryInfo",
+        "working_set_mb": 0.0,
+        "peak_working_set_mb": 0.0,
+        "private_bytes_mb": 0.0,
+        "peak_commit_mb": 0.0
+      }
+    }
+  },
+  "native_fast_path_benchmarks": {
+    "n_signed_items": 8,
+    "rust_native_c2pa_verify_ms": {
+      "mean": 1.4386,
+      "median": 1.4055,
+      "p95": 1.6209,
+      "ci95_low": 1.3862,
+      "ci95_high": 1.482
+    },
+    "rust_native_serialize_ms": {
+      "mean": 0.144,
+      "median": 0.1354,
+      "p95": 0.201,
+      "ci95_low": 0.1319,
+      "ci95_high": 0.1438
+    },
+    "rust_native_spatial_verify_ms": {
+      "mean": 0.7341,
+      "median": 0.7242,
+      "p95": 0.798,
+      "ci95_low": 0.7176,
+      "ci95_high": 0.7351
+    }
+  }
+}

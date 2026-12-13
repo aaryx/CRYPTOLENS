@@ -1,0 +1,162 @@
+{
+  "schema_version": "cryptolens.m08_paired_benchmarks.v1",
+  "fast_path_paired": {
+    "n_items": 10,
+    "python_orchestrator_fast_classical_ms": {
+      "n": 10,
+      "mean": 30.0615,
+      "median": 29.9685,
+      "p95": 32.4735,
+      "ci95_low": 29.591,
+      "ci95_high": 31.419
+    },
+    "rust_cli_spatial_c2pa_wall_ms": {
+      "n": 10,
+      "mean": 19.0825,
+      "median": 19.074,
+      "p95": 20.5237,
+      "ci95_low": 18.388,
+      "ci95_high": 19.802
+    },
+    "rust_in_process_c2pa_verify_ms": {
+      "n": 15,
+      "mean": 0.7589,
+      "median": 0.6366,
+      "p95": 1.2157,
+      "ci95_low": 0.6211,
+      "ci95_high": 0.6664
+    },
+    "rust_in_process_spatial_verify_ms": {
+      "n": 15,
+      "mean": 0.0385,
+      "median": 0.0374,
+      "p95": 0.0427,
+      "ci95_low": 0.0373,
+      "ci95_high": 0.0377
+    },
+    "paired_median_speedup_rust_cli_vs_py": 1.571,
+    "wilcoxon_statistic": 0.0,
+    "wilcoxon_p_value": 0.001953125,
+    "raw_python_fast_ms": [
+      25.043,
+      29.302,
+      30.246,
+      32.446,
+      31.419,
+      29.88,
+      29.999,
+      32.496,
+      29.938,
+      29.846
+    ],
+    "raw_rust_cli_ms": [
+      17.827,
+      20.301,
+      18.484,
+      20.706,
+      19.199,
+      19.294,
+      19.652,
+      18.949,
+      17.799,
+      18.614
+    ]
+  },
+  "trufor_paired_dev12": {
+    "n_paired_images": 12,
+    "variants": {
+      "base": {
+        "mode": "base",
+        "times_ms": [
+          7953.59,
+          7838.093,
+          8151.93,
+          7860.787,
+          7933.532,
+          8298.11,
+          7819.019,
+          8081.298,
+          7998.163,
+          8127.84,
+          8268.287,
+          8040.248
+        ],
+        "stats": {
+          "n": 12,
+          "mean": 8030.9081,
+          "median": 8019.2055,
+          "p95": 8281.7074,
+          "ci95_low": 7897.1595,
+          "ci95_high": 8139.885
+        }
+      },
+      "tuned": {
+        "mode": "tuned",
+        "times_ms": [
+          6580.716,
+          7106.317,
+          7035.959,
+          6351.673,
+          6357.083,
+          7073.444,
+          6373.045,
+          7014.788,
+          6663.821,
+          6525.101,
+          7069.237,
+          6581.171
+        ],
+        "stats": {
+          "n": 12,
+          "mean": 6727.6962,
+          "median": 6622.496,
+          "p95": 7088.2369,
+          "ci95_low": 6449.073,
+          "ci95_high": 7052.598
+        }
+      },
+      "int8": {
+        "mode": "int8",
+        "times_ms": [
+          10496.046,
+          6292.105,
+          5666.788,
+          5672.793,
+          5730.636,
+          5908.234,
+          5724.993,
+          5689.041,
+          5729.607,
+          5701.377,
+          5727.79,
+          5732.797
+        ],
+        "stats": {
+          "n": 12,
+          "mean": 6172.6839,
+          "median": 5728.6985,
+          "p95": 8183.8784,
+          "ci95_low": 5695.209,
+          "ci95_high": 5820.5155
+        }
+      }
+    },
+    "paired_tests": {
+      "base_vs_tuned": {
+        "median_reduction_pct": 17.42,
+        "wilcoxon_statistic": 0.0,
+        "wilcoxon_p_value": 0.00048828125
+      },
+      "base_vs_int8": {
+        "median_reduction_pct": 28.56,
+        "wilcoxon_statistic": 12.0,
+        "wilcoxon_p_value": 0.0341796875
+      },
+      "tuned_vs_int8": {
+        "median_reduction_pct": 13.5,
+        "wilcoxon_statistic": 12.0,
+        "wilcoxon_p_value": 0.0341796875
+      }
+    }
+  }
+}

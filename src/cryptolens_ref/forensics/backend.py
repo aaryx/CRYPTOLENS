@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import gc
 import hashlib
 import math
 from dataclasses import dataclass, field
@@ -156,14 +157,35 @@ class OfflineForensicOnnxBackend:
         project_root: Path | None = None,
         lock_path: Path | None = None,
         allow_research_models: bool = False,
-        intra_op_threads: int = 2,
+        intra_op_threads: int = 4,
+        enable_cpu_mem_arena: bool = False,
+        enable_mem_pattern: bool = False,
+        graph_optimization_level: str = "all",
     ) -> None:
         self.project_root = (project_root or ROOT_DIR).resolve()
         self.lock_path = (lock_path or (self.project_root / "models" / "model-lock.json")).resolve()
         self.allow_research_models = allow_research_models
         self.intra_op_threads = max(1, intra_op_threads)
+        self.enable_cpu_mem_arena = bool(enable_cpu_mem_arena)
+        self.enable_mem_pattern = bool(enable_mem_pattern)
+        self.graph_optimization_level = str(graph_optimization_level)
         self._sessions: dict[str, Any] = {}
         self._entries: dict[str, dict[str, Any]] | None = None
+
+    def unload_session(self, model_id: str) -> bool:
+        """Drop cached ORT session for `model_id` and reclaim native buffers."""
+        if model_id in self._sessions:
+            del self._sessions[model_id]
+            gc.collect()
+            return True
+        return False
+
+    def unload_all(self) -> int:
+        count = len(self._sessions)
+        if count:
+            self._sessions.clear()
+            gc.collect()
+        return count
 
     def _load_lock_entries(self) -> dict[str, dict[str, Any]]:
         if self._entries is not None:
@@ -240,6 +262,17 @@ class OfflineForensicOnnxBackend:
         opts = ort.SessionOptions()
         opts.intra_op_num_threads = self.intra_op_threads
         opts.inter_op_num_threads = 1
+        opts.enable_cpu_mem_arena = self.enable_cpu_mem_arena
+        opts.enable_mem_pattern = self.enable_mem_pattern
+        opt_map = {
+            "disabled": ort.GraphOptimizationLevel.ORT_DISABLE_ALL,
+            "basic": ort.GraphOptimizationLevel.ORT_ENABLE_BASIC,
+            "extended": ort.GraphOptimizationLevel.ORT_ENABLE_EXTENDED,
+            "all": ort.GraphOptimizationLevel.ORT_ENABLE_ALL,
+        }
+        opts.graph_optimization_level = opt_map.get(
+            self.graph_optimization_level, ort.GraphOptimizationLevel.ORT_ENABLE_ALL
+        )
         opts.log_severity_level = 3
         try:
             sess = ort.InferenceSession(str(resolved), sess_options=opts, providers=["CPUExecutionProvider"])
@@ -306,6 +339,132 @@ class OfflineForensicOnnxBackend:
             artifact_hashes={"model_onnx": f"sha256:{entry['sha256']}"},
             noiseprint_map=aligned_np,
             extra_metrics={"layout_mode": layout.mode, "padded_input_hw": layout.model_input_shape},
+        )
+
+    def run_trufor_tiled(
+        self,
+        canon: CanonicalForensicImage,
+        *,
+        tile_size: int = 512,
+        stride: int = 384,
+        align: int = 32,
+    ) -> RawLearnedForensicOutputs:
+        """Memory-bounded sliding-window overlapping tile inference fixing high-res peripheral blind spots (M08-T15)."""
+        if tile_size < 128 or tile_size % 32 != 0:
+            raise ForensicInferenceError("INVALID_TILE_CONFIG", "tile_size must be >=128 and divisible by 32")
+        if stride <= 0 or stride > tile_size:
+            raise ForensicInferenceError("INVALID_TILE_CONFIG", "stride must satisfy 0 < stride <= tile_size")
+
+        h_o, w_o = canon.oriented_shape
+        if min(h_o, w_o) < 32:
+            raise ForensicInferenceError("IMAGE_TOO_SMALL", f"TruFor requires >= 32x32, got {h_o}x{w_o}")
+
+        # Fall back directly when entire image fits within a single tile window
+        if h_o <= tile_size and w_o <= tile_size:
+            out = self.run_trufor(canon, align=align)
+            return RawLearnedForensicOutputs(
+                model_id=out.model_id,
+                model_version=out.model_version,
+                distribution_tier=out.distribution_tier,
+                image_raw_score=out.image_raw_score,
+                anomaly_map=out.anomaly_map,
+                reliability_map=out.reliability_map,
+                has_learned_reliability=out.has_learned_reliability,
+                native_output_shape=out.native_output_shape,
+                upsampled_for_alignment=out.upsampled_for_alignment,
+                artifact_hashes=out.artifact_hashes,
+                noiseprint_map=out.noiseprint_map,
+                extra_metrics={**out.extra_metrics, "tiled": False, "tile_count": 1},
+            )
+
+        sess, entry = self._get_session("trufor-research-v1")
+        rgb = canon.oriented_rgb
+
+        def _tile_starts(total: int) -> list[int]:
+            if total <= tile_size:
+                return [0]
+            pts = list(range(0, total - tile_size + 1, stride))
+            if pts[-1] != total - tile_size:
+                pts.append(total - tile_size)
+            return pts
+
+        ys = _tile_starts(h_o)
+        xs = _tile_starts(w_o)
+
+        prob_acc = np.zeros((h_o, w_o), dtype=np.float64)
+        conf_acc = np.zeros((h_o, w_o), dtype=np.float64)
+        weight_acc = np.zeros((h_o, w_o), dtype=np.float64)
+        tile_scores: list[float] = []
+
+        # Raised cosine feather window to attenuate stitch seams
+        def _win_1d(length: int) -> np.ndarray:
+            if length <= 1:
+                return np.ones((length,), dtype=np.float64)
+            t = np.linspace(0.0, math.pi, length, dtype=np.float64)
+            return 0.55 + 0.45 * np.sin(t)
+
+        for y0 in ys:
+            y1 = min(h_o, y0 + tile_size)
+            th = y1 - y0
+            wy = _win_1d(th)[:, None]
+            for x0 in xs:
+                x1 = min(w_o, x0 + tile_size)
+                tw = x1 - x0
+                wx = _win_1d(tw)[None, :]
+                patch = rgb[y0:y1, x0:x1, :]
+                pad_b = (align - (th % align)) % align
+                pad_r = (align - (tw % align)) % align
+                if pad_b > 0 or pad_r > 0:
+                    mode = "reflect" if th >= max(2, pad_b + 1) and tw >= max(2, pad_r + 1) else "edge"
+                    patch_pad = np.pad(patch, ((0, pad_b), (0, pad_r), (0, 0)), mode=mode)
+                else:
+                    patch_pad = patch
+                inp = np.ascontiguousarray(
+                    (patch_pad.astype(np.float32) / 256.0).transpose(2, 0, 1)[None, :, :, :],
+                    dtype=np.float32,
+                )
+                outs = sess.run(None, {"rgb": inp})
+                loc_logits, conf_logits, det_logit = outs[0], outs[1], outs[2]
+                for name, arr in (("localization_logits", loc_logits), ("confidence_logits", conf_logits), ("detection_logit", det_logit)):
+                    _ensure_finite(name, np.asarray(arr))
+
+                tile_prob_full = _softmax_two_class(loc_logits[0])
+                tile_conf_full = np.asarray(_sigmoid(conf_logits[0, 0]), dtype=np.float32)
+                tile_prob = tile_prob_full[:th, :tw]
+                tile_conf = tile_conf_full[:th, :tw]
+                t_score = float(_sigmoid(float(np.asarray(det_logit).reshape(-1)[0])))
+                if math.isfinite(t_score):
+                    tile_scores.append(t_score)
+
+                w_tile = wy * wx
+                prob_acc[y0:y1, x0:x1] += tile_prob.astype(np.float64) * w_tile
+                conf_acc[y0:y1, x0:x1] += tile_conf.astype(np.float64) * w_tile
+                weight_acc[y0:y1, x0:x1] += w_tile
+
+        denom = np.maximum(weight_acc, 1e-8)
+        final_prob = np.clip((prob_acc / denom).astype(np.float32), 0.0, 1.0)
+        final_conf = np.clip((conf_acc / denom).astype(np.float32), 0.0, 1.0)
+        img_score = float(np.clip(max(tile_scores) if tile_scores else 0.0, 0.0, 1.0))
+
+        return RawLearnedForensicOutputs(
+            model_id="trufor-research-v1",
+            model_version=f"trufor-{entry['upstream_commit'][:8]}",
+            distribution_tier=entry["distribution_tier"],
+            image_raw_score=img_score,
+            anomaly_map=final_prob,
+            reliability_map=final_conf,
+            has_learned_reliability=True,
+            native_output_shape=(h_o, w_o),
+            upsampled_for_alignment=False,
+            artifact_hashes={"model_onnx": f"sha256:{entry['sha256']}"},
+            extra_metrics={
+                "tiled": True,
+                "tile_size": tile_size,
+                "stride": stride,
+                "tile_count": len(tile_scores),
+                "tile_scores": tile_scores,
+                "max_tile_score": img_score,
+            },
         )
 
     def run_safire_binary(self, canon: CanonicalForensicImage, *, grid_side: int = 8) -> RawLearnedForensicOutputs:

@@ -1,0 +1,115 @@
+{
+  "schema_version": "cryptolens.m08_os_memory.v1",
+  "profiles": {
+    "fast_profile_e2e": {
+      "profile": "fast_profile_e2e",
+      "tracemalloc_peak_mb": 13.548,
+      "os_memory": {
+        "platform": "win32_GetProcessMemoryInfo",
+        "working_set_mb": 91.145,
+        "peak_working_set_mb": 107.883,
+        "private_bytes_mb": 775.363,
+        "peak_commit_mb": 792.484
+      }
+    },
+    "trustmark_fp32": {
+      "profile": "trustmark_fp32",
+      "tracemalloc_peak_mb": 2.143,
+      "os_memory": {
+        "platform": "win32_GetProcessMemoryInfo",
+        "working_set_mb": 231.68,
+        "peak_working_set_mb": 336.336,
+        "private_bytes_mb": 914.523,
+        "peak_commit_mb": 1018.875
+      }
+    },
+    "trufor_base_arena": {
+      "profile": "trufor_base_arena",
+      "tracemalloc_peak_mb": 16.744,
+      "os_memory": {
+        "platform": "win32_GetProcessMemoryInfo",
+        "working_set_mb": 945.082,
+        "peak_working_set_mb": 958.102,
+        "private_bytes_mb": 2158.344,
+        "peak_commit_mb": 2173.012
+      }
+    },
+    "trufor_tuned_noarena": {
+      "profile": "trufor_tuned_noarena",
+      "tracemalloc_peak_mb": 16.744,
+      "os_memory": {
+        "platform": "win32_GetProcessMemoryInfo",
+        "working_set_mb": 389.848,
+        "peak_working_set_mb": 702.793,
+        "private_bytes_mb": 1071.32,
+        "peak_commit_mb": 1385.16
+      }
+    },
+    "trufor_int8_noarena": {
+      "profile": "trufor_int8_noarena",
+      "tracemalloc_peak_mb": 16.746,
+      "os_memory": {
+        "platform": "win32_GetProcessMemoryInfo",
+        "working_set_mb": 253.094,
+        "peak_working_set_mb": 657.156,
+        "private_bytes_mb": 933.973,
+        "peak_commit_mb": 1339.141
+      }
+    },
+    "trufor_tiled_2048px": {
+      "profile": "trufor_tiled_2048px",
+      "tracemalloc_peak_mb": 160.679,
+      "os_memory": {
+        "platform": "win32_GetProcessMemoryInfo",
+        "working_set_mb": 389.684,
+        "peak_working_set_mb": 745.938,
+        "private_bytes_mb": 1071.598,
+        "peak_commit_mb": 1428.77
+      }
+    },
+    "safire_base_arena": {
+      "profile": "safire_base_arena",
+      "tracemalloc_peak_mb": 220.545,
+      "os_memory": {
+        "platform": "win32_GetProcessMemoryInfo",
+        "working_set_mb": 3784.508,
+        "peak_working_set_mb": 3887.746,
+        "private_bytes_mb": 5510.34,
+        "peak_commit_mb": 5614.941
+      }
+    },
+    "safire_tuned_noarena": {
+      "profile": "safire_tuned_noarena",
+      "tracemalloc_peak_mb": 220.545,
+      "os_memory": {
+        "platform": "win32_GetProcessMemoryInfo",
+        "working_set_mb": 497.059,
+        "peak_working_set_mb": 3696.258,
+        "private_bytes_mb": 1209.562,
+        "peak_commit_mb": 4383.543
+      }
+    },
+    "sequential_unload_tm_plus_trufor": {
+      "profile": "sequential_unload_tm_plus_trufor",
+      "tracemalloc_peak_mb": 16.755,
+      "os_memory": {
+        "platform": "win32_GetProcessMemoryInfo",
+        "working_set_mb": 100.789,
+        "peak_working_set_mb": 712.043,
+        "private_bytes_mb": 782.602,
+        "peak_commit_mb": 1395.586
+      }
+    },
+    "simultaneous_tm_plus_trufor": {
+      "profile": "simultaneous_tm_plus_trufor",
+      "tracemalloc_peak_mb": 16.758,
+      "os_memory": {
+        "platform": "win32_GetProcessMemoryInfo",
+        "working_set_mb": 1080.449,
+        "peak_working_set_mb": 1093.445,
+        "private_bytes_mb": 2295.512,
+        "peak_commit_mb": 2310.207
+      }
+    }
+  }
+}
