@@ -1,0 +1,4588 @@
+{
+  "schema_version": "cryptolens.video_corpus_manifest.v1",
+  "mission": "Mission 09: CHRONOS",
+  "source_disjointness_verified": true,
+  "dev_clusters": [
+    "dev_proc_01",
+    "dev_proc_02",
+    "dev_proc_03",
+    "dev_proc_04",
+    "dev_proc_05",
+    "dev_proc_06"
+  ],
+  "confirmatory_clusters": [
+    "src_astronaut",
+    "src_brick",
+    "src_camera",
+    "src_cat",
+    "src_cell",
+    "src_clock",
+    "src_coffee",
+    "src_coins",
+    "src_grass",
+    "src_gravel",
+    "src_horse",
+    "src_hubble_deep_field",
+    "src_immunohistochemistry",
+    "src_moon",
+    "src_retina",
+    "src_rocket"
+  ],
+  "counts": {
+    "total": 240,
+    "dev": 48,
+    "confirmatory": 192
+  },
+  "items": [
+    {
+      "sample_id": "dev/dev_proc_01/clean_unsigned",
+      "split": "dev",
+      "source_cluster": "dev_proc_01",
+      "source_license": "Deterministic procedural synthetic motion sequence (CC0)",
+      "variant": "clean_unsigned",
+      "rel_path": "data/raw/m09_video_corpus/dev/dev_proc_01/clean_unsigned.mp4",
+      "sha256": "sha256:cb639489fd1d6dce7fe70dbe3b42157821312055a50be8e6e666237858a2064b",
+      "ground_truth_label": "clean",
+      "tamper_type": "none",
+      "has_c2pa_manifest": false,
+      "c2pa_bmff_valid": false,
+      "gt_intervals_us": [],
+      "fps": 15.0,
+      "frame_count": 36
+    },
+    {
+      "sample_id": "dev/dev_proc_01/clean_signed_c2pa",
+      "split": "dev",
+      "source_cluster": "dev_proc_01",
+      "source_license": "Deterministic procedural synthetic motion sequence (CC0)",
+      "variant": "clean_signed_c2pa",
+      "rel_path": "data/raw/m09_video_corpus/dev/dev_proc_01/clean_signed_c2pa.mp4",
+      "sha256": "sha256:df16079af04fa406515e2dafda2e6ab319c4340a3932a00b63b3f32d5a580ab8",
+      "ground_truth_label": "clean",
+      "tamper_type": "none",
+      "has_c2pa_manifest": true,
+      "c2pa_bmff_valid": true,
+      "gt_intervals_us": [],
+      "fps": 15.0,
+      "frame_count": 36
+    },
+    {
+      "sample_id": "dev/dev_proc_01/benign_exposure_fade",
+      "split": "dev",
+      "source_cluster": "dev_proc_01",
+      "source_license": "Deterministic procedural synthetic motion sequence (CC0)",
+      "variant": "benign_exposure_fade",
+      "rel_path": "data/raw/m09_video_corpus/dev/dev_proc_01/benign_exposure_fade.mp4",
+      "sha256": "sha256:8d5dcaf1bb28d764e03eb1cd6d8c7a71db126a18a47d5676e8d026fa4b899f0d",
+      "ground_truth_label": "clean",
+      "tamper_type": "benign_exposure_fade",
+      "has_c2pa_manifest": false,
+      "c2pa_bmff_valid": false,
+      "gt_intervals_us": [],
+      "fps": 15.0,
+      "frame_count": 36
+    },
+    {
+      "sample_id": "dev/dev_proc_01/attack_segment_splice",
+      "split": "dev",
+      "source_cluster": "dev_proc_01",
+      "source_license": "Deterministic procedural synthetic motion sequence (CC0)",
+      "variant": "attack_segment_splice",
+      "rel_path": "data/raw/m09_video_corpus/dev/dev_proc_01/attack_segment_splice.mp4",
+      "sha256": "sha256:a87993a465c43dcb30e31407d5bfde1f19bef4c6b265eeee25be688658484da8",
+      "ground_truth_label": "manipulated",
+      "tamper_type": "temporal_segment_splice",
+      "has_c2pa_manifest": false,
+      "c2pa_bmff_valid": false,
+      "gt_intervals_us": [
+        [
+          933338,
+          1466674
+        ]
+      ],
+      "fps": 15.0,
+      "frame_count": 36
+    },
+    {
+      "sample_id": "dev/dev_proc_01/attack_frame_duplication",
+      "split": "dev",
+      "source_cluster": "dev_proc_01",
+      "source_license": "Deterministic procedural synthetic motion sequence (CC0)",
+      "variant": "attack_frame_duplication",
+      "rel_path": "data/raw/m09_video_corpus/dev/dev_proc_01/attack_frame_duplication.mp4",
+      "sha256": "sha256:e8f75a2f726ea736a6fb9d5b3bed814b99963f3d6e16648dea8909b1c7c43862",
+      "ground_truth_label": "manipulated",
+      "tamper_type": "frame_duplication",
+      "has_c2pa_manifest": false,
+      "c2pa_bmff_valid": false,
+      "gt_intervals_us": [
+        [
+          1200006,
+          1533341
+        ]
+      ],
+      "fps": 15.0,
+      "frame_count": 36
+    },
+    {
+      "sample_id": "dev/dev_proc_01/attack_frame_spatial_splice",
+      "split": "dev",
+      "source_cluster": "dev_proc_01",
+      "source_license": "Deterministic procedural synthetic motion sequence (CC0)",
+      "variant": "attack_frame_spatial_splice",
+      "rel_path": "data/raw/m09_video_corpus/dev/dev_proc_01/attack_frame_spatial_splice.mp4",
+      "sha256": "sha256:831bd1ec0c40a446145dbf1b96d0edc3dcbc5a2c488d996aa6a1bc0c58171628",
+      "ground_truth_label": "manipulated",
+      "tamper_type": "spatial_frame_splice",
+      "has_c2pa_manifest": false,
+      "c2pa_bmff_valid": false,
+      "gt_intervals_us": [
+        [
+          1000005,
+          1400007
+        ]
+      ],
+      "fps": 15.0,
+      "frame_count": 36
+    },
+    {
+      "sample_id": "dev/dev_proc_01/attack_c2pa_signed_broken_mdat",
+      "split": "dev",
+      "source_cluster": "dev_proc_01",
+      "source_license": "Deterministic procedural synthetic motion sequence (CC0)",
+      "variant": "attack_c2pa_signed_broken_mdat",
+      "rel_path": "data/raw/m09_video_corpus/dev/dev_proc_01/attack_c2pa_signed_broken_mdat.mp4",
+      "sha256": "sha256:8de7e810d74232af7aad3b5a1f1750097fe6e9489de462930380c3284eb686ce",
+      "ground_truth_label": "manipulated",
+      "tamper_type": "c2pa_bmff_byte_tamper",
+      "has_c2pa_manifest": true,
+      "c2pa_bmff_valid": false,
+      "gt_intervals_us": [
+        [
+          0,
+          2400012
+        ]
+      ],
+      "fps": 15.0,
+      "frame_count": 36
+    },
+    {
+      "sample_id": "dev/dev_proc_01/attack_c2pa_signed_plus_splice",
+      "split": "dev",
+      "source_cluster": "dev_proc_01",
+      "source_license": "Deterministic procedural synthetic motion sequence (CC0)",
+      "variant": "attack_c2pa_signed_plus_splice",
+      "rel_path": "data/raw/m09_video_corpus/dev/dev_proc_01/attack_c2pa_signed_plus_splice.mp4",
+      "sha256": "sha256:a54dd62ddcb2c623daa3c90b7dfa7a4fcb0f8dd039113d5cd3c6da49aa944cf2",
+      "ground_truth_label": "manipulated",
+      "tamper_type": "c2pa_signed_manipulated_conflict",
+      "has_c2pa_manifest": true,
+      "c2pa_bmff_valid": true,
+      "gt_intervals_us": [
+        [
+          933338,
+          1400007
+        ]
+      ],
+      "fps": 15.0,
+      "frame_count": 36
+    },
+    {
+      "sample_id": "dev/dev_proc_02/clean_unsigned",
+      "split": "dev",
+      "source_cluster": "dev_proc_02",
+      "source_license": "Deterministic procedural synthetic motion sequence (CC0)",
+      "variant": "clean_unsigned",
+      "rel_path": "data/raw/m09_video_corpus/dev/dev_proc_02/clean_unsigned.mp4",
+      "sha256": "sha256:0b1ac14f5890f44866c868c779379cf149c266ccbc9ad367188514f4a670265b",
+      "ground_truth_label": "clean",
+      "tamper_type": "none",
+      "has_c2pa_manifest": false,
+      "c2pa_bmff_valid": false,
+      "gt_intervals_us": [],
+      "fps": 15.0,
+      "frame_count": 36
+    },
+    {
+      "sample_id": "dev/dev_proc_02/clean_signed_c2pa",
+      "split": "dev",
+      "source_cluster": "dev_proc_02",
+      "source_license": "Deterministic procedural synthetic motion sequence (CC0)",
+      "variant": "clean_signed_c2pa",
+      "rel_path": "data/raw/m09_video_corpus/dev/dev_proc_02/clean_signed_c2pa.mp4",
+      "sha256": "sha256:a815a4a994d48f52228c54b75959c3cdfaca6ff9d8a98380417f711e485c795c",
+      "ground_truth_label": "clean",
+      "tamper_type": "none",
+      "has_c2pa_manifest": true,
+      "c2pa_bmff_valid": true,
+      "gt_intervals_us": [],
+      "fps": 15.0,
+      "frame_count": 36
+    },
+    {
+      "sample_id": "dev/dev_proc_02/benign_exposure_fade",
+      "split": "dev",
+      "source_cluster": "dev_proc_02",
+      "source_license": "Deterministic procedural synthetic motion sequence (CC0)",
+      "variant": "benign_exposure_fade",
+      "rel_path": "data/raw/m09_video_corpus/dev/dev_proc_02/benign_exposure_fade.mp4",
+      "sha256": "sha256:37713ee5562f30ab225ee25700959d2ac8ecb2709d49b73518639eb24b2bbb43",
+      "ground_truth_label": "clean",
+      "tamper_type": "benign_exposure_fade",
+      "has_c2pa_manifest": false,
+      "c2pa_bmff_valid": false,
+      "gt_intervals_us": [],
+      "fps": 15.0,
+      "frame_count": 36
+    },
+    {
+      "sample_id": "dev/dev_proc_02/attack_segment_splice",
+      "split": "dev",
+      "source_cluster": "dev_proc_02",
+      "source_license": "Deterministic procedural synthetic motion sequence (CC0)",
+      "variant": "attack_segment_splice",
+      "rel_path": "data/raw/m09_video_corpus/dev/dev_proc_02/attack_segment_splice.mp4",
+      "sha256": "sha256:f64cf2bf0a4e929d77674736ad74e75605705201fc87ccaec8287340aaca046b",
+      "ground_truth_label": "manipulated",
+      "tamper_type": "temporal_segment_splice",
+      "has_c2pa_manifest": false,
+      "c2pa_bmff_valid": false,
+      "gt_intervals_us": [
+        [
+          933338,
+          1466674
+        ]
+      ],
+      "fps": 15.0,
+      "frame_count": 36
+    },
+    {
+      "sample_id": "dev/dev_proc_02/attack_frame_duplication",
+      "split": "dev",
+      "source_cluster": "dev_proc_02",
+      "source_license": "Deterministic procedural synthetic motion sequence (CC0)",
+      "variant": "attack_frame_duplication",
+      "rel_path": "data/raw/m09_video_corpus/dev/dev_proc_02/attack_frame_duplication.mp4",
+      "sha256": "sha256:4932527bebf48ad4ac612952bbefb43ad3271d2601723fdba9dd74a82073d10a",
+      "ground_truth_label": "manipulated",
+      "tamper_type": "frame_duplication",
+      "has_c2pa_manifest": false,
+      "c2pa_bmff_valid": false,
+      "gt_intervals_us": [
+        [
+          1200006,
+          1533341
+        ]
+      ],
+      "fps": 15.0,
+      "frame_count": 36
+    },
+    {
+      "sample_id": "dev/dev_proc_02/attack_frame_spatial_splice",
+      "split": "dev",
+      "source_cluster": "dev_proc_02",
+      "source_license": "Deterministic procedural synthetic motion sequence (CC0)",
+      "variant": "attack_frame_spatial_splice",
+      "rel_path": "data/raw/m09_video_corpus/dev/dev_proc_02/attack_frame_spatial_splice.mp4",
+      "sha256": "sha256:881adefa62cc2f7c4354e2cd361534e0cb3339007f4d4fccd98aa313e25e87dc",
+      "ground_truth_label": "manipulated",
+      "tamper_type": "spatial_frame_splice",
+      "has_c2pa_manifest": false,
+      "c2pa_bmff_valid": false,
+      "gt_intervals_us": [
+        [
+          1000005,
+          1400007
+        ]
+      ],
+      "fps": 15.0,
+      "frame_count": 36
+    },
+    {
+      "sample_id": "dev/dev_proc_02/attack_c2pa_signed_broken_mdat",
+      "split": "dev",
+      "source_cluster": "dev_proc_02",
+      "source_license": "Deterministic procedural synthetic motion sequence (CC0)",
+      "variant": "attack_c2pa_signed_broken_mdat",
+      "rel_path": "data/raw/m09_video_corpus/dev/dev_proc_02/attack_c2pa_signed_broken_mdat.mp4",
+      "sha256": "sha256:48817279ca57cb742cb00c8b954984137bd27f5093a9a7ed68507c7e7e034f54",
+      "ground_truth_label": "manipulated",
+      "tamper_type": "c2pa_bmff_byte_tamper",
+      "has_c2pa_manifest": true,
+      "c2pa_bmff_valid": false,
+      "gt_intervals_us": [
+        [
+          0,
+          2400012
+        ]
+      ],
+      "fps": 15.0,
+      "frame_count": 36
+    },
+    {
+      "sample_id": "dev/dev_proc_02/attack_c2pa_signed_plus_splice",
+      "split": "dev",
+      "source_cluster": "dev_proc_02",
+      "source_license": "Deterministic procedural synthetic motion sequence (CC0)",
+      "variant": "attack_c2pa_signed_plus_splice",
+      "rel_path": "data/raw/m09_video_corpus/dev/dev_proc_02/attack_c2pa_signed_plus_splice.mp4",
+      "sha256": "sha256:fb44631787ec27c88d992615773ad2bbfd1f1a2a2dff40c04227d584140b7a8f",
+      "ground_truth_label": "manipulated",
+      "tamper_type": "c2pa_signed_manipulated_conflict",
+      "has_c2pa_manifest": true,
+      "c2pa_bmff_valid": true,
+      "gt_intervals_us": [
+        [
+          933338,
+          1400007
+        ]
+      ],
+      "fps": 15.0,
+      "frame_count": 36
+    },
+    {
+      "sample_id": "dev/dev_proc_03/clean_unsigned",
+      "split": "dev",
+      "source_cluster": "dev_proc_03",
+      "source_license": "Deterministic procedural synthetic motion sequence (CC0)",
+      "variant": "clean_unsigned",
+      "rel_path": "data/raw/m09_video_corpus/dev/dev_proc_03/clean_unsigned.mp4",
+      "sha256": "sha256:171d44d6a330bb2a05397d595b3f6dc8c56f9f98ed39800e5da1415d8643061f",
+      "ground_truth_label": "clean",
+      "tamper_type": "none",
+      "has_c2pa_manifest": false,
+      "c2pa_bmff_valid": false,
+      "gt_intervals_us": [],
+      "fps": 15.0,
+      "frame_count": 36
+    },
+    {
+      "sample_id": "dev/dev_proc_03/clean_signed_c2pa",
+      "split": "dev",
+      "source_cluster": "dev_proc_03",
+      "source_license": "Deterministic procedural synthetic motion sequence (CC0)",
+      "variant": "clean_signed_c2pa",
+      "rel_path": "data/raw/m09_video_corpus/dev/dev_proc_03/clean_signed_c2pa.mp4",
+      "sha256": "sha256:bdca6b7f226617a8e4ff435d6f8d9c05d7d4fcad6dff1076422a708e7106576b",
+      "ground_truth_label": "clean",
+      "tamper_type": "none",
+      "has_c2pa_manifest": true,
+      "c2pa_bmff_valid": true,
+      "gt_intervals_us": [],
+      "fps": 15.0,
+      "frame_count": 36
+    },
+    {
+      "sample_id": "dev/dev_proc_03/benign_exposure_fade",
+      "split": "dev",
+      "source_cluster": "dev_proc_03",
+      "source_license": "Deterministic procedural synthetic motion sequence (CC0)",
+      "variant": "benign_exposure_fade",
+      "rel_path": "data/raw/m09_video_corpus/dev/dev_proc_03/benign_exposure_fade.mp4",
+      "sha256": "sha256:228a3863293deaa62d612ad4da7455aa27e342f96cb9962b1825a2ecd2e8393f",
+      "ground_truth_label": "clean",
+      "tamper_type": "benign_exposure_fade",
+      "has_c2pa_manifest": false,
+      "c2pa_bmff_valid": false,
+      "gt_intervals_us": [],
+      "fps": 15.0,
+      "frame_count": 36
+    },
+    {
+      "sample_id": "dev/dev_proc_03/attack_segment_splice",
+      "split": "dev",
+      "source_cluster": "dev_proc_03",
+      "source_license": "Deterministic procedural synthetic motion sequence (CC0)",
+      "variant": "attack_segment_splice",
+      "rel_path": "data/raw/m09_video_corpus/dev/dev_proc_03/attack_segment_splice.mp4",
+      "sha256": "sha256:8f37500ebb8062face2ba5c34dd43f89b90cc5c86003baed1a5190650ccbaad6",
+      "ground_truth_label": "manipulated",
+      "tamper_type": "temporal_segment_splice",
+      "has_c2pa_manifest": false,
+      "c2pa_bmff_valid": false,
+      "gt_intervals_us": [
+        [
+          933338,
+          1466674
+        ]
+      ],
+      "fps": 15.0,
+      "frame_count": 36
+    },
+    {
+      "sample_id": "dev/dev_proc_03/attack_frame_duplication",
+      "split": "dev",
+      "source_cluster": "dev_proc_03",
+      "source_license": "Deterministic procedural synthetic motion sequence (CC0)",
+      "variant": "attack_frame_duplication",
+      "rel_path": "data/raw/m09_video_corpus/dev/dev_proc_03/attack_frame_duplication.mp4",
+      "sha256": "sha256:a0158e28025095660fb7bf4d5ff3d3a0dacdbd21ae6fa8582505c5815340ec1f",
+      "ground_truth_label": "manipulated",
+      "tamper_type": "frame_duplication",
+      "has_c2pa_manifest": false,
+      "c2pa_bmff_valid": false,
+      "gt_intervals_us": [
+        [
+          1200006,
+          1533341
+        ]
+      ],
+      "fps": 15.0,
+      "frame_count": 36
+    },
+    {
+      "sample_id": "dev/dev_proc_03/attack_frame_spatial_splice",
+      "split": "dev",
+      "source_cluster": "dev_proc_03",
+      "source_license": "Deterministic procedural synthetic motion sequence (CC0)",
+      "variant": "attack_frame_spatial_splice",
+      "rel_path": "data/raw/m09_video_corpus/dev/dev_proc_03/attack_frame_spatial_splice.mp4",
+      "sha256": "sha256:049f06309495f085f284852caa7b5806ad240fb4bfb20ebee8254a8596ee004f",
+      "ground_truth_label": "manipulated",
+      "tamper_type": "spatial_frame_splice",
+      "has_c2pa_manifest": false,
+      "c2pa_bmff_valid": false,
+      "gt_intervals_us": [
+        [
+          1000005,
+          1400007
+        ]
+      ],
+      "fps": 15.0,
+      "frame_count": 36
+    },
+    {
+      "sample_id": "dev/dev_proc_03/attack_c2pa_signed_broken_mdat",
+      "split": "dev",
+      "source_cluster": "dev_proc_03",
+      "source_license": "Deterministic procedural synthetic motion sequence (CC0)",
+      "variant": "attack_c2pa_signed_broken_mdat",
+      "rel_path": "data/raw/m09_video_corpus/dev/dev_proc_03/attack_c2pa_signed_broken_mdat.mp4",
+      "sha256": "sha256:8ce6d1ee1edaf7dacccfa9367d563cbe812cc0190c4a0005b6901e19c7e55e38",
+      "ground_truth_label": "manipulated",
+      "tamper_type": "c2pa_bmff_byte_tamper",
+      "has_c2pa_manifest": true,
+      "c2pa_bmff_valid": false,
+      "gt_intervals_us": [
+        [
+          0,
+          2400012
+        ]
+      ],
+      "fps": 15.0,
+      "frame_count": 36
+    },
+    {
+      "sample_id": "dev/dev_proc_03/attack_c2pa_signed_plus_splice",
+      "split": "dev",
+      "source_cluster": "dev_proc_03",
+      "source_license": "Deterministic procedural synthetic motion sequence (CC0)",
+      "variant": "attack_c2pa_signed_plus_splice",
+      "rel_path": "data/raw/m09_video_corpus/dev/dev_proc_03/attack_c2pa_signed_plus_splice.mp4",
+      "sha256": "sha256:0a8bb2c856c8d92801f4f91795e0bb47e6090e0b6dcb6da659b217bea6391030",
+      "ground_truth_label": "manipulated",
+      "tamper_type": "c2pa_signed_manipulated_conflict",
+      "has_c2pa_manifest": true,
+      "c2pa_bmff_valid": true,
+      "gt_intervals_us": [
+        [
+          933338,
+          1400007
+        ]
+      ],
+      "fps": 15.0,
+      "frame_count": 36
+    },
+    {
+      "sample_id": "dev/dev_proc_04/clean_unsigned",
+      "split": "dev",
+      "source_cluster": "dev_proc_04",
+      "source_license": "Deterministic procedural synthetic motion sequence (CC0)",
+      "variant": "clean_unsigned",
+      "rel_path": "data/raw/m09_video_corpus/dev/dev_proc_04/clean_unsigned.mp4",
+      "sha256": "sha256:3d6847ea78be8ad953116316223555b7c5d1aef5f3c856387b0a45cd8bde4365",
+      "ground_truth_label": "clean",
+      "tamper_type": "none",
+      "has_c2pa_manifest": false,
+      "c2pa_bmff_valid": false,
+      "gt_intervals_us": [],
+      "fps": 15.0,
+      "frame_count": 36
+    },
+    {
+      "sample_id": "dev/dev_proc_04/clean_signed_c2pa",
+      "split": "dev",
+      "source_cluster": "dev_proc_04",
+      "source_license": "Deterministic procedural synthetic motion sequence (CC0)",
+      "variant": "clean_signed_c2pa",
+      "rel_path": "data/raw/m09_video_corpus/dev/dev_proc_04/clean_signed_c2pa.mp4",
+      "sha256": "sha256:3a902e7fe0abf4f6263d20013f9304396903e5bafbd37980ec300e48f62f172f",
+      "ground_truth_label": "clean",
+      "tamper_type": "none",
+      "has_c2pa_manifest": true,
+      "c2pa_bmff_valid": true,
+      "gt_intervals_us": [],
+      "fps": 15.0,
+      "frame_count": 36
+    },
+    {
+      "sample_id": "dev/dev_proc_04/benign_exposure_fade",
+      "split": "dev",
+      "source_cluster": "dev_proc_04",
+      "source_license": "Deterministic procedural synthetic motion sequence (CC0)",
+      "variant": "benign_exposure_fade",
+      "rel_path": "data/raw/m09_video_corpus/dev/dev_proc_04/benign_exposure_fade.mp4",
+      "sha256": "sha256:a5ac8ec630d3498108861f31b9dfb48567f0d9a24fdd5c3cbf1c52556a598157",
+      "ground_truth_label": "clean",
+      "tamper_type": "benign_exposure_fade",
+      "has_c2pa_manifest": false,
+      "c2pa_bmff_valid": false,
+      "gt_intervals_us": [],
+      "fps": 15.0,
+      "frame_count": 36
+    },
+    {
+      "sample_id": "dev/dev_proc_04/attack_segment_splice",
+      "split": "dev",
+      "source_cluster": "dev_proc_04",
+      "source_license": "Deterministic procedural synthetic motion sequence (CC0)",
+      "variant": "attack_segment_splice",
+      "rel_path": "data/raw/m09_video_corpus/dev/dev_proc_04/attack_segment_splice.mp4",
+      "sha256": "sha256:42736fd3084f20f9870a5f6da0926952bdec1ada8b4ee17ab8d7edda99224422",
+      "ground_truth_label": "manipulated",
+      "tamper_type": "temporal_segment_splice",
+      "has_c2pa_manifest": false,
+      "c2pa_bmff_valid": false,
+      "gt_intervals_us": [
+        [
+          933338,
+          1466674
+        ]
+      ],
+      "fps": 15.0,
+      "frame_count": 36
+    },
+    {
+      "sample_id": "dev/dev_proc_04/attack_frame_duplication",
+      "split": "dev",
+      "source_cluster": "dev_proc_04",
+      "source_license": "Deterministic procedural synthetic motion sequence (CC0)",
+      "variant": "attack_frame_duplication",
+      "rel_path": "data/raw/m09_video_corpus/dev/dev_proc_04/attack_frame_duplication.mp4",
+      "sha256": "sha256:2e75e3def83b39e0b6e5b7b4d0f61e952275910d0c32610f85f872b12cf95a3e",
+      "ground_truth_label": "manipulated",
+      "tamper_type": "frame_duplication",
+      "has_c2pa_manifest": false,
+      "c2pa_bmff_valid": false,
+      "gt_intervals_us": [
+        [
+          1200006,
+          1533341
+        ]
+      ],
+      "fps": 15.0,
+      "frame_count": 36
+    },
+    {
+      "sample_id": "dev/dev_proc_04/attack_frame_spatial_splice",
+      "split": "dev",
+      "source_cluster": "dev_proc_04",
+      "source_license": "Deterministic procedural synthetic motion sequence (CC0)",
+      "variant": "attack_frame_spatial_splice",
+      "rel_path": "data/raw/m09_video_corpus/dev/dev_proc_04/attack_frame_spatial_splice.mp4",
+      "sha256": "sha256:c64b6d0ef29c800a1d3351b8d018d460adbb4748042bd71dcbebc9751afb6772",
+      "ground_truth_label": "manipulated",
+      "tamper_type": "spatial_frame_splice",
+      "has_c2pa_manifest": false,
+      "c2pa_bmff_valid": false,
+      "gt_intervals_us": [
+        [
+          1000005,
+          1400007
+        ]
+      ],
+      "fps": 15.0,
+      "frame_count": 36
+    },
+    {
+      "sample_id": "dev/dev_proc_04/attack_c2pa_signed_broken_mdat",
+      "split": "dev",
+      "source_cluster": "dev_proc_04",
+      "source_license": "Deterministic procedural synthetic motion sequence (CC0)",
+      "variant": "attack_c2pa_signed_broken_mdat",
+      "rel_path": "data/raw/m09_video_corpus/dev/dev_proc_04/attack_c2pa_signed_broken_mdat.mp4",
+      "sha256": "sha256:b19d2b561d534209becfbc4b9295d635e1ee011f1979b35279f5b01f5b2e9164",
+      "ground_truth_label": "manipulated",
+      "tamper_type": "c2pa_bmff_byte_tamper",
+      "has_c2pa_manifest": true,
+      "c2pa_bmff_valid": false,
+      "gt_intervals_us": [
+        [
+          0,
+          2400012
+        ]
+      ],
+      "fps": 15.0,
+      "frame_count": 36
+    },
+    {
+      "sample_id": "dev/dev_proc_04/attack_c2pa_signed_plus_splice",
+      "split": "dev",
+      "source_cluster": "dev_proc_04",
+      "source_license": "Deterministic procedural synthetic motion sequence (CC0)",
+      "variant": "attack_c2pa_signed_plus_splice",
+      "rel_path": "data/raw/m09_video_corpus/dev/dev_proc_04/attack_c2pa_signed_plus_splice.mp4",
+      "sha256": "sha256:d8fd74a487a09f1ffb66cc37f3a8a6a1cd0084b35c722bfe01d89f4df6878ad1",
+      "ground_truth_label": "manipulated",
+      "tamper_type": "c2pa_signed_manipulated_conflict",
+      "has_c2pa_manifest": true,
+      "c2pa_bmff_valid": true,
+      "gt_intervals_us": [
+        [
+          933338,
+          1400007
+        ]
+      ],
+      "fps": 15.0,
+      "frame_count": 36
+    },
+    {
+      "sample_id": "dev/dev_proc_05/clean_unsigned",
+      "split": "dev",
+      "source_cluster": "dev_proc_05",
+      "source_license": "Deterministic procedural synthetic motion sequence (CC0)",
+      "variant": "clean_unsigned",
+      "rel_path": "data/raw/m09_video_corpus/dev/dev_proc_05/clean_unsigned.mp4",
+      "sha256": "sha256:d32dc7c42154462253f2b4a92bd7afabaabb3a5842f715fb9f661b9698ecaf5e",
+      "ground_truth_label": "clean",
+      "tamper_type": "none",
+      "has_c2pa_manifest": false,
+      "c2pa_bmff_valid": false,
+      "gt_intervals_us": [],
+      "fps": 15.0,
+      "frame_count": 36
+    },
+    {
+      "sample_id": "dev/dev_proc_05/clean_signed_c2pa",
+      "split": "dev",
+      "source_cluster": "dev_proc_05",
+      "source_license": "Deterministic procedural synthetic motion sequence (CC0)",
+      "variant": "clean_signed_c2pa",
+      "rel_path": "data/raw/m09_video_corpus/dev/dev_proc_05/clean_signed_c2pa.mp4",
+      "sha256": "sha256:74ea8fa43c5b232d6de450b64e71e667af173a63c74931f55d85d2a543e63728",
+      "ground_truth_label": "clean",
+      "tamper_type": "none",
+      "has_c2pa_manifest": true,
+      "c2pa_bmff_valid": true,
+      "gt_intervals_us": [],
+      "fps": 15.0,
+      "frame_count": 36
+    },
+    {
+      "sample_id": "dev/dev_proc_05/benign_exposure_fade",
+      "split": "dev",
+      "source_cluster": "dev_proc_05",
+      "source_license": "Deterministic procedural synthetic motion sequence (CC0)",
+      "variant": "benign_exposure_fade",
+      "rel_path": "data/raw/m09_video_corpus/dev/dev_proc_05/benign_exposure_fade.mp4",
+      "sha256": "sha256:47ccbadbce0d98849695ec724a6d6bda69e97b7b689d5bc062e518e1e35f9162",
+      "ground_truth_label": "clean",
+      "tamper_type": "benign_exposure_fade",
+      "has_c2pa_manifest": false,
+      "c2pa_bmff_valid": false,
+      "gt_intervals_us": [],
+      "fps": 15.0,
+      "frame_count": 36
+    },
+    {
+      "sample_id": "dev/dev_proc_05/attack_segment_splice",
+      "split": "dev",
+      "source_cluster": "dev_proc_05",
+      "source_license": "Deterministic procedural synthetic motion sequence (CC0)",
+      "variant": "attack_segment_splice",
+      "rel_path": "data/raw/m09_video_corpus/dev/dev_proc_05/attack_segment_splice.mp4",
+      "sha256": "sha256:a4e1762fc35c87f5e11759ec1cb303c4a83059d7e83f1420e69b9b52cea11779",
+      "ground_truth_label": "manipulated",
+      "tamper_type": "temporal_segment_splice",
+      "has_c2pa_manifest": false,
+      "c2pa_bmff_valid": false,
+      "gt_intervals_us": [
+        [
+          933338,
+          1466674
+        ]
+      ],
+      "fps": 15.0,
+      "frame_count": 36
+    },
+    {
+      "sample_id": "dev/dev_proc_05/attack_frame_duplication",
+      "split": "dev",
+      "source_cluster": "dev_proc_05",
+      "source_license": "Deterministic procedural synthetic motion sequence (CC0)",
+      "variant": "attack_frame_duplication",
+      "rel_path": "data/raw/m09_video_corpus/dev/dev_proc_05/attack_frame_duplication.mp4",
+      "sha256": "sha256:b14d31f6e70d0de2017726d232afbefcb4b77c4982359bf99ab663a56a8305e6",
+      "ground_truth_label": "manipulated",
+      "tamper_type": "frame_duplication",
+      "has_c2pa_manifest": false,
+      "c2pa_bmff_valid": false,
+      "gt_intervals_us": [
+        [
+          1200006,
+          1533341
+        ]
+      ],
+      "fps": 15.0,
+      "frame_count": 36
+    },
+    {
+      "sample_id": "dev/dev_proc_05/attack_frame_spatial_splice",
+      "split": "dev",
+      "source_cluster": "dev_proc_05",
+      "source_license": "Deterministic procedural synthetic motion sequence (CC0)",
+      "variant": "attack_frame_spatial_splice",
+      "rel_path": "data/raw/m09_video_corpus/dev/dev_proc_05/attack_frame_spatial_splice.mp4",
+      "sha256": "sha256:889ac892d9fbc11b80e2e935dc17a3b826a3423be6f0b9fe9d3c48613b6c09ab",
+      "ground_truth_label": "manipulated",
+      "tamper_type": "spatial_frame_splice",
+      "has_c2pa_manifest": false,
+      "c2pa_bmff_valid": false,
+      "gt_intervals_us": [
+        [
+          1000005,
+          1400007
+        ]
+      ],
+      "fps": 15.0,
+      "frame_count": 36
+    },
+    {
+      "sample_id": "dev/dev_proc_05/attack_c2pa_signed_broken_mdat",
+      "split": "dev",
+      "source_cluster": "dev_proc_05",
+      "source_license": "Deterministic procedural synthetic motion sequence (CC0)",
+      "variant": "attack_c2pa_signed_broken_mdat",
+      "rel_path": "data/raw/m09_video_corpus/dev/dev_proc_05/attack_c2pa_signed_broken_mdat.mp4",
+      "sha256": "sha256:235726648d8207b9adcf3a9c87942abcb391f33f36456e3e95f91a2c9cb8954a",
+      "ground_truth_label": "manipulated",
+      "tamper_type": "c2pa_bmff_byte_tamper",
+      "has_c2pa_manifest": true,
+      "c2pa_bmff_valid": false,
+      "gt_intervals_us": [
+        [
+          0,
+          2400012
+        ]
+      ],
+      "fps": 15.0,
+      "frame_count": 36
+    },
+    {
+      "sample_id": "dev/dev_proc_05/attack_c2pa_signed_plus_splice",
+      "split": "dev",
+      "source_cluster": "dev_proc_05",
+      "source_license": "Deterministic procedural synthetic motion sequence (CC0)",
+      "variant": "attack_c2pa_signed_plus_splice",
+      "rel_path": "data/raw/m09_video_corpus/dev/dev_proc_05/attack_c2pa_signed_plus_splice.mp4",
+      "sha256": "sha256:410fd4f17d2295f6d457c732931a6e6bdab9d4ca670a0c989ca86d12444299c4",
+      "ground_truth_label": "manipulated",
+      "tamper_type": "c2pa_signed_manipulated_conflict",
+      "has_c2pa_manifest": true,
+      "c2pa_bmff_valid": true,
+      "gt_intervals_us": [
+        [
+          933338,
+          1400007
+        ]
+      ],
+      "fps": 15.0,
+      "frame_count": 36
+    },
+    {
+      "sample_id": "dev/dev_proc_06/clean_unsigned",
+      "split": "dev",
+      "source_cluster": "dev_proc_06",
+      "source_license": "Deterministic procedural synthetic motion sequence (CC0)",
+      "variant": "clean_unsigned",
+      "rel_path": "data/raw/m09_video_corpus/dev/dev_proc_06/clean_unsigned.mp4",
+      "sha256": "sha256:0f826033cfc4175595ae79f11331285cb40f584acc05775828c6d1592fe01bbb",
+      "ground_truth_label": "clean",
+      "tamper_type": "none",
+      "has_c2pa_manifest": false,
+      "c2pa_bmff_valid": false,
+      "gt_intervals_us": [],
+      "fps": 15.0,
+      "frame_count": 36
+    },
+    {
+      "sample_id": "dev/dev_proc_06/clean_signed_c2pa",
+      "split": "dev",
+      "source_cluster": "dev_proc_06",
+      "source_license": "Deterministic procedural synthetic motion sequence (CC0)",
+      "variant": "clean_signed_c2pa",
+      "rel_path": "data/raw/m09_video_corpus/dev/dev_proc_06/clean_signed_c2pa.mp4",
+      "sha256": "sha256:2f9c7968c637eb95e0398d8f6ea04951c24c5cadc07a29f66ba35eb2d24beb67",
+      "ground_truth_label": "clean",
+      "tamper_type": "none",
+      "has_c2pa_manifest": true,
+      "c2pa_bmff_valid": true,
+      "gt_intervals_us": [],
+      "fps": 15.0,
+      "frame_count": 36
+    },
+    {
+      "sample_id": "dev/dev_proc_06/benign_exposure_fade",
+      "split": "dev",
+      "source_cluster": "dev_proc_06",
+      "source_license": "Deterministic procedural synthetic motion sequence (CC0)",
+      "variant": "benign_exposure_fade",
+      "rel_path": "data/raw/m09_video_corpus/dev/dev_proc_06/benign_exposure_fade.mp4",
+      "sha256": "sha256:b21809e42dad5ce1b222ffb906f3959d0e9bc5b6c09fbdad44d6c6f6e8f77237",
+      "ground_truth_label": "clean",
+      "tamper_type": "benign_exposure_fade",
+      "has_c2pa_manifest": false,
+      "c2pa_bmff_valid": false,
+      "gt_intervals_us": [],
+      "fps": 15.0,
+      "frame_count": 36
+    },
+    {
+      "sample_id": "dev/dev_proc_06/attack_segment_splice",
+      "split": "dev",
+      "source_cluster": "dev_proc_06",
+      "source_license": "Deterministic procedural synthetic motion sequence (CC0)",
+      "variant": "attack_segment_splice",
+      "rel_path": "data/raw/m09_video_corpus/dev/dev_proc_06/attack_segment_splice.mp4",
+      "sha256": "sha256:ec4b4a6204fc93a9f87fc150437c378def510816fceb74a9b3ba8f12dd909ab1",
+      "ground_truth_label": "manipulated",
+      "tamper_type": "temporal_segment_splice",
+      "has_c2pa_manifest": false,
+      "c2pa_bmff_valid": false,
+      "gt_intervals_us": [
+        [
+          933338,
+          1466674
+        ]
+      ],
+      "fps": 15.0,
+      "frame_count": 36
+    },
+    {
+      "sample_id": "dev/dev_proc_06/attack_frame_duplication",
+      "split": "dev",
+      "source_cluster": "dev_proc_06",
+      "source_license": "Deterministic procedural synthetic motion sequence (CC0)",
+      "variant": "attack_frame_duplication",
+      "rel_path": "data/raw/m09_video_corpus/dev/dev_proc_06/attack_frame_duplication.mp4",
+      "sha256": "sha256:63366895c3a5e13ccbb8430623b6b8fcd28484deaad097c447509b507334cb24",
+      "ground_truth_label": "manipulated",
+      "tamper_type": "frame_duplication",
+      "has_c2pa_manifest": false,
+      "c2pa_bmff_valid": false,
+      "gt_intervals_us": [
+        [
+          1200006,
+          1533341
+        ]
+      ],
+      "fps": 15.0,
+      "frame_count": 36
+    },
+    {
+      "sample_id": "dev/dev_proc_06/attack_frame_spatial_splice",
+      "split": "dev",
+      "source_cluster": "dev_proc_06",
+      "source_license": "Deterministic procedural synthetic motion sequence (CC0)",
+      "variant": "attack_frame_spatial_splice",
+      "rel_path": "data/raw/m09_video_corpus/dev/dev_proc_06/attack_frame_spatial_splice.mp4",
+      "sha256": "sha256:12dd13ff40b0a3ae3de539d6fbc4a01a8b133020c5875b6abfe6d9dffa87c835",
+      "ground_truth_label": "manipulated",
+      "tamper_type": "spatial_frame_splice",
+      "has_c2pa_manifest": false,
+      "c2pa_bmff_valid": false,
+      "gt_intervals_us": [
+        [
+          1000005,
+          1400007
+        ]
+      ],
+      "fps": 15.0,
+      "frame_count": 36
+    },
+    {
+      "sample_id": "dev/dev_proc_06/attack_c2pa_signed_broken_mdat",
+      "split": "dev",
+      "source_cluster": "dev_proc_06",
+      "source_license": "Deterministic procedural synthetic motion sequence (CC0)",
+      "variant": "attack_c2pa_signed_broken_mdat",
+      "rel_path": "data/raw/m09_video_corpus/dev/dev_proc_06/attack_c2pa_signed_broken_mdat.mp4",
+      "sha256": "sha256:da430374ab5889a7f7c1348f48cc576529cc5c08c97451ea6306a60318f4668d",
+      "ground_truth_label": "manipulated",
+      "tamper_type": "c2pa_bmff_byte_tamper",
+      "has_c2pa_manifest": true,
+      "c2pa_bmff_valid": false,
+      "gt_intervals_us": [
+        [
+          0,
+          2400012
+        ]
+      ],
+      "fps": 15.0,
+      "frame_count": 36
+    },
+    {
+      "sample_id": "dev/dev_proc_06/attack_c2pa_signed_plus_splice",
+      "split": "dev",
+      "source_cluster": "dev_proc_06",
+      "source_license": "Deterministic procedural synthetic motion sequence (CC0)",
+      "variant": "attack_c2pa_signed_plus_splice",
+      "rel_path": "data/raw/m09_video_corpus/dev/dev_proc_06/attack_c2pa_signed_plus_splice.mp4",
+      "sha256": "sha256:1b554829aef078e1aff281676b0c66770c05a9028e640f1b1ed163af7851ff30",
+      "ground_truth_label": "manipulated",
+      "tamper_type": "c2pa_signed_manipulated_conflict",
+      "has_c2pa_manifest": true,
+      "c2pa_bmff_valid": true,
+      "gt_intervals_us": [
+        [
+          933338,
+          1400007
+        ]
+      ],
+      "fps": 15.0,
+      "frame_count": 36
+    },
+    {
+      "sample_id": "confirmatory/src_astronaut/clean_unsigned",
+      "split": "confirmatory",
+      "source_cluster": "src_astronaut",
+      "source_license": "Public domain (NASA) via scikit-image",
+      "variant": "clean_unsigned",
+      "rel_path": "data/raw/m09_video_corpus/confirmatory/src_astronaut/clean_unsigned.mp4",
+      "sha256": "sha256:405b8657f6eb3785b4c8382b4945bc13af2ba79990a57deb9de08aa58528eec5",
+      "ground_truth_label": "clean",
+      "tamper_type": "none",
+      "has_c2pa_manifest": false,
+      "c2pa_bmff_valid": false,
+      "gt_intervals_us": [],
+      "fps": 15.0,
+      "frame_count": 36
+    },
+    {
+      "sample_id": "confirmatory/src_astronaut/clean_signed_c2pa",
+      "split": "confirmatory",
+      "source_cluster": "src_astronaut",
+      "source_license": "Public domain (NASA) via scikit-image",
+      "variant": "clean_signed_c2pa",
+      "rel_path": "data/raw/m09_video_corpus/confirmatory/src_astronaut/clean_signed_c2pa.mp4",
+      "sha256": "sha256:61ee90efac75c145980d4d09c424393fff21ddc2a9a0250f2bb6dec90c5124c7",
+      "ground_truth_label": "clean",
+      "tamper_type": "none",
+      "has_c2pa_manifest": true,
+      "c2pa_bmff_valid": true,
+      "gt_intervals_us": [],
+      "fps": 15.0,
+      "frame_count": 36
+    },
+    {
+      "sample_id": "confirmatory/src_astronaut/benign_crf28_recompress",
+      "split": "confirmatory",
+      "source_cluster": "src_astronaut",
+      "source_license": "Public domain (NASA) via scikit-image",
+      "variant": "benign_crf28_recompress",
+      "rel_path": "data/raw/m09_video_corpus/confirmatory/src_astronaut/benign_crf28_recompress.mp4",
+      "sha256": "sha256:d832e09350b4443e8f04b93a299e5f1c5aac9ba9889b5f9cfa6283bf17775a79",
+      "ground_truth_label": "clean",
+      "tamper_type": "benign_crf28",
+      "has_c2pa_manifest": false,
+      "c2pa_bmff_valid": false,
+      "gt_intervals_us": [],
+      "fps": 15.0,
+      "frame_count": 36
+    },
+    {
+      "sample_id": "confirmatory/src_astronaut/benign_exposure_fade",
+      "split": "confirmatory",
+      "source_cluster": "src_astronaut",
+      "source_license": "Public domain (NASA) via scikit-image",
+      "variant": "benign_exposure_fade",
+      "rel_path": "data/raw/m09_video_corpus/confirmatory/src_astronaut/benign_exposure_fade.mp4",
+      "sha256": "sha256:2f15bdd54d9b1b2f2befc95e8e46ac43074d2123ec24ebc4babefa3f564c3697",
+      "ground_truth_label": "clean",
+      "tamper_type": "benign_exposure_fade",
+      "has_c2pa_manifest": false,
+      "c2pa_bmff_valid": false,
+      "gt_intervals_us": [],
+      "fps": 15.0,
+      "frame_count": 36
+    },
+    {
+      "sample_id": "confirmatory/src_astronaut/benign_static_hold",
+      "split": "confirmatory",
+      "source_cluster": "src_astronaut",
+      "source_license": "Public domain (NASA) via scikit-image",
+      "variant": "benign_static_hold",
+      "rel_path": "data/raw/m09_video_corpus/confirmatory/src_astronaut/benign_static_hold.mp4",
+      "sha256": "sha256:0cc491536575923a9f64ff541df18d326e7e407273978903f47ec279fc850063",
+      "ground_truth_label": "clean",
+      "tamper_type": "benign_static_hold",
+      "has_c2pa_manifest": false,
+      "c2pa_bmff_valid": false,
+      "gt_intervals_us": [],
+      "fps": 15.0,
+      "frame_count": 36
+    },
+    {
+      "sample_id": "confirmatory/src_astronaut/attack_segment_splice",
+      "split": "confirmatory",
+      "source_cluster": "src_astronaut",
+      "source_license": "Public domain (NASA) via scikit-image",
+      "variant": "attack_segment_splice",
+      "rel_path": "data/raw/m09_video_corpus/confirmatory/src_astronaut/attack_segment_splice.mp4",
+      "sha256": "sha256:eb65e33b23292a86d60b3e6f329be2cfa5feabdc677fa4c94c14fb4287ada99f",
+      "ground_truth_label": "manipulated",
+      "tamper_type": "temporal_segment_splice",
+      "has_c2pa_manifest": false,
+      "c2pa_bmff_valid": false,
+      "gt_intervals_us": [
+        [
+          933338,
+          1466674
+        ]
+      ],
+      "fps": 15.0,
+      "frame_count": 36
+    },
+    {
+      "sample_id": "confirmatory/src_astronaut/attack_frame_insertion_flash",
+      "split": "confirmatory",
+      "source_cluster": "src_astronaut",
+      "source_license": "Public domain (NASA) via scikit-image",
+      "variant": "attack_frame_insertion_flash",
+      "rel_path": "data/raw/m09_video_corpus/confirmatory/src_astronaut/attack_frame_insertion_flash.mp4",
+      "sha256": "sha256:ed29cf4e5a68b7d3a57ac85589296be7f7d0d58b36d726ce17cc2950c599a3ed",
+      "ground_truth_label": "manipulated",
+      "tamper_type": "short_insertion",
+      "has_c2pa_manifest": false,
+      "c2pa_bmff_valid": false,
+      "gt_intervals_us": [
+        [
+          1066672,
+          1200006
+        ]
+      ],
+      "fps": 15.0,
+      "frame_count": 36
+    },
+    {
+      "sample_id": "confirmatory/src_astronaut/attack_frame_duplication",
+      "split": "confirmatory",
+      "source_cluster": "src_astronaut",
+      "source_license": "Public domain (NASA) via scikit-image",
+      "variant": "attack_frame_duplication",
+      "rel_path": "data/raw/m09_video_corpus/confirmatory/src_astronaut/attack_frame_duplication.mp4",
+      "sha256": "sha256:4e83e6e59753342d136a6a3b9eb2d2dbf3b1ace726aecb33b3c57446d849b46d",
+      "ground_truth_label": "manipulated",
+      "tamper_type": "frame_duplication",
+      "has_c2pa_manifest": false,
+      "c2pa_bmff_valid": false,
+      "gt_intervals_us": [
+        [
+          1200006,
+          1533341
+        ]
+      ],
+      "fps": 15.0,
+      "frame_count": 36
+    },
+    {
+      "sample_id": "confirmatory/src_astronaut/attack_frame_spatial_splice",
+      "split": "confirmatory",
+      "source_cluster": "src_astronaut",
+      "source_license": "Public domain (NASA) via scikit-image",
+      "variant": "attack_frame_spatial_splice",
+      "rel_path": "data/raw/m09_video_corpus/confirmatory/src_astronaut/attack_frame_spatial_splice.mp4",
+      "sha256": "sha256:3992b79bc20bc6416bbe0fafc77174a32d20aecb151c6e262d9ee6f086af4b24",
+      "ground_truth_label": "manipulated",
+      "tamper_type": "spatial_frame_splice",
+      "has_c2pa_manifest": false,
+      "c2pa_bmff_valid": false,
+      "gt_intervals_us": [
+        [
+          1000005,
+          1400007
+        ]
+      ],
+      "fps": 15.0,
+      "frame_count": 36
+    },
+    {
+      "sample_id": "confirmatory/src_astronaut/attack_temporal_reorder",
+      "split": "confirmatory",
+      "source_cluster": "src_astronaut",
+      "source_license": "Public domain (NASA) via scikit-image",
+      "variant": "attack_temporal_reorder",
+      "rel_path": "data/raw/m09_video_corpus/confirmatory/src_astronaut/attack_temporal_reorder.mp4",
+      "sha256": "sha256:75a1ca0913f98680f1c12d482c51343f8be05fd06685ff3e6e42940f9e668f3d",
+      "ground_truth_label": "manipulated",
+      "tamper_type": "temporal_reorder",
+      "has_c2pa_manifest": false,
+      "c2pa_bmff_valid": false,
+      "gt_intervals_us": [
+        [
+          666670,
+          1333340
+        ]
+      ],
+      "fps": 15.0,
+      "frame_count": 36
+    },
+    {
+      "sample_id": "confirmatory/src_astronaut/attack_c2pa_signed_broken_mdat",
+      "split": "confirmatory",
+      "source_cluster": "src_astronaut",
+      "source_license": "Public domain (NASA) via scikit-image",
+      "variant": "attack_c2pa_signed_broken_mdat",
+      "rel_path": "data/raw/m09_video_corpus/confirmatory/src_astronaut/attack_c2pa_signed_broken_mdat.mp4",
+      "sha256": "sha256:6d4f52f32fb216109912e6bc3ebc7d3ea49129067c38f86966da9ffe8e7fb7b5",
+      "ground_truth_label": "manipulated",
+      "tamper_type": "c2pa_bmff_byte_tamper",
+      "has_c2pa_manifest": true,
+      "c2pa_bmff_valid": false,
+      "gt_intervals_us": [
+        [
+          0,
+          2400012
+        ]
+      ],
+      "fps": 15.0,
+      "frame_count": 36
+    },
+    {
+      "sample_id": "confirmatory/src_astronaut/attack_c2pa_signed_plus_splice",
+      "split": "confirmatory",
+      "source_cluster": "src_astronaut",
+      "source_license": "Public domain (NASA) via scikit-image",
+      "variant": "attack_c2pa_signed_plus_splice",
+      "rel_path": "data/raw/m09_video_corpus/confirmatory/src_astronaut/attack_c2pa_signed_plus_splice.mp4",
+      "sha256": "sha256:fa4c16b3995012167392979c65c2829ed3dfa5f0fb2ee88caab1f1c68b6acd6b",
+      "ground_truth_label": "manipulated",
+      "tamper_type": "c2pa_signed_manipulated_conflict",
+      "has_c2pa_manifest": true,
+      "c2pa_bmff_valid": true,
+      "gt_intervals_us": [
+        [
+          933338,
+          1400007
+        ]
+      ],
+      "fps": 15.0,
+      "frame_count": 36
+    },
+    {
+      "sample_id": "confirmatory/src_brick/clean_unsigned",
+      "split": "confirmatory",
+      "source_cluster": "src_brick",
+      "source_license": "CC0 / BSD-3-Clause scikit-image",
+      "variant": "clean_unsigned",
+      "rel_path": "data/raw/m09_video_corpus/confirmatory/src_brick/clean_unsigned.mp4",
+      "sha256": "sha256:a1ee233c051c3916da71c249eec8412040acf3e715f1088ddc7bb91a17326477",
+      "ground_truth_label": "clean",
+      "tamper_type": "none",
+      "has_c2pa_manifest": false,
+      "c2pa_bmff_valid": false,
+      "gt_intervals_us": [],
+      "fps": 15.0,
+      "frame_count": 36
+    },
+    {
+      "sample_id": "confirmatory/src_brick/clean_signed_c2pa",
+      "split": "confirmatory",
+      "source_cluster": "src_brick",
+      "source_license": "CC0 / BSD-3-Clause scikit-image",
+      "variant": "clean_signed_c2pa",
+      "rel_path": "data/raw/m09_video_corpus/confirmatory/src_brick/clean_signed_c2pa.mp4",
+      "sha256": "sha256:21570d21b36aa1c16581beee6cf40abba3f2cf180ab0b30411450513552bab50",
+      "ground_truth_label": "clean",
+      "tamper_type": "none",
+      "has_c2pa_manifest": true,
+      "c2pa_bmff_valid": true,
+      "gt_intervals_us": [],
+      "fps": 15.0,
+      "frame_count": 36
+    },
+    {
+      "sample_id": "confirmatory/src_brick/benign_crf28_recompress",
+      "split": "confirmatory",
+      "source_cluster": "src_brick",
+      "source_license": "CC0 / BSD-3-Clause scikit-image",
+      "variant": "benign_crf28_recompress",
+      "rel_path": "data/raw/m09_video_corpus/confirmatory/src_brick/benign_crf28_recompress.mp4",
+      "sha256": "sha256:8746414454e8727c365432b098b9677587ad56aee5b685990995ffd54f65a068",
+      "ground_truth_label": "clean",
+      "tamper_type": "benign_crf28",
+      "has_c2pa_manifest": false,
+      "c2pa_bmff_valid": false,
+      "gt_intervals_us": [],
+      "fps": 15.0,
+      "frame_count": 36
+    },
+    {
+      "sample_id": "confirmatory/src_brick/benign_exposure_fade",
+      "split": "confirmatory",
+      "source_cluster": "src_brick",
+      "source_license": "CC0 / BSD-3-Clause scikit-image",
+      "variant": "benign_exposure_fade",
+      "rel_path": "data/raw/m09_video_corpus/confirmatory/src_brick/benign_exposure_fade.mp4",
+      "sha256": "sha256:93fcafe46dadf94a94f5223ac66126ad60ceb6e81b5fc87e608d76178a764012",
+      "ground_truth_label": "clean",
+      "tamper_type": "benign_exposure_fade",
+      "has_c2pa_manifest": false,
+      "c2pa_bmff_valid": false,
+      "gt_intervals_us": [],
+      "fps": 15.0,
+      "frame_count": 36
+    },
+    {
+      "sample_id": "confirmatory/src_brick/benign_static_hold",
+      "split": "confirmatory",
+      "source_cluster": "src_brick",
+      "source_license": "CC0 / BSD-3-Clause scikit-image",
+      "variant": "benign_static_hold",
+      "rel_path": "data/raw/m09_video_corpus/confirmatory/src_brick/benign_static_hold.mp4",
+      "sha256": "sha256:2ca29e5a5c7a6f831ab79ac3a32db5fe5f20cd45ee98a6054b4d21344f3a5392",
+      "ground_truth_label": "clean",
+      "tamper_type": "benign_static_hold",
+      "has_c2pa_manifest": false,
+      "c2pa_bmff_valid": false,
+      "gt_intervals_us": [],
+      "fps": 15.0,
+      "frame_count": 36
+    },
+    {
+      "sample_id": "confirmatory/src_brick/attack_segment_splice",
+      "split": "confirmatory",
+      "source_cluster": "src_brick",
+      "source_license": "CC0 / BSD-3-Clause scikit-image",
+      "variant": "attack_segment_splice",
+      "rel_path": "data/raw/m09_video_corpus/confirmatory/src_brick/attack_segment_splice.mp4",
+      "sha256": "sha256:111be64145172c6f4be8db429544ad90216d4a8534f5856314ac5d5ed60240aa",
+      "ground_truth_label": "manipulated",
+      "tamper_type": "temporal_segment_splice",
+      "has_c2pa_manifest": false,
+      "c2pa_bmff_valid": false,
+      "gt_intervals_us": [
+        [
+          933338,
+          1466674
+        ]
+      ],
+      "fps": 15.0,
+      "frame_count": 36
+    },
+    {
+      "sample_id": "confirmatory/src_brick/attack_frame_insertion_flash",
+      "split": "confirmatory",
+      "source_cluster": "src_brick",
+      "source_license": "CC0 / BSD-3-Clause scikit-image",
+      "variant": "attack_frame_insertion_flash",
+      "rel_path": "data/raw/m09_video_corpus/confirmatory/src_brick/attack_frame_insertion_flash.mp4",
+      "sha256": "sha256:92ab1fed7654f2582cf1800e43839727753c19e975b0afc188aace488fcdfb69",
+      "ground_truth_label": "manipulated",
+      "tamper_type": "short_insertion",
+      "has_c2pa_manifest": false,
+      "c2pa_bmff_valid": false,
+      "gt_intervals_us": [
+        [
+          1066672,
+          1200006
+        ]
+      ],
+      "fps": 15.0,
+      "frame_count": 36
+    },
+    {
+      "sample_id": "confirmatory/src_brick/attack_frame_duplication",
+      "split": "confirmatory",
+      "source_cluster": "src_brick",
+      "source_license": "CC0 / BSD-3-Clause scikit-image",
+      "variant": "attack_frame_duplication",
+      "rel_path": "data/raw/m09_video_corpus/confirmatory/src_brick/attack_frame_duplication.mp4",
+      "sha256": "sha256:9cde829f23ab638f8ea3b82d13a3bbf766004503d95ebeb1da17f39e468cf900",
+      "ground_truth_label": "manipulated",
+      "tamper_type": "frame_duplication",
+      "has_c2pa_manifest": false,
+      "c2pa_bmff_valid": false,
+      "gt_intervals_us": [
+        [
+          1200006,
+          1533341
+        ]
+      ],
+      "fps": 15.0,
+      "frame_count": 36
+    },
+    {
+      "sample_id": "confirmatory/src_brick/attack_frame_spatial_splice",
+      "split": "confirmatory",
+      "source_cluster": "src_brick",
+      "source_license": "CC0 / BSD-3-Clause scikit-image",
+      "variant": "attack_frame_spatial_splice",
+      "rel_path": "data/raw/m09_video_corpus/confirmatory/src_brick/attack_frame_spatial_splice.mp4",
+      "sha256": "sha256:1a5dc040eb737be0ae54f14ff981937c5d85e8ef7c530b6bcba38044ef90e022",
+      "ground_truth_label": "manipulated",
+      "tamper_type": "spatial_frame_splice",
+      "has_c2pa_manifest": false,
+      "c2pa_bmff_valid": false,
+      "gt_intervals_us": [
+        [
+          1000005,
+          1400007
+        ]
+      ],
+      "fps": 15.0,
+      "frame_count": 36
+    },
+    {
+      "sample_id": "confirmatory/src_brick/attack_temporal_reorder",
+      "split": "confirmatory",
+      "source_cluster": "src_brick",
+      "source_license": "CC0 / BSD-3-Clause scikit-image",
+      "variant": "attack_temporal_reorder",
+      "rel_path": "data/raw/m09_video_corpus/confirmatory/src_brick/attack_temporal_reorder.mp4",
+      "sha256": "sha256:2318c5fea9a9bd31a9b042596848841da3de3363dc67a4b4b99fda303c8f6bb6",
+      "ground_truth_label": "manipulated",
+      "tamper_type": "temporal_reorder",
+      "has_c2pa_manifest": false,
+      "c2pa_bmff_valid": false,
+      "gt_intervals_us": [
+        [
+          666670,
+          1333340
+        ]
+      ],
+      "fps": 15.0,
+      "frame_count": 36
+    },
+    {
+      "sample_id": "confirmatory/src_brick/attack_c2pa_signed_broken_mdat",
+      "split": "confirmatory",
+      "source_cluster": "src_brick",
+      "source_license": "CC0 / BSD-3-Clause scikit-image",
+      "variant": "attack_c2pa_signed_broken_mdat",
+      "rel_path": "data/raw/m09_video_corpus/confirmatory/src_brick/attack_c2pa_signed_broken_mdat.mp4",
+      "sha256": "sha256:f702747bbc8554a2157ff3a8875e55d3b615506ac6ff25977e3b7365da14c820",
+      "ground_truth_label": "manipulated",
+      "tamper_type": "c2pa_bmff_byte_tamper",
+      "has_c2pa_manifest": true,
+      "c2pa_bmff_valid": false,
+      "gt_intervals_us": [
+        [
+          0,
+          2400012
+        ]
+      ],
+      "fps": 15.0,
+      "frame_count": 36
+    },
+    {
+      "sample_id": "confirmatory/src_brick/attack_c2pa_signed_plus_splice",
+      "split": "confirmatory",
+      "source_cluster": "src_brick",
+      "source_license": "CC0 / BSD-3-Clause scikit-image",
+      "variant": "attack_c2pa_signed_plus_splice",
+      "rel_path": "data/raw/m09_video_corpus/confirmatory/src_brick/attack_c2pa_signed_plus_splice.mp4",
+      "sha256": "sha256:958abb35f27c31fe560dc6a0c91827ee769a9878fc93842240f4e579eba08e14",
+      "ground_truth_label": "manipulated",
+      "tamper_type": "c2pa_signed_manipulated_conflict",
+      "has_c2pa_manifest": true,
+      "c2pa_bmff_valid": true,
+      "gt_intervals_us": [
+        [
+          933338,
+          1400007
+        ]
+      ],
+      "fps": 15.0,
+      "frame_count": 36
+    },
+    {
+      "sample_id": "confirmatory/src_camera/clean_unsigned",
+      "split": "confirmatory",
+      "source_cluster": "src_camera",
+      "source_license": "CC0 / BSD-3-Clause scikit-image",
+      "variant": "clean_unsigned",
+      "rel_path": "data/raw/m09_video_corpus/confirmatory/src_camera/clean_unsigned.mp4",
+      "sha256": "sha256:1d5269e93fcc0738c987e4652c1836a80c19ef7eabc8f97794526c0b1273b559",
+      "ground_truth_label": "clean",
+      "tamper_type": "none",
+      "has_c2pa_manifest": false,
+      "c2pa_bmff_valid": false,
+      "gt_intervals_us": [],
+      "fps": 15.0,
+      "frame_count": 36
+    },
+    {
+      "sample_id": "confirmatory/src_camera/clean_signed_c2pa",
+      "split": "confirmatory",
+      "source_cluster": "src_camera",
+      "source_license": "CC0 / BSD-3-Clause scikit-image",
+      "variant": "clean_signed_c2pa",
+      "rel_path": "data/raw/m09_video_corpus/confirmatory/src_camera/clean_signed_c2pa.mp4",
+      "sha256": "sha256:3d8bad55afb2224d0052b285d92f20d5a79b3c45f2973c7abd604b0d2ea97e09",
+      "ground_truth_label": "clean",
+      "tamper_type": "none",
+      "has_c2pa_manifest": true,
+      "c2pa_bmff_valid": true,
+      "gt_intervals_us": [],
+      "fps": 15.0,
+      "frame_count": 36
+    },
+    {
+      "sample_id": "confirmatory/src_camera/benign_crf28_recompress",
+      "split": "confirmatory",
+      "source_cluster": "src_camera",
+      "source_license": "CC0 / BSD-3-Clause scikit-image",
+      "variant": "benign_crf28_recompress",
+      "rel_path": "data/raw/m09_video_corpus/confirmatory/src_camera/benign_crf28_recompress.mp4",
+      "sha256": "sha256:362dc5240170c4dfbe11981859adc4f9949dbd13193a0ef36fb83bf3a453e37e",
+      "ground_truth_label": "clean",
+      "tamper_type": "benign_crf28",
+      "has_c2pa_manifest": false,
+      "c2pa_bmff_valid": false,
+      "gt_intervals_us": [],
+      "fps": 15.0,
+      "frame_count": 36
+    },
+    {
+      "sample_id": "confirmatory/src_camera/benign_exposure_fade",
+      "split": "confirmatory",
+      "source_cluster": "src_camera",
+      "source_license": "CC0 / BSD-3-Clause scikit-image",
+      "variant": "benign_exposure_fade",
+      "rel_path": "data/raw/m09_video_corpus/confirmatory/src_camera/benign_exposure_fade.mp4",
+      "sha256": "sha256:b25b3f40071ad73c4d5b42da1e6e647109bb0e5684aa91dc41477e200c3dbd11",
+      "ground_truth_label": "clean",
+      "tamper_type": "benign_exposure_fade",
+      "has_c2pa_manifest": false,
+      "c2pa_bmff_valid": false,
+      "gt_intervals_us": [],
+      "fps": 15.0,
+      "frame_count": 36
+    },
+    {
+      "sample_id": "confirmatory/src_camera/benign_static_hold",
+      "split": "confirmatory",
+      "source_cluster": "src_camera",
+      "source_license": "CC0 / BSD-3-Clause scikit-image",
+      "variant": "benign_static_hold",
+      "rel_path": "data/raw/m09_video_corpus/confirmatory/src_camera/benign_static_hold.mp4",
+      "sha256": "sha256:94e414710261c56c2dc0058cfcc72a11cbf9b728c49e879f05b320924a4a8857",
+      "ground_truth_label": "clean",
+      "tamper_type": "benign_static_hold",
+      "has_c2pa_manifest": false,
+      "c2pa_bmff_valid": false,
+      "gt_intervals_us": [],
+      "fps": 15.0,
+      "frame_count": 36
+    },
+    {
+      "sample_id": "confirmatory/src_camera/attack_segment_splice",
+      "split": "confirmatory",
+      "source_cluster": "src_camera",
+      "source_license": "CC0 / BSD-3-Clause scikit-image",
+      "variant": "attack_segment_splice",
+      "rel_path": "data/raw/m09_video_corpus/confirmatory/src_camera/attack_segment_splice.mp4",
+      "sha256": "sha256:3aa787619917e732c91caf4d2c7fa08e3ccd60eeb6fb31db24009df4a1113399",
+      "ground_truth_label": "manipulated",
+      "tamper_type": "temporal_segment_splice",
+      "has_c2pa_manifest": false,
+      "c2pa_bmff_valid": false,
+      "gt_intervals_us": [
+        [
+          933338,
+          1466674
+        ]
+      ],
+      "fps": 15.0,
+      "frame_count": 36
+    },
+    {
+      "sample_id": "confirmatory/src_camera/attack_frame_insertion_flash",
+      "split": "confirmatory",
+      "source_cluster": "src_camera",
+      "source_license": "CC0 / BSD-3-Clause scikit-image",
+      "variant": "attack_frame_insertion_flash",
+      "rel_path": "data/raw/m09_video_corpus/confirmatory/src_camera/attack_frame_insertion_flash.mp4",
+      "sha256": "sha256:a1171f0c9d22a84ea9f3ab938e3e9e756a3810159e5283c55f8b49d975ec358e",
+      "ground_truth_label": "manipulated",
+      "tamper_type": "short_insertion",
+      "has_c2pa_manifest": false,
+      "c2pa_bmff_valid": false,
+      "gt_intervals_us": [
+        [
+          1066672,
+          1200006
+        ]
+      ],
+      "fps": 15.0,
+      "frame_count": 36
+    },
+    {
+      "sample_id": "confirmatory/src_camera/attack_frame_duplication",
+      "split": "confirmatory",
+      "source_cluster": "src_camera",
+      "source_license": "CC0 / BSD-3-Clause scikit-image",
+      "variant": "attack_frame_duplication",
+      "rel_path": "data/raw/m09_video_corpus/confirmatory/src_camera/attack_frame_duplication.mp4",
+      "sha256": "sha256:de490fe84a2440f13e32ad95ff69503432c0f74e919e8e871bf9e05707353de2",
+      "ground_truth_label": "manipulated",
+      "tamper_type": "frame_duplication",
+      "has_c2pa_manifest": false,
+      "c2pa_bmff_valid": false,
+      "gt_intervals_us": [
+        [
+          1200006,
+          1533341
+        ]
+      ],
+      "fps": 15.0,
+      "frame_count": 36
+    },
+    {
+      "sample_id": "confirmatory/src_camera/attack_frame_spatial_splice",
+      "split": "confirmatory",
+      "source_cluster": "src_camera",
+      "source_license": "CC0 / BSD-3-Clause scikit-image",
+      "variant": "attack_frame_spatial_splice",
+      "rel_path": "data/raw/m09_video_corpus/confirmatory/src_camera/attack_frame_spatial_splice.mp4",
+      "sha256": "sha256:b1f03869cce516b2bc9b4e17593ce1e6e4c474339040888f87a131dfc28390e2",
+      "ground_truth_label": "manipulated",
+      "tamper_type": "spatial_frame_splice",
+      "has_c2pa_manifest": false,
+      "c2pa_bmff_valid": false,
+      "gt_intervals_us": [
+        [
+          1000005,
+          1400007
+        ]
+      ],
+      "fps": 15.0,
+      "frame_count": 36
+    },
+    {
+      "sample_id": "confirmatory/src_camera/attack_temporal_reorder",
+      "split": "confirmatory",
+      "source_cluster": "src_camera",
+      "source_license": "CC0 / BSD-3-Clause scikit-image",
+      "variant": "attack_temporal_reorder",
+      "rel_path": "data/raw/m09_video_corpus/confirmatory/src_camera/attack_temporal_reorder.mp4",
+      "sha256": "sha256:8d4cca9544e44435a1765ebac27d61646297aba8f8e5ebe4a5f8ca0148036616",
+      "ground_truth_label": "manipulated",
+      "tamper_type": "temporal_reorder",
+      "has_c2pa_manifest": false,
+      "c2pa_bmff_valid": false,
+      "gt_intervals_us": [
+        [
+          666670,
+          1333340
+        ]
+      ],
+      "fps": 15.0,
+      "frame_count": 36
+    },
+    {
+      "sample_id": "confirmatory/src_camera/attack_c2pa_signed_broken_mdat",
+      "split": "confirmatory",
+      "source_cluster": "src_camera",
+      "source_license": "CC0 / BSD-3-Clause scikit-image",
+      "variant": "attack_c2pa_signed_broken_mdat",
+      "rel_path": "data/raw/m09_video_corpus/confirmatory/src_camera/attack_c2pa_signed_broken_mdat.mp4",
+      "sha256": "sha256:16283a078860e3680ef3682a94726916f5a55fd769a19c4f601c91226d016acd",
+      "ground_truth_label": "manipulated",
+      "tamper_type": "c2pa_bmff_byte_tamper",
+      "has_c2pa_manifest": true,
+      "c2pa_bmff_valid": false,
+      "gt_intervals_us": [
+        [
+          0,
+          2400012
+        ]
+      ],
+      "fps": 15.0,
+      "frame_count": 36
+    },
+    {
+      "sample_id": "confirmatory/src_camera/attack_c2pa_signed_plus_splice",
+      "split": "confirmatory",
+      "source_cluster": "src_camera",
+      "source_license": "CC0 / BSD-3-Clause scikit-image",
+      "variant": "attack_c2pa_signed_plus_splice",
+      "rel_path": "data/raw/m09_video_corpus/confirmatory/src_camera/attack_c2pa_signed_plus_splice.mp4",
+      "sha256": "sha256:efc10190c869e021c9fefe15bd9b14dcf73074eaebaa70dabbb916fc00505d80",
+      "ground_truth_label": "manipulated",
+      "tamper_type": "c2pa_signed_manipulated_conflict",
+      "has_c2pa_manifest": true,
+      "c2pa_bmff_valid": true,
+      "gt_intervals_us": [
+        [
+          933338,
+          1400007
+        ]
+      ],
+      "fps": 15.0,
+      "frame_count": 36
+    },
+    {
+      "sample_id": "confirmatory/src_cat/clean_unsigned",
+      "split": "confirmatory",
+      "source_cluster": "src_cat",
+      "source_license": "CC0 (Stefan van der Walt) via scikit-image",
+      "variant": "clean_unsigned",
+      "rel_path": "data/raw/m09_video_corpus/confirmatory/src_cat/clean_unsigned.mp4",
+      "sha256": "sha256:39c6df444ca0093ebbbc52c792ed8e7751b32913c03415654262448ca3039a00",
+      "ground_truth_label": "clean",
+      "tamper_type": "none",
+      "has_c2pa_manifest": false,
+      "c2pa_bmff_valid": false,
+      "gt_intervals_us": [],
+      "fps": 15.0,
+      "frame_count": 36
+    },
+    {
+      "sample_id": "confirmatory/src_cat/clean_signed_c2pa",
+      "split": "confirmatory",
+      "source_cluster": "src_cat",
+      "source_license": "CC0 (Stefan van der Walt) via scikit-image",
+      "variant": "clean_signed_c2pa",
+      "rel_path": "data/raw/m09_video_corpus/confirmatory/src_cat/clean_signed_c2pa.mp4",
+      "sha256": "sha256:7236695f634efd05c44a1c24d7e7aa7c1ae3abc4b331350a8c2baf040877c2f9",
+      "ground_truth_label": "clean",
+      "tamper_type": "none",
+      "has_c2pa_manifest": true,
+      "c2pa_bmff_valid": true,
+      "gt_intervals_us": [],
+      "fps": 15.0,
+      "frame_count": 36
+    },
+    {
+      "sample_id": "confirmatory/src_cat/benign_crf28_recompress",
+      "split": "confirmatory",
+      "source_cluster": "src_cat",
+      "source_license": "CC0 (Stefan van der Walt) via scikit-image",
+      "variant": "benign_crf28_recompress",
+      "rel_path": "data/raw/m09_video_corpus/confirmatory/src_cat/benign_crf28_recompress.mp4",
+      "sha256": "sha256:567a232a84c79e6e30eede96adccf6a27beb4022ec1ee3bb84a8343baf876fd9",
+      "ground_truth_label": "clean",
+      "tamper_type": "benign_crf28",
+      "has_c2pa_manifest": false,
+      "c2pa_bmff_valid": false,
+      "gt_intervals_us": [],
+      "fps": 15.0,
+      "frame_count": 36
+    },
+    {
+      "sample_id": "confirmatory/src_cat/benign_exposure_fade",
+      "split": "confirmatory",
+      "source_cluster": "src_cat",
+      "source_license": "CC0 (Stefan van der Walt) via scikit-image",
+      "variant": "benign_exposure_fade",
+      "rel_path": "data/raw/m09_video_corpus/confirmatory/src_cat/benign_exposure_fade.mp4",
+      "sha256": "sha256:f2f8b9a7ea9959d1c65f2dfb07e9ec2c91f14ae783125af103684cd800695049",
+      "ground_truth_label": "clean",
+      "tamper_type": "benign_exposure_fade",
+      "has_c2pa_manifest": false,
+      "c2pa_bmff_valid": false,
+      "gt_intervals_us": [],
+      "fps": 15.0,
+      "frame_count": 36
+    },
+    {
+      "sample_id": "confirmatory/src_cat/benign_static_hold",
+      "split": "confirmatory",
+      "source_cluster": "src_cat",
+      "source_license": "CC0 (Stefan van der Walt) via scikit-image",
+      "variant": "benign_static_hold",
+      "rel_path": "data/raw/m09_video_corpus/confirmatory/src_cat/benign_static_hold.mp4",
+      "sha256": "sha256:5f5baf80babf02e33286542781644a6dba788bd630e09041edd843a3a83bbf04",
+      "ground_truth_label": "clean",
+      "tamper_type": "benign_static_hold",
+      "has_c2pa_manifest": false,
+      "c2pa_bmff_valid": false,
+      "gt_intervals_us": [],
+      "fps": 15.0,
+      "frame_count": 36
+    },
+    {
+      "sample_id": "confirmatory/src_cat/attack_segment_splice",
+      "split": "confirmatory",
+      "source_cluster": "src_cat",
+      "source_license": "CC0 (Stefan van der Walt) via scikit-image",
+      "variant": "attack_segment_splice",
+      "rel_path": "data/raw/m09_video_corpus/confirmatory/src_cat/attack_segment_splice.mp4",
+      "sha256": "sha256:9aad2444c63a0ecf985ee28a8353c159f5bccbf97b3b336b9585e84b6fc52db1",
+      "ground_truth_label": "manipulated",
+      "tamper_type": "temporal_segment_splice",
+      "has_c2pa_manifest": false,
+      "c2pa_bmff_valid": false,
+      "gt_intervals_us": [
+        [
+          933338,
+          1466674
+        ]
+      ],
+      "fps": 15.0,
+      "frame_count": 36
+    },
+    {
+      "sample_id": "confirmatory/src_cat/attack_frame_insertion_flash",
+      "split": "confirmatory",
+      "source_cluster": "src_cat",
+      "source_license": "CC0 (Stefan van der Walt) via scikit-image",
+      "variant": "attack_frame_insertion_flash",
+      "rel_path": "data/raw/m09_video_corpus/confirmatory/src_cat/attack_frame_insertion_flash.mp4",
+      "sha256": "sha256:a2e28df81bfbb94c33193f157eaa20be48441fc049c15a697065ed29026a8fae",
+      "ground_truth_label": "manipulated",
+      "tamper_type": "short_insertion",
+      "has_c2pa_manifest": false,
+      "c2pa_bmff_valid": false,
+      "gt_intervals_us": [
+        [
+          1066672,
+          1200006
+        ]
+      ],
+      "fps": 15.0,
+      "frame_count": 36
+    },
+    {
+      "sample_id": "confirmatory/src_cat/attack_frame_duplication",
+      "split": "confirmatory",
+      "source_cluster": "src_cat",
+      "source_license": "CC0 (Stefan van der Walt) via scikit-image",
+      "variant": "attack_frame_duplication",
+      "rel_path": "data/raw/m09_video_corpus/confirmatory/src_cat/attack_frame_duplication.mp4",
+      "sha256": "sha256:ad468e5731872e47cb363859d4806e8819da9083810a4622b5270ac704ecf6f3",
+      "ground_truth_label": "manipulated",
+      "tamper_type": "frame_duplication",
+      "has_c2pa_manifest": false,
+      "c2pa_bmff_valid": false,
+      "gt_intervals_us": [
+        [
+          1200006,
+          1533341
+        ]
+      ],
+      "fps": 15.0,
+      "frame_count": 36
+    },
+    {
+      "sample_id": "confirmatory/src_cat/attack_frame_spatial_splice",
+      "split": "confirmatory",
+      "source_cluster": "src_cat",
+      "source_license": "CC0 (Stefan van der Walt) via scikit-image",
+      "variant": "attack_frame_spatial_splice",
+      "rel_path": "data/raw/m09_video_corpus/confirmatory/src_cat/attack_frame_spatial_splice.mp4",
+      "sha256": "sha256:3d0f6b0e14d3a880ef93e18d6897feafff671734d19ba0bf555497cfb801c432",
+      "ground_truth_label": "manipulated",
+      "tamper_type": "spatial_frame_splice",
+      "has_c2pa_manifest": false,
+      "c2pa_bmff_valid": false,
+      "gt_intervals_us": [
+        [
+          1000005,
+          1400007
+        ]
+      ],
+      "fps": 15.0,
+      "frame_count": 36
+    },
+    {
+      "sample_id": "confirmatory/src_cat/attack_temporal_reorder",
+      "split": "confirmatory",
+      "source_cluster": "src_cat",
+      "source_license": "CC0 (Stefan van der Walt) via scikit-image",
+      "variant": "attack_temporal_reorder",
+      "rel_path": "data/raw/m09_video_corpus/confirmatory/src_cat/attack_temporal_reorder.mp4",
+      "sha256": "sha256:25a204bb42fc8b56b0657dc73e0cea7f943bdff5b18c00094564155e866a0d23",
+      "ground_truth_label": "manipulated",
+      "tamper_type": "temporal_reorder",
+      "has_c2pa_manifest": false,
+      "c2pa_bmff_valid": false,
+      "gt_intervals_us": [
+        [
+          666670,
+          1333340
+        ]
+      ],
+      "fps": 15.0,
+      "frame_count": 36
+    },
+    {
+      "sample_id": "confirmatory/src_cat/attack_c2pa_signed_broken_mdat",
+      "split": "confirmatory",
+      "source_cluster": "src_cat",
+      "source_license": "CC0 (Stefan van der Walt) via scikit-image",
+      "variant": "attack_c2pa_signed_broken_mdat",
+      "rel_path": "data/raw/m09_video_corpus/confirmatory/src_cat/attack_c2pa_signed_broken_mdat.mp4",
+      "sha256": "sha256:b6e22db8a0e38294f404c24d20c9ebfbe991f6aab162af7383af85dcd04e8c1f",
+      "ground_truth_label": "manipulated",
+      "tamper_type": "c2pa_bmff_byte_tamper",
+      "has_c2pa_manifest": true,
+      "c2pa_bmff_valid": false,
+      "gt_intervals_us": [
+        [
+          0,
+          2400012
+        ]
+      ],
+      "fps": 15.0,
+      "frame_count": 36
+    },
+    {
+      "sample_id": "confirmatory/src_cat/attack_c2pa_signed_plus_splice",
+      "split": "confirmatory",
+      "source_cluster": "src_cat",
+      "source_license": "CC0 (Stefan van der Walt) via scikit-image",
+      "variant": "attack_c2pa_signed_plus_splice",
+      "rel_path": "data/raw/m09_video_corpus/confirmatory/src_cat/attack_c2pa_signed_plus_splice.mp4",
+      "sha256": "sha256:a7fbf71813bdfe9b8e0e027e024cccfad70a261b8f22f373467ef552676aa5ca",
+      "ground_truth_label": "manipulated",
+      "tamper_type": "c2pa_signed_manipulated_conflict",
+      "has_c2pa_manifest": true,
+      "c2pa_bmff_valid": true,
+      "gt_intervals_us": [
+        [
+          933338,
+          1400007
+        ]
+      ],
+      "fps": 15.0,
+      "frame_count": 36
+    },
+    {
+      "sample_id": "confirmatory/src_cell/clean_unsigned",
+      "split": "confirmatory",
+      "source_cluster": "src_cell",
+      "source_license": "BSD-3-Clause scikit-image",
+      "variant": "clean_unsigned",
+      "rel_path": "data/raw/m09_video_corpus/confirmatory/src_cell/clean_unsigned.mp4",
+      "sha256": "sha256:d6fbc64ef15403dc9d1c1cafc09a70e542330278b8112b36c5e732ba6796421f",
+      "ground_truth_label": "clean",
+      "tamper_type": "none",
+      "has_c2pa_manifest": false,
+      "c2pa_bmff_valid": false,
+      "gt_intervals_us": [],
+      "fps": 15.0,
+      "frame_count": 36
+    },
+    {
+      "sample_id": "confirmatory/src_cell/clean_signed_c2pa",
+      "split": "confirmatory",
+      "source_cluster": "src_cell",
+      "source_license": "BSD-3-Clause scikit-image",
+      "variant": "clean_signed_c2pa",
+      "rel_path": "data/raw/m09_video_corpus/confirmatory/src_cell/clean_signed_c2pa.mp4",
+      "sha256": "sha256:6224af2b74a4e08883ecbee7e5ba7385331c73972e92e36750edf40fe54d59f2",
+      "ground_truth_label": "clean",
+      "tamper_type": "none",
+      "has_c2pa_manifest": true,
+      "c2pa_bmff_valid": true,
+      "gt_intervals_us": [],
+      "fps": 15.0,
+      "frame_count": 36
+    },
+    {
+      "sample_id": "confirmatory/src_cell/benign_crf28_recompress",
+      "split": "confirmatory",
+      "source_cluster": "src_cell",
+      "source_license": "BSD-3-Clause scikit-image",
+      "variant": "benign_crf28_recompress",
+      "rel_path": "data/raw/m09_video_corpus/confirmatory/src_cell/benign_crf28_recompress.mp4",
+      "sha256": "sha256:7ff89871f5f4fb94d67833460ce1076a3352e7194f4d8fa47d5443c86223945b",
+      "ground_truth_label": "clean",
+      "tamper_type": "benign_crf28",
+      "has_c2pa_manifest": false,
+      "c2pa_bmff_valid": false,
+      "gt_intervals_us": [],
+      "fps": 15.0,
+      "frame_count": 36
+    },
+    {
+      "sample_id": "confirmatory/src_cell/benign_exposure_fade",
+      "split": "confirmatory",
+      "source_cluster": "src_cell",
+      "source_license": "BSD-3-Clause scikit-image",
+      "variant": "benign_exposure_fade",
+      "rel_path": "data/raw/m09_video_corpus/confirmatory/src_cell/benign_exposure_fade.mp4",
+      "sha256": "sha256:cd29cd97a83ac6808d20bea053dbdc3aa4e53295a818fe753523ad295ad38bd7",
+      "ground_truth_label": "clean",
+      "tamper_type": "benign_exposure_fade",
+      "has_c2pa_manifest": false,
+      "c2pa_bmff_valid": false,
+      "gt_intervals_us": [],
+      "fps": 15.0,
+      "frame_count": 36
+    },
+    {
+      "sample_id": "confirmatory/src_cell/benign_static_hold",
+      "split": "confirmatory",
+      "source_cluster": "src_cell",
+      "source_license": "BSD-3-Clause scikit-image",
+      "variant": "benign_static_hold",
+      "rel_path": "data/raw/m09_video_corpus/confirmatory/src_cell/benign_static_hold.mp4",
+      "sha256": "sha256:88143dca71178a36ef0f264a3c4445bf0a32a413525c1e2d75939fde16a3a288",
+      "ground_truth_label": "clean",
+      "tamper_type": "benign_static_hold",
+      "has_c2pa_manifest": false,
+      "c2pa_bmff_valid": false,
+      "gt_intervals_us": [],
+      "fps": 15.0,
+      "frame_count": 36
+    },
+    {
+      "sample_id": "confirmatory/src_cell/attack_segment_splice",
+      "split": "confirmatory",
+      "source_cluster": "src_cell",
+      "source_license": "BSD-3-Clause scikit-image",
+      "variant": "attack_segment_splice",
+      "rel_path": "data/raw/m09_video_corpus/confirmatory/src_cell/attack_segment_splice.mp4",
+      "sha256": "sha256:214369e2471b4e44676655e82e18af41c78ba7aa7ede9d407f9ad6d7dd13ef66",
+      "ground_truth_label": "manipulated",
+      "tamper_type": "temporal_segment_splice",
+      "has_c2pa_manifest": false,
+      "c2pa_bmff_valid": false,
+      "gt_intervals_us": [
+        [
+          933338,
+          1466674
+        ]
+      ],
+      "fps": 15.0,
+      "frame_count": 36
+    },
+    {
+      "sample_id": "confirmatory/src_cell/attack_frame_insertion_flash",
+      "split": "confirmatory",
+      "source_cluster": "src_cell",
+      "source_license": "BSD-3-Clause scikit-image",
+      "variant": "attack_frame_insertion_flash",
+      "rel_path": "data/raw/m09_video_corpus/confirmatory/src_cell/attack_frame_insertion_flash.mp4",
+      "sha256": "sha256:aec309c711e81b16feb5854aad492717c6ae1ffb90894540c5baaa1f02465121",
+      "ground_truth_label": "manipulated",
+      "tamper_type": "short_insertion",
+      "has_c2pa_manifest": false,
+      "c2pa_bmff_valid": false,
+      "gt_intervals_us": [
+        [
+          1066672,
+          1200006
+        ]
+      ],
+      "fps": 15.0,
+      "frame_count": 36
+    },
+    {
+      "sample_id": "confirmatory/src_cell/attack_frame_duplication",
+      "split": "confirmatory",
+      "source_cluster": "src_cell",
+      "source_license": "BSD-3-Clause scikit-image",
+      "variant": "attack_frame_duplication",
+      "rel_path": "data/raw/m09_video_corpus/confirmatory/src_cell/attack_frame_duplication.mp4",
+      "sha256": "sha256:81b68e8a6a2b0b099a87987ce894c45d9762001891248807722a32147be43d78",
+      "ground_truth_label": "manipulated",
+      "tamper_type": "frame_duplication",
+      "has_c2pa_manifest": false,
+      "c2pa_bmff_valid": false,
+      "gt_intervals_us": [
+        [
+          1200006,
+          1533341
+        ]
+      ],
+      "fps": 15.0,
+      "frame_count": 36
+    },
+    {
+      "sample_id": "confirmatory/src_cell/attack_frame_spatial_splice",
+      "split": "confirmatory",
+      "source_cluster": "src_cell",
+      "source_license": "BSD-3-Clause scikit-image",
+      "variant": "attack_frame_spatial_splice",
+      "rel_path": "data/raw/m09_video_corpus/confirmatory/src_cell/attack_frame_spatial_splice.mp4",
+      "sha256": "sha256:3f14006abf136a549c3484ab0861a2e3063cb702a4c686318b2ceecf3793d907",
+      "ground_truth_label": "manipulated",
+      "tamper_type": "spatial_frame_splice",
+      "has_c2pa_manifest": false,
+      "c2pa_bmff_valid": false,
+      "gt_intervals_us": [
+        [
+          1000005,
+          1400007
+        ]
+      ],
+      "fps": 15.0,
+      "frame_count": 36
+    },
+    {
+      "sample_id": "confirmatory/src_cell/attack_temporal_reorder",
+      "split": "confirmatory",
+      "source_cluster": "src_cell",
+      "source_license": "BSD-3-Clause scikit-image",
+      "variant": "attack_temporal_reorder",
+      "rel_path": "data/raw/m09_video_corpus/confirmatory/src_cell/attack_temporal_reorder.mp4",
+      "sha256": "sha256:242b29a883741b42e6868ee3c4be1367d5bd9e1c98ca2f6e0973777ed9faff69",
+      "ground_truth_label": "manipulated",
+      "tamper_type": "temporal_reorder",
+      "has_c2pa_manifest": false,
+      "c2pa_bmff_valid": false,
+      "gt_intervals_us": [
+        [
+          666670,
+          1333340
+        ]
+      ],
+      "fps": 15.0,
+      "frame_count": 36
+    },
+    {
+      "sample_id": "confirmatory/src_cell/attack_c2pa_signed_broken_mdat",
+      "split": "confirmatory",
+      "source_cluster": "src_cell",
+      "source_license": "BSD-3-Clause scikit-image",
+      "variant": "attack_c2pa_signed_broken_mdat",
+      "rel_path": "data/raw/m09_video_corpus/confirmatory/src_cell/attack_c2pa_signed_broken_mdat.mp4",
+      "sha256": "sha256:4575a590176f0345b164a01630a5431d8a827270331d313d1a88b81aede4723a",
+      "ground_truth_label": "manipulated",
+      "tamper_type": "c2pa_bmff_byte_tamper",
+      "has_c2pa_manifest": true,
+      "c2pa_bmff_valid": false,
+      "gt_intervals_us": [
+        [
+          0,
+          2400012
+        ]
+      ],
+      "fps": 15.0,
+      "frame_count": 36
+    },
+    {
+      "sample_id": "confirmatory/src_cell/attack_c2pa_signed_plus_splice",
+      "split": "confirmatory",
+      "source_cluster": "src_cell",
+      "source_license": "BSD-3-Clause scikit-image",
+      "variant": "attack_c2pa_signed_plus_splice",
+      "rel_path": "data/raw/m09_video_corpus/confirmatory/src_cell/attack_c2pa_signed_plus_splice.mp4",
+      "sha256": "sha256:c8d1f2c2933938462d366e5c6239a6cc78779ed6a6256ba5b5f9ab43cd9093d2",
+      "ground_truth_label": "manipulated",
+      "tamper_type": "c2pa_signed_manipulated_conflict",
+      "has_c2pa_manifest": true,
+      "c2pa_bmff_valid": true,
+      "gt_intervals_us": [
+        [
+          933338,
+          1400007
+        ]
+      ],
+      "fps": 15.0,
+      "frame_count": 36
+    },
+    {
+      "sample_id": "confirmatory/src_clock/clean_unsigned",
+      "split": "confirmatory",
+      "source_cluster": "src_clock",
+      "source_license": "CC0 / BSD-3-Clause scikit-image",
+      "variant": "clean_unsigned",
+      "rel_path": "data/raw/m09_video_corpus/confirmatory/src_clock/clean_unsigned.mp4",
+      "sha256": "sha256:16515aadd2f5693069254519f6e8221f23bfb8f728d8837bf18cca779a3553d5",
+      "ground_truth_label": "clean",
+      "tamper_type": "none",
+      "has_c2pa_manifest": false,
+      "c2pa_bmff_valid": false,
+      "gt_intervals_us": [],
+      "fps": 15.0,
+      "frame_count": 36
+    },
+    {
+      "sample_id": "confirmatory/src_clock/clean_signed_c2pa",
+      "split": "confirmatory",
+      "source_cluster": "src_clock",
+      "source_license": "CC0 / BSD-3-Clause scikit-image",
+      "variant": "clean_signed_c2pa",
+      "rel_path": "data/raw/m09_video_corpus/confirmatory/src_clock/clean_signed_c2pa.mp4",
+      "sha256": "sha256:2b46e00f117cd6b23d8a9960d5f9d08320ba211e5da1a50f5c51dc87716d72f0",
+      "ground_truth_label": "clean",
+      "tamper_type": "none",
+      "has_c2pa_manifest": true,
+      "c2pa_bmff_valid": true,
+      "gt_intervals_us": [],
+      "fps": 15.0,
+      "frame_count": 36
+    },
+    {
+      "sample_id": "confirmatory/src_clock/benign_crf28_recompress",
+      "split": "confirmatory",
+      "source_cluster": "src_clock",
+      "source_license": "CC0 / BSD-3-Clause scikit-image",
+      "variant": "benign_crf28_recompress",
+      "rel_path": "data/raw/m09_video_corpus/confirmatory/src_clock/benign_crf28_recompress.mp4",
+      "sha256": "sha256:6dd7c3f7466ebc75db5353f044ae83b139f00f1c24351b2849c3743e13bd04bb",
+      "ground_truth_label": "clean",
+      "tamper_type": "benign_crf28",
+      "has_c2pa_manifest": false,
+      "c2pa_bmff_valid": false,
+      "gt_intervals_us": [],
+      "fps": 15.0,
+      "frame_count": 36
+    },
+    {
+      "sample_id": "confirmatory/src_clock/benign_exposure_fade",
+      "split": "confirmatory",
+      "source_cluster": "src_clock",
+      "source_license": "CC0 / BSD-3-Clause scikit-image",
+      "variant": "benign_exposure_fade",
+      "rel_path": "data/raw/m09_video_corpus/confirmatory/src_clock/benign_exposure_fade.mp4",
+      "sha256": "sha256:62cd4d87f4273025404b9ee2600eb5b50fba0f439e4d354f88eff3005943c6e7",
+      "ground_truth_label": "clean",
+      "tamper_type": "benign_exposure_fade",
+      "has_c2pa_manifest": false,
+      "c2pa_bmff_valid": false,
+      "gt_intervals_us": [],
+      "fps": 15.0,
+      "frame_count": 36
+    },
+    {
+      "sample_id": "confirmatory/src_clock/benign_static_hold",
+      "split": "confirmatory",
+      "source_cluster": "src_clock",
+      "source_license": "CC0 / BSD-3-Clause scikit-image",
+      "variant": "benign_static_hold",
+      "rel_path": "data/raw/m09_video_corpus/confirmatory/src_clock/benign_static_hold.mp4",
+      "sha256": "sha256:b9fe25911ed32afc937190a651bac8a71e3102447bb7d25126a04983b83a2681",
+      "ground_truth_label": "clean",
+      "tamper_type": "benign_static_hold",
+      "has_c2pa_manifest": false,
+      "c2pa_bmff_valid": false,
+      "gt_intervals_us": [],
+      "fps": 15.0,
+      "frame_count": 36
+    },
+    {
+      "sample_id": "confirmatory/src_clock/attack_segment_splice",
+      "split": "confirmatory",
+      "source_cluster": "src_clock",
+      "source_license": "CC0 / BSD-3-Clause scikit-image",
+      "variant": "attack_segment_splice",
+      "rel_path": "data/raw/m09_video_corpus/confirmatory/src_clock/attack_segment_splice.mp4",
+      "sha256": "sha256:2544e666bebe67938d87cefb7173fa47843cf4803b93661802a2bd99854030b4",
+      "ground_truth_label": "manipulated",
+      "tamper_type": "temporal_segment_splice",
+      "has_c2pa_manifest": false,
+      "c2pa_bmff_valid": false,
+      "gt_intervals_us": [
+        [
+          933338,
+          1466674
+        ]
+      ],
+      "fps": 15.0,
+      "frame_count": 36
+    },
+    {
+      "sample_id": "confirmatory/src_clock/attack_frame_insertion_flash",
+      "split": "confirmatory",
+      "source_cluster": "src_clock",
+      "source_license": "CC0 / BSD-3-Clause scikit-image",
+      "variant": "attack_frame_insertion_flash",
+      "rel_path": "data/raw/m09_video_corpus/confirmatory/src_clock/attack_frame_insertion_flash.mp4",
+      "sha256": "sha256:694b5df4ba7787bb30c6bc5068954d42759fbe4426a35570ad6b1c1bb48e190e",
+      "ground_truth_label": "manipulated",
+      "tamper_type": "short_insertion",
+      "has_c2pa_manifest": false,
+      "c2pa_bmff_valid": false,
+      "gt_intervals_us": [
+        [
+          1066672,
+          1200006
+        ]
+      ],
+      "fps": 15.0,
+      "frame_count": 36
+    },
+    {
+      "sample_id": "confirmatory/src_clock/attack_frame_duplication",
+      "split": "confirmatory",
+      "source_cluster": "src_clock",
+      "source_license": "CC0 / BSD-3-Clause scikit-image",
+      "variant": "attack_frame_duplication",
+      "rel_path": "data/raw/m09_video_corpus/confirmatory/src_clock/attack_frame_duplication.mp4",
+      "sha256": "sha256:d66419c45a682626121d388b1c875cf35c1ab467aefb819ccd88ab56ffe89877",
+      "ground_truth_label": "manipulated",
+      "tamper_type": "frame_duplication",
+      "has_c2pa_manifest": false,
+      "c2pa_bmff_valid": false,
+      "gt_intervals_us": [
+        [
+          1200006,
+          1533341
+        ]
+      ],
+      "fps": 15.0,
+      "frame_count": 36
+    },
+    {
+      "sample_id": "confirmatory/src_clock/attack_frame_spatial_splice",
+      "split": "confirmatory",
+      "source_cluster": "src_clock",
+      "source_license": "CC0 / BSD-3-Clause scikit-image",
+      "variant": "attack_frame_spatial_splice",
+      "rel_path": "data/raw/m09_video_corpus/confirmatory/src_clock/attack_frame_spatial_splice.mp4",
+      "sha256": "sha256:f89df846a31fbec8d3820e2b675ef900c443b591354bfc9274ce1094704a9876",
+      "ground_truth_label": "manipulated",
+      "tamper_type": "spatial_frame_splice",
+      "has_c2pa_manifest": false,
+      "c2pa_bmff_valid": false,
+      "gt_intervals_us": [
+        [
+          1000005,
+          1400007
+        ]
+      ],
+      "fps": 15.0,
+      "frame_count": 36
+    },
+    {
+      "sample_id": "confirmatory/src_clock/attack_temporal_reorder",
+      "split": "confirmatory",
+      "source_cluster": "src_clock",
+      "source_license": "CC0 / BSD-3-Clause scikit-image",
+      "variant": "attack_temporal_reorder",
+      "rel_path": "data/raw/m09_video_corpus/confirmatory/src_clock/attack_temporal_reorder.mp4",
+      "sha256": "sha256:d81f7cd49907422421c42295ef74a9ea54b477d65df7f751fab20a2b02792603",
+      "ground_truth_label": "manipulated",
+      "tamper_type": "temporal_reorder",
+      "has_c2pa_manifest": false,
+      "c2pa_bmff_valid": false,
+      "gt_intervals_us": [
+        [
+          666670,
+          1333340
+        ]
+      ],
+      "fps": 15.0,
+      "frame_count": 36
+    },
+    {
+      "sample_id": "confirmatory/src_clock/attack_c2pa_signed_broken_mdat",
+      "split": "confirmatory",
+      "source_cluster": "src_clock",
+      "source_license": "CC0 / BSD-3-Clause scikit-image",
+      "variant": "attack_c2pa_signed_broken_mdat",
+      "rel_path": "data/raw/m09_video_corpus/confirmatory/src_clock/attack_c2pa_signed_broken_mdat.mp4",
+      "sha256": "sha256:21b1af9a4554d3a866a027820b9725640f6bdfc1390e947a50ebf0f2c7a23940",
+      "ground_truth_label": "manipulated",
+      "tamper_type": "c2pa_bmff_byte_tamper",
+      "has_c2pa_manifest": true,
+      "c2pa_bmff_valid": false,
+      "gt_intervals_us": [
+        [
+          0,
+          2400012
+        ]
+      ],
+      "fps": 15.0,
+      "frame_count": 36
+    },
+    {
+      "sample_id": "confirmatory/src_clock/attack_c2pa_signed_plus_splice",
+      "split": "confirmatory",
+      "source_cluster": "src_clock",
+      "source_license": "CC0 / BSD-3-Clause scikit-image",
+      "variant": "attack_c2pa_signed_plus_splice",
+      "rel_path": "data/raw/m09_video_corpus/confirmatory/src_clock/attack_c2pa_signed_plus_splice.mp4",
+      "sha256": "sha256:07140116f71e9ece695232439fcca527b77850dd720987b45b27e9281315129c",
+      "ground_truth_label": "manipulated",
+      "tamper_type": "c2pa_signed_manipulated_conflict",
+      "has_c2pa_manifest": true,
+      "c2pa_bmff_valid": true,
+      "gt_intervals_us": [
+        [
+          933338,
+          1400007
+        ]
+      ],
+      "fps": 15.0,
+      "frame_count": 36
+    },
+    {
+      "sample_id": "confirmatory/src_coffee/clean_unsigned",
+      "split": "confirmatory",
+      "source_cluster": "src_coffee",
+      "source_license": "CC0 (Rachel Michetti) via scikit-image",
+      "variant": "clean_unsigned",
+      "rel_path": "data/raw/m09_video_corpus/confirmatory/src_coffee/clean_unsigned.mp4",
+      "sha256": "sha256:75055ec812894fcd6e6b869fb05afbcaa25de3fc2071faf291d932a46cf4ce9f",
+      "ground_truth_label": "clean",
+      "tamper_type": "none",
+      "has_c2pa_manifest": false,
+      "c2pa_bmff_valid": false,
+      "gt_intervals_us": [],
+      "fps": 15.0,
+      "frame_count": 36
+    },
+    {
+      "sample_id": "confirmatory/src_coffee/clean_signed_c2pa",
+      "split": "confirmatory",
+      "source_cluster": "src_coffee",
+      "source_license": "CC0 (Rachel Michetti) via scikit-image",
+      "variant": "clean_signed_c2pa",
+      "rel_path": "data/raw/m09_video_corpus/confirmatory/src_coffee/clean_signed_c2pa.mp4",
+      "sha256": "sha256:bc9f8a57d4ef1e09176064b179595e4afb23fa5939b576bb13e5b399fe11bd18",
+      "ground_truth_label": "clean",
+      "tamper_type": "none",
+      "has_c2pa_manifest": true,
+      "c2pa_bmff_valid": true,
+      "gt_intervals_us": [],
+      "fps": 15.0,
+      "frame_count": 36
+    },
+    {
+      "sample_id": "confirmatory/src_coffee/benign_crf28_recompress",
+      "split": "confirmatory",
+      "source_cluster": "src_coffee",
+      "source_license": "CC0 (Rachel Michetti) via scikit-image",
+      "variant": "benign_crf28_recompress",
+      "rel_path": "data/raw/m09_video_corpus/confirmatory/src_coffee/benign_crf28_recompress.mp4",
+      "sha256": "sha256:9ec69827770c65273948fc5c75606963b9fbef3c333d71a92a0eace5d999dbac",
+      "ground_truth_label": "clean",
+      "tamper_type": "benign_crf28",
+      "has_c2pa_manifest": false,
+      "c2pa_bmff_valid": false,
+      "gt_intervals_us": [],
+      "fps": 15.0,
+      "frame_count": 36
+    },
+    {
+      "sample_id": "confirmatory/src_coffee/benign_exposure_fade",
+      "split": "confirmatory",
+      "source_cluster": "src_coffee",
+      "source_license": "CC0 (Rachel Michetti) via scikit-image",
+      "variant": "benign_exposure_fade",
+      "rel_path": "data/raw/m09_video_corpus/confirmatory/src_coffee/benign_exposure_fade.mp4",
+      "sha256": "sha256:058cefeaebabfa402189db42e6cf96068245abdb2a56b75e652e165c1f9fefd2",
+      "ground_truth_label": "clean",
+      "tamper_type": "benign_exposure_fade",
+      "has_c2pa_manifest": false,
+      "c2pa_bmff_valid": false,
+      "gt_intervals_us": [],
+      "fps": 15.0,
+      "frame_count": 36
+    },
+    {
+      "sample_id": "confirmatory/src_coffee/benign_static_hold",
+      "split": "confirmatory",
+      "source_cluster": "src_coffee",
+      "source_license": "CC0 (Rachel Michetti) via scikit-image",
+      "variant": "benign_static_hold",
+      "rel_path": "data/raw/m09_video_corpus/confirmatory/src_coffee/benign_static_hold.mp4",
+      "sha256": "sha256:32d12545c621d9543255f01ab05902eca056fba842ca49f56b1de1e830d5097e",
+      "ground_truth_label": "clean",
+      "tamper_type": "benign_static_hold",
+      "has_c2pa_manifest": false,
+      "c2pa_bmff_valid": false,
+      "gt_intervals_us": [],
+      "fps": 15.0,
+      "frame_count": 36
+    },
+    {
+      "sample_id": "confirmatory/src_coffee/attack_segment_splice",
+      "split": "confirmatory",
+      "source_cluster": "src_coffee",
+      "source_license": "CC0 (Rachel Michetti) via scikit-image",
+      "variant": "attack_segment_splice",
+      "rel_path": "data/raw/m09_video_corpus/confirmatory/src_coffee/attack_segment_splice.mp4",
+      "sha256": "sha256:9e02e76b0176084bb65cea2015cf198857989ba40894eb84eda694811890a8ab",
+      "ground_truth_label": "manipulated",
+      "tamper_type": "temporal_segment_splice",
+      "has_c2pa_manifest": false,
+      "c2pa_bmff_valid": false,
+      "gt_intervals_us": [
+        [
+          933338,
+          1466674
+        ]
+      ],
+      "fps": 15.0,
+      "frame_count": 36
+    },
+    {
+      "sample_id": "confirmatory/src_coffee/attack_frame_insertion_flash",
+      "split": "confirmatory",
+      "source_cluster": "src_coffee",
+      "source_license": "CC0 (Rachel Michetti) via scikit-image",
+      "variant": "attack_frame_insertion_flash",
+      "rel_path": "data/raw/m09_video_corpus/confirmatory/src_coffee/attack_frame_insertion_flash.mp4",
+      "sha256": "sha256:b30327527b3e77c306ff4c4e7b585221b931a545fb4114c0793c5eb9a2244d79",
+      "ground_truth_label": "manipulated",
+      "tamper_type": "short_insertion",
+      "has_c2pa_manifest": false,
+      "c2pa_bmff_valid": false,
+      "gt_intervals_us": [
+        [
+          1066672,
+          1200006
+        ]
+      ],
+      "fps": 15.0,
+      "frame_count": 36
+    },
+    {
+      "sample_id": "confirmatory/src_coffee/attack_frame_duplication",
+      "split": "confirmatory",
+      "source_cluster": "src_coffee",
+      "source_license": "CC0 (Rachel Michetti) via scikit-image",
+      "variant": "attack_frame_duplication",
+      "rel_path": "data/raw/m09_video_corpus/confirmatory/src_coffee/attack_frame_duplication.mp4",
+      "sha256": "sha256:4307d930d9df724d1f9b7b4abbbcec39d2704ac60de556d704cca3a170ed6226",
+      "ground_truth_label": "manipulated",
+      "tamper_type": "frame_duplication",
+      "has_c2pa_manifest": false,
+      "c2pa_bmff_valid": false,
+      "gt_intervals_us": [
+        [
+          1200006,
+          1533341
+        ]
+      ],
+      "fps": 15.0,
+      "frame_count": 36
+    },
+    {
+      "sample_id": "confirmatory/src_coffee/attack_frame_spatial_splice",
+      "split": "confirmatory",
+      "source_cluster": "src_coffee",
+      "source_license": "CC0 (Rachel Michetti) via scikit-image",
+      "variant": "attack_frame_spatial_splice",
+      "rel_path": "data/raw/m09_video_corpus/confirmatory/src_coffee/attack_frame_spatial_splice.mp4",
+      "sha256": "sha256:c41e5869b92d7f0516387072d730370310934cb9422746163f451b73ad00f924",
+      "ground_truth_label": "manipulated",
+      "tamper_type": "spatial_frame_splice",
+      "has_c2pa_manifest": false,
+      "c2pa_bmff_valid": false,
+      "gt_intervals_us": [
+        [
+          1000005,
+          1400007
+        ]
+      ],
+      "fps": 15.0,
+      "frame_count": 36
+    },
+    {
+      "sample_id": "confirmatory/src_coffee/attack_temporal_reorder",
+      "split": "confirmatory",
+      "source_cluster": "src_coffee",
+      "source_license": "CC0 (Rachel Michetti) via scikit-image",
+      "variant": "attack_temporal_reorder",
+      "rel_path": "data/raw/m09_video_corpus/confirmatory/src_coffee/attack_temporal_reorder.mp4",
+      "sha256": "sha256:2045a73fe7c9c69563d230d7c3de0c92979343a5e07f8c1ea10e04d38ee80c62",
+      "ground_truth_label": "manipulated",
+      "tamper_type": "temporal_reorder",
+      "has_c2pa_manifest": false,
+      "c2pa_bmff_valid": false,
+      "gt_intervals_us": [
+        [
+          666670,
+          1333340
+        ]
+      ],
+      "fps": 15.0,
+      "frame_count": 36
+    },
+    {
+      "sample_id": "confirmatory/src_coffee/attack_c2pa_signed_broken_mdat",
+      "split": "confirmatory",
+      "source_cluster": "src_coffee",
+      "source_license": "CC0 (Rachel Michetti) via scikit-image",
+      "variant": "attack_c2pa_signed_broken_mdat",
+      "rel_path": "data/raw/m09_video_corpus/confirmatory/src_coffee/attack_c2pa_signed_broken_mdat.mp4",
+      "sha256": "sha256:91913038a20f40f6c4ee41a319da009e0ee51d5a59c50f2ae16b0e1989847207",
+      "ground_truth_label": "manipulated",
+      "tamper_type": "c2pa_bmff_byte_tamper",
+      "has_c2pa_manifest": true,
+      "c2pa_bmff_valid": false,
+      "gt_intervals_us": [
+        [
+          0,
+          2400012
+        ]
+      ],
+      "fps": 15.0,
+      "frame_count": 36
+    },
+    {
+      "sample_id": "confirmatory/src_coffee/attack_c2pa_signed_plus_splice",
+      "split": "confirmatory",
+      "source_cluster": "src_coffee",
+      "source_license": "CC0 (Rachel Michetti) via scikit-image",
+      "variant": "attack_c2pa_signed_plus_splice",
+      "rel_path": "data/raw/m09_video_corpus/confirmatory/src_coffee/attack_c2pa_signed_plus_splice.mp4",
+      "sha256": "sha256:4d967bb7e004240433f7c685aac90d0064c02afd6a82a78fc0dd604c0c4ae911",
+      "ground_truth_label": "manipulated",
+      "tamper_type": "c2pa_signed_manipulated_conflict",
+      "has_c2pa_manifest": true,
+      "c2pa_bmff_valid": true,
+      "gt_intervals_us": [
+        [
+          933338,
+          1400007
+        ]
+      ],
+      "fps": 15.0,
+      "frame_count": 36
+    },
+    {
+      "sample_id": "confirmatory/src_coins/clean_unsigned",
+      "split": "confirmatory",
+      "source_cluster": "src_coins",
+      "source_license": "BSD-3-Clause scikit-image",
+      "variant": "clean_unsigned",
+      "rel_path": "data/raw/m09_video_corpus/confirmatory/src_coins/clean_unsigned.mp4",
+      "sha256": "sha256:d4dfc7a99ab504f3c77d209c12ec9c287b05a8dfbf7d7119d38f294d030bb200",
+      "ground_truth_label": "clean",
+      "tamper_type": "none",
+      "has_c2pa_manifest": false,
+      "c2pa_bmff_valid": false,
+      "gt_intervals_us": [],
+      "fps": 15.0,
+      "frame_count": 36
+    },
+    {
+      "sample_id": "confirmatory/src_coins/clean_signed_c2pa",
+      "split": "confirmatory",
+      "source_cluster": "src_coins",
+      "source_license": "BSD-3-Clause scikit-image",
+      "variant": "clean_signed_c2pa",
+      "rel_path": "data/raw/m09_video_corpus/confirmatory/src_coins/clean_signed_c2pa.mp4",
+      "sha256": "sha256:20ae8725a67e1fa9cdcd6cb4ba4dd0958929207fbee27bc636e4215d424c8c08",
+      "ground_truth_label": "clean",
+      "tamper_type": "none",
+      "has_c2pa_manifest": true,
+      "c2pa_bmff_valid": true,
+      "gt_intervals_us": [],
+      "fps": 15.0,
+      "frame_count": 36
+    },
+    {
+      "sample_id": "confirmatory/src_coins/benign_crf28_recompress",
+      "split": "confirmatory",
+      "source_cluster": "src_coins",
+      "source_license": "BSD-3-Clause scikit-image",
+      "variant": "benign_crf28_recompress",
+      "rel_path": "data/raw/m09_video_corpus/confirmatory/src_coins/benign_crf28_recompress.mp4",
+      "sha256": "sha256:054b3619bbfed1d3c1c2985784d2d38201e3b1792c1678bf069e200c0307215a",
+      "ground_truth_label": "clean",
+      "tamper_type": "benign_crf28",
+      "has_c2pa_manifest": false,
+      "c2pa_bmff_valid": false,
+      "gt_intervals_us": [],
+      "fps": 15.0,
+      "frame_count": 36
+    },
+    {
+      "sample_id": "confirmatory/src_coins/benign_exposure_fade",
+      "split": "confirmatory",
+      "source_cluster": "src_coins",
+      "source_license": "BSD-3-Clause scikit-image",
+      "variant": "benign_exposure_fade",
+      "rel_path": "data/raw/m09_video_corpus/confirmatory/src_coins/benign_exposure_fade.mp4",
+      "sha256": "sha256:fe93a278a831f6d3938fe91479dd44aa9914e45cc061f5ccf9fa57be1f964cf4",
+      "ground_truth_label": "clean",
+      "tamper_type": "benign_exposure_fade",
+      "has_c2pa_manifest": false,
+      "c2pa_bmff_valid": false,
+      "gt_intervals_us": [],
+      "fps": 15.0,
+      "frame_count": 36
+    },
+    {
+      "sample_id": "confirmatory/src_coins/benign_static_hold",
+      "split": "confirmatory",
+      "source_cluster": "src_coins",
+      "source_license": "BSD-3-Clause scikit-image",
+      "variant": "benign_static_hold",
+      "rel_path": "data/raw/m09_video_corpus/confirmatory/src_coins/benign_static_hold.mp4",
+      "sha256": "sha256:72ba1a6365d5cf5c0f88b6b3a98774a06e753635095262d6364c838ee12116c4",
+      "ground_truth_label": "clean",
+      "tamper_type": "benign_static_hold",
+      "has_c2pa_manifest": false,
+      "c2pa_bmff_valid": false,
+      "gt_intervals_us": [],
+      "fps": 15.0,
+      "frame_count": 36
+    },
+    {
+      "sample_id": "confirmatory/src_coins/attack_segment_splice",
+      "split": "confirmatory",
+      "source_cluster": "src_coins",
+      "source_license": "BSD-3-Clause scikit-image",
+      "variant": "attack_segment_splice",
+      "rel_path": "data/raw/m09_video_corpus/confirmatory/src_coins/attack_segment_splice.mp4",
+      "sha256": "sha256:a59d6846f26bcc772dcd388367b15cfa748facd34a8bdc49de7c9778ed2e997e",
+      "ground_truth_label": "manipulated",
+      "tamper_type": "temporal_segment_splice",
+      "has_c2pa_manifest": false,
+      "c2pa_bmff_valid": false,
+      "gt_intervals_us": [
+        [
+          933338,
+          1466674
+        ]
+      ],
+      "fps": 15.0,
+      "frame_count": 36
+    },
+    {
+      "sample_id": "confirmatory/src_coins/attack_frame_insertion_flash",
+      "split": "confirmatory",
+      "source_cluster": "src_coins",
+      "source_license": "BSD-3-Clause scikit-image",
+      "variant": "attack_frame_insertion_flash",
+      "rel_path": "data/raw/m09_video_corpus/confirmatory/src_coins/attack_frame_insertion_flash.mp4",
+      "sha256": "sha256:2f8e8c48fcc0c9f037a0007863fe61fb5a17add8d2f8a21b083cea0cb9427a02",
+      "ground_truth_label": "manipulated",
+      "tamper_type": "short_insertion",
+      "has_c2pa_manifest": false,
+      "c2pa_bmff_valid": false,
+      "gt_intervals_us": [
+        [
+          1066672,
+          1200006
+        ]
+      ],
+      "fps": 15.0,
+      "frame_count": 36
+    },
+    {
+      "sample_id": "confirmatory/src_coins/attack_frame_duplication",
+      "split": "confirmatory",
+      "source_cluster": "src_coins",
+      "source_license": "BSD-3-Clause scikit-image",
+      "variant": "attack_frame_duplication",
+      "rel_path": "data/raw/m09_video_corpus/confirmatory/src_coins/attack_frame_duplication.mp4",
+      "sha256": "sha256:7438c59d438f1641a7aa09ac7af03c5757203084692d78e48141f55cddaac993",
+      "ground_truth_label": "manipulated",
+      "tamper_type": "frame_duplication",
+      "has_c2pa_manifest": false,
+      "c2pa_bmff_valid": false,
+      "gt_intervals_us": [
+        [
+          1200006,
+          1533341
+        ]
+      ],
+      "fps": 15.0,
+      "frame_count": 36
+    },
+    {
+      "sample_id": "confirmatory/src_coins/attack_frame_spatial_splice",
+      "split": "confirmatory",
+      "source_cluster": "src_coins",
+      "source_license": "BSD-3-Clause scikit-image",
+      "variant": "attack_frame_spatial_splice",
+      "rel_path": "data/raw/m09_video_corpus/confirmatory/src_coins/attack_frame_spatial_splice.mp4",
+      "sha256": "sha256:8f9ce8283cb3aebb3a9388708fc1690a5fea91d66bf77943c04d92e485b6575a",
+      "ground_truth_label": "manipulated",
+      "tamper_type": "spatial_frame_splice",
+      "has_c2pa_manifest": false,
+      "c2pa_bmff_valid": false,
+      "gt_intervals_us": [
+        [
+          1000005,
+          1400007
+        ]
+      ],
+      "fps": 15.0,
+      "frame_count": 36
+    },
+    {
+      "sample_id": "confirmatory/src_coins/attack_temporal_reorder",
+      "split": "confirmatory",
+      "source_cluster": "src_coins",
+      "source_license": "BSD-3-Clause scikit-image",
+      "variant": "attack_temporal_reorder",
+      "rel_path": "data/raw/m09_video_corpus/confirmatory/src_coins/attack_temporal_reorder.mp4",
+      "sha256": "sha256:0f0d91e29dd87c10b6cafa2473b52c210b1a6ebf6525863c3251020a22e0e8b2",
+      "ground_truth_label": "manipulated",
+      "tamper_type": "temporal_reorder",
+      "has_c2pa_manifest": false,
+      "c2pa_bmff_valid": false,
+      "gt_intervals_us": [
+        [
+          666670,
+          1333340
+        ]
+      ],
+      "fps": 15.0,
+      "frame_count": 36
+    },
+    {
+      "sample_id": "confirmatory/src_coins/attack_c2pa_signed_broken_mdat",
+      "split": "confirmatory",
+      "source_cluster": "src_coins",
+      "source_license": "BSD-3-Clause scikit-image",
+      "variant": "attack_c2pa_signed_broken_mdat",
+      "rel_path": "data/raw/m09_video_corpus/confirmatory/src_coins/attack_c2pa_signed_broken_mdat.mp4",
+      "sha256": "sha256:c8ae75082b9fff193443d88aea310957bd908d5cf906335a2034b0a3a4335640",
+      "ground_truth_label": "manipulated",
+      "tamper_type": "c2pa_bmff_byte_tamper",
+      "has_c2pa_manifest": true,
+      "c2pa_bmff_valid": false,
+      "gt_intervals_us": [
+        [
+          0,
+          2400012
+        ]
+      ],
+      "fps": 15.0,
+      "frame_count": 36
+    },
+    {
+      "sample_id": "confirmatory/src_coins/attack_c2pa_signed_plus_splice",
+      "split": "confirmatory",
+      "source_cluster": "src_coins",
+      "source_license": "BSD-3-Clause scikit-image",
+      "variant": "attack_c2pa_signed_plus_splice",
+      "rel_path": "data/raw/m09_video_corpus/confirmatory/src_coins/attack_c2pa_signed_plus_splice.mp4",
+      "sha256": "sha256:8bdb5f3e135f212c3feda633ffada2db37a1f9d30e7a5b665ee645ac33da1bee",
+      "ground_truth_label": "manipulated",
+      "tamper_type": "c2pa_signed_manipulated_conflict",
+      "has_c2pa_manifest": true,
+      "c2pa_bmff_valid": true,
+      "gt_intervals_us": [
+        [
+          933338,
+          1400007
+        ]
+      ],
+      "fps": 15.0,
+      "frame_count": 36
+    },
+    {
+      "sample_id": "confirmatory/src_grass/clean_unsigned",
+      "split": "confirmatory",
+      "source_cluster": "src_grass",
+      "source_license": "BSD-3-Clause scikit-image",
+      "variant": "clean_unsigned",
+      "rel_path": "data/raw/m09_video_corpus/confirmatory/src_grass/clean_unsigned.mp4",
+      "sha256": "sha256:6f20c6d4efa0781b7c4d09af2747e45d48813a57531f18f51b0df37644681b0b",
+      "ground_truth_label": "clean",
+      "tamper_type": "none",
+      "has_c2pa_manifest": false,
+      "c2pa_bmff_valid": false,
+      "gt_intervals_us": [],
+      "fps": 15.0,
+      "frame_count": 36
+    },
+    {
+      "sample_id": "confirmatory/src_grass/clean_signed_c2pa",
+      "split": "confirmatory",
+      "source_cluster": "src_grass",
+      "source_license": "BSD-3-Clause scikit-image",
+      "variant": "clean_signed_c2pa",
+      "rel_path": "data/raw/m09_video_corpus/confirmatory/src_grass/clean_signed_c2pa.mp4",
+      "sha256": "sha256:f93e5687843263eb5de28815f3250adf81eeda8daea44366c749b8a927f26f97",
+      "ground_truth_label": "clean",
+      "tamper_type": "none",
+      "has_c2pa_manifest": true,
+      "c2pa_bmff_valid": true,
+      "gt_intervals_us": [],
+      "fps": 15.0,
+      "frame_count": 36
+    },
+    {
+      "sample_id": "confirmatory/src_grass/benign_crf28_recompress",
+      "split": "confirmatory",
+      "source_cluster": "src_grass",
+      "source_license": "BSD-3-Clause scikit-image",
+      "variant": "benign_crf28_recompress",
+      "rel_path": "data/raw/m09_video_corpus/confirmatory/src_grass/benign_crf28_recompress.mp4",
+      "sha256": "sha256:1ec266eca8aa6bed8e8810f9a86c57db7ca6b634a3a0e2d44f52dc7e128ac336",
+      "ground_truth_label": "clean",
+      "tamper_type": "benign_crf28",
+      "has_c2pa_manifest": false,
+      "c2pa_bmff_valid": false,
+      "gt_intervals_us": [],
+      "fps": 15.0,
+      "frame_count": 36
+    },
+    {
+      "sample_id": "confirmatory/src_grass/benign_exposure_fade",
+      "split": "confirmatory",
+      "source_cluster": "src_grass",
+      "source_license": "BSD-3-Clause scikit-image",
+      "variant": "benign_exposure_fade",
+      "rel_path": "data/raw/m09_video_corpus/confirmatory/src_grass/benign_exposure_fade.mp4",
+      "sha256": "sha256:6b7076b45851b551eaa504dc3ce66b98efbcc4f9354c913cf6840eadecf2469f",
+      "ground_truth_label": "clean",
+      "tamper_type": "benign_exposure_fade",
+      "has_c2pa_manifest": false,
+      "c2pa_bmff_valid": false,
+      "gt_intervals_us": [],
+      "fps": 15.0,
+      "frame_count": 36
+    },
+    {
+      "sample_id": "confirmatory/src_grass/benign_static_hold",
+      "split": "confirmatory",
+      "source_cluster": "src_grass",
+      "source_license": "BSD-3-Clause scikit-image",
+      "variant": "benign_static_hold",
+      "rel_path": "data/raw/m09_video_corpus/confirmatory/src_grass/benign_static_hold.mp4",
+      "sha256": "sha256:c290665194819187dfa24aab8e1d1434ef8aaf6acd1bfb72ade3cbc68bcff4aa",
+      "ground_truth_label": "clean",
+      "tamper_type": "benign_static_hold",
+      "has_c2pa_manifest": false,
+      "c2pa_bmff_valid": false,
+      "gt_intervals_us": [],
+      "fps": 15.0,
+      "frame_count": 36
+    },
+    {
+      "sample_id": "confirmatory/src_grass/attack_segment_splice",
+      "split": "confirmatory",
+      "source_cluster": "src_grass",
+      "source_license": "BSD-3-Clause scikit-image",
+      "variant": "attack_segment_splice",
+      "rel_path": "data/raw/m09_video_corpus/confirmatory/src_grass/attack_segment_splice.mp4",
+      "sha256": "sha256:fe8086fa357834bac95f1ab38c0bad4042691a53b977b31509e71a4ce68e4638",
+      "ground_truth_label": "manipulated",
+      "tamper_type": "temporal_segment_splice",
+      "has_c2pa_manifest": false,
+      "c2pa_bmff_valid": false,
+      "gt_intervals_us": [
+        [
+          933338,
+          1466674
+        ]
+      ],
+      "fps": 15.0,
+      "frame_count": 36
+    },
+    {
+      "sample_id": "confirmatory/src_grass/attack_frame_insertion_flash",
+      "split": "confirmatory",
+      "source_cluster": "src_grass",
+      "source_license": "BSD-3-Clause scikit-image",
+      "variant": "attack_frame_insertion_flash",
+      "rel_path": "data/raw/m09_video_corpus/confirmatory/src_grass/attack_frame_insertion_flash.mp4",
+      "sha256": "sha256:e71407df6a4a62ff62432060c5a10c3f63961f7c32fe8965124c61181eb74aad",
+      "ground_truth_label": "manipulated",
+      "tamper_type": "short_insertion",
+      "has_c2pa_manifest": false,
+      "c2pa_bmff_valid": false,
+      "gt_intervals_us": [
+        [
+          1066672,
+          1200006
+        ]
+      ],
+      "fps": 15.0,
+      "frame_count": 36
+    },
+    {
+      "sample_id": "confirmatory/src_grass/attack_frame_duplication",
+      "split": "confirmatory",
+      "source_cluster": "src_grass",
+      "source_license": "BSD-3-Clause scikit-image",
+      "variant": "attack_frame_duplication",
+      "rel_path": "data/raw/m09_video_corpus/confirmatory/src_grass/attack_frame_duplication.mp4",
+      "sha256": "sha256:b0e53361339c522c6642e216629065c69cc81985705a5c45cf769317008440da",
+      "ground_truth_label": "manipulated",
+      "tamper_type": "frame_duplication",
+      "has_c2pa_manifest": false,
+      "c2pa_bmff_valid": false,
+      "gt_intervals_us": [
+        [
+          1200006,
+          1533341
+        ]
+      ],
+      "fps": 15.0,
+      "frame_count": 36
+    },
+    {
+      "sample_id": "confirmatory/src_grass/attack_frame_spatial_splice",
+      "split": "confirmatory",
+      "source_cluster": "src_grass",
+      "source_license": "BSD-3-Clause scikit-image",
+      "variant": "attack_frame_spatial_splice",
+      "rel_path": "data/raw/m09_video_corpus/confirmatory/src_grass/attack_frame_spatial_splice.mp4",
+      "sha256": "sha256:65989ee352f7f4b533f32703232f405e0fe52e153307b693d712d557f287e498",
+      "ground_truth_label": "manipulated",
+      "tamper_type": "spatial_frame_splice",
+      "has_c2pa_manifest": false,
+      "c2pa_bmff_valid": false,
+      "gt_intervals_us": [
+        [
+          1000005,
+          1400007
+        ]
+      ],
+      "fps": 15.0,
+      "frame_count": 36
+    },
+    {
+      "sample_id": "confirmatory/src_grass/attack_temporal_reorder",
+      "split": "confirmatory",
+      "source_cluster": "src_grass",
+      "source_license": "BSD-3-Clause scikit-image",
+      "variant": "attack_temporal_reorder",
+      "rel_path": "data/raw/m09_video_corpus/confirmatory/src_grass/attack_temporal_reorder.mp4",
+      "sha256": "sha256:4f9a1ee78fc1c633ed12c8911565672cb330c8d4adb20e67152a71dd8dbbefe3",
+      "ground_truth_label": "manipulated",
+      "tamper_type": "temporal_reorder",
+      "has_c2pa_manifest": false,
+      "c2pa_bmff_valid": false,
+      "gt_intervals_us": [
+        [
+          666670,
+          1333340
+        ]
+      ],
+      "fps": 15.0,
+      "frame_count": 36
+    },
+    {
+      "sample_id": "confirmatory/src_grass/attack_c2pa_signed_broken_mdat",
+      "split": "confirmatory",
+      "source_cluster": "src_grass",
+      "source_license": "BSD-3-Clause scikit-image",
+      "variant": "attack_c2pa_signed_broken_mdat",
+      "rel_path": "data/raw/m09_video_corpus/confirmatory/src_grass/attack_c2pa_signed_broken_mdat.mp4",
+      "sha256": "sha256:86e338f59175246d187e2f1d26bec1c44b2c4591a644263ab7b2baee7d37dafd",
+      "ground_truth_label": "manipulated",
+      "tamper_type": "c2pa_bmff_byte_tamper",
+      "has_c2pa_manifest": true,
+      "c2pa_bmff_valid": false,
+      "gt_intervals_us": [
+        [
+          0,
+          2400012
+        ]
+      ],
+      "fps": 15.0,
+      "frame_count": 36
+    },
+    {
+      "sample_id": "confirmatory/src_grass/attack_c2pa_signed_plus_splice",
+      "split": "confirmatory",
+      "source_cluster": "src_grass",
+      "source_license": "BSD-3-Clause scikit-image",
+      "variant": "attack_c2pa_signed_plus_splice",
+      "rel_path": "data/raw/m09_video_corpus/confirmatory/src_grass/attack_c2pa_signed_plus_splice.mp4",
+      "sha256": "sha256:dd787e568cd732a2669ddd2f1eb71bb47aea91fbcc8075e63e79a4775aff3b81",
+      "ground_truth_label": "manipulated",
+      "tamper_type": "c2pa_signed_manipulated_conflict",
+      "has_c2pa_manifest": true,
+      "c2pa_bmff_valid": true,
+      "gt_intervals_us": [
+        [
+          933338,
+          1400007
+        ]
+      ],
+      "fps": 15.0,
+      "frame_count": 36
+    },
+    {
+      "sample_id": "confirmatory/src_gravel/clean_unsigned",
+      "split": "confirmatory",
+      "source_cluster": "src_gravel",
+      "source_license": "BSD-3-Clause scikit-image",
+      "variant": "clean_unsigned",
+      "rel_path": "data/raw/m09_video_corpus/confirmatory/src_gravel/clean_unsigned.mp4",
+      "sha256": "sha256:5a457fc044eac7008845f0ec035566f265a906dea4ff1a95d0844d5dc1fb27cb",
+      "ground_truth_label": "clean",
+      "tamper_type": "none",
+      "has_c2pa_manifest": false,
+      "c2pa_bmff_valid": false,
+      "gt_intervals_us": [],
+      "fps": 15.0,
+      "frame_count": 36
+    },
+    {
+      "sample_id": "confirmatory/src_gravel/clean_signed_c2pa",
+      "split": "confirmatory",
+      "source_cluster": "src_gravel",
+      "source_license": "BSD-3-Clause scikit-image",
+      "variant": "clean_signed_c2pa",
+      "rel_path": "data/raw/m09_video_corpus/confirmatory/src_gravel/clean_signed_c2pa.mp4",
+      "sha256": "sha256:f3d50ea61a7143ee4473794e0e7fc377153152da00496d4d403ec90d2dd9854c",
+      "ground_truth_label": "clean",
+      "tamper_type": "none",
+      "has_c2pa_manifest": true,
+      "c2pa_bmff_valid": true,
+      "gt_intervals_us": [],
+      "fps": 15.0,
+      "frame_count": 36
+    },
+    {
+      "sample_id": "confirmatory/src_gravel/benign_crf28_recompress",
+      "split": "confirmatory",
+      "source_cluster": "src_gravel",
+      "source_license": "BSD-3-Clause scikit-image",
+      "variant": "benign_crf28_recompress",
+      "rel_path": "data/raw/m09_video_corpus/confirmatory/src_gravel/benign_crf28_recompress.mp4",
+      "sha256": "sha256:c7f20742f92d6baf9e71efbf03e988310f3875f0a0c96936e67cdca13c3eaf42",
+      "ground_truth_label": "clean",
+      "tamper_type": "benign_crf28",
+      "has_c2pa_manifest": false,
+      "c2pa_bmff_valid": false,
+      "gt_intervals_us": [],
+      "fps": 15.0,
+      "frame_count": 36
+    },
+    {
+      "sample_id": "confirmatory/src_gravel/benign_exposure_fade",
+      "split": "confirmatory",
+      "source_cluster": "src_gravel",
+      "source_license": "BSD-3-Clause scikit-image",
+      "variant": "benign_exposure_fade",
+      "rel_path": "data/raw/m09_video_corpus/confirmatory/src_gravel/benign_exposure_fade.mp4",
+      "sha256": "sha256:6111b59412442ba06d8ef6b7844f0168c8a8791f23993d9e3f681e1005208801",
+      "ground_truth_label": "clean",
+      "tamper_type": "benign_exposure_fade",
+      "has_c2pa_manifest": false,
+      "c2pa_bmff_valid": false,
+      "gt_intervals_us": [],
+      "fps": 15.0,
+      "frame_count": 36
+    },
+    {
+      "sample_id": "confirmatory/src_gravel/benign_static_hold",
+      "split": "confirmatory",
+      "source_cluster": "src_gravel",
+      "source_license": "BSD-3-Clause scikit-image",
+      "variant": "benign_static_hold",
+      "rel_path": "data/raw/m09_video_corpus/confirmatory/src_gravel/benign_static_hold.mp4",
+      "sha256": "sha256:b0abc11e04d5129a29c55bac0c2ecabc0a4d0013b784b5dbd7b554e52aa7b7fc",
+      "ground_truth_label": "clean",
+      "tamper_type": "benign_static_hold",
+      "has_c2pa_manifest": false,
+      "c2pa_bmff_valid": false,
+      "gt_intervals_us": [],
+      "fps": 15.0,
+      "frame_count": 36
+    },
+    {
+      "sample_id": "confirmatory/src_gravel/attack_segment_splice",
+      "split": "confirmatory",
+      "source_cluster": "src_gravel",
+      "source_license": "BSD-3-Clause scikit-image",
+      "variant": "attack_segment_splice",
+      "rel_path": "data/raw/m09_video_corpus/confirmatory/src_gravel/attack_segment_splice.mp4",
+      "sha256": "sha256:ceab9833803c665446388d83434918c49871085d0db9c656929c72fe4fc236c4",
+      "ground_truth_label": "manipulated",
+      "tamper_type": "temporal_segment_splice",
+      "has_c2pa_manifest": false,
+      "c2pa_bmff_valid": false,
+      "gt_intervals_us": [
+        [
+          933338,
+          1466674
+        ]
+      ],
+      "fps": 15.0,
+      "frame_count": 36
+    },
+    {
+      "sample_id": "confirmatory/src_gravel/attack_frame_insertion_flash",
+      "split": "confirmatory",
+      "source_cluster": "src_gravel",
+      "source_license": "BSD-3-Clause scikit-image",
+      "variant": "attack_frame_insertion_flash",
+      "rel_path": "data/raw/m09_video_corpus/confirmatory/src_gravel/attack_frame_insertion_flash.mp4",
+      "sha256": "sha256:63f94184bcf1dbd4bebf94d9366eb260939cba8e569d9284f10bef8437e6c75e",
+      "ground_truth_label": "manipulated",
+      "tamper_type": "short_insertion",
+      "has_c2pa_manifest": false,
+      "c2pa_bmff_valid": false,
+      "gt_intervals_us": [
+        [
+          1066672,
+          1200006
+        ]
+      ],
+      "fps": 15.0,
+      "frame_count": 36
+    },
+    {
+      "sample_id": "confirmatory/src_gravel/attack_frame_duplication",
+      "split": "confirmatory",
+      "source_cluster": "src_gravel",
+      "source_license": "BSD-3-Clause scikit-image",
+      "variant": "attack_frame_duplication",
+      "rel_path": "data/raw/m09_video_corpus/confirmatory/src_gravel/attack_frame_duplication.mp4",
+      "sha256": "sha256:bff1a974980b3fb9111322aa5a18dd7e9f01f77f7c8c963c24ba230fe6de018e",
+      "ground_truth_label": "manipulated",
+      "tamper_type": "frame_duplication",
+      "has_c2pa_manifest": false,
+      "c2pa_bmff_valid": false,
+      "gt_intervals_us": [
+        [
+          1200006,
+          1533341
+        ]
+      ],
+      "fps": 15.0,
+      "frame_count": 36
+    },
+    {
+      "sample_id": "confirmatory/src_gravel/attack_frame_spatial_splice",
+      "split": "confirmatory",
+      "source_cluster": "src_gravel",
+      "source_license": "BSD-3-Clause scikit-image",
+      "variant": "attack_frame_spatial_splice",
+      "rel_path": "data/raw/m09_video_corpus/confirmatory/src_gravel/attack_frame_spatial_splice.mp4",
+      "sha256": "sha256:2fd7f785a573ff21d146af9923d4f4a794683d167624b374b8226c83db67914b",
+      "ground_truth_label": "manipulated",
+      "tamper_type": "spatial_frame_splice",
+      "has_c2pa_manifest": false,
+      "c2pa_bmff_valid": false,
+      "gt_intervals_us": [
+        [
+          1000005,
+          1400007
+        ]
+      ],
+      "fps": 15.0,
+      "frame_count": 36
+    },
+    {
+      "sample_id": "confirmatory/src_gravel/attack_temporal_reorder",
+      "split": "confirmatory",
+      "source_cluster": "src_gravel",
+      "source_license": "BSD-3-Clause scikit-image",
+      "variant": "attack_temporal_reorder",
+      "rel_path": "data/raw/m09_video_corpus/confirmatory/src_gravel/attack_temporal_reorder.mp4",
+      "sha256": "sha256:318395ca7f73ad5837637e0afd948722d11632ef2ba1cee19e15fe71c0af5ea0",
+      "ground_truth_label": "manipulated",
+      "tamper_type": "temporal_reorder",
+      "has_c2pa_manifest": false,
+      "c2pa_bmff_valid": false,
+      "gt_intervals_us": [
+        [
+          666670,
+          1333340
+        ]
+      ],
+      "fps": 15.0,
+      "frame_count": 36
+    },
+    {
+      "sample_id": "confirmatory/src_gravel/attack_c2pa_signed_broken_mdat",
+      "split": "confirmatory",
+      "source_cluster": "src_gravel",
+      "source_license": "BSD-3-Clause scikit-image",
+      "variant": "attack_c2pa_signed_broken_mdat",
+      "rel_path": "data/raw/m09_video_corpus/confirmatory/src_gravel/attack_c2pa_signed_broken_mdat.mp4",
+      "sha256": "sha256:492975d2079e1702dc2dc0ad7e17591bdf9ecd2a2a47f5c1c966fa01a8f7af65",
+      "ground_truth_label": "manipulated",
+      "tamper_type": "c2pa_bmff_byte_tamper",
+      "has_c2pa_manifest": true,
+      "c2pa_bmff_valid": false,
+      "gt_intervals_us": [
+        [
+          0,
+          2400012
+        ]
+      ],
+      "fps": 15.0,
+      "frame_count": 36
+    },
+    {
+      "sample_id": "confirmatory/src_gravel/attack_c2pa_signed_plus_splice",
+      "split": "confirmatory",
+      "source_cluster": "src_gravel",
+      "source_license": "BSD-3-Clause scikit-image",
+      "variant": "attack_c2pa_signed_plus_splice",
+      "rel_path": "data/raw/m09_video_corpus/confirmatory/src_gravel/attack_c2pa_signed_plus_splice.mp4",
+      "sha256": "sha256:1b88e40e9555b196c14edfe709b6dcbffc5f0f38a05362e7e7912bb8b3178643",
+      "ground_truth_label": "manipulated",
+      "tamper_type": "c2pa_signed_manipulated_conflict",
+      "has_c2pa_manifest": true,
+      "c2pa_bmff_valid": true,
+      "gt_intervals_us": [
+        [
+          933338,
+          1400007
+        ]
+      ],
+      "fps": 15.0,
+      "frame_count": 36
+    },
+    {
+      "sample_id": "confirmatory/src_horse/clean_unsigned",
+      "split": "confirmatory",
+      "source_cluster": "src_horse",
+      "source_license": "BSD-3-Clause scikit-image",
+      "variant": "clean_unsigned",
+      "rel_path": "data/raw/m09_video_corpus/confirmatory/src_horse/clean_unsigned.mp4",
+      "sha256": "sha256:44585a4d0e77b193deb9decf663299805b18e8f2e425b00c26cf122b7cc7fd68",
+      "ground_truth_label": "clean",
+      "tamper_type": "none",
+      "has_c2pa_manifest": false,
+      "c2pa_bmff_valid": false,
+      "gt_intervals_us": [],
+      "fps": 15.0,
+      "frame_count": 36
+    },
+    {
+      "sample_id": "confirmatory/src_horse/clean_signed_c2pa",
+      "split": "confirmatory",
+      "source_cluster": "src_horse",
+      "source_license": "BSD-3-Clause scikit-image",
+      "variant": "clean_signed_c2pa",
+      "rel_path": "data/raw/m09_video_corpus/confirmatory/src_horse/clean_signed_c2pa.mp4",
+      "sha256": "sha256:4b355b55329fe69efc82fc2c9e19a755f1292609334601ebe04ee8146903e2e7",
+      "ground_truth_label": "clean",
+      "tamper_type": "none",
+      "has_c2pa_manifest": true,
+      "c2pa_bmff_valid": true,
+      "gt_intervals_us": [],
+      "fps": 15.0,
+      "frame_count": 36
+    },
+    {
+      "sample_id": "confirmatory/src_horse/benign_crf28_recompress",
+      "split": "confirmatory",
+      "source_cluster": "src_horse",
+      "source_license": "BSD-3-Clause scikit-image",
+      "variant": "benign_crf28_recompress",
+      "rel_path": "data/raw/m09_video_corpus/confirmatory/src_horse/benign_crf28_recompress.mp4",
+      "sha256": "sha256:c51c4318940f8240a25376dd076218f34cd4f2af22d134e7f4b3ff974a1f4b25",
+      "ground_truth_label": "clean",
+      "tamper_type": "benign_crf28",
+      "has_c2pa_manifest": false,
+      "c2pa_bmff_valid": false,
+      "gt_intervals_us": [],
+      "fps": 15.0,
+      "frame_count": 36
+    },
+    {
+      "sample_id": "confirmatory/src_horse/benign_exposure_fade",
+      "split": "confirmatory",
+      "source_cluster": "src_horse",
+      "source_license": "BSD-3-Clause scikit-image",
+      "variant": "benign_exposure_fade",
+      "rel_path": "data/raw/m09_video_corpus/confirmatory/src_horse/benign_exposure_fade.mp4",
+      "sha256": "sha256:b0a9d54acf28a8ff10ea46422ef1206d5e6f404ae51dfdb41203bfb4896bf548",
+      "ground_truth_label": "clean",
+      "tamper_type": "benign_exposure_fade",
+      "has_c2pa_manifest": false,
+      "c2pa_bmff_valid": false,
+      "gt_intervals_us": [],
+      "fps": 15.0,
+      "frame_count": 36
+    },
+    {
+      "sample_id": "confirmatory/src_horse/benign_static_hold",
+      "split": "confirmatory",
+      "source_cluster": "src_horse",
+      "source_license": "BSD-3-Clause scikit-image",
+      "variant": "benign_static_hold",
+      "rel_path": "data/raw/m09_video_corpus/confirmatory/src_horse/benign_static_hold.mp4",
+      "sha256": "sha256:f4f1a47633e0648b6c754141571a454872af9f85cf553a856954ad161aa0d2fd",
+      "ground_truth_label": "clean",
+      "tamper_type": "benign_static_hold",
+      "has_c2pa_manifest": false,
+      "c2pa_bmff_valid": false,
+      "gt_intervals_us": [],
+      "fps": 15.0,
+      "frame_count": 36
+    },
+    {
+      "sample_id": "confirmatory/src_horse/attack_segment_splice",
+      "split": "confirmatory",
+      "source_cluster": "src_horse",
+      "source_license": "BSD-3-Clause scikit-image",
+      "variant": "attack_segment_splice",
+      "rel_path": "data/raw/m09_video_corpus/confirmatory/src_horse/attack_segment_splice.mp4",
+      "sha256": "sha256:c45794cea6d4e18499c30abb161559222798ebfda860fbab18bc891e3470af2c",
+      "ground_truth_label": "manipulated",
+      "tamper_type": "temporal_segment_splice",
+      "has_c2pa_manifest": false,
+      "c2pa_bmff_valid": false,
+      "gt_intervals_us": [
+        [
+          933338,
+          1466674
+        ]
+      ],
+      "fps": 15.0,
+      "frame_count": 36
+    },
+    {
+      "sample_id": "confirmatory/src_horse/attack_frame_insertion_flash",
+      "split": "confirmatory",
+      "source_cluster": "src_horse",
+      "source_license": "BSD-3-Clause scikit-image",
+      "variant": "attack_frame_insertion_flash",
+      "rel_path": "data/raw/m09_video_corpus/confirmatory/src_horse/attack_frame_insertion_flash.mp4",
+      "sha256": "sha256:9e952063ee8be8839f1af3d7a059ac37c8470398dda3d86a08210dd9b45f70ba",
+      "ground_truth_label": "manipulated",
+      "tamper_type": "short_insertion",
+      "has_c2pa_manifest": false,
+      "c2pa_bmff_valid": false,
+      "gt_intervals_us": [
+        [
+          1066672,
+          1200006
+        ]
+      ],
+      "fps": 15.0,
+      "frame_count": 36
+    },
+    {
+      "sample_id": "confirmatory/src_horse/attack_frame_duplication",
+      "split": "confirmatory",
+      "source_cluster": "src_horse",
+      "source_license": "BSD-3-Clause scikit-image",
+      "variant": "attack_frame_duplication",
+      "rel_path": "data/raw/m09_video_corpus/confirmatory/src_horse/attack_frame_duplication.mp4",
+      "sha256": "sha256:80d2ff3b65081f118f312876abf544e1265b9118184eb511cef02a50b22f4b34",
+      "ground_truth_label": "manipulated",
+      "tamper_type": "frame_duplication",
+      "has_c2pa_manifest": false,
+      "c2pa_bmff_valid": false,
+      "gt_intervals_us": [
+        [
+          1200006,
+          1533341
+        ]
+      ],
+      "fps": 15.0,
+      "frame_count": 36
+    },
+    {
+      "sample_id": "confirmatory/src_horse/attack_frame_spatial_splice",
+      "split": "confirmatory",
+      "source_cluster": "src_horse",
+      "source_license": "BSD-3-Clause scikit-image",
+      "variant": "attack_frame_spatial_splice",
+      "rel_path": "data/raw/m09_video_corpus/confirmatory/src_horse/attack_frame_spatial_splice.mp4",
+      "sha256": "sha256:8fa9713b8023f2244207701400e85ccb80c1fe1f416da69e64a7e87d8a8134a6",
+      "ground_truth_label": "manipulated",
+      "tamper_type": "spatial_frame_splice",
+      "has_c2pa_manifest": false,
+      "c2pa_bmff_valid": false,
+      "gt_intervals_us": [
+        [
+          1000005,
+          1400007
+        ]
+      ],
+      "fps": 15.0,
+      "frame_count": 36
+    },
+    {
+      "sample_id": "confirmatory/src_horse/attack_temporal_reorder",
+      "split": "confirmatory",
+      "source_cluster": "src_horse",
+      "source_license": "BSD-3-Clause scikit-image",
+      "variant": "attack_temporal_reorder",
+      "rel_path": "data/raw/m09_video_corpus/confirmatory/src_horse/attack_temporal_reorder.mp4",
+      "sha256": "sha256:85bbddb14c7bf4ab4d0e320d874d73be5df139b9d1f9135c246d31f932ac8b0a",
+      "ground_truth_label": "manipulated",
+      "tamper_type": "temporal_reorder",
+      "has_c2pa_manifest": false,
+      "c2pa_bmff_valid": false,
+      "gt_intervals_us": [
+        [
+          666670,
+          1333340
+        ]
+      ],
+      "fps": 15.0,
+      "frame_count": 36
+    },
+    {
+      "sample_id": "confirmatory/src_horse/attack_c2pa_signed_broken_mdat",
+      "split": "confirmatory",
+      "source_cluster": "src_horse",
+      "source_license": "BSD-3-Clause scikit-image",
+      "variant": "attack_c2pa_signed_broken_mdat",
+      "rel_path": "data/raw/m09_video_corpus/confirmatory/src_horse/attack_c2pa_signed_broken_mdat.mp4",
+      "sha256": "sha256:e078c85f3436ffde9410252f80ec81df7a355c98d8ead150378a5fc4d4c7a7e3",
+      "ground_truth_label": "manipulated",
+      "tamper_type": "c2pa_bmff_byte_tamper",
+      "has_c2pa_manifest": true,
+      "c2pa_bmff_valid": false,
+      "gt_intervals_us": [
+        [
+          0,
+          2400012
+        ]
+      ],
+      "fps": 15.0,
+      "frame_count": 36
+    },
+    {
+      "sample_id": "confirmatory/src_horse/attack_c2pa_signed_plus_splice",
+      "split": "confirmatory",
+      "source_cluster": "src_horse",
+      "source_license": "BSD-3-Clause scikit-image",
+      "variant": "attack_c2pa_signed_plus_splice",
+      "rel_path": "data/raw/m09_video_corpus/confirmatory/src_horse/attack_c2pa_signed_plus_splice.mp4",
+      "sha256": "sha256:1654a8822a164fdbceea867ffbcbfc61733c7ce3ef0d9aefa9fa0e6dd692fb7d",
+      "ground_truth_label": "manipulated",
+      "tamper_type": "c2pa_signed_manipulated_conflict",
+      "has_c2pa_manifest": true,
+      "c2pa_bmff_valid": true,
+      "gt_intervals_us": [
+        [
+          933338,
+          1400007
+        ]
+      ],
+      "fps": 15.0,
+      "frame_count": 36
+    },
+    {
+      "sample_id": "confirmatory/src_hubble_deep_field/clean_unsigned",
+      "split": "confirmatory",
+      "source_cluster": "src_hubble_deep_field",
+      "source_license": "Public domain (NASA/ESA) via scikit-image",
+      "variant": "clean_unsigned",
+      "rel_path": "data/raw/m09_video_corpus/confirmatory/src_hubble_deep_field/clean_unsigned.mp4",
+      "sha256": "sha256:0685f94bca7ece60fb5c0b54472300486f5814ce626d3248c19c87fcdee3bdd7",
+      "ground_truth_label": "clean",
+      "tamper_type": "none",
+      "has_c2pa_manifest": false,
+      "c2pa_bmff_valid": false,
+      "gt_intervals_us": [],
+      "fps": 15.0,
+      "frame_count": 36
+    },
+    {
+      "sample_id": "confirmatory/src_hubble_deep_field/clean_signed_c2pa",
+      "split": "confirmatory",
+      "source_cluster": "src_hubble_deep_field",
+      "source_license": "Public domain (NASA/ESA) via scikit-image",
+      "variant": "clean_signed_c2pa",
+      "rel_path": "data/raw/m09_video_corpus/confirmatory/src_hubble_deep_field/clean_signed_c2pa.mp4",
+      "sha256": "sha256:f1bd646583bd3b81c1ece54e19baf6efeb41217c6c88129a37a6312a56c2590a",
+      "ground_truth_label": "clean",
+      "tamper_type": "none",
+      "has_c2pa_manifest": true,
+      "c2pa_bmff_valid": true,
+      "gt_intervals_us": [],
+      "fps": 15.0,
+      "frame_count": 36
+    },
+    {
+      "sample_id": "confirmatory/src_hubble_deep_field/benign_crf28_recompress",
+      "split": "confirmatory",
+      "source_cluster": "src_hubble_deep_field",
+      "source_license": "Public domain (NASA/ESA) via scikit-image",
+      "variant": "benign_crf28_recompress",
+      "rel_path": "data/raw/m09_video_corpus/confirmatory/src_hubble_deep_field/benign_crf28_recompress.mp4",
+      "sha256": "sha256:c8715b7478ce87316da5a97145a8dd057067e6ef3154395a290e871b2f686451",
+      "ground_truth_label": "clean",
+      "tamper_type": "benign_crf28",
+      "has_c2pa_manifest": false,
+      "c2pa_bmff_valid": false,
+      "gt_intervals_us": [],
+      "fps": 15.0,
+      "frame_count": 36
+    },
+    {
+      "sample_id": "confirmatory/src_hubble_deep_field/benign_exposure_fade",
+      "split": "confirmatory",
+      "source_cluster": "src_hubble_deep_field",
+      "source_license": "Public domain (NASA/ESA) via scikit-image",
+      "variant": "benign_exposure_fade",
+      "rel_path": "data/raw/m09_video_corpus/confirmatory/src_hubble_deep_field/benign_exposure_fade.mp4",
+      "sha256": "sha256:fdc25cc87cdc52ec3dbb7d97b217b09c2ea7d3de63cd36fcabaa4dc1b82ae60e",
+      "ground_truth_label": "clean",
+      "tamper_type": "benign_exposure_fade",
+      "has_c2pa_manifest": false,
+      "c2pa_bmff_valid": false,
+      "gt_intervals_us": [],
+      "fps": 15.0,
+      "frame_count": 36
+    },
+    {
+      "sample_id": "confirmatory/src_hubble_deep_field/benign_static_hold",
+      "split": "confirmatory",
+      "source_cluster": "src_hubble_deep_field",
+      "source_license": "Public domain (NASA/ESA) via scikit-image",
+      "variant": "benign_static_hold",
+      "rel_path": "data/raw/m09_video_corpus/confirmatory/src_hubble_deep_field/benign_static_hold.mp4",
+      "sha256": "sha256:7c1aab0bd94fb8cbcadda8241e54a50e10de4121c9d1a935d843cb0c1c4502b1",
+      "ground_truth_label": "clean",
+      "tamper_type": "benign_static_hold",
+      "has_c2pa_manifest": false,
+      "c2pa_bmff_valid": false,
+      "gt_intervals_us": [],
+      "fps": 15.0,
+      "frame_count": 36
+    },
+    {
+      "sample_id": "confirmatory/src_hubble_deep_field/attack_segment_splice",
+      "split": "confirmatory",
+      "source_cluster": "src_hubble_deep_field",
+      "source_license": "Public domain (NASA/ESA) via scikit-image",
+      "variant": "attack_segment_splice",
+      "rel_path": "data/raw/m09_video_corpus/confirmatory/src_hubble_deep_field/attack_segment_splice.mp4",
+      "sha256": "sha256:9599f9564044140770a69e9f97fe88bf3459871bef894193ec415b8a5721a39e",
+      "ground_truth_label": "manipulated",
+      "tamper_type": "temporal_segment_splice",
+      "has_c2pa_manifest": false,
+      "c2pa_bmff_valid": false,
+      "gt_intervals_us": [
+        [
+          933338,
+          1466674
+        ]
+      ],
+      "fps": 15.0,
+      "frame_count": 36
+    },
+    {
+      "sample_id": "confirmatory/src_hubble_deep_field/attack_frame_insertion_flash",
+      "split": "confirmatory",
+      "source_cluster": "src_hubble_deep_field",
+      "source_license": "Public domain (NASA/ESA) via scikit-image",
+      "variant": "attack_frame_insertion_flash",
+      "rel_path": "data/raw/m09_video_corpus/confirmatory/src_hubble_deep_field/attack_frame_insertion_flash.mp4",
+      "sha256": "sha256:019adb34d8e23a152a10b873391bb377f6a9122a9217395a052e49fd2f3799c9",
+      "ground_truth_label": "manipulated",
+      "tamper_type": "short_insertion",
+      "has_c2pa_manifest": false,
+      "c2pa_bmff_valid": false,
+      "gt_intervals_us": [
+        [
+          1066672,
+          1200006
+        ]
+      ],
+      "fps": 15.0,
+      "frame_count": 36
+    },
+    {
+      "sample_id": "confirmatory/src_hubble_deep_field/attack_frame_duplication",
+      "split": "confirmatory",
+      "source_cluster": "src_hubble_deep_field",
+      "source_license": "Public domain (NASA/ESA) via scikit-image",
+      "variant": "attack_frame_duplication",
+      "rel_path": "data/raw/m09_video_corpus/confirmatory/src_hubble_deep_field/attack_frame_duplication.mp4",
+      "sha256": "sha256:b4dab5bae8906defeaa0d9ae869342bbeaa9762da5e7554aa314d69aefc4ac4d",
+      "ground_truth_label": "manipulated",
+      "tamper_type": "frame_duplication",
+      "has_c2pa_manifest": false,
+      "c2pa_bmff_valid": false,
+      "gt_intervals_us": [
+        [
+          1200006,
+          1533341
+        ]
+      ],
+      "fps": 15.0,
+      "frame_count": 36
+    },
+    {
+      "sample_id": "confirmatory/src_hubble_deep_field/attack_frame_spatial_splice",
+      "split": "confirmatory",
+      "source_cluster": "src_hubble_deep_field",
+      "source_license": "Public domain (NASA/ESA) via scikit-image",
+      "variant": "attack_frame_spatial_splice",
+      "rel_path": "data/raw/m09_video_corpus/confirmatory/src_hubble_deep_field/attack_frame_spatial_splice.mp4",
+      "sha256": "sha256:ced105e909819ce9ded9453a825c8f1b66befb10de02ca88ef52aa97186204b9",
+      "ground_truth_label": "manipulated",
+      "tamper_type": "spatial_frame_splice",
+      "has_c2pa_manifest": false,
+      "c2pa_bmff_valid": false,
+      "gt_intervals_us": [
+        [
+          1000005,
+          1400007
+        ]
+      ],
+      "fps": 15.0,
+      "frame_count": 36
+    },
+    {
+      "sample_id": "confirmatory/src_hubble_deep_field/attack_temporal_reorder",
+      "split": "confirmatory",
+      "source_cluster": "src_hubble_deep_field",
+      "source_license": "Public domain (NASA/ESA) via scikit-image",
+      "variant": "attack_temporal_reorder",
+      "rel_path": "data/raw/m09_video_corpus/confirmatory/src_hubble_deep_field/attack_temporal_reorder.mp4",
+      "sha256": "sha256:3a802c97e429426f992e46a65d8fc03e702f89efffb27a399a0b534527d32d1f",
+      "ground_truth_label": "manipulated",
+      "tamper_type": "temporal_reorder",
+      "has_c2pa_manifest": false,
+      "c2pa_bmff_valid": false,
+      "gt_intervals_us": [
+        [
+          666670,
+          1333340
+        ]
+      ],
+      "fps": 15.0,
+      "frame_count": 36
+    },
+    {
+      "sample_id": "confirmatory/src_hubble_deep_field/attack_c2pa_signed_broken_mdat",
+      "split": "confirmatory",
+      "source_cluster": "src_hubble_deep_field",
+      "source_license": "Public domain (NASA/ESA) via scikit-image",
+      "variant": "attack_c2pa_signed_broken_mdat",
+      "rel_path": "data/raw/m09_video_corpus/confirmatory/src_hubble_deep_field/attack_c2pa_signed_broken_mdat.mp4",
+      "sha256": "sha256:4cd0f4ad9f2a473793c5f5dd5a7e1ec1cff80495ea90027831ee1444e6944207",
+      "ground_truth_label": "manipulated",
+      "tamper_type": "c2pa_bmff_byte_tamper",
+      "has_c2pa_manifest": true,
+      "c2pa_bmff_valid": false,
+      "gt_intervals_us": [
+        [
+          0,
+          2400012
+        ]
+      ],
+      "fps": 15.0,
+      "frame_count": 36
+    },
+    {
+      "sample_id": "confirmatory/src_hubble_deep_field/attack_c2pa_signed_plus_splice",
+      "split": "confirmatory",
+      "source_cluster": "src_hubble_deep_field",
+      "source_license": "Public domain (NASA/ESA) via scikit-image",
+      "variant": "attack_c2pa_signed_plus_splice",
+      "rel_path": "data/raw/m09_video_corpus/confirmatory/src_hubble_deep_field/attack_c2pa_signed_plus_splice.mp4",
+      "sha256": "sha256:eeb8a12d293df2d82cd59a04f48fe14e97414ffcc17ec1973614365b5fa488cb",
+      "ground_truth_label": "manipulated",
+      "tamper_type": "c2pa_signed_manipulated_conflict",
+      "has_c2pa_manifest": true,
+      "c2pa_bmff_valid": true,
+      "gt_intervals_us": [
+        [
+          933338,
+          1400007
+        ]
+      ],
+      "fps": 15.0,
+      "frame_count": 36
+    },
+    {
+      "sample_id": "confirmatory/src_immunohistochemistry/clean_unsigned",
+      "split": "confirmatory",
+      "source_cluster": "src_immunohistochemistry",
+      "source_license": "CC0 via scikit-image",
+      "variant": "clean_unsigned",
+      "rel_path": "data/raw/m09_video_corpus/confirmatory/src_immunohistochemistry/clean_unsigned.mp4",
+      "sha256": "sha256:82959d8b0a561dd6d9ecdfcb91787163cb3bb405200e05221426661aa5cdf3c2",
+      "ground_truth_label": "clean",
+      "tamper_type": "none",
+      "has_c2pa_manifest": false,
+      "c2pa_bmff_valid": false,
+      "gt_intervals_us": [],
+      "fps": 15.0,
+      "frame_count": 36
+    },
+    {
+      "sample_id": "confirmatory/src_immunohistochemistry/clean_signed_c2pa",
+      "split": "confirmatory",
+      "source_cluster": "src_immunohistochemistry",
+      "source_license": "CC0 via scikit-image",
+      "variant": "clean_signed_c2pa",
+      "rel_path": "data/raw/m09_video_corpus/confirmatory/src_immunohistochemistry/clean_signed_c2pa.mp4",
+      "sha256": "sha256:0e0e4f63f0b3f81afe02abe65a9cf48e356af7f905b6e8e51a7e986cf1b3c654",
+      "ground_truth_label": "clean",
+      "tamper_type": "none",
+      "has_c2pa_manifest": true,
+      "c2pa_bmff_valid": true,
+      "gt_intervals_us": [],
+      "fps": 15.0,
+      "frame_count": 36
+    },
+    {
+      "sample_id": "confirmatory/src_immunohistochemistry/benign_crf28_recompress",
+      "split": "confirmatory",
+      "source_cluster": "src_immunohistochemistry",
+      "source_license": "CC0 via scikit-image",
+      "variant": "benign_crf28_recompress",
+      "rel_path": "data/raw/m09_video_corpus/confirmatory/src_immunohistochemistry/benign_crf28_recompress.mp4",
+      "sha256": "sha256:e869f638a6b5b0fbc3bbd3cb06d047dba302e894e84424e1a8f72aadbb598f78",
+      "ground_truth_label": "clean",
+      "tamper_type": "benign_crf28",
+      "has_c2pa_manifest": false,
+      "c2pa_bmff_valid": false,
+      "gt_intervals_us": [],
+      "fps": 15.0,
+      "frame_count": 36
+    },
+    {
+      "sample_id": "confirmatory/src_immunohistochemistry/benign_exposure_fade",
+      "split": "confirmatory",
+      "source_cluster": "src_immunohistochemistry",
+      "source_license": "CC0 via scikit-image",
+      "variant": "benign_exposure_fade",
+      "rel_path": "data/raw/m09_video_corpus/confirmatory/src_immunohistochemistry/benign_exposure_fade.mp4",
+      "sha256": "sha256:c223df854881302b08099d4db5c41a4b0d56b610a478f25b5f916d59c35830eb",
+      "ground_truth_label": "clean",
+      "tamper_type": "benign_exposure_fade",
+      "has_c2pa_manifest": false,
+      "c2pa_bmff_valid": false,
+      "gt_intervals_us": [],
+      "fps": 15.0,
+      "frame_count": 36
+    },
+    {
+      "sample_id": "confirmatory/src_immunohistochemistry/benign_static_hold",
+      "split": "confirmatory",
+      "source_cluster": "src_immunohistochemistry",
+      "source_license": "CC0 via scikit-image",
+      "variant": "benign_static_hold",
+      "rel_path": "data/raw/m09_video_corpus/confirmatory/src_immunohistochemistry/benign_static_hold.mp4",
+      "sha256": "sha256:f664b0412453cb07aa9fb629c34000107e4e56449713a137036de6fb94743f8e",
+      "ground_truth_label": "clean",
+      "tamper_type": "benign_static_hold",
+      "has_c2pa_manifest": false,
+      "c2pa_bmff_valid": false,
+      "gt_intervals_us": [],
+      "fps": 15.0,
+      "frame_count": 36
+    },
+    {
+      "sample_id": "confirmatory/src_immunohistochemistry/attack_segment_splice",
+      "split": "confirmatory",
+      "source_cluster": "src_immunohistochemistry",
+      "source_license": "CC0 via scikit-image",
+      "variant": "attack_segment_splice",
+      "rel_path": "data/raw/m09_video_corpus/confirmatory/src_immunohistochemistry/attack_segment_splice.mp4",
+      "sha256": "sha256:165034e1b00d75816cc1eacc7b91abe7eab50c09d87182dad7344a99d0937800",
+      "ground_truth_label": "manipulated",
+      "tamper_type": "temporal_segment_splice",
+      "has_c2pa_manifest": false,
+      "c2pa_bmff_valid": false,
+      "gt_intervals_us": [
+        [
+          933338,
+          1466674
+        ]
+      ],
+      "fps": 15.0,
+      "frame_count": 36
+    },
+    {
+      "sample_id": "confirmatory/src_immunohistochemistry/attack_frame_insertion_flash",
+      "split": "confirmatory",
+      "source_cluster": "src_immunohistochemistry",
+      "source_license": "CC0 via scikit-image",
+      "variant": "attack_frame_insertion_flash",
+      "rel_path": "data/raw/m09_video_corpus/confirmatory/src_immunohistochemistry/attack_frame_insertion_flash.mp4",
+      "sha256": "sha256:abb4eb1a856a35456e1cf1c3108ef76ea30b94e1d19b29a23b4e4430bf076b8b",
+      "ground_truth_label": "manipulated",
+      "tamper_type": "short_insertion",
+      "has_c2pa_manifest": false,
+      "c2pa_bmff_valid": false,
+      "gt_intervals_us": [
+        [
+          1066672,
+          1200006
+        ]
+      ],
+      "fps": 15.0,
+      "frame_count": 36
+    },
+    {
+      "sample_id": "confirmatory/src_immunohistochemistry/attack_frame_duplication",
+      "split": "confirmatory",
+      "source_cluster": "src_immunohistochemistry",
+      "source_license": "CC0 via scikit-image",
+      "variant": "attack_frame_duplication",
+      "rel_path": "data/raw/m09_video_corpus/confirmatory/src_immunohistochemistry/attack_frame_duplication.mp4",
+      "sha256": "sha256:bf62b39b2a03fae863e7bd1d50f0f1ec908d030e8fa2336b34dff3709bd845c4",
+      "ground_truth_label": "manipulated",
+      "tamper_type": "frame_duplication",
+      "has_c2pa_manifest": false,
+      "c2pa_bmff_valid": false,
+      "gt_intervals_us": [
+        [
+          1200006,
+          1533341
+        ]
+      ],
+      "fps": 15.0,
+      "frame_count": 36
+    },
+    {
+      "sample_id": "confirmatory/src_immunohistochemistry/attack_frame_spatial_splice",
+      "split": "confirmatory",
+      "source_cluster": "src_immunohistochemistry",
+      "source_license": "CC0 via scikit-image",
+      "variant": "attack_frame_spatial_splice",
+      "rel_path": "data/raw/m09_video_corpus/confirmatory/src_immunohistochemistry/attack_frame_spatial_splice.mp4",
+      "sha256": "sha256:4537c9518f400412cc617ac767c31a06488b9ad8761ab9a3faea43451b54cab9",
+      "ground_truth_label": "manipulated",
+      "tamper_type": "spatial_frame_splice",
+      "has_c2pa_manifest": false,
+      "c2pa_bmff_valid": false,
+      "gt_intervals_us": [
+        [
+          1000005,
+          1400007
+        ]
+      ],
+      "fps": 15.0,
+      "frame_count": 36
+    },
+    {
+      "sample_id": "confirmatory/src_immunohistochemistry/attack_temporal_reorder",
+      "split": "confirmatory",
+      "source_cluster": "src_immunohistochemistry",
+      "source_license": "CC0 via scikit-image",
+      "variant": "attack_temporal_reorder",
+      "rel_path": "data/raw/m09_video_corpus/confirmatory/src_immunohistochemistry/attack_temporal_reorder.mp4",
+      "sha256": "sha256:7dc02b5a873582d9ea27e80740b8629ab91ba4303558cccff4c985f837a85130",
+      "ground_truth_label": "manipulated",
+      "tamper_type": "temporal_reorder",
+      "has_c2pa_manifest": false,
+      "c2pa_bmff_valid": false,
+      "gt_intervals_us": [
+        [
+          666670,
+          1333340
+        ]
+      ],
+      "fps": 15.0,
+      "frame_count": 36
+    },
+    {
+      "sample_id": "confirmatory/src_immunohistochemistry/attack_c2pa_signed_broken_mdat",
+      "split": "confirmatory",
+      "source_cluster": "src_immunohistochemistry",
+      "source_license": "CC0 via scikit-image",
+      "variant": "attack_c2pa_signed_broken_mdat",
+      "rel_path": "data/raw/m09_video_corpus/confirmatory/src_immunohistochemistry/attack_c2pa_signed_broken_mdat.mp4",
+      "sha256": "sha256:aaf2c8572e606ccdb13841ac1a05d17fd5f6dc66088f43e4ebdfc7394f5a6cde",
+      "ground_truth_label": "manipulated",
+      "tamper_type": "c2pa_bmff_byte_tamper",
+      "has_c2pa_manifest": true,
+      "c2pa_bmff_valid": false,
+      "gt_intervals_us": [
+        [
+          0,
+          2400012
+        ]
+      ],
+      "fps": 15.0,
+      "frame_count": 36
+    },
+    {
+      "sample_id": "confirmatory/src_immunohistochemistry/attack_c2pa_signed_plus_splice",
+      "split": "confirmatory",
+      "source_cluster": "src_immunohistochemistry",
+      "source_license": "CC0 via scikit-image",
+      "variant": "attack_c2pa_signed_plus_splice",
+      "rel_path": "data/raw/m09_video_corpus/confirmatory/src_immunohistochemistry/attack_c2pa_signed_plus_splice.mp4",
+      "sha256": "sha256:8c9a636fa04266be08eebb102c9424c17f110da3d3cae9be86344fcb406fc14e",
+      "ground_truth_label": "manipulated",
+      "tamper_type": "c2pa_signed_manipulated_conflict",
+      "has_c2pa_manifest": true,
+      "c2pa_bmff_valid": true,
+      "gt_intervals_us": [
+        [
+          933338,
+          1400007
+        ]
+      ],
+      "fps": 15.0,
+      "frame_count": 36
+    },
+    {
+      "sample_id": "confirmatory/src_moon/clean_unsigned",
+      "split": "confirmatory",
+      "source_cluster": "src_moon",
+      "source_license": "Public domain via scikit-image",
+      "variant": "clean_unsigned",
+      "rel_path": "data/raw/m09_video_corpus/confirmatory/src_moon/clean_unsigned.mp4",
+      "sha256": "sha256:f0fc4449a7cf20c67640c6d0d0da1b1649c893c51e10a891c8d5d0a7fafa0e59",
+      "ground_truth_label": "clean",
+      "tamper_type": "none",
+      "has_c2pa_manifest": false,
+      "c2pa_bmff_valid": false,
+      "gt_intervals_us": [],
+      "fps": 15.0,
+      "frame_count": 36
+    },
+    {
+      "sample_id": "confirmatory/src_moon/clean_signed_c2pa",
+      "split": "confirmatory",
+      "source_cluster": "src_moon",
+      "source_license": "Public domain via scikit-image",
+      "variant": "clean_signed_c2pa",
+      "rel_path": "data/raw/m09_video_corpus/confirmatory/src_moon/clean_signed_c2pa.mp4",
+      "sha256": "sha256:33848d2c9d6a7224285e0591adec99a7fe9c3d23758d03412a39a2e8b67c0be2",
+      "ground_truth_label": "clean",
+      "tamper_type": "none",
+      "has_c2pa_manifest": true,
+      "c2pa_bmff_valid": true,
+      "gt_intervals_us": [],
+      "fps": 15.0,
+      "frame_count": 36
+    },
+    {
+      "sample_id": "confirmatory/src_moon/benign_crf28_recompress",
+      "split": "confirmatory",
+      "source_cluster": "src_moon",
+      "source_license": "Public domain via scikit-image",
+      "variant": "benign_crf28_recompress",
+      "rel_path": "data/raw/m09_video_corpus/confirmatory/src_moon/benign_crf28_recompress.mp4",
+      "sha256": "sha256:9eada2f6c1b50074df4d3482604349ba41f3cf21834f04addeee8d396c48154f",
+      "ground_truth_label": "clean",
+      "tamper_type": "benign_crf28",
+      "has_c2pa_manifest": false,
+      "c2pa_bmff_valid": false,
+      "gt_intervals_us": [],
+      "fps": 15.0,
+      "frame_count": 36
+    },
+    {
+      "sample_id": "confirmatory/src_moon/benign_exposure_fade",
+      "split": "confirmatory",
+      "source_cluster": "src_moon",
+      "source_license": "Public domain via scikit-image",
+      "variant": "benign_exposure_fade",
+      "rel_path": "data/raw/m09_video_corpus/confirmatory/src_moon/benign_exposure_fade.mp4",
+      "sha256": "sha256:673d203f749883adee63ea68bc93f208a238ba7b4f8ec5f4736f67714a3f14ea",
+      "ground_truth_label": "clean",
+      "tamper_type": "benign_exposure_fade",
+      "has_c2pa_manifest": false,
+      "c2pa_bmff_valid": false,
+      "gt_intervals_us": [],
+      "fps": 15.0,
+      "frame_count": 36
+    },
+    {
+      "sample_id": "confirmatory/src_moon/benign_static_hold",
+      "split": "confirmatory",
+      "source_cluster": "src_moon",
+      "source_license": "Public domain via scikit-image",
+      "variant": "benign_static_hold",
+      "rel_path": "data/raw/m09_video_corpus/confirmatory/src_moon/benign_static_hold.mp4",
+      "sha256": "sha256:c3b4008637a15f1201660513b1481d6e507d9f4efc9dd04291300eefd9f3d5b1",
+      "ground_truth_label": "clean",
+      "tamper_type": "benign_static_hold",
+      "has_c2pa_manifest": false,
+      "c2pa_bmff_valid": false,
+      "gt_intervals_us": [],
+      "fps": 15.0,
+      "frame_count": 36
+    },
+    {
+      "sample_id": "confirmatory/src_moon/attack_segment_splice",
+      "split": "confirmatory",
+      "source_cluster": "src_moon",
+      "source_license": "Public domain via scikit-image",
+      "variant": "attack_segment_splice",
+      "rel_path": "data/raw/m09_video_corpus/confirmatory/src_moon/attack_segment_splice.mp4",
+      "sha256": "sha256:0f75328ee2626605ff58c6e5f62f357c688c8131ba04711ea305b4ab003a484e",
+      "ground_truth_label": "manipulated",
+      "tamper_type": "temporal_segment_splice",
+      "has_c2pa_manifest": false,
+      "c2pa_bmff_valid": false,
+      "gt_intervals_us": [
+        [
+          933338,
+          1466674
+        ]
+      ],
+      "fps": 15.0,
+      "frame_count": 36
+    },
+    {
+      "sample_id": "confirmatory/src_moon/attack_frame_insertion_flash",
+      "split": "confirmatory",
+      "source_cluster": "src_moon",
+      "source_license": "Public domain via scikit-image",
+      "variant": "attack_frame_insertion_flash",
+      "rel_path": "data/raw/m09_video_corpus/confirmatory/src_moon/attack_frame_insertion_flash.mp4",
+      "sha256": "sha256:358044ccd9880d4f16b77a6d79ba16378346771ae00dc1baf874ee896403c646",
+      "ground_truth_label": "manipulated",
+      "tamper_type": "short_insertion",
+      "has_c2pa_manifest": false,
+      "c2pa_bmff_valid": false,
+      "gt_intervals_us": [
+        [
+          1066672,
+          1200006
+        ]
+      ],
+      "fps": 15.0,
+      "frame_count": 36
+    },
+    {
+      "sample_id": "confirmatory/src_moon/attack_frame_duplication",
+      "split": "confirmatory",
+      "source_cluster": "src_moon",
+      "source_license": "Public domain via scikit-image",
+      "variant": "attack_frame_duplication",
+      "rel_path": "data/raw/m09_video_corpus/confirmatory/src_moon/attack_frame_duplication.mp4",
+      "sha256": "sha256:b9f104f2df7b3d7677b3f265e5f2bc4f6c29ee6dba698bc4c67b942fe06490d4",
+      "ground_truth_label": "manipulated",
+      "tamper_type": "frame_duplication",
+      "has_c2pa_manifest": false,
+      "c2pa_bmff_valid": false,
+      "gt_intervals_us": [
+        [
+          1200006,
+          1533341
+        ]
+      ],
+      "fps": 15.0,
+      "frame_count": 36
+    },
+    {
+      "sample_id": "confirmatory/src_moon/attack_frame_spatial_splice",
+      "split": "confirmatory",
+      "source_cluster": "src_moon",
+      "source_license": "Public domain via scikit-image",
+      "variant": "attack_frame_spatial_splice",
+      "rel_path": "data/raw/m09_video_corpus/confirmatory/src_moon/attack_frame_spatial_splice.mp4",
+      "sha256": "sha256:a277f5403c669b4e1fb8adc9ca53b8685e505e13113695a1e7b4eb78218f0620",
+      "ground_truth_label": "manipulated",
+      "tamper_type": "spatial_frame_splice",
+      "has_c2pa_manifest": false,
+      "c2pa_bmff_valid": false,
+      "gt_intervals_us": [
+        [
+          1000005,
+          1400007
+        ]
+      ],
+      "fps": 15.0,
+      "frame_count": 36
+    },
+    {
+      "sample_id": "confirmatory/src_moon/attack_temporal_reorder",
+      "split": "confirmatory",
+      "source_cluster": "src_moon",
+      "source_license": "Public domain via scikit-image",
+      "variant": "attack_temporal_reorder",
+      "rel_path": "data/raw/m09_video_corpus/confirmatory/src_moon/attack_temporal_reorder.mp4",
+      "sha256": "sha256:972973c9bbf842862c0d14b4768c3a550a25d4d53229a8fbb449a2a649eb6bdf",
+      "ground_truth_label": "manipulated",
+      "tamper_type": "temporal_reorder",
+      "has_c2pa_manifest": false,
+      "c2pa_bmff_valid": false,
+      "gt_intervals_us": [
+        [
+          666670,
+          1333340
+        ]
+      ],
+      "fps": 15.0,
+      "frame_count": 36
+    },
+    {
+      "sample_id": "confirmatory/src_moon/attack_c2pa_signed_broken_mdat",
+      "split": "confirmatory",
+      "source_cluster": "src_moon",
+      "source_license": "Public domain via scikit-image",
+      "variant": "attack_c2pa_signed_broken_mdat",
+      "rel_path": "data/raw/m09_video_corpus/confirmatory/src_moon/attack_c2pa_signed_broken_mdat.mp4",
+      "sha256": "sha256:667a150e96ae55a8f581a23a85331fdc2ae2f52e46d43a4980b6e940dd446de0",
+      "ground_truth_label": "manipulated",
+      "tamper_type": "c2pa_bmff_byte_tamper",
+      "has_c2pa_manifest": true,
+      "c2pa_bmff_valid": false,
+      "gt_intervals_us": [
+        [
+          0,
+          2400012
+        ]
+      ],
+      "fps": 15.0,
+      "frame_count": 36
+    },
+    {
+      "sample_id": "confirmatory/src_moon/attack_c2pa_signed_plus_splice",
+      "split": "confirmatory",
+      "source_cluster": "src_moon",
+      "source_license": "Public domain via scikit-image",
+      "variant": "attack_c2pa_signed_plus_splice",
+      "rel_path": "data/raw/m09_video_corpus/confirmatory/src_moon/attack_c2pa_signed_plus_splice.mp4",
+      "sha256": "sha256:839f0edc349425a8dee5893d03fb4a75b4fe2a88e30f916b0776c8a06b6cca71",
+      "ground_truth_label": "manipulated",
+      "tamper_type": "c2pa_signed_manipulated_conflict",
+      "has_c2pa_manifest": true,
+      "c2pa_bmff_valid": true,
+      "gt_intervals_us": [
+        [
+          933338,
+          1400007
+        ]
+      ],
+      "fps": 15.0,
+      "frame_count": 36
+    },
+    {
+      "sample_id": "confirmatory/src_retina/clean_unsigned",
+      "split": "confirmatory",
+      "source_cluster": "src_retina",
+      "source_license": "CC0 (ODRID) via scikit-image",
+      "variant": "clean_unsigned",
+      "rel_path": "data/raw/m09_video_corpus/confirmatory/src_retina/clean_unsigned.mp4",
+      "sha256": "sha256:c2ce59fb580f6d5c0aaec507edf30ee7fda7921cabb33060fb8852478e6d0531",
+      "ground_truth_label": "clean",
+      "tamper_type": "none",
+      "has_c2pa_manifest": false,
+      "c2pa_bmff_valid": false,
+      "gt_intervals_us": [],
+      "fps": 15.0,
+      "frame_count": 36
+    },
+    {
+      "sample_id": "confirmatory/src_retina/clean_signed_c2pa",
+      "split": "confirmatory",
+      "source_cluster": "src_retina",
+      "source_license": "CC0 (ODRID) via scikit-image",
+      "variant": "clean_signed_c2pa",
+      "rel_path": "data/raw/m09_video_corpus/confirmatory/src_retina/clean_signed_c2pa.mp4",
+      "sha256": "sha256:19563d9d45a5301fe57e854c4902f87edae6bd4e226ce59b107f4dfc0c2f3790",
+      "ground_truth_label": "clean",
+      "tamper_type": "none",
+      "has_c2pa_manifest": true,
+      "c2pa_bmff_valid": true,
+      "gt_intervals_us": [],
+      "fps": 15.0,
+      "frame_count": 36
+    },
+    {
+      "sample_id": "confirmatory/src_retina/benign_crf28_recompress",
+      "split": "confirmatory",
+      "source_cluster": "src_retina",
+      "source_license": "CC0 (ODRID) via scikit-image",
+      "variant": "benign_crf28_recompress",
+      "rel_path": "data/raw/m09_video_corpus/confirmatory/src_retina/benign_crf28_recompress.mp4",
+      "sha256": "sha256:3a7a8c998ccd563c7496114797e0e55d2e76806836137f4f3118267ca9f4d586",
+      "ground_truth_label": "clean",
+      "tamper_type": "benign_crf28",
+      "has_c2pa_manifest": false,
+      "c2pa_bmff_valid": false,
+      "gt_intervals_us": [],
+      "fps": 15.0,
+      "frame_count": 36
+    },
+    {
+      "sample_id": "confirmatory/src_retina/benign_exposure_fade",
+      "split": "confirmatory",
+      "source_cluster": "src_retina",
+      "source_license": "CC0 (ODRID) via scikit-image",
+      "variant": "benign_exposure_fade",
+      "rel_path": "data/raw/m09_video_corpus/confirmatory/src_retina/benign_exposure_fade.mp4",
+      "sha256": "sha256:e13db678fc149b3e380e2b7a0f8ba01755ea1d20f7c6b64781d42188e0873eb8",
+      "ground_truth_label": "clean",
+      "tamper_type": "benign_exposure_fade",
+      "has_c2pa_manifest": false,
+      "c2pa_bmff_valid": false,
+      "gt_intervals_us": [],
+      "fps": 15.0,
+      "frame_count": 36
+    },
+    {
+      "sample_id": "confirmatory/src_retina/benign_static_hold",
+      "split": "confirmatory",
+      "source_cluster": "src_retina",
+      "source_license": "CC0 (ODRID) via scikit-image",
+      "variant": "benign_static_hold",
+      "rel_path": "data/raw/m09_video_corpus/confirmatory/src_retina/benign_static_hold.mp4",
+      "sha256": "sha256:84352c1713ffda7bfa0c41abd6a01192264ad12511fe1fc688df6649b49a4494",
+      "ground_truth_label": "clean",
+      "tamper_type": "benign_static_hold",
+      "has_c2pa_manifest": false,
+      "c2pa_bmff_valid": false,
+      "gt_intervals_us": [],
+      "fps": 15.0,
+      "frame_count": 36
+    },
+    {
+      "sample_id": "confirmatory/src_retina/attack_segment_splice",
+      "split": "confirmatory",
+      "source_cluster": "src_retina",
+      "source_license": "CC0 (ODRID) via scikit-image",
+      "variant": "attack_segment_splice",
+      "rel_path": "data/raw/m09_video_corpus/confirmatory/src_retina/attack_segment_splice.mp4",
+      "sha256": "sha256:623e8aa88a38dcc433f184c1d3bb10626ecabe3f72e820e787ca49ae9721964e",
+      "ground_truth_label": "manipulated",
+      "tamper_type": "temporal_segment_splice",
+      "has_c2pa_manifest": false,
+      "c2pa_bmff_valid": false,
+      "gt_intervals_us": [
+        [
+          933338,
+          1466674
+        ]
+      ],
+      "fps": 15.0,
+      "frame_count": 36
+    },
+    {
+      "sample_id": "confirmatory/src_retina/attack_frame_insertion_flash",
+      "split": "confirmatory",
+      "source_cluster": "src_retina",
+      "source_license": "CC0 (ODRID) via scikit-image",
+      "variant": "attack_frame_insertion_flash",
+      "rel_path": "data/raw/m09_video_corpus/confirmatory/src_retina/attack_frame_insertion_flash.mp4",
+      "sha256": "sha256:f408f97acfd02b4d02b133bc7d899eed9330204c009f8af864cce8a802284caa",
+      "ground_truth_label": "manipulated",
+      "tamper_type": "short_insertion",
+      "has_c2pa_manifest": false,
+      "c2pa_bmff_valid": false,
+      "gt_intervals_us": [
+        [
+          1066672,
+          1200006
+        ]
+      ],
+      "fps": 15.0,
+      "frame_count": 36
+    },
+    {
+      "sample_id": "confirmatory/src_retina/attack_frame_duplication",
+      "split": "confirmatory",
+      "source_cluster": "src_retina",
+      "source_license": "CC0 (ODRID) via scikit-image",
+      "variant": "attack_frame_duplication",
+      "rel_path": "data/raw/m09_video_corpus/confirmatory/src_retina/attack_frame_duplication.mp4",
+      "sha256": "sha256:f250e161c3980274c11e8e6b1cffb64ec5066e8c450d78b9f113a5e9ecc70e1b",
+      "ground_truth_label": "manipulated",
+      "tamper_type": "frame_duplication",
+      "has_c2pa_manifest": false,
+      "c2pa_bmff_valid": false,
+      "gt_intervals_us": [
+        [
+          1200006,
+          1533341
+        ]
+      ],
+      "fps": 15.0,
+      "frame_count": 36
+    },
+    {
+      "sample_id": "confirmatory/src_retina/attack_frame_spatial_splice",
+      "split": "confirmatory",
+      "source_cluster": "src_retina",
+      "source_license": "CC0 (ODRID) via scikit-image",
+      "variant": "attack_frame_spatial_splice",
+      "rel_path": "data/raw/m09_video_corpus/confirmatory/src_retina/attack_frame_spatial_splice.mp4",
+      "sha256": "sha256:656b1ac94a7931c6d9c44ca34686adb34f0d7af1a95bd67635adedc4db6dda4e",
+      "ground_truth_label": "manipulated",
+      "tamper_type": "spatial_frame_splice",
+      "has_c2pa_manifest": false,
+      "c2pa_bmff_valid": false,
+      "gt_intervals_us": [
+        [
+          1000005,
+          1400007
+        ]
+      ],
+      "fps": 15.0,
+      "frame_count": 36
+    },
+    {
+      "sample_id": "confirmatory/src_retina/attack_temporal_reorder",
+      "split": "confirmatory",
+      "source_cluster": "src_retina",
+      "source_license": "CC0 (ODRID) via scikit-image",
+      "variant": "attack_temporal_reorder",
+      "rel_path": "data/raw/m09_video_corpus/confirmatory/src_retina/attack_temporal_reorder.mp4",
+      "sha256": "sha256:b9b27c34bdfb01167c215e094583248cdbcee76ffd63a2181dce9033d488be9d",
+      "ground_truth_label": "manipulated",
+      "tamper_type": "temporal_reorder",
+      "has_c2pa_manifest": false,
+      "c2pa_bmff_valid": false,
+      "gt_intervals_us": [
+        [
+          666670,
+          1333340
+        ]
+      ],
+      "fps": 15.0,
+      "frame_count": 36
+    },
+    {
+      "sample_id": "confirmatory/src_retina/attack_c2pa_signed_broken_mdat",
+      "split": "confirmatory",
+      "source_cluster": "src_retina",
+      "source_license": "CC0 (ODRID) via scikit-image",
+      "variant": "attack_c2pa_signed_broken_mdat",
+      "rel_path": "data/raw/m09_video_corpus/confirmatory/src_retina/attack_c2pa_signed_broken_mdat.mp4",
+      "sha256": "sha256:4b407428bbc72cd9d7de63d95c97ac9323ffff5ee9b96cadd21edb7c9d222d1b",
+      "ground_truth_label": "manipulated",
+      "tamper_type": "c2pa_bmff_byte_tamper",
+      "has_c2pa_manifest": true,
+      "c2pa_bmff_valid": false,
+      "gt_intervals_us": [
+        [
+          0,
+          2400012
+        ]
+      ],
+      "fps": 15.0,
+      "frame_count": 36
+    },
+    {
+      "sample_id": "confirmatory/src_retina/attack_c2pa_signed_plus_splice",
+      "split": "confirmatory",
+      "source_cluster": "src_retina",
+      "source_license": "CC0 (ODRID) via scikit-image",
+      "variant": "attack_c2pa_signed_plus_splice",
+      "rel_path": "data/raw/m09_video_corpus/confirmatory/src_retina/attack_c2pa_signed_plus_splice.mp4",
+      "sha256": "sha256:84a3ba68c9fb8cc3dd0f965508ac8202fc58f7b2a6deb7c9ec17bd87ced220a1",
+      "ground_truth_label": "manipulated",
+      "tamper_type": "c2pa_signed_manipulated_conflict",
+      "has_c2pa_manifest": true,
+      "c2pa_bmff_valid": true,
+      "gt_intervals_us": [
+        [
+          933338,
+          1400007
+        ]
+      ],
+      "fps": 15.0,
+      "frame_count": 36
+    },
+    {
+      "sample_id": "confirmatory/src_rocket/clean_unsigned",
+      "split": "confirmatory",
+      "source_cluster": "src_rocket",
+      "source_license": "CC0 (Keith Forbes) via scikit-image",
+      "variant": "clean_unsigned",
+      "rel_path": "data/raw/m09_video_corpus/confirmatory/src_rocket/clean_unsigned.mp4",
+      "sha256": "sha256:d74e9fa2a288ace2c956a28be96f3b1c488d23ae60411bd56c0649ba3d8f4380",
+      "ground_truth_label": "clean",
+      "tamper_type": "none",
+      "has_c2pa_manifest": false,
+      "c2pa_bmff_valid": false,
+      "gt_intervals_us": [],
+      "fps": 15.0,
+      "frame_count": 36
+    },
+    {
+      "sample_id": "confirmatory/src_rocket/clean_signed_c2pa",
+      "split": "confirmatory",
+      "source_cluster": "src_rocket",
+      "source_license": "CC0 (Keith Forbes) via scikit-image",
+      "variant": "clean_signed_c2pa",
+      "rel_path": "data/raw/m09_video_corpus/confirmatory/src_rocket/clean_signed_c2pa.mp4",
+      "sha256": "sha256:ffa33d190e4650e037048fcf2386d6409c2336c19af89984abaf215ab07cff20",
+      "ground_truth_label": "clean",
+      "tamper_type": "none",
+      "has_c2pa_manifest": true,
+      "c2pa_bmff_valid": true,
+      "gt_intervals_us": [],
+      "fps": 15.0,
+      "frame_count": 36
+    },
+    {
+      "sample_id": "confirmatory/src_rocket/benign_crf28_recompress",
+      "split": "confirmatory",
+      "source_cluster": "src_rocket",
+      "source_license": "CC0 (Keith Forbes) via scikit-image",
+      "variant": "benign_crf28_recompress",
+      "rel_path": "data/raw/m09_video_corpus/confirmatory/src_rocket/benign_crf28_recompress.mp4",
+      "sha256": "sha256:47eafb39377ab0ceb19095dbe39b8a63fe21db3d571637b90028d48a9e8fbed9",
+      "ground_truth_label": "clean",
+      "tamper_type": "benign_crf28",
+      "has_c2pa_manifest": false,
+      "c2pa_bmff_valid": false,
+      "gt_intervals_us": [],
+      "fps": 15.0,
+      "frame_count": 36
+    },
+    {
+      "sample_id": "confirmatory/src_rocket/benign_exposure_fade",
+      "split": "confirmatory",
+      "source_cluster": "src_rocket",
+      "source_license": "CC0 (Keith Forbes) via scikit-image",
+      "variant": "benign_exposure_fade",
+      "rel_path": "data/raw/m09_video_corpus/confirmatory/src_rocket/benign_exposure_fade.mp4",
+      "sha256": "sha256:1e5403f3a11d09ab6f5724bfcd53343a74af63a77fd77ebef9b150aa914a96b9",
+      "ground_truth_label": "clean",
+      "tamper_type": "benign_exposure_fade",
+      "has_c2pa_manifest": false,
+      "c2pa_bmff_valid": false,
+      "gt_intervals_us": [],
+      "fps": 15.0,
+      "frame_count": 36
+    },
+    {
+      "sample_id": "confirmatory/src_rocket/benign_static_hold",
+      "split": "confirmatory",
+      "source_cluster": "src_rocket",
+      "source_license": "CC0 (Keith Forbes) via scikit-image",
+      "variant": "benign_static_hold",
+      "rel_path": "data/raw/m09_video_corpus/confirmatory/src_rocket/benign_static_hold.mp4",
+      "sha256": "sha256:3ef9333285c4e123b435a77359f2bc2b949a9200f28f2766cc19f370893cf766",
+      "ground_truth_label": "clean",
+      "tamper_type": "benign_static_hold",
+      "has_c2pa_manifest": false,
+      "c2pa_bmff_valid": false,
+      "gt_intervals_us": [],
+      "fps": 15.0,
+      "frame_count": 36
+    },
+    {
+      "sample_id": "confirmatory/src_rocket/attack_segment_splice",
+      "split": "confirmatory",
+      "source_cluster": "src_rocket",
+      "source_license": "CC0 (Keith Forbes) via scikit-image",
+      "variant": "attack_segment_splice",
+      "rel_path": "data/raw/m09_video_corpus/confirmatory/src_rocket/attack_segment_splice.mp4",
+      "sha256": "sha256:8c9f86210669aa8afa0c99162209f65785770228ca71e0fef41dbd9fe9dbf843",
+      "ground_truth_label": "manipulated",
+      "tamper_type": "temporal_segment_splice",
+      "has_c2pa_manifest": false,
+      "c2pa_bmff_valid": false,
+      "gt_intervals_us": [
+        [
+          933338,
+          1466674
+        ]
+      ],
+      "fps": 15.0,
+      "frame_count": 36
+    },
+    {
+      "sample_id": "confirmatory/src_rocket/attack_frame_insertion_flash",
+      "split": "confirmatory",
+      "source_cluster": "src_rocket",
+      "source_license": "CC0 (Keith Forbes) via scikit-image",
+      "variant": "attack_frame_insertion_flash",
+      "rel_path": "data/raw/m09_video_corpus/confirmatory/src_rocket/attack_frame_insertion_flash.mp4",
+      "sha256": "sha256:d4214bb819798cb585df86338d69b55947b11ebcd479e52172a270ef124f9998",
+      "ground_truth_label": "manipulated",
+      "tamper_type": "short_insertion",
+      "has_c2pa_manifest": false,
+      "c2pa_bmff_valid": false,
+      "gt_intervals_us": [
+        [
+          1066672,
+          1200006
+        ]
+      ],
+      "fps": 15.0,
+      "frame_count": 36
+    },
+    {
+      "sample_id": "confirmatory/src_rocket/attack_frame_duplication",
+      "split": "confirmatory",
+      "source_cluster": "src_rocket",
+      "source_license": "CC0 (Keith Forbes) via scikit-image",
+      "variant": "attack_frame_duplication",
+      "rel_path": "data/raw/m09_video_corpus/confirmatory/src_rocket/attack_frame_duplication.mp4",
+      "sha256": "sha256:62c80160b119b1befa6f2658905f8bf03ca8441218bbe0581d9bc83926bb55c8",
+      "ground_truth_label": "manipulated",
+      "tamper_type": "frame_duplication",
+      "has_c2pa_manifest": false,
+      "c2pa_bmff_valid": false,
+      "gt_intervals_us": [
+        [
+          1200006,
+          1533341
+        ]
+      ],
+      "fps": 15.0,
+      "frame_count": 36
+    },
+    {
+      "sample_id": "confirmatory/src_rocket/attack_frame_spatial_splice",
+      "split": "confirmatory",
+      "source_cluster": "src_rocket",
+      "source_license": "CC0 (Keith Forbes) via scikit-image",
+      "variant": "attack_frame_spatial_splice",
+      "rel_path": "data/raw/m09_video_corpus/confirmatory/src_rocket/attack_frame_spatial_splice.mp4",
+      "sha256": "sha256:cbc79ad244951b06ff56a7422c05c1b8926e9a24bfa2c6d306709c0c8665dd58",
+      "ground_truth_label": "manipulated",
+      "tamper_type": "spatial_frame_splice",
+      "has_c2pa_manifest": false,
+      "c2pa_bmff_valid": false,
+      "gt_intervals_us": [
+        [
+          1000005,
+          1400007
+        ]
+      ],
+      "fps": 15.0,
+      "frame_count": 36
+    },
+    {
+      "sample_id": "confirmatory/src_rocket/attack_temporal_reorder",
+      "split": "confirmatory",
+      "source_cluster": "src_rocket",
+      "source_license": "CC0 (Keith Forbes) via scikit-image",
+      "variant": "attack_temporal_reorder",
+      "rel_path": "data/raw/m09_video_corpus/confirmatory/src_rocket/attack_temporal_reorder.mp4",
+      "sha256": "sha256:f308dc5f900db65d2a7dba299a175fb89694497658551146cd462c960877f096",
+      "ground_truth_label": "manipulated",
+      "tamper_type": "temporal_reorder",
+      "has_c2pa_manifest": false,
+      "c2pa_bmff_valid": false,
+      "gt_intervals_us": [
+        [
+          666670,
+          1333340
+        ]
+      ],
+      "fps": 15.0,
+      "frame_count": 36
+    },
+    {
+      "sample_id": "confirmatory/src_rocket/attack_c2pa_signed_broken_mdat",
+      "split": "confirmatory",
+      "source_cluster": "src_rocket",
+      "source_license": "CC0 (Keith Forbes) via scikit-image",
+      "variant": "attack_c2pa_signed_broken_mdat",
+      "rel_path": "data/raw/m09_video_corpus/confirmatory/src_rocket/attack_c2pa_signed_broken_mdat.mp4",
+      "sha256": "sha256:9d8d2a78b78739fb651dcbe8fc26c2ce0d1502f67d5431cf07038124e93440c3",
+      "ground_truth_label": "manipulated",
+      "tamper_type": "c2pa_bmff_byte_tamper",
+      "has_c2pa_manifest": true,
+      "c2pa_bmff_valid": false,
+      "gt_intervals_us": [
+        [
+          0,
+          2400012
+        ]
+      ],
+      "fps": 15.0,
+      "frame_count": 36
+    },
+    {
+      "sample_id": "confirmatory/src_rocket/attack_c2pa_signed_plus_splice",
+      "split": "confirmatory",
+      "source_cluster": "src_rocket",
+      "source_license": "CC0 (Keith Forbes) via scikit-image",
+      "variant": "attack_c2pa_signed_plus_splice",
+      "rel_path": "data/raw/m09_video_corpus/confirmatory/src_rocket/attack_c2pa_signed_plus_splice.mp4",
+      "sha256": "sha256:d769cc1bbfc77683c723b9932ab0e25448910a4f5c59c26bde37d2779ade3bbc",
+      "ground_truth_label": "manipulated",
+      "tamper_type": "c2pa_signed_manipulated_conflict",
+      "has_c2pa_manifest": true,
+      "c2pa_bmff_valid": true,
+      "gt_intervals_us": [
+        [
+          933338,
+          1400007
+        ]
+      ],
+      "fps": 15.0,
+      "frame_count": 36
+    }
+  ]
+}

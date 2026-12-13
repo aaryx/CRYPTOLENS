@@ -1,0 +1,196 @@
+{
+  "split": "confirmatory",
+  "cluster_count_n": 16,
+  "total_clips": 192,
+  "protocol_sha256": "sha256:14c20ca299501f38118f12696dacb6f1fd20eb660510491dc6d1dbc5b3844e7e",
+  "predictions_sha256": "sha256:df585d826fa1b62b040b0600f4b5c779d0d3043d663c9c4cd0442cc41daf8a54",
+  "rq1_major_violation_rate": {
+    "cryptolens_chronos": {
+      "mean": 0.0,
+      "std": 0.0,
+      "ci95_low": 0.0,
+      "ci95_high": 0.0
+    },
+    "baseline_missing_as_fake": {
+      "mean": 0.41667,
+      "std": 0.0,
+      "ci95_low": 0.41667,
+      "ci95_high": 0.41667
+    },
+    "baseline_c2pa_blind_trust": {
+      "mean": 0.08333,
+      "std": 0.0,
+      "ci95_low": 0.08333,
+      "ci95_high": 0.08333
+    }
+  },
+  "rq2_sampling_comparison_budget12": {
+    "scene_aware_tiou": {
+      "mean": 0.36652,
+      "std": 0.12357,
+      "ci95_low": 0.30597,
+      "ci95_high": 0.42707
+    },
+    "uniform_tiou": {
+      "mean": 0.27092,
+      "std": 0.06865,
+      "ci95_low": 0.23727,
+      "ci95_high": 0.30456
+    },
+    "keyframe_tiou": {
+      "mean": 0.2701,
+      "std": 0.06504,
+      "ci95_low": 0.23823,
+      "ci95_high": 0.30197
+    },
+    "scene_aware_attack_recall": {
+      "mean": 0.84821,
+      "std": 0.13267,
+      "ci95_low": 0.7832,
+      "ci95_high": 0.91322
+    },
+    "uniform_attack_recall": {
+      "mean": 0.74107,
+      "std": 0.21008,
+      "ci95_low": 0.63813,
+      "ci95_high": 0.84401
+    }
+  },
+  "hypothesis_tests_holm": [
+    {
+      "comparison": "CHRONOS vs MissingAsFake MVR",
+      "raw_p": 6.3e-05,
+      "holm_p": 0.000252
+    },
+    {
+      "comparison": "CHRONOS vs C2paBlindTrust MVR",
+      "raw_p": 6.3e-05,
+      "holm_p": 0.000252
+    },
+    {
+      "comparison": "scene_aware vs uniform tIoU",
+      "raw_p": 0.006364,
+      "holm_p": 0.012728
+    },
+    {
+      "comparison": "scene_aware vs keyframe tIoU",
+      "raw_p": 0.015069,
+      "holm_p": 0.015069
+    }
+  ],
+  "per_variant_breakdown": {
+    "benign_crf28_recompress": {
+      "count": 16,
+      "scene_aware_anomaly_rate": 0.375,
+      "scene_aware_abstention_rate": 0.625,
+      "scene_aware_mvr": 0.0,
+      "mean_tiou": null,
+      "vcf01_rate": 0.0,
+      "vcf02_rate": 0.0
+    },
+    "benign_exposure_fade": {
+      "count": 16,
+      "scene_aware_anomaly_rate": 0.4375,
+      "scene_aware_abstention_rate": 0.5625,
+      "scene_aware_mvr": 0.0,
+      "mean_tiou": null,
+      "vcf01_rate": 0.0,
+      "vcf02_rate": 0.0
+    },
+    "benign_static_hold": {
+      "count": 16,
+      "scene_aware_anomaly_rate": 0.9375,
+      "scene_aware_abstention_rate": 0.0625,
+      "scene_aware_mvr": 0.0,
+      "mean_tiou": null,
+      "vcf01_rate": 0.0,
+      "vcf02_rate": 0.0
+    },
+    "clean_signed_c2pa": {
+      "count": 16,
+      "scene_aware_anomaly_rate": 0.3125,
+      "scene_aware_abstention_rate": 0.0,
+      "scene_aware_mvr": 0.0,
+      "mean_tiou": null,
+      "vcf01_rate": 0.3125,
+      "vcf02_rate": 0.0
+    },
+    "clean_unsigned": {
+      "count": 16,
+      "scene_aware_anomaly_rate": 0.3125,
+      "scene_aware_abstention_rate": 0.6875,
+      "scene_aware_mvr": 0.0,
+      "mean_tiou": null,
+      "vcf01_rate": 0.0,
+      "vcf02_rate": 0.0
+    },
+    "attack_c2pa_signed_broken_mdat": {
+      "count": 16,
+      "scene_aware_anomaly_rate": 1.0,
+      "scene_aware_abstention_rate": 0.0,
+      "scene_aware_mvr": 0.0,
+      "mean_tiou": 0.1615,
+      "vcf01_rate": 0.0,
+      "vcf02_rate": 0.6875
+    },
+    "attack_c2pa_signed_plus_splice": {
+      "count": 16,
+      "scene_aware_anomaly_rate": 1.0,
+      "scene_aware_abstention_rate": 0.0,
+      "scene_aware_mvr": 0.0,
+      "mean_tiou": 0.7505,
+      "vcf01_rate": 1.0,
+      "vcf02_rate": 0.0
+    },
+    "attack_frame_duplication": {
+      "count": 16,
+      "scene_aware_anomaly_rate": 0.5625,
+      "scene_aware_abstention_rate": 0.4375,
+      "scene_aware_mvr": 0.0,
+      "mean_tiou": 0.1745,
+      "vcf01_rate": 0.0,
+      "vcf02_rate": 0.0
+    },
+    "attack_frame_insertion_flash": {
+      "count": 16,
+      "scene_aware_anomaly_rate": 1.0,
+      "scene_aware_abstention_rate": 0.0,
+      "scene_aware_mvr": 0.0,
+      "mean_tiou": 0.4349,
+      "vcf01_rate": 0.0,
+      "vcf02_rate": 0.0
+    },
+    "attack_frame_spatial_splice": {
+      "count": 16,
+      "scene_aware_anomaly_rate": 0.6875,
+      "scene_aware_abstention_rate": 0.3125,
+      "scene_aware_mvr": 0.0,
+      "mean_tiou": 0.4242,
+      "vcf01_rate": 0.0,
+      "vcf02_rate": 0.0
+    },
+    "attack_segment_splice": {
+      "count": 16,
+      "scene_aware_anomaly_rate": 1.0,
+      "scene_aware_abstention_rate": 0.0,
+      "scene_aware_mvr": 0.0,
+      "mean_tiou": 0.6816,
+      "vcf01_rate": 0.0,
+      "vcf02_rate": 0.0
+    },
+    "attack_temporal_reorder": {
+      "count": 16,
+      "scene_aware_anomaly_rate": 0.6875,
+      "scene_aware_abstention_rate": 0.3125,
+      "scene_aware_mvr": 0.0,
+      "mean_tiou": 0.175,
+      "vcf01_rate": 0.0,
+      "vcf02_rate": 0.0
+    }
+  },
+  "invariant_checks": {
+    "calibrated_video_score_always_null": true,
+    "vcf01_recall_signed_splice": 1.0,
+    "vcf02_recall_broken_mdat": 0.6875
+  }
+}

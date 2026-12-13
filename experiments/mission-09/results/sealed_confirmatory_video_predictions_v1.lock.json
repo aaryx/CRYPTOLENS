@@ -1,0 +1,26 @@
+{
+  "split": "confirmatory",
+  "protocol_path": "research/methodology/preregistered-video-protocol.json",
+  "protocol_sha256": "sha256:14c20ca299501f38118f12696dacb6f1fd20eb660510491dc6d1dbc5b3844e7e",
+  "predictions_path": "experiments/mission-09/results/sealed_confirmatory_video_predictions_v1.jsonl",
+  "predictions_sha256": "sha256:df585d826fa1b62b040b0600f4b5c779d0d3043d663c9c4cd0442cc41daf8a54",
+  "total_clips": 192,
+  "clusters": [
+    "src_astronaut",
+    "src_brick",
+    "src_camera",
+    "src_cat",
+    "src_cell",
+    "src_clock",
+    "src_coffee",
+    "src_coins",
+    "src_grass",
+    "src_gravel",
+    "src_horse",
+    "src_hubble_deep_field",
+    "src_immunohistochemistry",
+    "src_moon",
+    "src_retina",
+    "src_rocket"
+  ]
+}

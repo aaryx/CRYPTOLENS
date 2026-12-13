@@ -1,0 +1,135 @@
+{
+  "schema_version": "cryptolens.video_resource_benchmark.v1",
+  "hardware_platform": "win32",
+  "resolution_duration_matrix": [
+    {
+      "e2e_ms": 2149.19,
+      "peak_ws_mib": 131.23,
+      "sampled_count": 12,
+      "frames_scanned": 75,
+      "byte_len": 1358478,
+      "resolution": "480p",
+      "width": 854,
+      "height": 480,
+      "duration_secs": 5
+    },
+    {
+      "e2e_ms": 2387.29,
+      "peak_ws_mib": 132.797,
+      "sampled_count": 12,
+      "frames_scanned": 150,
+      "byte_len": 2721006,
+      "resolution": "480p",
+      "width": 854,
+      "height": 480,
+      "duration_secs": 10
+    },
+    {
+      "e2e_ms": 3428.34,
+      "peak_ws_mib": 137.77,
+      "sampled_count": 12,
+      "frames_scanned": 450,
+      "byte_len": 8187066,
+      "resolution": "480p",
+      "width": 854,
+      "height": 480,
+      "duration_secs": 30
+    },
+    {
+      "e2e_ms": 5294.72,
+      "peak_ws_mib": 196.02,
+      "sampled_count": 12,
+      "frames_scanned": 75,
+      "byte_len": 3054085,
+      "resolution": "720p",
+      "width": 1280,
+      "height": 720,
+      "duration_secs": 5
+    },
+    {
+      "e2e_ms": 4865.78,
+      "peak_ws_mib": 198.922,
+      "sampled_count": 12,
+      "frames_scanned": 150,
+      "byte_len": 6221448,
+      "resolution": "720p",
+      "width": 1280,
+      "height": 720,
+      "duration_secs": 10
+    },
+    {
+      "e2e_ms": 6493.27,
+      "peak_ws_mib": 211.004,
+      "sampled_count": 12,
+      "frames_scanned": 450,
+      "byte_len": 18792389,
+      "resolution": "720p",
+      "width": 1280,
+      "height": 720,
+      "duration_secs": 30
+    },
+    {
+      "e2e_ms": 10561.11,
+      "peak_ws_mib": 338.062,
+      "sampled_count": 12,
+      "frames_scanned": 75,
+      "byte_len": 5969131,
+      "resolution": "1080p",
+      "width": 1920,
+      "height": 1080,
+      "duration_secs": 5
+    },
+    {
+      "e2e_ms": 11540.76,
+      "peak_ws_mib": 343.211,
+      "sampled_count": 12,
+      "frames_scanned": 150,
+      "byte_len": 12111860,
+      "resolution": "1080p",
+      "width": 1920,
+      "height": 1080,
+      "duration_secs": 10
+    },
+    {
+      "e2e_ms": 16047.78,
+      "peak_ws_mib": 366.535,
+      "sampled_count": 12,
+      "frames_scanned": 450,
+      "byte_len": 36488778,
+      "resolution": "1080p",
+      "width": 1920,
+      "height": 1080,
+      "duration_secs": 30
+    }
+  ],
+  "cancel_latency_1080p_30s_ms": 108.95,
+  "trustmark_h264_crf_survival": {
+    "available": true,
+    "crfs": {
+      "18": {
+        "frames_probed": 3,
+        "exact_locator_matches": 3,
+        "mean_ber": 0.0,
+        "mean_logit_margin": 8.3721
+      },
+      "23": {
+        "frames_probed": 3,
+        "exact_locator_matches": 3,
+        "mean_ber": 0.0,
+        "mean_logit_margin": 8.3666
+      },
+      "28": {
+        "frames_probed": 3,
+        "exact_locator_matches": 3,
+        "mean_ber": 0.0,
+        "mean_logit_margin": 8.0868
+      },
+      "35": {
+        "frames_probed": 3,
+        "exact_locator_matches": 3,
+        "mean_ber": 0.0,
+        "mean_logit_margin": 6.9468
+      }
+    }
+  }
+}

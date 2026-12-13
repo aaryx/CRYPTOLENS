@@ -1,0 +1,49 @@
+{
+  "schema_version": "cryptolens.video_preregistration.v1",
+  "mission": "Mission 09: CHRONOS",
+  "status": "FROZEN_BEFORE_CONFIRMATORY_EVALUATION",
+  "dev_split": {
+    "source_clusters": 6,
+    "clips_per_cluster": 8,
+    "total_clips": 48,
+    "purpose": "Threshold/sampling strategy selection and sanity checking strictly isolated from confirmatory evaluation."
+  },
+  "confirmatory_split": {
+    "source_clusters": 16,
+    "variants_per_cluster": 12,
+    "total_clips": 192,
+    "unit_of_analysis": "independent_source_cluster_N16"
+  },
+  "frozen_parameters": {
+    "sampling_budget_sparse": 12,
+    "sampling_budget_dense": 36,
+    "jsd_threshold": 0.22,
+    "flow_z_threshold": 3.0,
+    "residual_z_threshold": 3.2,
+    "frame_score_flag_threshold": 0.65
+  },
+  "research_questions": [
+    {
+      "id": "RQ1",
+      "statement": "Does CRYPTOLENS CHRONOS reduce Major Violation Rate (treating missing C2PA as forgery OR treating valid C2PA on spliced content as clean) compared to C2PA-BlindTrust and MissingAsFake baselines across N=16 independent source clusters?",
+      "primary_endpoint": "cluster_mean_major_violation_rate",
+      "alpha_family": "Holm-Bonferroni (m=4)"
+    },
+    {
+      "id": "RQ2",
+      "statement": "Under a bounded 12-frame budget on 36-frame clips, does scene_aware adaptive sampling achieve higher temporal IoU and segment splice recall than uniform or keyframe sampling?",
+      "primary_endpoint": "cluster_mean_temporal_iou_attack_segments"
+    },
+    {
+      "id": "RQ3",
+      "statement": "Do benign transformations (H.264 CRF28, gradual exposure fade, static hold) trigger false Major Violations or unflagged C2PA contradictions?",
+      "primary_endpoint": "benign_confounder_false_violation_rate"
+    },
+    {
+      "id": "RQ4",
+      "statement": "Do native C2PA/decoding, TrustMark Q CRF survivability, peak RSS RAM, and isolated browser execution remain strictly within deterministic short-video resource envelopes across 480p/720p/1080p?",
+      "primary_endpoint": "e2e_latency_ms_and_peak_rss_mib"
+    }
+  ],
+  "negative_result_policy": "Preserve null, negative, or high false-positive benign confounder findings verbatim without post-hoc threshold tuning on confirmatory assets."
+}

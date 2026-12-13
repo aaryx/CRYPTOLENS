@@ -1,0 +1,16 @@
+{
+  "split": "dev",
+  "protocol_path": "research/methodology/preregistered-video-protocol.json",
+  "protocol_sha256": "sha256:14c20ca299501f38118f12696dacb6f1fd20eb660510491dc6d1dbc5b3844e7e",
+  "predictions_path": "experiments/mission-09/results/sealed_dev_video_predictions_v1.jsonl",
+  "predictions_sha256": "sha256:366f857f366e66b439cd6b088cb53d26821c16c226c02ecf8b95b8ceb3da4f78",
+  "total_clips": 48,
+  "clusters": [
+    "dev_proc_01",
+    "dev_proc_02",
+    "dev_proc_03",
+    "dev_proc_04",
+    "dev_proc_05",
+    "dev_proc_06"
+  ]
+}
