@@ -1,0 +1,96 @@
+{
+  "schema_version": "cryptolens.m08_verification_evidence.v1",
+  "mission": "Mission 08: FORGEMESH",
+  "base_commit": "55b0f50063b66150a209b35ce2824911f832141b",
+  "automated_tests": {
+    "python_pytest_passed": 586,
+    "python_pytest_failed": 0,
+    "python_pytest_skipped": 0,
+    "python_test_files": 34,
+    "python_branch_coverage_pct": 91,
+    "python_statements": 3926,
+    "python_branches": 1436,
+    "rust_workspace_tests_passed": 223,
+    "rust_workspace_tests_failed": 0,
+    "rust_workspace_tests_ignored": 0,
+    "total_rust_and_python_tests": 809,
+    "typescript_security_checks_passed": 4,
+    "targeted_security_mutants_executed": 14,
+    "targeted_security_mutants_killed": 14,
+    "targeted_security_mutants_survived": 0
+  },
+  "toolchain_and_static_gates": {
+    "cargo_fmt_check_exit": 0,
+    "cargo_clippy_strict_exit": 0,
+    "cargo_deny_exit": 0,
+    "cargo_audit_exit": 1,
+    "cargo_audit_unsuppressed_findings": [
+      "RUSTSEC-2023-0071 (rsa 0.9.10 via c2pa_raw_crypto, Marvin Attack)",
+      "RUSTSEC-2026-0543 (chrono 0.4.45 unmaintained warning)",
+      "RUSTSEC-2024-0370 (proc-macro-error 1.0.4 compile-time warning)"
+    ],
+    "json_schemas_valid": true,
+    "skills_total": 71,
+    "skills_passed": 71,
+    "skills_failed": 0,
+    "skill_routing_scenarios_passed": 12,
+    "repro_pilot_forensics_shas_verified": [48, 100],
+    "root_doc_links_broken": 0,
+    "secret_and_history_audit_passed": true
+  },
+  "browser_and_hardware_gates": {
+    "chrome_version": "158.0.8127.109",
+    "browser_runs_verified": 3,
+    "native_browser_parity_verified": true,
+    "external_network_requests_observed": 0,
+    "browser_console_or_page_errors": 0,
+    "browser_ort_wasm_trustmark_reuse_ms_median": {
+      "coop_coep_isolated": {
+        "no_reuse_ms": 123.48,
+        "reuse_ms": 101.29
+      },
+      "vulkan_webgpu_probe": {
+        "no_reuse_ms": 133.55,
+        "reuse_ms": 99.79
+      }
+    },
+    "hardware_webgpu_gate_status": "BLOCKED_NOT_VERIFIED",
+    "hardware_webgpu_reason": "Automated Chrome 158 returned null or Microsoft WARP (arch='warp', isFallbackAdapter=false) instead of discrete RTX 3050 hardware adapter; anti-spoofing blocked HW claim."
+  },
+  "wasm_size_optimization": {
+    "crate": "experiments/wasm-c2pa-probe",
+    "exported_endpoints": 8,
+    "no_opt_raw_bytes": 8273446,
+    "oz_opt_raw_bytes": 6051468,
+    "raw_reduction_pct": -26.86,
+    "no_opt_gzip9_bytes": 2499443,
+    "oz_opt_gzip9_bytes": 2263764,
+    "gzip9_reduction_pct": -9.43
+  },
+  "paired_runtime_and_model_benchmarks": {
+    "dev_corpus_clusters": 12,
+    "dev_corpus_items": 57,
+    "m07_overlap_sha_or_title": 0,
+    "min_phash_hamming_vs_m07": 16,
+    "fast_path_n": 10,
+    "python_fast_median_ms": 29.9685,
+    "rust_cli_wall_median_ms": 19.074,
+    "rust_cli_speedup_vs_python": 1.571,
+    "fast_path_wilcoxon_p": 0.001953125,
+    "rust_in_process_c2pa_median_ms": 0.6366,
+    "rust_in_process_spatial_median_ms": 0.0374,
+    "trufor_paired_n": 12,
+    "trufor_base_median_ms": 8019.2055,
+    "trufor_tuned_median_ms": 6622.496,
+    "trufor_tuned_wilcoxon_p": 0.00048828125,
+    "trufor_int8_median_ms": 5728.6985,
+    "trufor_int8_wilcoxon_p": 0.0341796875,
+    "trufor_int8_size_mb": 119.344,
+    "trufor_int8_image_mae": 0.00584,
+    "safire_tuned_median_ms": 16514.3246,
+    "safire_speedup_vs_base": 6.11,
+    "safire_steady_ws_mb": 497.059,
+    "safire_peak_ws_mb": 3696.258,
+    "sequential_unload_steady_ws_mb": 100.789
+  }
+}

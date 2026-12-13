@@ -1,0 +1,25 @@
+# Mission 08 (`FORGEMESH`) Closure Report
+
+**Mission ID:** Mission 08 (`FORGEMESH`) — *High-Performance Local Inference, WebAssembly, WebGPU and Runtime Assurance*  
+**Date:** 2026-12-13  
+**Base Commit:** [`55b0f50063b66150a209b35ce2824911f832141b`](https://github.com/aaryx/CRYPTOLENS/commit/55b0f50063b66150a209b35ce2824911f832141b)  
+**Overall Disposition:** **COMPLETE WITHIN SCOPE (Chrome WASM/ORT Verified; Hardware WebGPU `BLOCKED / NOT_VERIFIED`; Open RustSec Advisories Preserved Unsuppressed)**
+
+---
+
+## 1. Completed Phase Summary (`M08-T01`–`M08-T26`)
+
+- **Phase A (`M08-T01`–`M08-T04`, M07 Closure & Ubuntu CI Fix):** Reproduced baseline cleanly; fixed Ubuntu GitHub Actions failure (`49080165407`) by accepting LF & CRLF normalized hashes for `frozen_calibration_m06_v2.json` with a dedicated regression test; preserved Mission 07 protocol lock (`c1af751d...`) and sealed predictions (`1,140` assets) untouched; audited `RUSTSEC-2023-0071` (`rsa 0.9.10`), `RUSTSEC-2026-0543` (`chrono 0.4.45`), and `RUSTSEC-2024-0370` (`proc-macro-error`) transparently with zero suppression.
+- **Phase B (`M08-T05`–`M08-T06`, Capability Runtime & Scheduler):** Added `cryptolens.runtime_capability.v1` and `cryptolens.execution_plan.v1` schemas, typed Rust (`cryptolens-types`, `cryptolens-policy`, CLI `schedule-plan`) and Python (`src/cryptolens_ref/runtime/`) schedulers for `FAST`/`BALANCED`/`DEEP_RESEARCH`, bounded dimensions/pixels/queue/concurrency/time, cancellation propagation, `implies_authenticity = false` guarantees on skipped detectors, and WARP/SwiftShader anti-spoofing.
+- **Phase C (`M08-T07`–`M08-T09`, 8-Endpoint `-Oz` WASM Core & Worker Protocol):** Extended `experiments/wasm-c2pa-probe/` to 8 endpoints with structured error handling, cut `-Oz` `.wasm` binary size by **`-26.86%` raw** (`8,273,446 B -> 6,051,468 B`, `-9.43%` gzip9), and implemented Worker-isolated execution (`web/src/{protocol,worker}.ts`) supporting `AbortController` and both COOP/COEP multi-threaded SIMD and non-isolated single-threaded fallback.
+- **Phase D (`M08-T10`–`M08-T12`, Browser ORT WASM & WebGPU Probe):** Vendored `onnxruntime-web@1.31.1` locally (`0` CDNs), enforced WebCrypto SHA-256 verification before loading ONNX models, cut warm Chrome ORT WASM `decoder_Q.onnx` latency (`123.48 -> 101.29 ms` COOP/COEP; `133.55 -> 99.79 ms` Vulkan probe) via `tensorReuse`, verified `device.lost` fallback to `wasm`, and preserved RTX 3050 hardware WebGPU as **`BLOCKED / NOT_VERIFIED`** because Chrome `158` returned `null` or `Microsoft WARP` (`arch="warp"`).
+- **Phase E & G (`M08-T13`–`M08-T15`, `M08-T18`–`M08-T20`, Optimization & Memory Science):** Built disjoint M08 CC0 dev corpus (`12` clusters / `57` items, `0` SHA/title overlap vs M07, min Hamming `16`), tuned ORT (`intra_op=4, arena=off, mem_pattern=off`) + added `unload_all()` + overlapping `run_trufor_tiled` (`2048px` peripheral splice recovery `0.94–0.999` vs `0.03–0.04` crop), measured true native OS memory (`Win32 GetProcessMemoryInfo` showing `-50.36%` TruFor private bytes, `-86.87%` SAFIRE steady WS & `6.11x` CPU speedup, `-90.67%` sequential unload WS), ran paired Wilcoxon statistical benchmarks (`p = 0.00195` CLI fast-path; `p = 0.000488` TruFor tuned; `p = 0.0342` TruFor INT8 `-54.6%` disk), and preserved rejected candidates (`TrustMark` ORT-opt & INT8 `INVALID_GRAPH`).
+- **Phase F & H (`M08-T16`–`M08-T17`, `M08-T21`–`M08-T23`, Privacy, Web Lab, Mutants & CI):** Verified strict CSP (`default-src 'self'`), `0` external Chrome requests across 3 browser configs, safe DOM rendering against XSS filenames + malformed PNG rejection, **`14/14` (`100%`)** M08 security mutants killed (`scripts/run_m08_mutation_campaign.py`), and added Ubuntu `browser-and-wasm` CI gating in `.github/workflows/ci.yml`.
+- **Phase I–J (`M08-T24`–`M08-T26`, Docs, Peer Review, Risk Register & GitHub Publication):** Authored `ADR-004`, updated `README.md` (`+7` Mermaid diagrams), `CHANGELOG.md`, `23` files in `reports/mission-08/` (plus remote verification log `github-publication-report.md` upon push verification).
+
+---
+
+## 2. Final Pre-Publication Gate Counts
+
+- **Automated Test Suite (`809` tests + `4` TS security checks):** `586` Python pytest cases (`34` files, `0` failed, `0` skipped, `91%` branch coverage over `3,926` statements / `1,436` branches) + `223` Rust workspace tests (`5` crates, `0` failed, `0` ignored) + `4` standalone TS security harness checks (`run_ts_security_tests.mjs`) + `3` live Chrome browser parity/privacy/tamper runs.
+- **Mutation & Static Security Gates:** `14/14` M08 security mutants killed (`0` survived); `cargo fmt --check`, strict `cargo clippy -- -D warnings`, `cargo deny check bans licenses sources`, Draft 2020-12 schema check, `71/71` skill integrity check, `12/12` activation routing checks, `48/100` deterministic corpus SHA checks, zero broken relative doc links, and zero leaked secrets/private keys/forbidden artifacts all **PASSED**. `cargo audit` transparently exited `1` strictly on the 3 known upstream advisories.

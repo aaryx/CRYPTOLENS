@@ -2,6 +2,14 @@
 
 All notable research and engineering milestones of CRYPTOLENS are recorded chronologically here. No stable production release has been published yet.
 
+## [Mission 08: FORGEMESH] - 2026-12-13
+
+### Capability-Aware Runtime, Production Rust-to-WASM Core & Arena-Free Bounded Inference
+- **Mission 07 Closure & Ubuntu CI Remediation (`M08-T01`–`M08-T04`):** Fixed GitHub Actions Ubuntu CI run `49080165407` CRLF/LF digest sensitivity in `tests/test_m07_benchmark_and_stats_integrity.py`, preserved frozen Mission 07 confirmatory hashes untouched, and transparently documented unresolved upstream `RUSTSEC-2023-0071` (`rsa`), `RUSTSEC-2026-0543` (`chrono`), and `RUSTSEC-2024-0370` (`proc-macro-error`) without suppression.
+- **Capability Descriptor & Resource-Bounded Scheduler (`M08-T05`–`M08-T06`):** Implemented `cryptolens.runtime_capability.v1` and `cryptolens.execution_plan.v1` across Rust (`crates/cryptolens-types/src/runtime.rs`, `crates/cryptolens-policy/src/scheduler.rs`, CLI `schedule-plan`) and Python (`src/cryptolens_ref/runtime/`), supporting `FAST` / `BALANCED` / `DEEP_RESEARCH` profiles, explicit `implies_authenticity=false` on skipped stages, and `Microsoft WARP` / `SwiftShader` anti-spoofing.
+- **Eight-Endpoint `-Oz` Rust-to-WASM Core & Browser Worker (`M08-T07`–`M08-T12`, `M08-T21`):** Extended `experiments/wasm-c2pa-probe/` (`-26.86%` raw `.wasm` / `-9.43%` gzip via `-Oz`), built strictly local zero-CDN Web Worker verification lab (`web/` with COOP/COEP + single-thread fallback, `AbortController`, WebCrypto SHA-256 verification, and `onnxruntime-web@1.31.1`), verified exact Chrome `158` native parity (`0` external requests, `0` console/page errors), enabled `tensorReuse` (`123.48 ms -> 101.29 ms`), and recorded RTX 3050 hardware WebGPU honestly as **`BLOCKED / NOT_VERIFIED`**.
+- **Arena-Free Session Tuning, Tiling & Disjoint Dev Benchmarks (`M08-T13`–`M08-T20`):** Built disjoint 12-cluster (57-item) M08 CC0 dev corpus (`datasets/mission-08/dev-corpus-manifest.json`), disabled ORT arenas + added `unload_all()` (`TruFor` `-50.36%` private bytes & `-17.42%` paired median latency; `SAFIRE` `-86.87%` steady WS & `6.11x` CPU speedup), added `run_trufor_tiled` (`2048px` peripheral splice recovery `0.94–0.999` vs `0.03–0.04` crop), rejected `TrustMark` ORT-opt/INT8 failures, validated `TruFor` INT8 (`-54.6%` disk, `0.0058` image MAE), killed **`14/14` (`100%`)** M08 security mutants, and enforced WASM/Chrome parity in `.github/workflows/ci.yml` (`browser-and-wasm`).
+
 ## [Mission 07: VERITAS] - 2026-12-13
 
 ### Confirmatory Empirical Benchmarking, Statistical Integrity & Uncertainty Correction
