@@ -6,8 +6,8 @@ use cryptolens_policy::{
 };
 use cryptolens_provenance::{
     sign_research_asset, sign_research_asset_with_spatial_commitment, verify_c2pa_asset_bytes,
-    verify_candidate_against_c2pa_reference, C2paInspectOptions, MediaFormat, ResearchSigningInput,
-    SpatialSigningInput,
+    verify_candidate_against_c2pa_reference, verify_video_c2pa_bytes, C2paInspectOptions,
+    MediaFormat, ResearchSigningInput, SpatialSigningInput,
 };
 use cryptolens_spatial::{
     build_commitment, canonicalize_image_bytes, generate_selective_proofs, render_spatial_map_png,
@@ -16,6 +16,10 @@ use cryptolens_spatial::{
 use cryptolens_types::{
     canonical_json_string, sha256_prefixed, CryptolensError, EvidenceRecord, ExecutionMode,
     PolicyConfig, RuntimeCapabilityRecord,
+};
+use cryptolens_video::{
+    build_temporal_commitment, inspect_bmff_bytes, verify_temporal_commitment, TemporalFrameDigest,
+    TemporalSequenceBundle, VideoBoundsConfig,
 };
 use std::path::Path;
 use std::process::ExitCode;
@@ -31,6 +35,7 @@ fn format_from_path(path: &Path) -> Result<MediaFormat, CryptolensError> {
     match detect_ext(path).as_deref() {
         Some("jpg" | "jpeg") => Ok(MediaFormat::Jpeg),
         Some("png") => Ok(MediaFormat::Png),
+        Some("mp4") => Ok(MediaFormat::Mp4),
         other => Err(CryptolensError::UnsupportedFormat(
             other.unwrap_or("unknown").to_string(),
         )),
@@ -519,11 +524,100 @@ fn run_schedule_plan(args: &[String]) -> Result<(), String> {
     Ok(())
 }
 
+fn run_inspect_video(args: &[String]) -> Result<(), String> {
+    let input = find_flag(args, "--input").ok_or("missing --input <mp4>")?;
+    let bytes = std::fs::read(&input).map_err(|e| format!("failed reading video: {e}"))?;
+    let bounds = VideoBoundsConfig::default();
+    let out = inspect_bmff_bytes(&bytes, &bounds);
+    let json = canonical_json_string(&out).map_err(|e| e.to_string())?;
+    println!("{json}");
+    Ok(())
+}
+
+fn run_verify_video(args: &[String]) -> Result<(), String> {
+    let input = find_flag(args, "--input").ok_or("missing --input <mp4>")?;
+    let anchors = find_flag(args, "--anchors")
+        .map(|p| std::fs::read_to_string(p).map_err(|e| format!("failed reading anchors: {e}")))
+        .transpose()?;
+    let sidecar = find_flag(args, "--sidecar")
+        .map(|p| std::fs::read(p).map_err(|e| format!("failed reading sidecar: {e}")))
+        .transpose()?;
+    let now_epoch = find_flag(args, "--now-epoch")
+        .map(|s| {
+            s.parse::<u64>()
+                .map_err(|e| format!("invalid --now-epoch: {e}"))
+        })
+        .transpose()?;
+    let research_profile = args.iter().any(|a| a == "--research-profile");
+
+    let bytes = std::fs::read(&input).map_err(|e| format!("failed reading video: {e}"))?;
+    let ext = detect_ext(Path::new(&input));
+    let policy = PolicyConfig::default();
+    let issued_epoch = 1_765_200_000_u64;
+    let trust_policy = if research_profile {
+        TrustPolicyConfig::research_only_default(issued_epoch)
+    } else {
+        TrustPolicyConfig::explicit_user_default(issued_epoch)
+    };
+    let options = C2paInspectOptions {
+        mode: ExecutionMode::OfflineStrict,
+        trust_anchors_pem: anchors,
+        sidecar_manifest_bytes: sidecar,
+        validation_epoch: now_epoch,
+        ..C2paInspectOptions::default()
+    };
+
+    let out = verify_video_c2pa_bytes(
+        &bytes,
+        ext.as_deref(),
+        &policy,
+        &trust_policy,
+        &options,
+        &VideoBoundsConfig::default(),
+    )
+    .map_err(|e| e.to_string())?;
+    let json = canonical_json_string(&out).map_err(|e| e.to_string())?;
+    println!("{json}");
+    Ok(())
+}
+
+fn run_temporal_commit(args: &[String]) -> Result<(), String> {
+    let input = find_flag(args, "--input").ok_or("missing --input <frames.json>")?;
+    let seq_id = find_flag(args, "--seq-id").unwrap_or_default();
+    let raw = std::fs::read_to_string(&input).map_err(|e| format!("read failed: {e}"))?;
+    let frames: Vec<TemporalFrameDigest> =
+        serde_json::from_str(&raw).map_err(|e| format!("invalid frame digests JSON: {e}"))?;
+    let bundle = build_temporal_commitment(&frames, &seq_id).map_err(|e| e.to_string())?;
+    let json = canonical_json_string(&bundle).map_err(|e| e.to_string())?;
+    println!("{json}");
+    Ok(())
+}
+
+fn run_temporal_verify(args: &[String]) -> Result<(), String> {
+    let cand_p = find_flag(args, "--candidate").ok_or("missing --candidate <frames.json>")?;
+    let bundle_p = find_flag(args, "--bundle").ok_or("missing --bundle <bundle.json>")?;
+    let cand_raw = std::fs::read_to_string(&cand_p).map_err(|e| format!("read failed: {e}"))?;
+    let bundle_raw = std::fs::read_to_string(&bundle_p).map_err(|e| format!("read failed: {e}"))?;
+    let cand: Vec<TemporalFrameDigest> =
+        serde_json::from_str(&cand_raw).map_err(|e| format!("invalid candidate JSON: {e}"))?;
+    let bundle: TemporalSequenceBundle =
+        serde_json::from_str(&bundle_raw).map_err(|e| format!("invalid bundle JSON: {e}"))?;
+    let out = verify_temporal_commitment(&cand, &bundle);
+    let json = canonical_json_string(&out).map_err(|e| e.to_string())?;
+    println!("{json}");
+    Ok(())
+}
+
 fn main() -> ExitCode {
     let args: Vec<String> = std::env::args().skip(1).collect();
     let res = match args.first().map(String::as_str) {
         Some("verify") => run_verify(&args[1..]),
         Some("sign") => run_sign(&args[1..]),
+        Some("sign-video") => run_sign(&args[1..]),
+        Some("inspect-video") => run_inspect_video(&args[1..]),
+        Some("verify-video") => run_verify_video(&args[1..]),
+        Some("temporal-commit") => run_temporal_commit(&args[1..]),
+        Some("temporal-verify") => run_temporal_verify(&args[1..]),
         Some("reconcile-json") => run_reconcile_json(&args[1..]),
         Some("reconcile-v2-json") => run_reconcile_v2_json(&args[1..]),
         Some("schedule-plan") => run_schedule_plan(&args[1..]),
@@ -533,7 +627,7 @@ fn main() -> ExitCode {
         Some("spatial-sign") => run_spatial_sign(&args[1..]),
         Some("spatial-verify-c2pa") => run_spatial_verify_c2pa(&args[1..]),
         Some("spatial-bench") => run_spatial_bench(&args[1..]),
-        _ => Err("usage: cryptolens-fixtures <verify|sign|reconcile-json|reconcile-v2-json|schedule-plan|bench|spatial-commit|spatial-verify|spatial-sign|spatial-verify-c2pa|spatial-bench> [flags]".into()),
+        _ => Err("usage: cryptolens-fixtures <verify|sign|sign-video|inspect-video|verify-video|temporal-commit|temporal-verify|reconcile-json|reconcile-v2-json|schedule-plan|bench|spatial-commit|spatial-verify|spatial-sign|spatial-verify-c2pa|spatial-bench> [flags]".into()),
     };
     match res {
         Ok(()) => ExitCode::SUCCESS,

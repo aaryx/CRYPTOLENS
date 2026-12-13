@@ -1,5 +1,6 @@
 use cryptolens_policy::validate_media_bounds;
 use cryptolens_types::{sha256_prefixed, CryptolensError, PolicyConfig};
+use cryptolens_video::{inspect_bmff_bytes, VideoBoundsConfig, VideoSupportStatus};
 use serde::{Deserialize, Serialize};
 
 const MAX_METADATA_CHUNK_BYTES: u32 = 16 * 1024 * 1024;
@@ -12,6 +13,7 @@ const MAX_JPEG_MARKERS: usize = 100_000;
 pub enum MediaFormat {
     Jpeg,
     Png,
+    Mp4,
 }
 
 impl MediaFormat {
@@ -20,6 +22,7 @@ impl MediaFormat {
         match self {
             Self::Jpeg => "image/jpeg",
             Self::Png => "image/png",
+            Self::Mp4 => "video/mp4",
         }
     }
 
@@ -28,6 +31,7 @@ impl MediaFormat {
         match self {
             Self::Jpeg => "jpeg",
             Self::Png => "png",
+            Self::Mp4 => "mp4",
         }
     }
 }
@@ -66,15 +70,17 @@ pub fn inspect_media_bytes(
         MediaFormat::Png
     } else if bytes.len() >= 3 && bytes[0] == 0xFF && bytes[1] == 0xD8 && bytes[2] == 0xFF {
         MediaFormat::Jpeg
+    } else if bytes.len() >= 12 && &bytes[4..8] == b"ftyp" {
+        MediaFormat::Mp4
     } else {
         if let Some(ext) = expected_extension {
             let lower = ext.trim().trim_start_matches('.').to_ascii_lowercase();
-            if !matches!(lower.as_str(), "jpg" | "jpeg" | "png") {
+            if !matches!(lower.as_str(), "jpg" | "jpeg" | "png" | "mp4") {
                 return Err(CryptolensError::UnsupportedFormat(lower));
             }
         }
         return Err(CryptolensError::UnsupportedFormat(
-            "unrecognized container magic (only JPEG and PNG are supported)".into(),
+            "unrecognized container magic (only JPEG, PNG, and MP4 are supported)".into(),
         ));
     };
 
@@ -83,8 +89,9 @@ pub fn inspect_media_bytes(
         let matches_ext = match detected_format {
             MediaFormat::Jpeg => matches!(lower.as_str(), "jpg" | "jpeg"),
             MediaFormat::Png => lower == "png",
+            MediaFormat::Mp4 => lower == "mp4",
         };
-        if !matches!(lower.as_str(), "jpg" | "jpeg" | "png") {
+        if !matches!(lower.as_str(), "jpg" | "jpeg" | "png" | "mp4") {
             return Err(CryptolensError::UnsupportedFormat(lower));
         }
         if !matches_ext {
@@ -101,6 +108,7 @@ pub fn inspect_media_bytes(
     let (width, height, jumbf_bytes) = match detected_format {
         MediaFormat::Png => inspect_png_bounded(bytes, policy)?,
         MediaFormat::Jpeg => inspect_jpeg_bounded(bytes, policy)?,
+        MediaFormat::Mp4 => inspect_mp4_bounded(bytes, policy)?,
     };
 
     let degraded = width.min(height) < policy.min_image_dimension_px;
@@ -115,6 +123,40 @@ pub fn inspect_media_bytes(
         jumbf_bytes_seen: jumbf_bytes,
         degraded_dimension_warning: degraded,
     })
+}
+
+fn inspect_mp4_bounded(
+    bytes: &[u8],
+    policy: &PolicyConfig,
+) -> Result<(u32, u32, usize), CryptolensError> {
+    let mut bounds = VideoBoundsConfig::default();
+    bounds.max_file_bytes = policy.max_file_bytes.min(bounds.max_file_bytes);
+    let meta = inspect_bmff_bytes(bytes, &bounds);
+    match meta.support_status {
+        VideoSupportStatus::Supported => Ok((
+            meta.width.unwrap_or(0),
+            meta.height.unwrap_or(0),
+            usize::from(meta.has_c2pa_uuid),
+        )),
+        VideoSupportStatus::ResourceLimitExceeded => Err(CryptolensError::BoundsViolation {
+            code: "FAILED_VIDEO_BOUNDS",
+            detail: meta
+                .failure_reason
+                .unwrap_or_else(|| "video resource limit exceeded".into()),
+        }),
+        VideoSupportStatus::Malformed => Err(CryptolensError::MalformedMedia {
+            code: "FAILED_MALFORMED_BMFF",
+            detail: meta
+                .failure_reason
+                .unwrap_or_else(|| "malformed ISO-BMFF container".into()),
+        }),
+        VideoSupportStatus::Unsupported
+        | VideoSupportStatus::PartiallyVerified
+        | VideoSupportStatus::SuccessfullyVerified => Err(CryptolensError::UnsupportedFormat(
+            meta.failure_reason
+                .unwrap_or_else(|| "unsupported MP4 container configuration".into()),
+        )),
+    }
 }
 
 fn inspect_png_bounded(

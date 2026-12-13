@@ -6,6 +6,7 @@ pub mod ingestion;
 pub mod signing;
 pub mod spatial_c2pa;
 pub mod status_map;
+pub mod video_c2pa;
 
 pub use c2pa_adapter::{
     verify_c2pa_asset_bytes, C2paInspectOptions, C2paVerificationOutput, C2PA_SDK_VERSION,
@@ -19,3 +20,4 @@ pub use spatial_c2pa::{
     SpatialSigningInput, SPATIAL_ASSERTION_LABEL,
 };
 pub use status_map::{map_validation_code, MappedStatus};
+pub use video_c2pa::{verify_video_c2pa_bytes, VideoProvenanceOutput};

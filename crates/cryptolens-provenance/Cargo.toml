@@ -12,6 +12,7 @@ workspace = true
 cryptolens-types.workspace = true
 cryptolens-spatial.workspace = true
 cryptolens-policy.workspace = true
+cryptolens-video.workspace = true
 c2pa.workspace = true
 serde.workspace = true
 serde_json.workspace = true
