@@ -1,0 +1,14 @@
+# Mission 09 Research & Security Risk Register
+
+**Date:** 2026-12-13  
+
+| Risk ID | Risk Category | Current Status | Technical / Governance Evidence & Mitigation |
+|---|---|---|---|
+| **RR-M09-01** | Upstream RustSec (`RUSTSEC-2023-0071`, `2026-0543`, `2024-0370`) | **OPEN (Inherited, Unsuppressed)** | `rsa 0.9.10` (Marvin timing side-channel via `c2pa 0.92.5 -> c2pa_raw_crypto 0.3.0`), unmaintained `chrono 0.4.45` & `proc-macro-error 1.0.4`. Retained unsuppressed in `deny.toml` & `security.yml` (`cryptolens-video` itself uses zero `rsa` and `#![forbid(unsafe_code)]`). |
+| **RR-M09-02** | Discrete Hardware WebGPU Verification | **`BLOCKED / NOT_VERIFIED`** | Headless Chrome `158` exposed `navigator.gpu.requestAdapter() == null` / `Microsoft WARP`; hardware WebGPU inference remains unverified while fallback to local WASM SIMD & WebCodecs works deterministically. |
+| **RR-M09-03** | Compact `<50 MB` Permissive Pretrained Video/Pixel Localizer | **Negative Result Documented (`M09-T15`)** | Audited literature & repos; no permissive (`MIT`/`Apache-2.0`) `<50 MB` pretrained manipulation localization ONNX checkpoint exists without custom training or NC restrictions. Default per-frame localization uses `classical_ela_noise_v1` (`TruFor` remains opt-in research-only). |
+| **RR-M09-04** | GPLv3 External `ffmpeg`/`ffprobe` Licensing Boundary | **Mitigated (`M09-T05`)** | External binary never bundled or tracked (`git ls-files` gated in tests); invoked strictly offline via `shell=False` when locally available; pure-Rust BMFF demuxer + Chrome WebCodecs eliminate FFmpeg dependency in browser. |
+| **RR-M09-05** | Experimental Temporal Merkle Lossy Fragility | **Disclosed (`M09-T08`)** | `cryptolens.temporal.merkle.v1` commits exact uncompressed decoded RGBA8 frames (`survives_lossy_recompression=false`); any lossy H.264 re-encode breaks exact pixel hashes cleanly without false authenticity claims. |
+| **RR-M09-06** | Static Scene / Fade / CRF Benign Confounders | **Disclosed & Monitored (`M09-T12`, `RQ3`)** | Static holds produce exact/near duplicate cues; bitrate jumps & rapid camera pans can fire statistical residuals. Always annotated with `benign_alternatives`, never promoted to cryptographic proof, and `calibrated_video_score` remains `null`. |
+| **RR-M09-07** | Partial Frame Budget Coverage Blind Spots | **Mitigated (`M09-T10`)** | Fixed budgets (e.g., `12` frames) leave unexamined spans; every unexamined region emits `UNKNOWN_UNSAMPLED` and triggers `VCF-05_RESOURCE_LIMITED_PARTIAL_COVERAGE`. |
+| **RR-M09-08** | Headless CI WebCodecs Codec Support Variability | **Graceful Fallback Implemented** | Headless Chromium builds lacking proprietary OpenH264 degrade gracefully via `VideoDecoder.isConfigSupported()` logging `UNKNOWN_UNSAMPLED` without crashing BMFF/C2PA verification. Local Chrome `158` confirmed H.264 `avc1.64000a` WebCodecs decode working cleanly. |

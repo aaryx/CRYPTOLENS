@@ -1,0 +1,106 @@
+{
+  "schema_version": "cryptolens.video_mutation_campaign.v1",
+  "mission": "Mission 09: CHRONOS",
+  "total_mutants": 12,
+  "killed_count": 12,
+  "survived_count": 0,
+  "kill_rate": 1.0,
+  "mutants": [
+    {
+      "mutant_id": "M09-MUT-01",
+      "layer": "rust_bmff",
+      "file": "crates/cryptolens-video/src/bmff.rs",
+      "status": "KILLED",
+      "reason": "non-zero exit 101",
+      "elapsed_secs": 4.67
+    },
+    {
+      "mutant_id": "M09-MUT-02",
+      "layer": "rust_bmff",
+      "file": "crates/cryptolens-video/src/bmff.rs",
+      "status": "KILLED",
+      "reason": "non-zero exit 101",
+      "elapsed_secs": 2.2
+    },
+    {
+      "mutant_id": "M09-MUT-03",
+      "layer": "rust_bmff",
+      "file": "crates/cryptolens-video/src/bmff.rs",
+      "status": "KILLED",
+      "reason": "non-zero exit 101",
+      "elapsed_secs": 2.13
+    },
+    {
+      "mutant_id": "M09-MUT-04",
+      "layer": "rust_temporal",
+      "file": "crates/cryptolens-video/src/temporal_commit.rs",
+      "status": "KILLED",
+      "reason": "non-zero exit 101",
+      "elapsed_secs": 2.29
+    },
+    {
+      "mutant_id": "M09-MUT-05",
+      "layer": "rust_c2pa",
+      "file": "crates/cryptolens-provenance/src/video_c2pa.rs",
+      "status": "KILLED",
+      "reason": "non-zero exit 101",
+      "elapsed_secs": 9.49
+    },
+    {
+      "mutant_id": "M09-MUT-06",
+      "layer": "python_decoder",
+      "file": "src/cryptolens_ref/video/decoder.py",
+      "status": "KILLED",
+      "reason": "non-zero exit 1",
+      "elapsed_secs": 6.62
+    },
+    {
+      "mutant_id": "M09-MUT-07",
+      "layer": "python_decoder",
+      "file": "src/cryptolens_ref/video/decoder.py",
+      "status": "KILLED",
+      "reason": "non-zero exit 1",
+      "elapsed_secs": 5.78
+    },
+    {
+      "mutant_id": "M09-MUT-08",
+      "layer": "python_sampling",
+      "file": "src/cryptolens_ref/video/sampling.py",
+      "status": "KILLED",
+      "reason": "non-zero exit 1",
+      "elapsed_secs": 5.87
+    },
+    {
+      "mutant_id": "M09-MUT-09",
+      "layer": "python_fusion",
+      "file": "src/cryptolens_ref/video/fusion_video.py",
+      "status": "KILLED",
+      "reason": "non-zero exit 1",
+      "elapsed_secs": 4.08
+    },
+    {
+      "mutant_id": "M09-MUT-10",
+      "layer": "python_fusion",
+      "file": "src/cryptolens_ref/video/fusion_video.py",
+      "status": "KILLED",
+      "reason": "non-zero exit 1",
+      "elapsed_secs": 4.03
+    },
+    {
+      "mutant_id": "M09-MUT-11",
+      "layer": "python_fusion",
+      "file": "src/cryptolens_ref/video/fusion_video.py",
+      "status": "KILLED",
+      "reason": "non-zero exit 1",
+      "elapsed_secs": 5.03
+    },
+    {
+      "mutant_id": "M09-MUT-12",
+      "layer": "typescript_worker",
+      "file": "web/src/worker.ts",
+      "status": "KILLED",
+      "reason": "browser suite failed videoVerifyOut assertion",
+      "elapsed_secs": 3.25
+    }
+  ]
+}

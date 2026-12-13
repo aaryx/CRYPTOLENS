@@ -17,16 +17,17 @@
 
 ## 3. Research Status
 
-| Track | Current Status (`Mission 00` – `Mission 08: FORGEMESH`) | Public Distribution Note |
+| Track | Current Status (`Mission 00` – `Mission 09: CHRONOS`) | Public Distribution Note |
 |---|---|---|
-| C2PA Provenance & Offline PKI Trust | **Implemented & Externally Checked** (`cryptolens-provenance`, `cryptolens-policy`) | Bounded JPEG/PNG ingestion + `c2pa-rs 0.92.5` + explicit trust anchors; verified on `15` upstream `c2pa-rs` fixtures |
-| Authenticated Spatial Integrity | **Implemented & Benchmarked** (`cryptolens-spatial`) | SHA-256 domain-separated tile Merkle trees + full/selective proofs (`0.037 ms` in-process Rust median) |
-| Robust Watermark Recovery & Offline Registry | **Implemented & Tuned** (`cryptolens_ref.watermark`, `web/src/worker.ts`) | BCH(100,61,5) locator + offline registry + `TrustMark Q` ONNX (`101.3 ms` warm Chrome ORT WASM via `tensorReuse`) |
-| Passive Forensic Localization | **Session-Tuned & Tiled** (`cryptolens_ref.forensics`) | Classical suite + arena-free `SAFIRE` (`6.11x` CPU speedup, transient `3.70 GB` peak WS) & `TruFor` (`[RESEARCH-ONLY]`, `run_trufor_tiled` recovers `2048px` splices) |
-| Paraconsistent Hybrid Evidence Fusion (`NEXUS v2`) | **Confirmatory Benchmarked (`M07`)** (`fusion_v2`, `dependency_graph`, `orchestrator`) | `H1` & `H2` confirmed across `N=170` natural/public source clusters ($p < 10^{-12}$ Holm); **`H3` selective-risk null ($p=1.0$) disclosed honestly** |
-| Runtime Capability Scheduler & Browser WASM Core | **Implemented & CI-Gated (`M08`)** (`cryptolens-types`, `cryptolens-policy`, `wasm-c2pa-probe`, `web/`) | `FAST` / `BALANCED` / `DEEP_RESEARCH` deterministic planner + 8-endpoint `-Oz` WASM core (`6.05 MB`); exact Chrome `158` parity verified |
-| Hardware WebGPU Browser Inference | **Implemented Wrapper; Host Gate `BLOCKED / NOT_VERIFIED`** | Adapter probing + Microsoft `WARP` / `SwiftShader` anti-spoofing + `device.lost` fallback verified; host Chrome `158` exposed `null` / `WARP` instead of RTX 3050 |
-| Packaged Chrome MV3 Extension & Video BMFF | **Planned (`Mission 09+`)** | MV3 packaging, permissive `<50 MB` OSS localizer, and BMFF temporal forensics scheduled beyond M08 |
+| C2PA Provenance & Offline PKI Trust | **Implemented & Externally Checked** (`cryptolens-provenance`, `cryptolens-policy`) | Bounded JPEG/PNG/MP4 ingestion + `c2pa-rs 0.92.5` (`c2pa.hash.bmff.v3` + hard bindings) & explicit trust anchors |
+| Authenticated Spatial & Temporal Integrity | **Implemented & Benchmarked** (`cryptolens-spatial`, `cryptolens-video`) | SHA-256 tile Merkle proofs (`0.037 ms`) + experimental `cryptolens.temporal.merkle.v1` uncompressed sequence proof |
+| Short-Video BMFF, Adaptive Sampling & Forensics | **Confirmatory Benchmarked (`M09`)** (`cryptolens-video`, `src/cryptolens_ref/video/`) | Pure-Rust `#![forbid(unsafe_code)]` BMFF + WebCodecs demux, no-GPL streaming decode, `UNKNOWN_UNSAMPLED` gaps, `VCF-01`–`VCF-05` fusion |
+| Robust Watermark Recovery & Offline Registry | **Implemented & Tuned** (`cryptolens_ref.watermark`, `web/src/worker.ts`) | BCH(100,61,5) locator + offline registry + `TrustMark Q` ONNX (`101.3 ms` Chrome ORT WASM; `0.0000` H.264 CRF 18–35 video BER) |
+| Passive Forensic Localization | **Session-Tuned & Tiled** (`cryptolens_ref.forensics`) | Classical ELA/Haar default + arena-free `SAFIRE` / `TruFor` (`[RESEARCH-ONLY]`); honest negative `M09-T15` audit (`<50 MB` permissive gap) |
+| Paraconsistent Hybrid Evidence Fusion (`NEXUS v2`) | **Confirmatory Benchmarked (`M07` & `M09`)** (`fusion_v2`, `fusion_video`) | Image `N=170` (`H1/H2` confirmed, `H3` null preserved) + Video `N=16` (`0.0000` MVR, $p=0.000252$ Holm; `calibrated_video_score: null`) |
+| Runtime Capability Scheduler & Browser WASM Core | **Implemented & CI-Gated (`M08`–`M09`)** (`cryptolens-types`, `cryptolens-policy`, `wasm-c2pa-probe`, `web/`) | `FAST` / `BALANCED` / `DEEP_RESEARCH` scheduler + **12-endpoint** WASM core + Chrome `158` WebCodecs timeline (`0` external requests) |
+| Hardware WebGPU Browser Inference | **Implemented Wrapper; Host Gate `BLOCKED / NOT_VERIFIED`** | Adapter probing + `WARP` / `SwiftShader` anti-spoofing + `device.lost` fallback verified; host Chrome exposed `null` / `WARP` |
+| Packaged Chrome MV3 Extension | **Planned (`Mission 10+`)** | MV3 store/sidepanel packaging scheduled beyond M09 |
 
 > [!IMPORTANT]
 > CRYPTOLENS is a **research-first engine**. It does **not** ship a stable production CLI release, hosted verification API, or packaged Chrome extension yet, never claims hardware WebGPU speedup on software adapters (`WARP`/`SwiftShader`), and never treats cryptographic validity as proof of real-world event truthfulness (`Rule 6`) or courtroom admissibility (`Rule 19`).
@@ -52,12 +53,13 @@ Modern media verification splits across disconnected approaches that fail indepe
 
 | Capability | Classification | Implementation Module |
 |---|---|---|
-| Bounded JPEG/PNG Ingestion & Magic-Byte Validation | **Implemented** | [`crates/cryptolens-provenance`](./crates/cryptolens-provenance) |
-| Native `c2pa-rs` Verification & Offline PKI Trust Engine | **Implemented** | [`crates/cryptolens-provenance`](./crates/cryptolens-provenance), [`crates/cryptolens-policy`](./crates/cryptolens-policy) |
-| Authenticated Spatial Tile Merkle Commitments & Proofs | **Implemented** | [`crates/cryptolens-spatial`](./crates/cryptolens-spatial), [`spatial.py`](./src/cryptolens_ref/spatial.py) |
-| Combined C2PA + Spatial Assertion Signing CLI | **Implemented** | [`crates/cryptolens-fixtures`](./crates/cryptolens-fixtures) |
+| Bounded JPEG, PNG & Short-Video MP4 Ingestion + Magic/Box Bounds | **Implemented (`M02`, `M09`)** | [`crates/cryptolens-provenance`](./crates/cryptolens-provenance), [`crates/cryptolens-video`](./crates/cryptolens-video) |
+| Native `c2pa-rs` Image & Video BMFF Verification + Offline PKI | **Implemented (`M02`, `M09`)** | [`video_c2pa.rs`](./crates/cryptolens-provenance/src/video_c2pa.rs), [`crates/cryptolens-policy`](./crates/cryptolens-policy) |
+| Authenticated Spatial Tile & Experimental Temporal Merkle Commitments | **Implemented (`M03`, `M09`)** | [`crates/cryptolens-spatial`](./crates/cryptolens-spatial), [`temporal_commit.rs`](./crates/cryptolens-video/src/temporal_commit.rs) |
+| Combined C2PA + Spatial Assertion Signing CLI | **Implemented (`M03`, `M09`)** | [`crates/cryptolens-fixtures`](./crates/cryptolens-fixtures) |
 | Capability Descriptor & `FAST`/`BALANCED`/`DEEP_RESEARCH` Scheduler | **Implemented (`M08`)** | [`runtime.rs`](./crates/cryptolens-types/src/runtime.rs), [`scheduler.rs`](./crates/cryptolens-policy/src/scheduler.rs), [`src/cryptolens_ref/runtime/`](./src/cryptolens_ref/runtime) |
-| Production 8-Endpoint `-Oz` WASM Core & Zero-CDN Browser Worker Lab | **Implemented (`M08`)** | [`experiments/wasm-c2pa-probe/`](./experiments/wasm-c2pa-probe), [`web/`](./web) |
+| No-GPL Streaming Decoder, Adaptive Sampling & Temporal/Spatial Forensics | **Implemented (`M09`)** | [`src/cryptolens_ref/video/`](./src/cryptolens_ref/video) |
+| Production 12-Endpoint Rust-to-WASM Core & Browser WebCodecs Audit Lab | **Implemented (`M08`–`M09`)** | [`experiments/wasm-c2pa-probe/`](./experiments/wasm-c2pa-probe), [`web/`](./web) |
 | TrustMark Variant Q ONNX (`+ tensorReuse`) & Classical DCT-QIM Watermarking | **Implemented (external weights)** | [`src/cryptolens_ref/watermark/`](./src/cryptolens_ref/watermark), [`web/src/worker.ts`](./web/src/worker.ts) |
 | Arena-Free Tiled Forensics & Zero-Pickle ONNX Backend (`SAFIRE` / `TruFor`) | **Implemented (external weights)** | [`backend.py`](./src/cryptolens_ref/forensics/backend.py), [`src/cryptolens_ref/forensics/classical/`](./src/cryptolens_ref/forensics/classical) |
 | Paraconsistent Belnap v2 Fusion & Four-Signal Orchestrator | **Implemented** | [`fusion_v2.py`](./src/cryptolens_ref/fusion_v2.py), [`orchestrator.py`](./src/cryptolens_ref/orchestrator.py) |
@@ -207,6 +209,110 @@ flowchart TB
 
 ---
 
+## 11b. Mission 09 (`CHRONOS`) Video Provenance & Spatiotemporal Architecture Diagrams
+
+### 11b.1 Video Diagram 1 — Bounded ISO-BMFF Ingestion & Support Contract
+```mermaid
+flowchart LR
+    MP4["Untrusted MP4 Bytes"] --> SZ{"file_bytes <= max_file_bytes?"}
+    SZ -- "No / 0" --> RLE["RESOURCE_LIMIT_EXCEEDED"]
+    SZ -- "Yes" --> BOX["Walk ISO-BMFF Boxes (ftyp, moov, trak, mdia, stbl, uuid, moof)"]
+    BOX --> SEC{"sinf / encv / moof / multi-trak / non-H264?"}
+    SEC -- "Yes" --> UNS["UNSUPPORTED (Fail Closed Before Decode)"]
+    SEC -- "No" --> DIM{"Checked Width/Height/Duration Bounds?"}
+    DIM -- "Malformed" --> MAL["MALFORMED"]
+    DIM -- "Exceeded" --> RLE
+    DIM -- "Pass" --> SUP["SUPPORTED + Extracted avcC & Sample Offsets"]
+```
+
+### 11b.2 Video Diagram 2 — Video C2PA BMFF Provenance & Experimental Temporal Merkle Proof
+```mermaid
+flowchart TD
+    VMP4["Supported H.264 MP4"] --> C2V["c2pa-rs BMFF Verifier (c2pa.hash.bmff.v3)"]
+    C2V --> HB{"bmffHash.match & Signature & Offline PKI?"}
+    HB -- "Valid Anchor + Match" --> SV["SUCCESSFULLY_VERIFIED (Still Never Proofs Truth - Rule 6)"]
+    HB -- "Broken / Untrusted / No Manifest" --> PV["PARTIALLY_VERIFIED (Absent != Tampered - Rule 7)"]
+
+    RAWF["Uncompressed Archival Frames (PTS, Duration, RGBA8 SHA-256)"] --> TMK["CRYPTOLENS-TEMPORAL-LEAF-V1 Merkle Tree"]
+    TMK --> TV["temporal-verify (Detects Order, PTS, Deletion; Lossy-Fragile)"]
+```
+
+### 11b.3 Video Diagram 3 — No-GPL Bounded Streaming Decode & Adaptive Sampling (`UNKNOWN_UNSAMPLED`)
+```mermaid
+flowchart LR
+    LOC["Local Path (URI Prefixes Blocked)"] --> PRB["ffprobe (shell=False, timeout) / OpenCV Probe"]
+    PRB --> STR{"Sampling Strategy (Budget B)"}
+    STR -- "uniform" --> SEL["Uniform Indices"]
+    STR -- "keyframe" --> SEL2["BMFF stss Sync Indices"]
+    STR -- "scene_aware" --> SEL3["50% Uniform + 50% L1 Histogram Peaks +/- 1"]
+    STR -- "dense_bounded" --> SEL4["Contiguous <= B Frames"]
+    SEL & SEL2 & SEL3 & SEL4 --> YLD["Stream DecodedFrame (Oriented) -> Explicit .release()"]
+    YLD --> GAP["Unchecked Frame Windows -> UNKNOWN_UNSAMPLED"]
+```
+
+### 11b.4 Video Diagram 4 — Temporal Forensics, Benign Confounders & Segment IoU
+```mermaid
+flowchart TD
+    DF["Sampled Oriented DecodedFrames"] --> DUP["Exact SHA-256 & dHash64 Duplicate Check"]
+    DF --> PTS["PTS Cadence Deviation Check"]
+    DF --> VIS["Luminance JSD + Noise Ratio + Blockiness + Farneback Flow MAD"]
+    DUP & PTS & VIS --> MRG["Bridge Adjacent & Paired Cut Boundaries (<=950ms)"]
+    MRG --> SEG["TemporalCandidateSegment + boundary_uncertainty_us + benign_alternatives"]
+```
+
+### 11b.5 Video Diagram 5 — Spatiotemporal Frame Localization & Per-Frame Watermark Probe
+```mermaid
+flowchart LR
+    FR["Oriented DecodedFrame"] --> DEF["Default: classical_ela_noise_v1 (ELA + Haar Residual)"]
+    FR --> OPT["Opt-In Research Mode: TruFor (RESEARCH-ONLY Gated)"]
+    DEF & OPT --> MSK["RLE Binary Mask (No Temporal Smoothing Preserves 2-Frame Splices)"]
+    FR --> WM["Optional Per-Frame TrustMark Q Decode -> Detect VCF-04 Cross-Frame Locator Conflicts"]
+```
+
+### 11b.6 Video Diagram 6 — Qualitative Video Reconciliation (`VCF-01`–`VCF-05`)
+```mermaid
+flowchart TD
+    EVID["C2PA BMFF + Sampling Gaps + Temporal Cues + Frame Localization + Watermark"] --> RULES{"Cryptographic Precedence?"}
+    RULES -- "Manifest + Broken BMFF" --> BRK["INVALID_PROVENANCE_BMFF_MISMATCH + VCF-02 (Crypto Dominates)"]
+    RULES -- "Valid C2PA + Visual Anomaly" --> CNF["VERIFIED_PROVENANCE_WITH_VISUAL_ANOMALY + VCF-01"]
+    RULES -- "Valid C2PA Clean" --> VCL["VERIFIED_PROVENANCE_CLEAN"]
+    RULES -- "No Manifest + Anomaly" --> ABSF["ABSENT_PROVENANCE_WITH_TEMPORAL_ANOMALY (Benign Alternatives Noted)"]
+    RULES -- "No Manifest + Clean" --> ABST["ABSENT_PROVENANCE_INSUFFICIENT_EVIDENCE (abstained=true, calibrated_video_score=null)"]
+```
+
+### 11b.7 Video Diagram 7 — Browser Worker WebCodecs `VideoDecoder` & Clickable Audit Timeline
+```mermaid
+sequenceDiagram
+    participant UI as Browser UI (main.ts)
+    participant W as Dedicated Worker (worker.ts)
+    participant WASM as 12-Endpoint Rust/WASM Core
+    participant WC as WebCodecs VideoDecoder
+    UI->>W: Transfer MP4 ArrayBuffer (Zero Network)
+    W->>WASM: inspect_video_bmff_in_wasm + verify_video_c2pa_in_wasm
+    W->>WASM: extract_mp4_webcodecs_index_in_wasm (avcC + offsets/PTS)
+    alt VideoDecoder.isConfigSupported == true
+        W->>WC: Bounded Queue (<=2) Chunk Decode -> OffscreenCanvas -> frame.close()
+        WC-->>W: Per-frame Luma Residual Diagnostics + UNKNOWN_UNSAMPLED Intervals
+    else Unsupported / Unavailable
+        W-->>W: Degrade Safely to UNKNOWN_UNSAMPLED (C2PA & BMFF Preserved)
+    end
+    W-->>UI: Render Clickable #timelineContainer Seek Chips (Zero innerHTML)
+```
+
+### 11b.8 Video Diagram 8 — Video Zero-Egress Offline Privacy & Zero-GPL Boundary
+```mermaid
+flowchart TB
+    subgraph Sandbox["Local-First Zero-Egress & Permissive License Boundary"]
+        RUST["Apache-2.0 / MIT Rust BMFF & C2PA (0 unsafe code, 0 external sockets)"]
+        PY["MIT Python Reference (FORBIDDEN_URI_PREFIXES, shell=False, socket-silent)"]
+        BWR["Zero-CDN Chrome Worker (default-src 'self'; media-src 'self' blob:)"]
+    end
+    EXT["External Network / Remote URIs / Telemetry"] -. "BLOCKED (Pytest Monkeypatch & Chrome 0 External Requests)" .- Sandbox
+    GPL["System GPLv3 FFmpeg/FFprobe (User Host Only)"] -. "Isolated Subprocess Never Bundled (git ls-files gated)" .-> PY
+```
+
+---
+
 ## 12. Technology Stack
 
 - **Core Systems, Cryptography & WASM (`Rust 1.100.1+`, `wasm-pack 0.15.1`):** `c2pa = 0.92.5` (`rust_native_crypto`), `sha2`, `hex`, `image = 0.25.10`, `serde`, `thiserror`, `wasm-bindgen`, `-Oz` + `wasm-opt`, `#![forbid(unsafe_code)]`, `clippy::{unwrap_used,expect_used,panic} = "deny"`.
@@ -224,21 +330,24 @@ CRYPTOLENS/
 │   ├── cryptolens-types/       # Core evidence records, policy config, runtime capabilities, canonical JSON
 │   ├── cryptolens-policy/      # Offline PKI policy, Belnap v2 fusion, & capability-aware resource scheduler
 │   ├── cryptolens-spatial/     # Canonical image profile & domain-separated tile Merkle engine
-│   ├── cryptolens-provenance/  # Bounded JPEG/PNG ingestion, c2pa-rs adapter, research signing
-│   └── cryptolens-fixtures/    # CLI oracle (verify, sign, spatial-*, reconcile-*, schedule-plan, bench)
+│   ├── cryptolens-video/       # Pure-Rust BMFF parser, WebCodecs index extractor & temporal Merkle commit
+│   ├── cryptolens-provenance/  # Bounded JPEG/PNG/MP4 ingestion, c2pa-rs adapter, research signing
+│   └── cryptolens-fixtures/    # CLI oracle (verify*, inspect-video, temporal-*, reconcile-*, schedule-plan)
 ├── experiments/
-│   ├── wasm-c2pa-probe/        # 8-endpoint -Oz Rust-to-WASM verification crate
+│   ├── wasm-c2pa-probe/        # 12-endpoint -Oz Rust-to-WASM verification crate (image + video)
+│   ├── video-fixtures/         # Minimal synthetic/signed/2-hop MP4 test fixtures + public test CA cert
 │   ├── mission-07/             # Frozen confirmatory corpus protocols, power analysis & predictions
-│   └── mission-08/             # Dev optimization tolerances, OS memory/latency runners, plots & raw JSONs
-├── web/                  # Strictly same-origin local browser verification lab, Worker & Playwright harness
-├── src/cryptolens_ref/   # Python reference engine, runtime scheduler, watermarking & tiled forensics
-├── schemas/              # Draft 2020-12 JSON Schemas (incl. runtime-capability.v1 & execution-plan.v1)
+│   ├── mission-08/             # Dev optimization tolerances, OS memory/latency runners, plots & raw JSONs
+│   └── mission-09/             # Confirmatory video N=16 runners, sealed results, resource matrix & plots
+├── web/                  # Strictly same-origin browser verification lab, WebCodecs Worker & Playwright harness
+├── src/cryptolens_ref/   # Python reference engine, runtime scheduler, video/, watermarking & tiled forensics
+├── schemas/              # Draft 2020-12 JSON Schemas (incl. video-verification-report.v1.schema.json)
 ├── models/               # model-lock.json (ONNX/SafeTensors binaries excluded from Git via .gitignore)
-├── datasets/             # Pilot (48), forensics (100), M07 (190 clusters) & M08 disjoint dev corpus (12 clusters)
-├── scripts/              # Dev corpus builder, browser runner, mutation harnesses & skill validators
-├── tests/                # Python unit, differential, schema, privacy, disjointness & WASM parity suites
-├── docs/                 # Architecture ADRs (ADR-004), specifications & methodology docs
-└── reports/              # Mission 00–08 audit, benchmark, mutation, peer review & publication reports
+├── datasets/             # Pilot, forensics, M07, M08 & M09 disjoint video corpus manifests (240 clips)
+├── scripts/              # Video/image corpus builders, browser runner, mutation harnesses & skill validators
+├── tests/                # Python unit, video BMFF/C2PA/forensics, differential, stats & WASM parity suites
+├── docs/                 # Architecture ADRs (ADR-004, ADR-005), specifications & methodology docs
+└── reports/              # Mission 00–09 audit, benchmark, mutation, peer review & publication reports
 ```
 
 ---
@@ -312,29 +421,54 @@ $env:PYTHONPATH='src'; .\.venv\Scripts\python.exe .\scripts\run_m08_browser_and_
 # Verify candidate against C2PA + Spatial Merkle proof bundle
 .\target\release\cryptolens-fixtures spatial-verify-c2pa `
   --candidate .\cand.png --reference .\ref.png --proof .\proof.json --research-profile
+
+# Verify C2PA BMFF video provenance offline
+.\target\release\cryptolens-fixtures verify-video `
+  --input .\experiments\video-fixtures\sample_signed_research_160x120.mp4 `
+  --anchors .\experiments\video-fixtures\sample_signed_video_public_ca.crt `
+  --research-profile
+
+# Inspect pure-Rust BMFF contract metadata
+.\target\release\cryptolens-fixtures inspect-video `
+  --input .\experiments\video-fixtures\sample_synthetic_160x120.mp4
 ```
 
 ## 18. Testing Instructions
 
 ```powershell
-# Full Rust checks & workspace tests (223 tests across 5 crates)
+# Full Rust checks & workspace tests (all workspace crates incl. cryptolens-video)
 cargo fmt --all --check
 cargo clippy --workspace --all-targets -- -D warnings
 cargo test --workspace
 cargo build --release -p cryptolens-fixtures
 
-# Full Python + differential + stats + WASM parity + disjointness suite
+# Full Python + differential + video + stats + WASM parity + disjointness suite
 .\.venv\Scripts\python.exe -m pytest tests -rs -v --cov=cryptolens_ref --cov-branch
 
 # Skill lockfile, routing, TS security & targeted mutation gates
 .\.venv\Scripts\python.exe .\scripts\validate_skills.py --check
 .\.venv\Scripts\python.exe .\scripts\test_skill_activation.py
-.\.venv\Scripts\python.exe .\scripts\run_m08_mutation_campaign.py
+.\.venv\Scripts\python.exe .\scripts\run_m09_mutation_campaign.py
 ```
 
 ---
 
-## 19. Verified Experimental Results (`Mission 00` – `Mission 08: FORGEMESH`)
+## 19. Verified Experimental Results (`Mission 00` – `Mission 09: CHRONOS`)
+
+### 19.0 Mission 09 (`CHRONOS`) Confirmatory Video Benchmark & Resource Matrix ($N = 16$ Disjoint Source Clusters, `192` Clips)
+
+| Experiment / Metric | Measured Result (`scene_aware B=12`) | Comparator / Context | Statistical / Security Verdict |
+|---|---|---|---|
+| **RQ1: Cluster-Mean Major Violation Rate ($\downarrow$)** | **`0.00000`** `[0.0000, 0.0000]` | `Missing=Fake`: `0.41667`; `C2PA BlindTrust`: `0.08333` | **Holm $p = 0.000252$** (`16/16` `VCF-01` caught) |
+| **RQ2: Bounded 12-Frame Temporal IoU ($\uparrow$)** | **`0.36652`** `[0.3060, 0.4271]` | `uniform`: `0.27092`; `keyframe`: `0.27010` | **Holm $p = 0.012728$** / $0.015069$ (`0.8482` vs `0.7411` recall) |
+| **RQ3: Benign Confounders (`static_hold` / `fade` / `CRF28`)** | `0.0000` MVR; review rate **`0.9375` / `0.4375` / `0.3750`** (`clean_signed` `0.3125` `VCF-01`) | Preserved verbatim (`Rule 13`, zero post-hoc tuning) | `calibrated_video_score = null` across **`576/576`** runs |
+| **RQ4: Resolution × Duration Latency & OS Peak RAM (`30s`, `12` frames)** | `480p`: **`3,428 ms` (`137.8 MiB`)**; `720p`: **`6,493 ms` (`211.0 MiB`)**; `1080p`: **`16,048 ms` (`366.5 MiB`)** | `Win32 GetProcessMemoryInfo`; cancel latency **`108.95 ms`** (`1080p 30s`) | Memory bounded `< 370 MiB` (`+6.5` to `+28.5 MiB` `5s→30s`) |
+| **TrustMark Q H.264 Video Compression Survival (`256×256`)** | **`0.0000` BER (`3/3` exact locator matches)** at CRF `18, 23, 28, 35` | Mean logit margin `8.37 → 8.09 → 6.95` | Survives H.264 quantization; still requires signed manifest |
+| **Headless Chrome `158` Video Worker & M09 Mutation Gate** | `0.48 ms` BMFF + `9.94 ms` C2PA + `5.96 ms` `6`-frame WebCodecs; **`12/12` (`100%`)** M09 mutants killed | `0` external Chrome requests; `0` XSS; exact Node WASM parity | Verified end-to-end; `<50 MB` permissive passive localizer absent (`M09-T15`) |
+
+| RQ1 Major Violation Rate | RQ2 Sampling Temporal IoU | RQ4 Latency, OS Peak RAM & CRF Survival |
+|---|---|---|
+| ![RQ1 MVR](./experiments/mission-09/plots/rq1_major_violation_comparison.png) | ![RQ2 tIoU](./experiments/mission-09/plots/rq2_sampling_tiou_and_recall.png) | ![RQ4 Resource](./experiments/mission-09/plots/rq4_resolution_latency_ram.png) |
 
 ### 19.1 Mission 08 Measured Runtime, Memory, WASM & Parity Summary (`Disjoint Dev Corpus: 12 Clusters / 57 Items`)
 
@@ -379,8 +513,8 @@ cargo build --release -p cryptolens-fixtures
 
 ## 22. Development Roadmap
 
-- **Missions 00–08 (`[VERIFIED]` except HW WebGPU `[BLOCKED]`):** Foundation, C2PA + PKI, spatial Merkle proofs, TrustMark watermarking, passive forensics, GitHub CI/Security publication, formal Belnap v2 fusion, `N=190` confirmatory study, capability scheduler, `-Oz` WASM core, zero-CDN Web Worker lab, arena-free memory bounds, tiled forensics & Ubuntu CI remediation complete.
-- **Mission 09+ (`[PROPOSAL]`):** Compact `<50 MB` permissive (`Apache-2.0`/`MIT`) localizer, verified hardware WebGPU matrix, packaged Chrome MV3 extension, BMFF video forensics, and upstream `c2pa-rs` / `rasn` RustSec upgrades ([`mission-09-brief.md`](./reports/mission-08/mission-09-brief.md)).
+- **Missions 00–09 (`[VERIFIED]` except HW WebGPU `[BLOCKED]` & compact `<50 MB` permissive localizer `[NEGATIVE]`):** Foundation, C2PA + PKI, spatial Merkle proofs, TrustMark watermarking, passive forensics, GitHub CI/Security publication, formal Belnap v2 fusion, `N=190` image confirmatory study, capability scheduler, `-Oz` 12-endpoint WASM core, WebCodecs video timeline lab, pure-Rust BMFF & `N=16` video confirmatory study complete.
+- **Mission 10+ (`[PROPOSAL]`):** Verified discrete hardware WebGPU execution, packaged Chrome MV3 extension, audio-visual synchronization, and upstream `c2pa-rs` / `rsa` RustSec remediation ([`ADR-005`](./docs/architecture/ADR-005-chronos-video-temporal-engine.md)).
 
 ## 23. Citation Instructions
 
