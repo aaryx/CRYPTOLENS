@@ -1,0 +1,123 @@
+{
+  "schema_version": "cryptolens.m08_mutation_campaign.v1",
+  "total_defined": 14,
+  "executed": 14,
+  "killed": 14,
+  "survived": 0,
+  "invalid": 0,
+  "kill_rate_over_executed": 1.0,
+  "results": [
+    {
+      "mutant_id": "M08-MUT-01",
+      "category": "bypass_model_hash",
+      "ecosystem": "python",
+      "file": "src/cryptolens_ref/forensics/backend.py",
+      "description": "Bypass SHA-256 model digest verification in OfflineForensicOnnxBackend",
+      "status": "KILLED"
+    },
+    {
+      "mutant_id": "M08-MUT-02",
+      "category": "bypass_model_license",
+      "ecosystem": "python",
+      "file": "src/cryptolens_ref/forensics/backend.py",
+      "description": "Bypass research-only license opt-in block on restricted forensic model",
+      "status": "KILLED"
+    },
+    {
+      "mutant_id": "M08-MUT-03",
+      "category": "bypass_model_hash",
+      "ecosystem": "typescript",
+      "file": "web/src/model_registry.ts",
+      "description": "Bypass browser WebCrypto SHA-256 verification for ONNX model bytes",
+      "status": "KILLED"
+    },
+    {
+      "mutant_id": "M08-MUT-04",
+      "category": "misreport_ep",
+      "ecosystem": "rust",
+      "file": "crates/cryptolens-types/src/runtime.rs",
+      "description": "Allow SwiftShader/WARP software renderer to claim hardware_accelerated_verified=true",
+      "status": "KILLED"
+    },
+    {
+      "mutant_id": "M08-MUT-05",
+      "category": "misreport_ep",
+      "ecosystem": "python",
+      "file": "src/cryptolens_ref/runtime/capabilities.py",
+      "description": "Allow WebGPU availability without actual execution to claim hardware acceleration",
+      "status": "KILLED"
+    },
+    {
+      "mutant_id": "M08-MUT-06",
+      "category": "misreport_ep",
+      "ecosystem": "typescript",
+      "file": "web/src/capabilities.ts",
+      "description": "Treat Microsoft WARP D3D12 software adapter as hardware GPU",
+      "status": "KILLED"
+    },
+    {
+      "mutant_id": "M08-MUT-07",
+      "category": "weaken_resource_limits",
+      "ecosystem": "python",
+      "file": "src/cryptolens_ref/runtime/scheduler.py",
+      "description": "Disable decoded pixel cap enforcement in Python scheduler",
+      "status": "KILLED"
+    },
+    {
+      "mutant_id": "M08-MUT-08",
+      "category": "weaken_resource_limits",
+      "ecosystem": "rust",
+      "file": "crates/cryptolens-policy/src/scheduler.rs",
+      "description": "Disable bounded queue depth enforcement in Rust scheduler",
+      "status": "KILLED"
+    },
+    {
+      "mutant_id": "M08-MUT-09",
+      "category": "disable_cancellation",
+      "ecosystem": "python",
+      "file": "src/cryptolens_ref/runtime/scheduler.py",
+      "description": "Ignore caller cancellation flag in Python scheduler",
+      "status": "KILLED"
+    },
+    {
+      "mutant_id": "M08-MUT-10",
+      "category": "disable_cancellation",
+      "ecosystem": "typescript",
+      "file": "web/src/protocol.ts",
+      "description": "Ignore AbortSignal pre-dispatch abort inside CryptolensWorkerClient",
+      "status": "KILLED"
+    },
+    {
+      "mutant_id": "M08-MUT-11",
+      "category": "conceal_missing_evidence",
+      "ecosystem": "python",
+      "file": "src/cryptolens_ref/runtime/scheduler.py",
+      "description": "Set implies_authenticity=True for scheduled/skipped stages",
+      "status": "KILLED"
+    },
+    {
+      "mutant_id": "M08-MUT-12",
+      "category": "conceal_missing_evidence",
+      "ecosystem": "rust",
+      "file": "crates/cryptolens-policy/src/scheduler.rs",
+      "description": "Omit missing evidence reason when FAST profile skips watermark stage",
+      "status": "KILLED"
+    },
+    {
+      "mutant_id": "M08-MUT-13",
+      "category": "weaken_privacy",
+      "ecosystem": "rust",
+      "file": "crates/cryptolens-provenance/src/c2pa_adapter.rs",
+      "description": "Allow online_authorized C2PA network options under offline_strict policy",
+      "status": "KILLED"
+    },
+    {
+      "mutant_id": "M08-MUT-14",
+      "category": "weaken_privacy",
+      "ecosystem": "python",
+      "file": "src/cryptolens_ref/policy.py",
+      "description": "Allow arbitrary online network policy mode inside PolicyConfig",
+      "status": "KILLED"
+    }
+  ]
+}
