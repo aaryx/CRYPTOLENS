@@ -1,0 +1,19 @@
+# Enforce deterministic LF line endings on future M09+ text/JSON/code artifacts
+# without altering preserved Mission 00-07 sealed files in-place.
+*.rs text eol=lf
+*.py text eol=lf
+*.ts text eol=lf
+*.mjs text eol=lf
+*.html text eol=lf
+*.css text eol=lf
+*.toml text eol=lf
+*.yml text eol=lf
+datasets/mission-09/**/*.json text eol=lf
+datasets/mission-09/**/*.jsonl text eol=lf
+experiments/mission-09/**/*.json text eol=lf
+experiments/mission-09/**/*.jsonl text eol=lf
+reports/mission-09/**/*.md text eol=lf
+reports/mission-09/**/*.json text eol=lf
+reports/mission-09/**/*.jsonl text eol=lf
+research/**/*.json text eol=lf
+schemas/*.json text eol=lf
