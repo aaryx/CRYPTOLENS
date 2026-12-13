@@ -65,11 +65,24 @@ jobs:
           python scripts/validate_skills.py --check
           python scripts/test_skill_activation.py
 
-      - name: Validate JSON schemas and run Python + differential suite (explicit skip reporting)
+      - name: Install FFmpeg runtime (Linux)
+        if: runner.os == 'Linux'
+        shell: bash
         run: |
-          if [ "${{ runner.os }}" = "Linux" ] && ! command -v ffmpeg >/dev/null 2>&1; then
+          if ! command -v ffmpeg >/dev/null 2>&1; then
             sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
           fi
+
+      - name: Ensure FFmpeg runtime (Windows)
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          if (-not (Get-Command ffmpeg -ErrorAction SilentlyContinue)) {
+            choco install ffmpeg -y --no-progress
+          }
+
+      - name: Validate JSON schemas and run Python + differential suite (explicit skip reporting)
+        run: |
           python -c "import glob, json, jsonschema; [jsonschema.Draft202012Validator.check_schema(json.load(open(p, encoding='utf-8'))) for p in sorted(glob.glob('schemas/*.schema.json'))]; print('Schemas OK')"
           pytest tests -rs -v --cov=cryptolens_ref --cov-branch --cov-report=term-missing
 
