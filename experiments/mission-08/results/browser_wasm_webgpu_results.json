@@ -1,0 +1,3094 @@
+{
+  "mode": "all",
+  "native_browser_parity_verified": true,
+  "browser_runs": [
+    {
+      "label": "headless_single_thread_no_coop",
+      "coopCoep": false,
+      "externalRequestsCount": 0,
+      "externalRequests": [],
+      "consoleErrors": [],
+      "pageErrors": [],
+      "capProbe": {
+        "type": "capabilities",
+        "requestId": "probe-1797152121234-1",
+        "capabilities": [
+          {
+            "schema_version": "cryptolens.runtime_capability.v1",
+            "backend": "wasm_simd",
+            "requested_provider": "wasm-simd",
+            "actual_provider": "wasm-simd",
+            "outcome": "supported",
+            "browser_user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+            "adapter_vendor": null,
+            "adapter_architecture": null,
+            "adapter_description": null,
+            "is_software_renderer": false,
+            "hardware_accelerated_verified": false,
+            "wasm_simd_supported": true,
+            "cross_origin_isolated": false,
+            "threading_supported": false,
+            "max_buffer_size_bytes": null,
+            "max_storage_buffer_binding_size_bytes": null,
+            "failure_reason": "crossOriginIsolated=false; using safe single-threaded WASM fallback",
+            "fallback_from": null
+          },
+          {
+            "schema_version": "cryptolens.runtime_capability.v1",
+            "backend": "webgpu",
+            "requested_provider": "webgpu",
+            "actual_provider": "none",
+            "outcome": "unsupported",
+            "browser_user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+            "adapter_vendor": null,
+            "adapter_architecture": null,
+            "adapter_description": null,
+            "is_software_renderer": false,
+            "hardware_accelerated_verified": false,
+            "wasm_simd_supported": true,
+            "cross_origin_isolated": false,
+            "threading_supported": false,
+            "max_buffer_size_bytes": null,
+            "max_storage_buffer_binding_size_bytes": null,
+            "failure_reason": "navigator.gpu.requestAdapter() returned null (no WebGPU adapter exposed)",
+            "fallback_from": null
+          }
+        ],
+        "timingsMs": {
+          "wasmCompileInitMs": 47.20000000111759,
+          "gpuProbeMs": 3
+        }
+      },
+      "signedVerifyOut": {
+        "skipped": false,
+        "progressStages": [
+          "init_wasm",
+          "media_ingestion",
+          "scheduler",
+          "c2pa",
+          "spatial",
+          "reconcile"
+        ],
+        "c2pa": {
+          "active_manifest_label": "urn:c2pa:e1ab77cc-b810-489f-b308-6a983784e67f",
+          "asset_id": "sha256:c533463e492ed163db2037ede56e8991b5cd464832b8bb64734e1d3b0d00202d",
+          "byte_len": 3563,
+          "claim_generator": null,
+          "failure_codes": [],
+          "format": "png",
+          "height": 128,
+          "informational_codes": [
+            "signingCredential.ocsp.skipped"
+          ],
+          "manifest_present": true,
+          "observations": [
+            {
+              "algorithm_version": "0.92.5",
+              "asset_id": "sha256:c533463e492ed163db2037ede56e8991b5cd464832b8bb64734e1d3b0d00202d",
+              "attributes": {
+                "raw_codes": [
+                  "signingCredential.trusted",
+                  "claimSignature.insideValidity",
+                  "claimSignature.validated",
+                  "assertion.hashedURI.match",
+                  "assertion.hashedURI.match",
+                  "assertion.dataHash.match",
+                  "signingCredential.ocsp.skipped"
+                ],
+                "sdk_validation_state": "Trusted"
+              },
+              "calibration": {
+                "calibrated": false,
+                "calibration_method": null,
+                "ece": null,
+                "empirical_fpr": null,
+                "is_probabilistic": false,
+                "score": null,
+                "threshold_applied": null
+              },
+              "claim_type": "c2pa.hard_binding_and_signature",
+              "evidence_class": "CRYPTOGRAPHIC_FACT",
+              "evidence_id": "c2pa-crypto-binding",
+              "evidence_source": "c2pa-rs-0.92.5",
+              "execution_environment": {
+                "mode": "offline_strict",
+                "network_egress_allowed": false,
+                "runtime": "rust-c2pa-0.92.5"
+              },
+              "failure_reason": null,
+              "limitations": [
+                "Cryptographic binding verifies only byte integrity under the embedded key, not real-world scene truthfulness (Rule 6)."
+              ],
+              "model_version": null,
+              "observed_at": "2026-12-08T12:00:00Z",
+              "policy_version": "1.0.0",
+              "schema_version": "cryptolens.evidence.v1",
+              "subject_region": {
+                "scope": "WHOLE_ASSET"
+              },
+              "supporting_artifact_hashes": {
+                "analyzed_input": "sha256:c533463e492ed163db2037ede56e8991b5cd464832b8bb64734e1d3b0d00202d"
+              },
+              "trust_status": "NOT_APPLICABLE",
+              "verification_status": "VALID"
+            },
+            {
+              "algorithm_version": "rfc5280-offline-v1",
+              "asset_id": "sha256:c533463e492ed163db2037ede56e8991b5cd464832b8bb64734e1d3b0d00202d",
+              "attributes": {
+                "production_trusted": false,
+                "revocation_checked": false,
+                "trust_policy_digest_sha256": "sha256:7c54e49c90e608266710057e2b9743008b6eae40003ff148f2728990571b2015",
+                "trust_profile": "RESEARCH_ONLY_TEST"
+              },
+              "calibration": {
+                "calibrated": false,
+                "calibration_method": null,
+                "ece": null,
+                "empirical_fpr": null,
+                "is_probabilistic": false,
+                "score": null,
+                "threshold_applied": null
+              },
+              "claim_type": "pki.x509_offline_policy",
+              "evidence_class": "TRUST_POLICY_OBSERVATION",
+              "evidence_id": "c2pa-pki-trust",
+              "evidence_source": "cryptolens-trust-research-pki-1.0.0",
+              "execution_environment": {
+                "mode": "offline_strict",
+                "network_egress_allowed": false,
+                "runtime": "rust-c2pa-0.92.5"
+              },
+              "failure_reason": null,
+              "limitations": [
+                "Research-only test trust profile: credentials MUST NEVER be represented as production-trusted.",
+                "Certificate anchor validated without verified live/stapled revocation status (offline uncertainty preserved)."
+              ],
+              "model_version": null,
+              "observed_at": "2026-12-08T12:00:00Z",
+              "policy_version": "1.0.0",
+              "schema_version": "cryptolens.evidence.v1",
+              "subject_region": {
+                "detail": "c2pa.signature",
+                "scope": "METADATA_BOX"
+              },
+              "supporting_artifact_hashes": {
+                "analyzed_input": "sha256:c533463e492ed163db2037ede56e8991b5cd464832b8bb64734e1d3b0d00202d"
+              },
+              "trust_status": "TRUSTED_OFFLINE_UNCHECKED",
+              "verification_status": "INDETERMINATE"
+            },
+            {
+              "algorithm_version": "0.92.5",
+              "asset_id": "sha256:c533463e492ed163db2037ede56e8991b5cd464832b8bb64734e1d3b0d00202d",
+              "attributes": {
+                "digital_source_type": "digitalCapture",
+                "full_uri": "http://cv.iptc.org/newscodes/digitalsourcetype/digitalCapture"
+              },
+              "calibration": null,
+              "claim_type": "c2pa.actions.digital_source_type",
+              "evidence_class": "SIGNER_ASSERTION",
+              "evidence_id": "c2pa-signer-assertions",
+              "evidence_source": "c2pa-rs-0.92.5",
+              "execution_environment": {
+                "mode": "offline_strict",
+                "network_egress_allowed": false,
+                "runtime": "rust-c2pa-0.92.5"
+              },
+              "failure_reason": null,
+              "limitations": [
+                "Declared digitalSourceType is a self-asserted claim bound to the manifest, not independent capture proof."
+              ],
+              "model_version": null,
+              "observed_at": "2026-12-08T12:00:00Z",
+              "policy_version": "1.0.0",
+              "schema_version": "cryptolens.evidence.v1",
+              "subject_region": {
+                "detail": "c2pa.actions",
+                "scope": "METADATA_BOX"
+              },
+              "supporting_artifact_hashes": {
+                "analyzed_input": "sha256:c533463e492ed163db2037ede56e8991b5cd464832b8bb64734e1d3b0d00202d"
+              },
+              "trust_status": "SELF_ASSERTED",
+              "verification_status": "VALID"
+            }
+          ],
+          "provenance_graph": {
+            "active_manifest_label": "urn:c2pa:e1ab77cc-b810-489f-b308-6a983784e67f",
+            "cycle_detected": false,
+            "edges": [],
+            "limitations": [
+              "Signer-declared editing actions and digitalSourceType assertions reflect creator metadata rather than independent ground truth."
+            ],
+            "max_depth_limit": 16,
+            "max_nodes_limit": 128,
+            "nodes": {
+              "urn:c2pa:e1ab77cc-b810-489f-b308-6a983784e67f": {
+                "claim_generator": null,
+                "declared_actions": [
+                  "c2pa.created"
+                ],
+                "declared_digital_source_types": [
+                  "http://cv.iptc.org/newscodes/digitalsourcetype/digitalCapture"
+                ],
+                "is_active": true,
+                "manifest_label": "urn:c2pa:e1ab77cc-b810-489f-b308-6a983784e67f",
+                "signer_trust_note": "issuer=unknown alg=es256",
+                "unsupported_assertions": []
+              }
+            },
+            "truncated": false
+          },
+          "raw_codes": [
+            "signingCredential.trusted",
+            "claimSignature.insideValidity",
+            "claimSignature.validated",
+            "assertion.hashedURI.match",
+            "assertion.hashedURI.match",
+            "assertion.dataHash.match",
+            "signingCredential.ocsp.skipped"
+          ],
+          "report": {
+            "abstention": {
+              "abstained": false,
+              "reasons": []
+            },
+            "asset_id": "sha256:c533463e492ed163db2037ede56e8991b5cd464832b8bb64734e1d3b0d00202d",
+            "axes": {
+              "content_integrity": "HARD_BINDING_INTACT",
+              "forensic_suspicion": "NOT_RUN",
+              "provenance_status": "VERIFIED_BINDING",
+              "signer_trust": "TRUSTED_OFFLINE_UNCHECKED",
+              "spatial_proof": "NOT_AVAILABLE",
+              "watermark_evidence": "WATERMARK_UNSUPPORTED_OR_NOT_RUN"
+            },
+            "conflicts": [],
+            "decision_trace": [
+              "Evaluated 3 typed evidence records under policy 1.0.0 (OfflineStrict).",
+              "Axes: provenance=VERIFIED_BINDING, trust=TRUSTED_OFFLINE_UNCHECKED, integrity=HARD_BINDING_INTACT, spatial=NOT_AVAILABLE, watermark=WATERMARK_UNSUPPORTED_OR_NOT_RUN, forensic=NOT_RUN.",
+              "Detected 0 conflict(s); abstained=false; primary_summary=VERIFIED_PROVENANCE."
+            ],
+            "execution_environment": {
+              "mode": "offline_strict",
+              "network_egress_allowed": false,
+              "runtime": "rust-c2pa-0.92.5"
+            },
+            "generated_at": "2026-12-08T12:00:00Z",
+            "limitations": [
+              "Automated media verification cannot establish real-world truthfulness of depicted scenes (Rule 6).",
+              "Offline verification mode could not check live OCSP/CRL certificate revocation after bundle issuance.",
+              "Cryptographic binding verifies only byte integrity under the embedded key, not real-world scene truthfulness (Rule 6).",
+              "Research-only test trust profile: credentials MUST NEVER be represented as production-trusted.",
+              "Certificate anchor validated without verified live/stapled revocation status (offline uncertainty preserved).",
+              "Declared digitalSourceType is a self-asserted claim bound to the manifest, not independent capture proof."
+            ],
+            "observations": [
+              {
+                "algorithm_version": "0.92.5",
+                "asset_id": "sha256:c533463e492ed163db2037ede56e8991b5cd464832b8bb64734e1d3b0d00202d",
+                "attributes": {
+                  "raw_codes": [
+                    "signingCredential.trusted",
+                    "claimSignature.insideValidity",
+                    "claimSignature.validated",
+                    "assertion.hashedURI.match",
+                    "assertion.hashedURI.match",
+                    "assertion.dataHash.match",
+                    "signingCredential.ocsp.skipped"
+                  ],
+                  "sdk_validation_state": "Trusted"
+                },
+                "calibration": {
+                  "calibrated": false,
+                  "calibration_method": null,
+                  "ece": null,
+                  "empirical_fpr": null,
+                  "is_probabilistic": false,
+                  "score": null,
+                  "threshold_applied": null
+                },
+                "claim_type": "c2pa.hard_binding_and_signature",
+                "evidence_class": "CRYPTOGRAPHIC_FACT",
+                "evidence_id": "c2pa-crypto-binding",
+                "evidence_source": "c2pa-rs-0.92.5",
+                "execution_environment": {
+                  "mode": "offline_strict",
+                  "network_egress_allowed": false,
+                  "runtime": "rust-c2pa-0.92.5"
+                },
+                "failure_reason": null,
+                "limitations": [
+                  "Cryptographic binding verifies only byte integrity under the embedded key, not real-world scene truthfulness (Rule 6)."
+                ],
+                "model_version": null,
+                "observed_at": "2026-12-08T12:00:00Z",
+                "policy_version": "1.0.0",
+                "schema_version": "cryptolens.evidence.v1",
+                "subject_region": {
+                  "scope": "WHOLE_ASSET"
+                },
+                "supporting_artifact_hashes": {
+                  "analyzed_input": "sha256:c533463e492ed163db2037ede56e8991b5cd464832b8bb64734e1d3b0d00202d"
+                },
+                "trust_status": "NOT_APPLICABLE",
+                "verification_status": "VALID"
+              },
+              {
+                "algorithm_version": "rfc5280-offline-v1",
+                "asset_id": "sha256:c533463e492ed163db2037ede56e8991b5cd464832b8bb64734e1d3b0d00202d",
+                "attributes": {
+                  "production_trusted": false,
+                  "revocation_checked": false,
+                  "trust_policy_digest_sha256": "sha256:7c54e49c90e608266710057e2b9743008b6eae40003ff148f2728990571b2015",
+                  "trust_profile": "RESEARCH_ONLY_TEST"
+                },
+                "calibration": {
+                  "calibrated": false,
+                  "calibration_method": null,
+                  "ece": null,
+                  "empirical_fpr": null,
+                  "is_probabilistic": false,
+                  "score": null,
+                  "threshold_applied": null
+                },
+                "claim_type": "pki.x509_offline_policy",
+                "evidence_class": "TRUST_POLICY_OBSERVATION",
+                "evidence_id": "c2pa-pki-trust",
+                "evidence_source": "cryptolens-trust-research-pki-1.0.0",
+                "execution_environment": {
+                  "mode": "offline_strict",
+                  "network_egress_allowed": false,
+                  "runtime": "rust-c2pa-0.92.5"
+                },
+                "failure_reason": null,
+                "limitations": [
+                  "Research-only test trust profile: credentials MUST NEVER be represented as production-trusted.",
+                  "Certificate anchor validated without verified live/stapled revocation status (offline uncertainty preserved)."
+                ],
+                "model_version": null,
+                "observed_at": "2026-12-08T12:00:00Z",
+                "policy_version": "1.0.0",
+                "schema_version": "cryptolens.evidence.v1",
+                "subject_region": {
+                  "detail": "c2pa.signature",
+                  "scope": "METADATA_BOX"
+                },
+                "supporting_artifact_hashes": {
+                  "analyzed_input": "sha256:c533463e492ed163db2037ede56e8991b5cd464832b8bb64734e1d3b0d00202d"
+                },
+                "trust_status": "TRUSTED_OFFLINE_UNCHECKED",
+                "verification_status": "INDETERMINATE"
+              },
+              {
+                "algorithm_version": "0.92.5",
+                "asset_id": "sha256:c533463e492ed163db2037ede56e8991b5cd464832b8bb64734e1d3b0d00202d",
+                "attributes": {
+                  "digital_source_type": "digitalCapture",
+                  "full_uri": "http://cv.iptc.org/newscodes/digitalsourcetype/digitalCapture"
+                },
+                "calibration": null,
+                "claim_type": "c2pa.actions.digital_source_type",
+                "evidence_class": "SIGNER_ASSERTION",
+                "evidence_id": "c2pa-signer-assertions",
+                "evidence_source": "c2pa-rs-0.92.5",
+                "execution_environment": {
+                  "mode": "offline_strict",
+                  "network_egress_allowed": false,
+                  "runtime": "rust-c2pa-0.92.5"
+                },
+                "failure_reason": null,
+                "limitations": [
+                  "Declared digitalSourceType is a self-asserted claim bound to the manifest, not independent capture proof."
+                ],
+                "model_version": null,
+                "observed_at": "2026-12-08T12:00:00Z",
+                "policy_version": "1.0.0",
+                "schema_version": "cryptolens.evidence.v1",
+                "subject_region": {
+                  "detail": "c2pa.actions",
+                  "scope": "METADATA_BOX"
+                },
+                "supporting_artifact_hashes": {
+                  "analyzed_input": "sha256:c533463e492ed163db2037ede56e8991b5cd464832b8bb64734e1d3b0d00202d"
+                },
+                "trust_status": "SELF_ASSERTED",
+                "verification_status": "VALID"
+              }
+            ],
+            "policy_version": "1.0.0",
+            "primary_summary": "VERIFIED_PROVENANCE",
+            "report_id": "rep-de64964a14f47d05",
+            "schema_version": "cryptolens.verification_report.v1",
+            "summary_labels": [
+              "VERIFIED_PROVENANCE"
+            ]
+          },
+          "sdk_validation_state": "Trusted",
+          "success_codes": [
+            "signingCredential.trusted",
+            "claimSignature.insideValidity",
+            "claimSignature.validated",
+            "assertion.hashedURI.match",
+            "assertion.hashedURI.match",
+            "assertion.dataHash.match"
+          ],
+          "trust_assessment": {
+            "anchor_id": null,
+            "constraints_valid": true,
+            "path_valid_to_anchor": true,
+            "policy_notes": [
+              "Research-only test trust profile: credentials MUST NEVER be represented as production-trusted.",
+              "Certificate anchor validated without verified live/stapled revocation status (offline uncertainty preserved)."
+            ],
+            "production_trusted": false,
+            "profile": "RESEARCH_ONLY_TEST",
+            "resolved_trust_status": "TRUSTED_OFFLINE_UNCHECKED",
+            "revocation_status": "SKIPPED_OFFLINE",
+            "signature_math_valid": true,
+            "timestamp_status": "ABSENT",
+            "trust_list_stale": false,
+            "trust_policy_digest_sha256": "sha256:7c54e49c90e608266710057e2b9743008b6eae40003ff148f2728990571b2015",
+            "trust_policy_version": "research-pki-1.0.0",
+            "within_validity_period": true
+          },
+          "unknown_codes": [],
+          "warnings": [
+            "Certificate revocation not verified (signingCredential.ocsp.skipped)."
+          ],
+          "width": 128
+        },
+        "spatial": {
+          "authenticated_tile_count": 16,
+          "binary_mismatch_mask_rle": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "cols": 4,
+          "geometry_compatible": true,
+          "height": 128,
+          "invalid_proof_count": 0,
+          "limitations": [
+            "Tile granularity is 32x32px; mismatch identifies affected tile(s), not exact modified pixels within each tile."
+          ],
+          "matching_tile_count": 16,
+          "mismatched_coords": [],
+          "mismatching_tile_count": 0,
+          "proof_mode": "FULL_AUTHENTICATED_LEAVES",
+          "reference_height": 128,
+          "reference_width": 128,
+          "root_only_broken_unlocalizable": false,
+          "rows": 4,
+          "spatial_coverage": 1,
+          "tile_h": 32,
+          "tile_states": {
+            "0,0": "VERIFIED_UNCHANGED",
+            "0,1": "VERIFIED_UNCHANGED",
+            "0,2": "VERIFIED_UNCHANGED",
+            "0,3": "VERIFIED_UNCHANGED",
+            "1,0": "VERIFIED_UNCHANGED",
+            "1,1": "VERIFIED_UNCHANGED",
+            "1,2": "VERIFIED_UNCHANGED",
+            "1,3": "VERIFIED_UNCHANGED",
+            "2,0": "VERIFIED_UNCHANGED",
+            "2,1": "VERIFIED_UNCHANGED",
+            "2,2": "VERIFIED_UNCHANGED",
+            "2,3": "VERIFIED_UNCHANGED",
+            "3,0": "VERIFIED_UNCHANGED",
+            "3,1": "VERIFIED_UNCHANGED",
+            "3,2": "VERIFIED_UNCHANGED",
+            "3,3": "VERIFIED_UNCHANGED"
+          },
+          "tile_w": 32,
+          "total_tiles": 16,
+          "unknown_tile_count": 0,
+          "width": 128
+        },
+        "reconciliation": {
+          "asset_id": "sha256:c533463e492ed163db2037ede56e8991b5cd464832b8bb64734e1d3b0d00202d",
+          "claim_states": [
+            {
+              "abstained_count": 0,
+              "asset_id": "sha256:c533463e492ed163db2037ede56e8991b5cd464832b8bb64734e1d3b0d00202d",
+              "belnap_state": "SUPPORTED_ONLY",
+              "claim_id": "clm-001-current_hard_binding_intact",
+              "epistemic_tier": "CRYPTOGRAPHIC_FACT",
+              "independence_groups": [
+                "singleton:c2pa-crypto-binding"
+              ],
+              "independent_oppose_count": 0,
+              "independent_support_count": 1,
+              "limitations": [
+                "Cryptographic binding verifies only byte integrity under the embedded key, not real-world scene truthfulness (Rule 6)."
+              ],
+              "predicate": "CURRENT_HARD_BINDING_INTACT",
+              "raw_oppose_count": 0,
+              "raw_support_count": 1,
+              "reference_id": null,
+              "source_evidence_ids": [
+                "c2pa-crypto-binding"
+              ],
+              "spatial_scope": "WHOLE_ASSET",
+              "subject_id": "sha256:c533463e492ed163db2037ede56e8991b5cd464832b8bb64734e1d3b0d00202d",
+              "temporal_scope": "CURRENT_ASSET",
+              "unavailable_count": 0
+            },
+            {
+              "abstained_count": 0,
+              "asset_id": "sha256:c533463e492ed163db2037ede56e8991b5cd464832b8bb64734e1d3b0d00202d",
+              "belnap_state": "SUPPORTED_ONLY",
+              "claim_id": "clm-002-declared_origin_human_capture",
+              "epistemic_tier": "SIGNER_ASSERTION",
+              "independence_groups": [
+                "singleton:c2pa-signer-assertions"
+              ],
+              "independent_oppose_count": 0,
+              "independent_support_count": 1,
+              "limitations": [
+                "Declared digitalSourceType is a self-asserted claim bound to the manifest, not independent capture proof."
+              ],
+              "predicate": "DECLARED_ORIGIN_HUMAN_CAPTURE",
+              "raw_oppose_count": 0,
+              "raw_support_count": 1,
+              "reference_id": null,
+              "source_evidence_ids": [
+                "c2pa-signer-assertions"
+              ],
+              "spatial_scope": "METADATA_BOX",
+              "subject_id": "sha256:c533463e492ed163db2037ede56e8991b5cd464832b8bb64734e1d3b0d00202d",
+              "temporal_scope": "CREATION_TIME",
+              "unavailable_count": 0
+            },
+            {
+              "abstained_count": 0,
+              "asset_id": "sha256:c533463e492ed163db2037ede56e8991b5cd464832b8bb64734e1d3b0d00202d",
+              "belnap_state": "SUPPORTED_ONLY",
+              "claim_id": "clm-003-signer_credential_trusted",
+              "epistemic_tier": "TRUST_POLICY_OBSERVATION",
+              "independence_groups": [
+                "singleton:c2pa-pki-trust"
+              ],
+              "independent_oppose_count": 0,
+              "independent_support_count": 1,
+              "limitations": [
+                "Research-only test trust profile: credentials MUST NEVER be represented as production-trusted.",
+                "Certificate anchor validated without verified live/stapled revocation status (offline uncertainty preserved)."
+              ],
+              "predicate": "SIGNER_CREDENTIAL_TRUSTED",
+              "raw_oppose_count": 0,
+              "raw_support_count": 1,
+              "reference_id": null,
+              "source_evidence_ids": [
+                "c2pa-pki-trust"
+              ],
+              "spatial_scope": "METADATA_BOX",
+              "subject_id": "sha256:c533463e492ed163db2037ede56e8991b5cd464832b8bb64734e1d3b0d00202d",
+              "temporal_scope": "OFFLINE_POLICY_TIME",
+              "unavailable_count": 0
+            }
+          ],
+          "dependency_graph": {
+            "collapsed_duplicate_evidence": [],
+            "cycle_detected": false,
+            "edge_count": 0,
+            "invalid_dependency_ids": [],
+            "missing_dependency_ids": [],
+            "node_count": 3,
+            "shared_ancestor_groups": {}
+          },
+          "discrepancies": [],
+          "policy_version": "1.0.0",
+          "schema_version": "cryptolens.fusion_report.v2",
+          "selective_decision": {
+            "abstention_reasons": [],
+            "abstention_triggered": false,
+            "coverage_eligible": true,
+            "decision": "VERIFIED_PROVENANCE",
+            "established_integrity_violations_preserved": []
+          },
+          "v1_compatibility_report": {
+            "abstention": {
+              "abstained": false,
+              "reasons": []
+            },
+            "asset_id": "sha256:c533463e492ed163db2037ede56e8991b5cd464832b8bb64734e1d3b0d00202d",
+            "axes": {
+              "content_integrity": "HARD_BINDING_INTACT",
+              "forensic_suspicion": "NOT_RUN",
+              "provenance_status": "VERIFIED_BINDING",
+              "signer_trust": "TRUSTED_OFFLINE_UNCHECKED",
+              "spatial_proof": "NOT_AVAILABLE",
+              "watermark_evidence": "WATERMARK_UNSUPPORTED_OR_NOT_RUN"
+            },
+            "conflicts": [],
+            "decision_trace": [
+              "Evaluated 3 typed evidence records under policy 1.0.0 (OfflineStrict).",
+              "Axes: provenance=VERIFIED_BINDING, trust=TRUSTED_OFFLINE_UNCHECKED, integrity=HARD_BINDING_INTACT, spatial=NOT_AVAILABLE, watermark=WATERMARK_UNSUPPORTED_OR_NOT_RUN, forensic=NOT_RUN.",
+              "Detected 0 conflict(s); abstained=false; primary_summary=VERIFIED_PROVENANCE."
+            ],
+            "execution_environment": {
+              "mode": "offline_strict",
+              "network_egress_allowed": false,
+              "runtime": "rust-c2pa-0.92.5"
+            },
+            "generated_at": "2026-12-08T12:00:00Z",
+            "limitations": [
+              "Automated media verification cannot establish real-world truthfulness of depicted scenes (Rule 6).",
+              "Offline verification mode could not check live OCSP/CRL certificate revocation after bundle issuance.",
+              "Cryptographic binding verifies only byte integrity under the embedded key, not real-world scene truthfulness (Rule 6).",
+              "Research-only test trust profile: credentials MUST NEVER be represented as production-trusted.",
+              "Certificate anchor validated without verified live/stapled revocation status (offline uncertainty preserved).",
+              "Declared digitalSourceType is a self-asserted claim bound to the manifest, not independent capture proof."
+            ],
+            "observations": [
+              {
+                "algorithm_version": "0.92.5",
+                "asset_id": "sha256:c533463e492ed163db2037ede56e8991b5cd464832b8bb64734e1d3b0d00202d",
+                "attributes": {
+                  "raw_codes": [
+                    "signingCredential.trusted",
+                    "claimSignature.insideValidity",
+                    "claimSignature.validated",
+                    "assertion.hashedURI.match",
+                    "assertion.hashedURI.match",
+                    "assertion.dataHash.match",
+                    "signingCredential.ocsp.skipped"
+                  ],
+                  "sdk_validation_state": "Trusted"
+                },
+                "calibration": {
+                  "calibrated": false,
+                  "calibration_method": null,
+                  "ece": null,
+                  "empirical_fpr": null,
+                  "is_probabilistic": false,
+                  "score": null,
+                  "threshold_applied": null
+                },
+                "claim_type": "c2pa.hard_binding_and_signature",
+                "evidence_class": "CRYPTOGRAPHIC_FACT",
+                "evidence_id": "c2pa-crypto-binding",
+                "evidence_source": "c2pa-rs-0.92.5",
+                "execution_environment": {
+                  "mode": "offline_strict",
+                  "network_egress_allowed": false,
+                  "runtime": "rust-c2pa-0.92.5"
+                },
+                "failure_reason": null,
+                "limitations": [
+                  "Cryptographic binding verifies only byte integrity under the embedded key, not real-world scene truthfulness (Rule 6)."
+                ],
+                "model_version": null,
+                "observed_at": "2026-12-08T12:00:00Z",
+                "policy_version": "1.0.0",
+                "schema_version": "cryptolens.evidence.v1",
+                "subject_region": {
+                  "scope": "WHOLE_ASSET"
+                },
+                "supporting_artifact_hashes": {
+                  "analyzed_input": "sha256:c533463e492ed163db2037ede56e8991b5cd464832b8bb64734e1d3b0d00202d"
+                },
+                "trust_status": "NOT_APPLICABLE",
+                "verification_status": "VALID"
+              },
+              {
+                "algorithm_version": "rfc5280-offline-v1",
+                "asset_id": "sha256:c533463e492ed163db2037ede56e8991b5cd464832b8bb64734e1d3b0d00202d",
+                "attributes": {
+                  "production_trusted": false,
+                  "revocation_checked": false,
+                  "trust_policy_digest_sha256": "sha256:7c54e49c90e608266710057e2b9743008b6eae40003ff148f2728990571b2015",
+                  "trust_profile": "RESEARCH_ONLY_TEST"
+                },
+                "calibration": {
+                  "calibrated": false,
+                  "calibration_method": null,
+                  "ece": null,
+                  "empirical_fpr": null,
+                  "is_probabilistic": false,
+                  "score": null,
+                  "threshold_applied": null
+                },
+                "claim_type": "pki.x509_offline_policy",
+                "evidence_class": "TRUST_POLICY_OBSERVATION",
+                "evidence_id": "c2pa-pki-trust",
+                "evidence_source": "cryptolens-trust-research-pki-1.0.0",
+                "execution_environment": {
+                  "mode": "offline_strict",
+                  "network_egress_allowed": false,
+                  "runtime": "rust-c2pa-0.92.5"
+                },
+                "failure_reason": null,
+                "limitations": [
+                  "Research-only test trust profile: credentials MUST NEVER be represented as production-trusted.",
+                  "Certificate anchor validated without verified live/stapled revocation status (offline uncertainty preserved)."
+                ],
+                "model_version": null,
+                "observed_at": "2026-12-08T12:00:00Z",
+                "policy_version": "1.0.0",
+                "schema_version": "cryptolens.evidence.v1",
+                "subject_region": {
+                  "detail": "c2pa.signature",
+                  "scope": "METADATA_BOX"
+                },
+                "supporting_artifact_hashes": {
+                  "analyzed_input": "sha256:c533463e492ed163db2037ede56e8991b5cd464832b8bb64734e1d3b0d00202d"
+                },
+                "trust_status": "TRUSTED_OFFLINE_UNCHECKED",
+                "verification_status": "INDETERMINATE"
+              },
+              {
+                "algorithm_version": "0.92.5",
+                "asset_id": "sha256:c533463e492ed163db2037ede56e8991b5cd464832b8bb64734e1d3b0d00202d",
+                "attributes": {
+                  "digital_source_type": "digitalCapture",
+                  "full_uri": "http://cv.iptc.org/newscodes/digitalsourcetype/digitalCapture"
+                },
+                "calibration": null,
+                "claim_type": "c2pa.actions.digital_source_type",
+                "evidence_class": "SIGNER_ASSERTION",
+                "evidence_id": "c2pa-signer-assertions",
+                "evidence_source": "c2pa-rs-0.92.5",
+                "execution_environment": {
+                  "mode": "offline_strict",
+                  "network_egress_allowed": false,
+                  "runtime": "rust-c2pa-0.92.5"
+                },
+                "failure_reason": null,
+                "limitations": [
+                  "Declared digitalSourceType is a self-asserted claim bound to the manifest, not independent capture proof."
+                ],
+                "model_version": null,
+                "observed_at": "2026-12-08T12:00:00Z",
+                "policy_version": "1.0.0",
+                "schema_version": "cryptolens.evidence.v1",
+                "subject_region": {
+                  "detail": "c2pa.actions",
+                  "scope": "METADATA_BOX"
+                },
+                "supporting_artifact_hashes": {
+                  "analyzed_input": "sha256:c533463e492ed163db2037ede56e8991b5cd464832b8bb64734e1d3b0d00202d"
+                },
+                "trust_status": "SELF_ASSERTED",
+                "verification_status": "VALID"
+              }
+            ],
+            "policy_version": "1.0.0",
+            "primary_summary": "VERIFIED_PROVENANCE",
+            "report_id": "rep-de64964a14f47d05",
+            "schema_version": "cryptolens.verification_report.v1",
+            "summary_labels": [
+              "VERIFIED_PROVENANCE"
+            ]
+          }
+        },
+        "schedulerPlan": {
+          "absence_of_evidence_is_not_authenticity": true,
+          "admission_rejection_reason": null,
+          "admitted": true,
+          "incomplete_evidence_reasons": {
+            "neural_localization": "Skipped under fast profile",
+            "watermark_recovery": "Skipped by FAST profile (non-authenticity)"
+          },
+          "limits": {
+            "allow_cancellation": true,
+            "max_concurrent_jobs": 1,
+            "max_decoded_pixels": 24000000,
+            "max_file_bytes": 33554432,
+            "max_gpu_buffer_bytes": 134217728,
+            "max_height_px": 8192,
+            "max_model_memory_mb": 512,
+            "max_queue_size": 4,
+            "max_stage_duration_ms": 15000,
+            "max_width_px": 8192,
+            "unload_models_after_stage": true
+          },
+          "profile": "fast",
+          "stages": [
+            {
+              "assigned_backend": "wasm_simd",
+              "estimated_memory_mb": 32,
+              "implies_authenticity": false,
+              "reason": "Primary cryptographic provenance & trust-policy evaluation",
+              "stage": "c2pa_provenance",
+              "status": "scheduled"
+            },
+            {
+              "assigned_backend": "wasm_simd",
+              "estimated_memory_mb": 48,
+              "implies_authenticity": false,
+              "reason": "Deterministic tile Merkle verification scheduled",
+              "stage": "spatial_merkle",
+              "status": "scheduled"
+            },
+            {
+              "assigned_backend": "wasm_simd",
+              "estimated_memory_mb": 64,
+              "implies_authenticity": false,
+              "reason": "Lightweight classical ELA & noise residual indicators",
+              "stage": "classical_forensics",
+              "status": "scheduled"
+            },
+            {
+              "assigned_backend": null,
+              "estimated_memory_mb": 0,
+              "implies_authenticity": false,
+              "reason": "FAST profile prioritizes C2PA, spatial, and lightweight forensics",
+              "stage": "watermark_recovery",
+              "status": "skipped_by_profile"
+            },
+            {
+              "assigned_backend": null,
+              "estimated_memory_mb": 0,
+              "implies_authenticity": false,
+              "reason": "Heavy neural localization reserved for deep_research profile",
+              "stage": "neural_localization",
+              "status": "skipped_by_profile"
+            }
+          ]
+        },
+        "stageTimingsMs": {
+          "wasm_init": 47.20000000111759,
+          "capability_probe": 0.5,
+          "ingestion": 1.800000000745058,
+          "c2pa": 51.59999999962747,
+          "spatial": 5.099999999627471,
+          "reconcile": 3.400000000372529
+        },
+        "telemetry": {
+          "crossOriginIsolated": false,
+          "threadingMode": "single_threaded_fallback",
+          "jsHeapUsedBytes": null,
+          "gpuMemoryMeasured": false,
+          "gpuMemoryNote": "WebGPU API does not expose authoritative process VRAM telemetry in standard browser sandbox"
+        }
+      },
+      "malformedOut": {
+        "rejected": true,
+        "message": "WORKER_EXECUTION_ERROR: INGESTION_ERROR: malformed or truncated media container (FAILED_TRUNCATED_CONTAINER): PNG missing IEND terminator chunk",
+        "xssTriggered": false
+      },
+      "cancelTest": {
+        "cancelledCorrectly": true
+      },
+      "modelAudit": {
+        "skipped": true,
+        "reason": "models/trustmark/decoder_Q.onnx absent"
+      }
+    },
+    {
+      "label": "headless_coop_coep_isolated",
+      "coopCoep": true,
+      "externalRequestsCount": 0,
+      "externalRequests": [],
+      "consoleErrors": [],
+      "pageErrors": [],
+      "capProbe": {
+        "type": "capabilities",
+        "requestId": "probe-1797152122005-1",
+        "capabilities": [
+          {
+            "schema_version": "cryptolens.runtime_capability.v1",
+            "backend": "wasm_simd",
+            "requested_provider": "wasm-simd",
+            "actual_provider": "wasm-simd",
+            "outcome": "supported",
+            "browser_user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+            "adapter_vendor": null,
+            "adapter_architecture": null,
+            "adapter_description": null,
+            "is_software_renderer": false,
+            "hardware_accelerated_verified": false,
+            "wasm_simd_supported": true,
+            "cross_origin_isolated": true,
+            "threading_supported": true,
+            "max_buffer_size_bytes": null,
+            "max_storage_buffer_binding_size_bytes": null,
+            "failure_reason": null,
+            "fallback_from": null
+          },
+          {
+            "schema_version": "cryptolens.runtime_capability.v1",
+            "backend": "webgpu",
+            "requested_provider": "webgpu",
+            "actual_provider": "none",
+            "outcome": "unsupported",
+            "browser_user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+            "adapter_vendor": null,
+            "adapter_architecture": null,
+            "adapter_description": null,
+            "is_software_renderer": false,
+            "hardware_accelerated_verified": false,
+            "wasm_simd_supported": true,
+            "cross_origin_isolated": true,
+            "threading_supported": true,
+            "max_buffer_size_bytes": null,
+            "max_storage_buffer_binding_size_bytes": null,
+            "failure_reason": "navigator.gpu.requestAdapter() returned null (no WebGPU adapter exposed)",
+            "fallback_from": null
+          }
+        ],
+        "timingsMs": {
+          "wasmCompileInitMs": 45.58999999985099,
+          "gpuProbeMs": 2.9399999994784594
+        }
+      },
+      "signedVerifyOut": {
+        "skipped": false,
+        "progressStages": [
+          "init_wasm",
+          "media_ingestion",
+          "scheduler",
+          "c2pa",
+          "spatial",
+          "reconcile"
+        ],
+        "c2pa": {
+          "active_manifest_label": "urn:c2pa:e1ab77cc-b810-489f-b308-6a983784e67f",
+          "asset_id": "sha256:c533463e492ed163db2037ede56e8991b5cd464832b8bb64734e1d3b0d00202d",
+          "byte_len": 3563,
+          "claim_generator": null,
+          "failure_codes": [],
+          "format": "png",
+          "height": 128,
+          "informational_codes": [
+            "signingCredential.ocsp.skipped"
+          ],
+          "manifest_present": true,
+          "observations": [
+            {
+              "algorithm_version": "0.92.5",
+              "asset_id": "sha256:c533463e492ed163db2037ede56e8991b5cd464832b8bb64734e1d3b0d00202d",
+              "attributes": {
+                "raw_codes": [
+                  "signingCredential.trusted",
+                  "claimSignature.insideValidity",
+                  "claimSignature.validated",
+                  "assertion.hashedURI.match",
+                  "assertion.hashedURI.match",
+                  "assertion.dataHash.match",
+                  "signingCredential.ocsp.skipped"
+                ],
+                "sdk_validation_state": "Trusted"
+              },
+              "calibration": {
+                "calibrated": false,
+                "calibration_method": null,
+                "ece": null,
+                "empirical_fpr": null,
+                "is_probabilistic": false,
+                "score": null,
+                "threshold_applied": null
+              },
+              "claim_type": "c2pa.hard_binding_and_signature",
+              "evidence_class": "CRYPTOGRAPHIC_FACT",
+              "evidence_id": "c2pa-crypto-binding",
+              "evidence_source": "c2pa-rs-0.92.5",
+              "execution_environment": {
+                "mode": "offline_strict",
+                "network_egress_allowed": false,
+                "runtime": "rust-c2pa-0.92.5"
+              },
+              "failure_reason": null,
+              "limitations": [
+                "Cryptographic binding verifies only byte integrity under the embedded key, not real-world scene truthfulness (Rule 6)."
+              ],
+              "model_version": null,
+              "observed_at": "2026-12-08T12:00:00Z",
+              "policy_version": "1.0.0",
+              "schema_version": "cryptolens.evidence.v1",
+              "subject_region": {
+                "scope": "WHOLE_ASSET"
+              },
+              "supporting_artifact_hashes": {
+                "analyzed_input": "sha256:c533463e492ed163db2037ede56e8991b5cd464832b8bb64734e1d3b0d00202d"
+              },
+              "trust_status": "NOT_APPLICABLE",
+              "verification_status": "VALID"
+            },
+            {
+              "algorithm_version": "rfc5280-offline-v1",
+              "asset_id": "sha256:c533463e492ed163db2037ede56e8991b5cd464832b8bb64734e1d3b0d00202d",
+              "attributes": {
+                "production_trusted": false,
+                "revocation_checked": false,
+                "trust_policy_digest_sha256": "sha256:7c54e49c90e608266710057e2b9743008b6eae40003ff148f2728990571b2015",
+                "trust_profile": "RESEARCH_ONLY_TEST"
+              },
+              "calibration": {
+                "calibrated": false,
+                "calibration_method": null,
+                "ece": null,
+                "empirical_fpr": null,
+                "is_probabilistic": false,
+                "score": null,
+                "threshold_applied": null
+              },
+              "claim_type": "pki.x509_offline_policy",
+              "evidence_class": "TRUST_POLICY_OBSERVATION",
+              "evidence_id": "c2pa-pki-trust",
+              "evidence_source": "cryptolens-trust-research-pki-1.0.0",
+              "execution_environment": {
+                "mode": "offline_strict",
+                "network_egress_allowed": false,
+                "runtime": "rust-c2pa-0.92.5"
+              },
+              "failure_reason": null,
+              "limitations": [
+                "Research-only test trust profile: credentials MUST NEVER be represented as production-trusted.",
+                "Certificate anchor validated without verified live/stapled revocation status (offline uncertainty preserved)."
+              ],
+              "model_version": null,
+              "observed_at": "2026-12-08T12:00:00Z",
+              "policy_version": "1.0.0",
+              "schema_version": "cryptolens.evidence.v1",
+              "subject_region": {
+                "detail": "c2pa.signature",
+                "scope": "METADATA_BOX"
+              },
+              "supporting_artifact_hashes": {
+                "analyzed_input": "sha256:c533463e492ed163db2037ede56e8991b5cd464832b8bb64734e1d3b0d00202d"
+              },
+              "trust_status": "TRUSTED_OFFLINE_UNCHECKED",
+              "verification_status": "INDETERMINATE"
+            },
+            {
+              "algorithm_version": "0.92.5",
+              "asset_id": "sha256:c533463e492ed163db2037ede56e8991b5cd464832b8bb64734e1d3b0d00202d",
+              "attributes": {
+                "digital_source_type": "digitalCapture",
+                "full_uri": "http://cv.iptc.org/newscodes/digitalsourcetype/digitalCapture"
+              },
+              "calibration": null,
+              "claim_type": "c2pa.actions.digital_source_type",
+              "evidence_class": "SIGNER_ASSERTION",
+              "evidence_id": "c2pa-signer-assertions",
+              "evidence_source": "c2pa-rs-0.92.5",
+              "execution_environment": {
+                "mode": "offline_strict",
+                "network_egress_allowed": false,
+                "runtime": "rust-c2pa-0.92.5"
+              },
+              "failure_reason": null,
+              "limitations": [
+                "Declared digitalSourceType is a self-asserted claim bound to the manifest, not independent capture proof."
+              ],
+              "model_version": null,
+              "observed_at": "2026-12-08T12:00:00Z",
+              "policy_version": "1.0.0",
+              "schema_version": "cryptolens.evidence.v1",
+              "subject_region": {
+                "detail": "c2pa.actions",
+                "scope": "METADATA_BOX"
+              },
+              "supporting_artifact_hashes": {
+                "analyzed_input": "sha256:c533463e492ed163db2037ede56e8991b5cd464832b8bb64734e1d3b0d00202d"
+              },
+              "trust_status": "SELF_ASSERTED",
+              "verification_status": "VALID"
+            }
+          ],
+          "provenance_graph": {
+            "active_manifest_label": "urn:c2pa:e1ab77cc-b810-489f-b308-6a983784e67f",
+            "cycle_detected": false,
+            "edges": [],
+            "limitations": [
+              "Signer-declared editing actions and digitalSourceType assertions reflect creator metadata rather than independent ground truth."
+            ],
+            "max_depth_limit": 16,
+            "max_nodes_limit": 128,
+            "nodes": {
+              "urn:c2pa:e1ab77cc-b810-489f-b308-6a983784e67f": {
+                "claim_generator": null,
+                "declared_actions": [
+                  "c2pa.created"
+                ],
+                "declared_digital_source_types": [
+                  "http://cv.iptc.org/newscodes/digitalsourcetype/digitalCapture"
+                ],
+                "is_active": true,
+                "manifest_label": "urn:c2pa:e1ab77cc-b810-489f-b308-6a983784e67f",
+                "signer_trust_note": "issuer=unknown alg=es256",
+                "unsupported_assertions": []
+              }
+            },
+            "truncated": false
+          },
+          "raw_codes": [
+            "signingCredential.trusted",
+            "claimSignature.insideValidity",
+            "claimSignature.validated",
+            "assertion.hashedURI.match",
+            "assertion.hashedURI.match",
+            "assertion.dataHash.match",
+            "signingCredential.ocsp.skipped"
+          ],
+          "report": {
+            "abstention": {
+              "abstained": false,
+              "reasons": []
+            },
+            "asset_id": "sha256:c533463e492ed163db2037ede56e8991b5cd464832b8bb64734e1d3b0d00202d",
+            "axes": {
+              "content_integrity": "HARD_BINDING_INTACT",
+              "forensic_suspicion": "NOT_RUN",
+              "provenance_status": "VERIFIED_BINDING",
+              "signer_trust": "TRUSTED_OFFLINE_UNCHECKED",
+              "spatial_proof": "NOT_AVAILABLE",
+              "watermark_evidence": "WATERMARK_UNSUPPORTED_OR_NOT_RUN"
+            },
+            "conflicts": [],
+            "decision_trace": [
+              "Evaluated 3 typed evidence records under policy 1.0.0 (OfflineStrict).",
+              "Axes: provenance=VERIFIED_BINDING, trust=TRUSTED_OFFLINE_UNCHECKED, integrity=HARD_BINDING_INTACT, spatial=NOT_AVAILABLE, watermark=WATERMARK_UNSUPPORTED_OR_NOT_RUN, forensic=NOT_RUN.",
+              "Detected 0 conflict(s); abstained=false; primary_summary=VERIFIED_PROVENANCE."
+            ],
+            "execution_environment": {
+              "mode": "offline_strict",
+              "network_egress_allowed": false,
+              "runtime": "rust-c2pa-0.92.5"
+            },
+            "generated_at": "2026-12-08T12:00:00Z",
+            "limitations": [
+              "Automated media verification cannot establish real-world truthfulness of depicted scenes (Rule 6).",
+              "Offline verification mode could not check live OCSP/CRL certificate revocation after bundle issuance.",
+              "Cryptographic binding verifies only byte integrity under the embedded key, not real-world scene truthfulness (Rule 6).",
+              "Research-only test trust profile: credentials MUST NEVER be represented as production-trusted.",
+              "Certificate anchor validated without verified live/stapled revocation status (offline uncertainty preserved).",
+              "Declared digitalSourceType is a self-asserted claim bound to the manifest, not independent capture proof."
+            ],
+            "observations": [
+              {
+                "algorithm_version": "0.92.5",
+                "asset_id": "sha256:c533463e492ed163db2037ede56e8991b5cd464832b8bb64734e1d3b0d00202d",
+                "attributes": {
+                  "raw_codes": [
+                    "signingCredential.trusted",
+                    "claimSignature.insideValidity",
+                    "claimSignature.validated",
+                    "assertion.hashedURI.match",
+                    "assertion.hashedURI.match",
+                    "assertion.dataHash.match",
+                    "signingCredential.ocsp.skipped"
+                  ],
+                  "sdk_validation_state": "Trusted"
+                },
+                "calibration": {
+                  "calibrated": false,
+                  "calibration_method": null,
+                  "ece": null,
+                  "empirical_fpr": null,
+                  "is_probabilistic": false,
+                  "score": null,
+                  "threshold_applied": null
+                },
+                "claim_type": "c2pa.hard_binding_and_signature",
+                "evidence_class": "CRYPTOGRAPHIC_FACT",
+                "evidence_id": "c2pa-crypto-binding",
+                "evidence_source": "c2pa-rs-0.92.5",
+                "execution_environment": {
+                  "mode": "offline_strict",
+                  "network_egress_allowed": false,
+                  "runtime": "rust-c2pa-0.92.5"
+                },
+                "failure_reason": null,
+                "limitations": [
+                  "Cryptographic binding verifies only byte integrity under the embedded key, not real-world scene truthfulness (Rule 6)."
+                ],
+                "model_version": null,
+                "observed_at": "2026-12-08T12:00:00Z",
+                "policy_version": "1.0.0",
+                "schema_version": "cryptolens.evidence.v1",
+                "subject_region": {
+                  "scope": "WHOLE_ASSET"
+                },
+                "supporting_artifact_hashes": {
+                  "analyzed_input": "sha256:c533463e492ed163db2037ede56e8991b5cd464832b8bb64734e1d3b0d00202d"
+                },
+                "trust_status": "NOT_APPLICABLE",
+                "verification_status": "VALID"
+              },
+              {
+                "algorithm_version": "rfc5280-offline-v1",
+                "asset_id": "sha256:c533463e492ed163db2037ede56e8991b5cd464832b8bb64734e1d3b0d00202d",
+                "attributes": {
+                  "production_trusted": false,
+                  "revocation_checked": false,
+                  "trust_policy_digest_sha256": "sha256:7c54e49c90e608266710057e2b9743008b6eae40003ff148f2728990571b2015",
+                  "trust_profile": "RESEARCH_ONLY_TEST"
+                },
+                "calibration": {
+                  "calibrated": false,
+                  "calibration_method": null,
+                  "ece": null,
+                  "empirical_fpr": null,
+                  "is_probabilistic": false,
+                  "score": null,
+                  "threshold_applied": null
+                },
+                "claim_type": "pki.x509_offline_policy",
+                "evidence_class": "TRUST_POLICY_OBSERVATION",
+                "evidence_id": "c2pa-pki-trust",
+                "evidence_source": "cryptolens-trust-research-pki-1.0.0",
+                "execution_environment": {
+                  "mode": "offline_strict",
+                  "network_egress_allowed": false,
+                  "runtime": "rust-c2pa-0.92.5"
+                },
+                "failure_reason": null,
+                "limitations": [
+                  "Research-only test trust profile: credentials MUST NEVER be represented as production-trusted.",
+                  "Certificate anchor validated without verified live/stapled revocation status (offline uncertainty preserved)."
+                ],
+                "model_version": null,
+                "observed_at": "2026-12-08T12:00:00Z",
+                "policy_version": "1.0.0",
+                "schema_version": "cryptolens.evidence.v1",
+                "subject_region": {
+                  "detail": "c2pa.signature",
+                  "scope": "METADATA_BOX"
+                },
+                "supporting_artifact_hashes": {
+                  "analyzed_input": "sha256:c533463e492ed163db2037ede56e8991b5cd464832b8bb64734e1d3b0d00202d"
+                },
+                "trust_status": "TRUSTED_OFFLINE_UNCHECKED",
+                "verification_status": "INDETERMINATE"
+              },
+              {
+                "algorithm_version": "0.92.5",
+                "asset_id": "sha256:c533463e492ed163db2037ede56e8991b5cd464832b8bb64734e1d3b0d00202d",
+                "attributes": {
+                  "digital_source_type": "digitalCapture",
+                  "full_uri": "http://cv.iptc.org/newscodes/digitalsourcetype/digitalCapture"
+                },
+                "calibration": null,
+                "claim_type": "c2pa.actions.digital_source_type",
+                "evidence_class": "SIGNER_ASSERTION",
+                "evidence_id": "c2pa-signer-assertions",
+                "evidence_source": "c2pa-rs-0.92.5",
+                "execution_environment": {
+                  "mode": "offline_strict",
+                  "network_egress_allowed": false,
+                  "runtime": "rust-c2pa-0.92.5"
+                },
+                "failure_reason": null,
+                "limitations": [
+                  "Declared digitalSourceType is a self-asserted claim bound to the manifest, not independent capture proof."
+                ],
+                "model_version": null,
+                "observed_at": "2026-12-08T12:00:00Z",
+                "policy_version": "1.0.0",
+                "schema_version": "cryptolens.evidence.v1",
+                "subject_region": {
+                  "detail": "c2pa.actions",
+                  "scope": "METADATA_BOX"
+                },
+                "supporting_artifact_hashes": {
+                  "analyzed_input": "sha256:c533463e492ed163db2037ede56e8991b5cd464832b8bb64734e1d3b0d00202d"
+                },
+                "trust_status": "SELF_ASSERTED",
+                "verification_status": "VALID"
+              }
+            ],
+            "policy_version": "1.0.0",
+            "primary_summary": "VERIFIED_PROVENANCE",
+            "report_id": "rep-de64964a14f47d05",
+            "schema_version": "cryptolens.verification_report.v1",
+            "summary_labels": [
+              "VERIFIED_PROVENANCE"
+            ]
+          },
+          "sdk_validation_state": "Trusted",
+          "success_codes": [
+            "signingCredential.trusted",
+            "claimSignature.insideValidity",
+            "claimSignature.validated",
+            "assertion.hashedURI.match",
+            "assertion.hashedURI.match",
+            "assertion.dataHash.match"
+          ],
+          "trust_assessment": {
+            "anchor_id": null,
+            "constraints_valid": true,
+            "path_valid_to_anchor": true,
+            "policy_notes": [
+              "Research-only test trust profile: credentials MUST NEVER be represented as production-trusted.",
+              "Certificate anchor validated without verified live/stapled revocation status (offline uncertainty preserved)."
+            ],
+            "production_trusted": false,
+            "profile": "RESEARCH_ONLY_TEST",
+            "resolved_trust_status": "TRUSTED_OFFLINE_UNCHECKED",
+            "revocation_status": "SKIPPED_OFFLINE",
+            "signature_math_valid": true,
+            "timestamp_status": "ABSENT",
+            "trust_list_stale": false,
+            "trust_policy_digest_sha256": "sha256:7c54e49c90e608266710057e2b9743008b6eae40003ff148f2728990571b2015",
+            "trust_policy_version": "research-pki-1.0.0",
+            "within_validity_period": true
+          },
+          "unknown_codes": [],
+          "warnings": [
+            "Certificate revocation not verified (signingCredential.ocsp.skipped)."
+          ],
+          "width": 128
+        },
+        "spatial": {
+          "authenticated_tile_count": 16,
+          "binary_mismatch_mask_rle": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "cols": 4,
+          "geometry_compatible": true,
+          "height": 128,
+          "invalid_proof_count": 0,
+          "limitations": [
+            "Tile granularity is 32x32px; mismatch identifies affected tile(s), not exact modified pixels within each tile."
+          ],
+          "matching_tile_count": 16,
+          "mismatched_coords": [],
+          "mismatching_tile_count": 0,
+          "proof_mode": "FULL_AUTHENTICATED_LEAVES",
+          "reference_height": 128,
+          "reference_width": 128,
+          "root_only_broken_unlocalizable": false,
+          "rows": 4,
+          "spatial_coverage": 1,
+          "tile_h": 32,
+          "tile_states": {
+            "0,0": "VERIFIED_UNCHANGED",
+            "0,1": "VERIFIED_UNCHANGED",
+            "0,2": "VERIFIED_UNCHANGED",
+            "0,3": "VERIFIED_UNCHANGED",
+            "1,0": "VERIFIED_UNCHANGED",
+            "1,1": "VERIFIED_UNCHANGED",
+            "1,2": "VERIFIED_UNCHANGED",
+            "1,3": "VERIFIED_UNCHANGED",
+            "2,0": "VERIFIED_UNCHANGED",
+            "2,1": "VERIFIED_UNCHANGED",
+            "2,2": "VERIFIED_UNCHANGED",
+            "2,3": "VERIFIED_UNCHANGED",
+            "3,0": "VERIFIED_UNCHANGED",
+            "3,1": "VERIFIED_UNCHANGED",
+            "3,2": "VERIFIED_UNCHANGED",
+            "3,3": "VERIFIED_UNCHANGED"
+          },
+          "tile_w": 32,
+          "total_tiles": 16,
+          "unknown_tile_count": 0,
+          "width": 128
+        },
+        "reconciliation": {
+          "asset_id": "sha256:c533463e492ed163db2037ede56e8991b5cd464832b8bb64734e1d3b0d00202d",
+          "claim_states": [
+            {
+              "abstained_count": 0,
+              "asset_id": "sha256:c533463e492ed163db2037ede56e8991b5cd464832b8bb64734e1d3b0d00202d",
+              "belnap_state": "SUPPORTED_ONLY",
+              "claim_id": "clm-001-current_hard_binding_intact",
+              "epistemic_tier": "CRYPTOGRAPHIC_FACT",
+              "independence_groups": [
+                "singleton:c2pa-crypto-binding"
+              ],
+              "independent_oppose_count": 0,
+              "independent_support_count": 1,
+              "limitations": [
+                "Cryptographic binding verifies only byte integrity under the embedded key, not real-world scene truthfulness (Rule 6)."
+              ],
+              "predicate": "CURRENT_HARD_BINDING_INTACT",
+              "raw_oppose_count": 0,
+              "raw_support_count": 1,
+              "reference_id": null,
+              "source_evidence_ids": [
+                "c2pa-crypto-binding"
+              ],
+              "spatial_scope": "WHOLE_ASSET",
+              "subject_id": "sha256:c533463e492ed163db2037ede56e8991b5cd464832b8bb64734e1d3b0d00202d",
+              "temporal_scope": "CURRENT_ASSET",
+              "unavailable_count": 0
+            },
+            {
+              "abstained_count": 0,
+              "asset_id": "sha256:c533463e492ed163db2037ede56e8991b5cd464832b8bb64734e1d3b0d00202d",
+              "belnap_state": "SUPPORTED_ONLY",
+              "claim_id": "clm-002-declared_origin_human_capture",
+              "epistemic_tier": "SIGNER_ASSERTION",
+              "independence_groups": [
+                "singleton:c2pa-signer-assertions"
+              ],
+              "independent_oppose_count": 0,
+              "independent_support_count": 1,
+              "limitations": [
+                "Declared digitalSourceType is a self-asserted claim bound to the manifest, not independent capture proof."
+              ],
+              "predicate": "DECLARED_ORIGIN_HUMAN_CAPTURE",
+              "raw_oppose_count": 0,
+              "raw_support_count": 1,
+              "reference_id": null,
+              "source_evidence_ids": [
+                "c2pa-signer-assertions"
+              ],
+              "spatial_scope": "METADATA_BOX",
+              "subject_id": "sha256:c533463e492ed163db2037ede56e8991b5cd464832b8bb64734e1d3b0d00202d",
+              "temporal_scope": "CREATION_TIME",
+              "unavailable_count": 0
+            },
+            {
+              "abstained_count": 0,
+              "asset_id": "sha256:c533463e492ed163db2037ede56e8991b5cd464832b8bb64734e1d3b0d00202d",
+              "belnap_state": "SUPPORTED_ONLY",
+              "claim_id": "clm-003-signer_credential_trusted",
+              "epistemic_tier": "TRUST_POLICY_OBSERVATION",
+              "independence_groups": [
+                "singleton:c2pa-pki-trust"
+              ],
+              "independent_oppose_count": 0,
+              "independent_support_count": 1,
+              "limitations": [
+                "Research-only test trust profile: credentials MUST NEVER be represented as production-trusted.",
+                "Certificate anchor validated without verified live/stapled revocation status (offline uncertainty preserved)."
+              ],
+              "predicate": "SIGNER_CREDENTIAL_TRUSTED",
+              "raw_oppose_count": 0,
+              "raw_support_count": 1,
+              "reference_id": null,
+              "source_evidence_ids": [
+                "c2pa-pki-trust"
+              ],
+              "spatial_scope": "METADATA_BOX",
+              "subject_id": "sha256:c533463e492ed163db2037ede56e8991b5cd464832b8bb64734e1d3b0d00202d",
+              "temporal_scope": "OFFLINE_POLICY_TIME",
+              "unavailable_count": 0
+            }
+          ],
+          "dependency_graph": {
+            "collapsed_duplicate_evidence": [],
+            "cycle_detected": false,
+            "edge_count": 0,
+            "invalid_dependency_ids": [],
+            "missing_dependency_ids": [],
+            "node_count": 3,
+            "shared_ancestor_groups": {}
+          },
+          "discrepancies": [],
+          "policy_version": "1.0.0",
+          "schema_version": "cryptolens.fusion_report.v2",
+          "selective_decision": {
+            "abstention_reasons": [],
+            "abstention_triggered": false,
+            "coverage_eligible": true,
+            "decision": "VERIFIED_PROVENANCE",
+            "established_integrity_violations_preserved": []
+          },
+          "v1_compatibility_report": {
+            "abstention": {
+              "abstained": false,
+              "reasons": []
+            },
+            "asset_id": "sha256:c533463e492ed163db2037ede56e8991b5cd464832b8bb64734e1d3b0d00202d",
+            "axes": {
+              "content_integrity": "HARD_BINDING_INTACT",
+              "forensic_suspicion": "NOT_RUN",
+              "provenance_status": "VERIFIED_BINDING",
+              "signer_trust": "TRUSTED_OFFLINE_UNCHECKED",
+              "spatial_proof": "NOT_AVAILABLE",
+              "watermark_evidence": "WATERMARK_UNSUPPORTED_OR_NOT_RUN"
+            },
+            "conflicts": [],
+            "decision_trace": [
+              "Evaluated 3 typed evidence records under policy 1.0.0 (OfflineStrict).",
+              "Axes: provenance=VERIFIED_BINDING, trust=TRUSTED_OFFLINE_UNCHECKED, integrity=HARD_BINDING_INTACT, spatial=NOT_AVAILABLE, watermark=WATERMARK_UNSUPPORTED_OR_NOT_RUN, forensic=NOT_RUN.",
+              "Detected 0 conflict(s); abstained=false; primary_summary=VERIFIED_PROVENANCE."
+            ],
+            "execution_environment": {
+              "mode": "offline_strict",
+              "network_egress_allowed": false,
+              "runtime": "rust-c2pa-0.92.5"
+            },
+            "generated_at": "2026-12-08T12:00:00Z",
+            "limitations": [
+              "Automated media verification cannot establish real-world truthfulness of depicted scenes (Rule 6).",
+              "Offline verification mode could not check live OCSP/CRL certificate revocation after bundle issuance.",
+              "Cryptographic binding verifies only byte integrity under the embedded key, not real-world scene truthfulness (Rule 6).",
+              "Research-only test trust profile: credentials MUST NEVER be represented as production-trusted.",
+              "Certificate anchor validated without verified live/stapled revocation status (offline uncertainty preserved).",
+              "Declared digitalSourceType is a self-asserted claim bound to the manifest, not independent capture proof."
+            ],
+            "observations": [
+              {
+                "algorithm_version": "0.92.5",
+                "asset_id": "sha256:c533463e492ed163db2037ede56e8991b5cd464832b8bb64734e1d3b0d00202d",
+                "attributes": {
+                  "raw_codes": [
+                    "signingCredential.trusted",
+                    "claimSignature.insideValidity",
+                    "claimSignature.validated",
+                    "assertion.hashedURI.match",
+                    "assertion.hashedURI.match",
+                    "assertion.dataHash.match",
+                    "signingCredential.ocsp.skipped"
+                  ],
+                  "sdk_validation_state": "Trusted"
+                },
+                "calibration": {
+                  "calibrated": false,
+                  "calibration_method": null,
+                  "ece": null,
+                  "empirical_fpr": null,
+                  "is_probabilistic": false,
+                  "score": null,
+                  "threshold_applied": null
+                },
+                "claim_type": "c2pa.hard_binding_and_signature",
+                "evidence_class": "CRYPTOGRAPHIC_FACT",
+                "evidence_id": "c2pa-crypto-binding",
+                "evidence_source": "c2pa-rs-0.92.5",
+                "execution_environment": {
+                  "mode": "offline_strict",
+                  "network_egress_allowed": false,
+                  "runtime": "rust-c2pa-0.92.5"
+                },
+                "failure_reason": null,
+                "limitations": [
+                  "Cryptographic binding verifies only byte integrity under the embedded key, not real-world scene truthfulness (Rule 6)."
+                ],
+                "model_version": null,
+                "observed_at": "2026-12-08T12:00:00Z",
+                "policy_version": "1.0.0",
+                "schema_version": "cryptolens.evidence.v1",
+                "subject_region": {
+                  "scope": "WHOLE_ASSET"
+                },
+                "supporting_artifact_hashes": {
+                  "analyzed_input": "sha256:c533463e492ed163db2037ede56e8991b5cd464832b8bb64734e1d3b0d00202d"
+                },
+                "trust_status": "NOT_APPLICABLE",
+                "verification_status": "VALID"
+              },
+              {
+                "algorithm_version": "rfc5280-offline-v1",
+                "asset_id": "sha256:c533463e492ed163db2037ede56e8991b5cd464832b8bb64734e1d3b0d00202d",
+                "attributes": {
+                  "production_trusted": false,
+                  "revocation_checked": false,
+                  "trust_policy_digest_sha256": "sha256:7c54e49c90e608266710057e2b9743008b6eae40003ff148f2728990571b2015",
+                  "trust_profile": "RESEARCH_ONLY_TEST"
+                },
+                "calibration": {
+                  "calibrated": false,
+                  "calibration_method": null,
+                  "ece": null,
+                  "empirical_fpr": null,
+                  "is_probabilistic": false,
+                  "score": null,
+                  "threshold_applied": null
+                },
+                "claim_type": "pki.x509_offline_policy",
+                "evidence_class": "TRUST_POLICY_OBSERVATION",
+                "evidence_id": "c2pa-pki-trust",
+                "evidence_source": "cryptolens-trust-research-pki-1.0.0",
+                "execution_environment": {
+                  "mode": "offline_strict",
+                  "network_egress_allowed": false,
+                  "runtime": "rust-c2pa-0.92.5"
+                },
+                "failure_reason": null,
+                "limitations": [
+                  "Research-only test trust profile: credentials MUST NEVER be represented as production-trusted.",
+                  "Certificate anchor validated without verified live/stapled revocation status (offline uncertainty preserved)."
+                ],
+                "model_version": null,
+                "observed_at": "2026-12-08T12:00:00Z",
+                "policy_version": "1.0.0",
+                "schema_version": "cryptolens.evidence.v1",
+                "subject_region": {
+                  "detail": "c2pa.signature",
+                  "scope": "METADATA_BOX"
+                },
+                "supporting_artifact_hashes": {
+                  "analyzed_input": "sha256:c533463e492ed163db2037ede56e8991b5cd464832b8bb64734e1d3b0d00202d"
+                },
+                "trust_status": "TRUSTED_OFFLINE_UNCHECKED",
+                "verification_status": "INDETERMINATE"
+              },
+              {
+                "algorithm_version": "0.92.5",
+                "asset_id": "sha256:c533463e492ed163db2037ede56e8991b5cd464832b8bb64734e1d3b0d00202d",
+                "attributes": {
+                  "digital_source_type": "digitalCapture",
+                  "full_uri": "http://cv.iptc.org/newscodes/digitalsourcetype/digitalCapture"
+                },
+                "calibration": null,
+                "claim_type": "c2pa.actions.digital_source_type",
+                "evidence_class": "SIGNER_ASSERTION",
+                "evidence_id": "c2pa-signer-assertions",
+                "evidence_source": "c2pa-rs-0.92.5",
+                "execution_environment": {
+                  "mode": "offline_strict",
+                  "network_egress_allowed": false,
+                  "runtime": "rust-c2pa-0.92.5"
+                },
+                "failure_reason": null,
+                "limitations": [
+                  "Declared digitalSourceType is a self-asserted claim bound to the manifest, not independent capture proof."
+                ],
+                "model_version": null,
+                "observed_at": "2026-12-08T12:00:00Z",
+                "policy_version": "1.0.0",
+                "schema_version": "cryptolens.evidence.v1",
+                "subject_region": {
+                  "detail": "c2pa.actions",
+                  "scope": "METADATA_BOX"
+                },
+                "supporting_artifact_hashes": {
+                  "analyzed_input": "sha256:c533463e492ed163db2037ede56e8991b5cd464832b8bb64734e1d3b0d00202d"
+                },
+                "trust_status": "SELF_ASSERTED",
+                "verification_status": "VALID"
+              }
+            ],
+            "policy_version": "1.0.0",
+            "primary_summary": "VERIFIED_PROVENANCE",
+            "report_id": "rep-de64964a14f47d05",
+            "schema_version": "cryptolens.verification_report.v1",
+            "summary_labels": [
+              "VERIFIED_PROVENANCE"
+            ]
+          }
+        },
+        "schedulerPlan": {
+          "absence_of_evidence_is_not_authenticity": true,
+          "admission_rejection_reason": null,
+          "admitted": true,
+          "incomplete_evidence_reasons": {
+            "neural_localization": "Skipped under fast profile",
+            "watermark_recovery": "Skipped by FAST profile (non-authenticity)"
+          },
+          "limits": {
+            "allow_cancellation": true,
+            "max_concurrent_jobs": 1,
+            "max_decoded_pixels": 24000000,
+            "max_file_bytes": 33554432,
+            "max_gpu_buffer_bytes": 134217728,
+            "max_height_px": 8192,
+            "max_model_memory_mb": 512,
+            "max_queue_size": 4,
+            "max_stage_duration_ms": 15000,
+            "max_width_px": 8192,
+            "unload_models_after_stage": true
+          },
+          "profile": "fast",
+          "stages": [
+            {
+              "assigned_backend": "wasm_simd",
+              "estimated_memory_mb": 32,
+              "implies_authenticity": false,
+              "reason": "Primary cryptographic provenance & trust-policy evaluation",
+              "stage": "c2pa_provenance",
+              "status": "scheduled"
+            },
+            {
+              "assigned_backend": "wasm_simd",
+              "estimated_memory_mb": 48,
+              "implies_authenticity": false,
+              "reason": "Deterministic tile Merkle verification scheduled",
+              "stage": "spatial_merkle",
+              "status": "scheduled"
+            },
+            {
+              "assigned_backend": "wasm_simd",
+              "estimated_memory_mb": 64,
+              "implies_authenticity": false,
+              "reason": "Lightweight classical ELA & noise residual indicators",
+              "stage": "classical_forensics",
+              "status": "scheduled"
+            },
+            {
+              "assigned_backend": null,
+              "estimated_memory_mb": 0,
+              "implies_authenticity": false,
+              "reason": "FAST profile prioritizes C2PA, spatial, and lightweight forensics",
+              "stage": "watermark_recovery",
+              "status": "skipped_by_profile"
+            },
+            {
+              "assigned_backend": null,
+              "estimated_memory_mb": 0,
+              "implies_authenticity": false,
+              "reason": "Heavy neural localization reserved for deep_research profile",
+              "stage": "neural_localization",
+              "status": "skipped_by_profile"
+            }
+          ]
+        },
+        "stageTimingsMs": {
+          "wasm_init": 45.58999999985099,
+          "capability_probe": 0.3999999985098839,
+          "ingestion": 1.969999998807907,
+          "c2pa": 51.25999999977648,
+          "spatial": 5.685000000521541,
+          "reconcile": 3.594999998807907
+        },
+        "telemetry": {
+          "crossOriginIsolated": true,
+          "threadingMode": "shared_memory_multi_thread",
+          "jsHeapUsedBytes": null,
+          "gpuMemoryMeasured": false,
+          "gpuMemoryNote": "WebGPU API does not expose authoritative process VRAM telemetry in standard browser sandbox"
+        }
+      },
+      "malformedOut": {
+        "rejected": true,
+        "message": "WORKER_EXECUTION_ERROR: INGESTION_ERROR: malformed or truncated media container (FAILED_TRUNCATED_CONTAINER): PNG missing IEND terminator chunk",
+        "xssTriggered": false
+      },
+      "cancelTest": {
+        "cancelledCorrectly": true
+      },
+      "modelAudit": {
+        "skipped": false,
+        "deviceLossOut": {
+          "skipped": false,
+          "watermarkResult": {
+            "model_sha256": "sha256:ee3268f057c9dabef680e169302f5973d0589feea86189ed229a896cc3aa88df",
+            "requested_ep": "wasm",
+            "actual_ep": "wasm",
+            "fallback_reason": null,
+            "output_dims": [
+              1,
+              100
+            ],
+            "mean_abs_logit_preview": 0.044967
+          },
+          "capabilities": [
+            {
+              "schema_version": "cryptolens.runtime_capability.v1",
+              "backend": "wasm_simd",
+              "requested_provider": "wasm-simd",
+              "actual_provider": "wasm-simd",
+              "outcome": "supported",
+              "browser_user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+              "adapter_vendor": null,
+              "adapter_architecture": null,
+              "adapter_description": null,
+              "is_software_renderer": false,
+              "hardware_accelerated_verified": false,
+              "wasm_simd_supported": true,
+              "cross_origin_isolated": true,
+              "threading_supported": true,
+              "max_buffer_size_bytes": null,
+              "max_storage_buffer_binding_size_bytes": null,
+              "failure_reason": null,
+              "fallback_from": null
+            },
+            {
+              "schema_version": "cryptolens.runtime_capability.v1",
+              "backend": "webgpu",
+              "requested_provider": "webgpu",
+              "actual_provider": "wasm",
+              "outcome": "runtime_failure",
+              "browser_user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+              "adapter_vendor": null,
+              "adapter_architecture": null,
+              "adapter_description": null,
+              "is_software_renderer": false,
+              "hardware_accelerated_verified": false,
+              "wasm_simd_supported": true,
+              "cross_origin_isolated": true,
+              "threading_supported": true,
+              "max_buffer_size_bytes": null,
+              "max_storage_buffer_binding_size_bytes": null,
+              "failure_reason": "navigator.gpu.requestAdapter() returned null (no WebGPU adapter exposed)",
+              "fallback_from": "webgpu"
+            }
+          ],
+          "stageTimingsMs": {
+            "wasm_init": 45.58999999985099,
+            "capability_probe": 1.4800000004470348,
+            "ingestion": 0.375,
+            "c2pa": 16.385000001639128,
+            "model_load": 1041.2200000006706,
+            "preprocess": 11.054999999701977,
+            "inference": 213.24499999918044,
+            "postprocess": 0.09000000171363354,
+            "reconcile": 1.0200000014156103
+          }
+        },
+        "tamperCheck": {
+          "rejectedTamperedModel": true,
+          "error": "Error: WORKER_EXECUTION_ERROR: MODEL_HASH_MISMATCH: expected=sha256:ee3268f057c9dabef680e169302f5973d0589feea86189ed229a896cc3aa88df actual=sha256:a24dc6ceb19f4258b0ffa32504acf6a2a29771addf9ed2a11f8b41650899362d"
+        },
+        "benchNoReuse": {
+          "capabilitiesBefore": [
+            {
+              "schema_version": "cryptolens.runtime_capability.v1",
+              "backend": "wasm_simd",
+              "requested_provider": "wasm-simd",
+              "actual_provider": "wasm-simd",
+              "outcome": "supported",
+              "browser_user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+              "adapter_vendor": null,
+              "adapter_architecture": null,
+              "adapter_description": null,
+              "is_software_renderer": false,
+              "hardware_accelerated_verified": false,
+              "wasm_simd_supported": true,
+              "cross_origin_isolated": true,
+              "threading_supported": true,
+              "max_buffer_size_bytes": null,
+              "max_storage_buffer_binding_size_bytes": null,
+              "failure_reason": null,
+              "fallback_from": null
+            },
+            {
+              "schema_version": "cryptolens.runtime_capability.v1",
+              "backend": "webgpu",
+              "requested_provider": "webgpu",
+              "actual_provider": "none",
+              "outcome": "unsupported",
+              "browser_user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+              "adapter_vendor": null,
+              "adapter_architecture": null,
+              "adapter_description": null,
+              "is_software_renderer": false,
+              "hardware_accelerated_verified": false,
+              "wasm_simd_supported": true,
+              "cross_origin_isolated": true,
+              "threading_supported": true,
+              "max_buffer_size_bytes": null,
+              "max_storage_buffer_binding_size_bytes": null,
+              "failure_reason": "navigator.gpu.requestAdapter() returned null (no WebGPU adapter exposed)",
+              "fallback_from": null
+            }
+          ],
+          "verifiedModelSha256": "sha256:ee3268f057c9dabef680e169302f5973d0589feea86189ed229a896cc3aa88df",
+          "canTryWebGpu": false,
+          "providers": {
+            "wasm": {
+              "status": "successful_execution",
+              "loadMs": 183.73499999940395,
+              "coldMs": 132.8099999986589,
+              "warmLatenciesMs": [
+                129.05499999970198,
+                132.21500000171363,
+                121.35500000044703,
+                114.1900000013411,
+                123.48000000044703
+              ],
+              "outputPreview": [
+                -0.3346267342567444,
+                -0.2095518410205841,
+                -0.2958165407180786,
+                -0.10524271428585052,
+                -0.35968345403671265,
+                -0.27504995465278625,
+                -0.21809732913970947,
+                -0.02587616816163063
+              ],
+              "tensorReuse": false
+            }
+          }
+        },
+        "benchReuse": {
+          "capabilitiesBefore": [
+            {
+              "schema_version": "cryptolens.runtime_capability.v1",
+              "backend": "wasm_simd",
+              "requested_provider": "wasm-simd",
+              "actual_provider": "wasm-simd",
+              "outcome": "supported",
+              "browser_user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+              "adapter_vendor": null,
+              "adapter_architecture": null,
+              "adapter_description": null,
+              "is_software_renderer": false,
+              "hardware_accelerated_verified": false,
+              "wasm_simd_supported": true,
+              "cross_origin_isolated": true,
+              "threading_supported": true,
+              "max_buffer_size_bytes": null,
+              "max_storage_buffer_binding_size_bytes": null,
+              "failure_reason": null,
+              "fallback_from": null
+            },
+            {
+              "schema_version": "cryptolens.runtime_capability.v1",
+              "backend": "webgpu",
+              "requested_provider": "webgpu",
+              "actual_provider": "none",
+              "outcome": "unsupported",
+              "browser_user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+              "adapter_vendor": null,
+              "adapter_architecture": null,
+              "adapter_description": null,
+              "is_software_renderer": false,
+              "hardware_accelerated_verified": false,
+              "wasm_simd_supported": true,
+              "cross_origin_isolated": true,
+              "threading_supported": true,
+              "max_buffer_size_bytes": null,
+              "max_storage_buffer_binding_size_bytes": null,
+              "failure_reason": "navigator.gpu.requestAdapter() returned null (no WebGPU adapter exposed)",
+              "fallback_from": null
+            }
+          ],
+          "verifiedModelSha256": "sha256:ee3268f057c9dabef680e169302f5973d0589feea86189ed229a896cc3aa88df",
+          "canTryWebGpu": false,
+          "providers": {
+            "wasm": {
+              "status": "successful_execution",
+              "loadMs": 116.57500000111759,
+              "coldMs": 105.09500000067055,
+              "warmLatenciesMs": [
+                100.45999999903142,
+                95.7050000000745,
+                154.7949999999255,
+                120.03500000014901,
+                101.29000000096858
+              ],
+              "outputPreview": [
+                -0.3346267342567444,
+                -0.2095518410205841,
+                -0.2958165407180786,
+                -0.10524271428585052,
+                -0.35968345403671265,
+                -0.27504995465278625,
+                -0.21809732913970947,
+                -0.02587616816163063
+              ],
+              "tensorReuse": true
+            }
+          }
+        }
+      }
+    },
+    {
+      "label": "chrome_vulkan_webgpu_probe",
+      "coopCoep": true,
+      "externalRequestsCount": 0,
+      "externalRequests": [],
+      "consoleErrors": [],
+      "pageErrors": [],
+      "capProbe": {
+        "type": "capabilities",
+        "requestId": "probe-1797152147628-1",
+        "capabilities": [
+          {
+            "schema_version": "cryptolens.runtime_capability.v1",
+            "backend": "wasm_simd",
+            "requested_provider": "wasm-simd",
+            "actual_provider": "wasm-simd",
+            "outcome": "supported",
+            "browser_user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+            "adapter_vendor": null,
+            "adapter_architecture": null,
+            "adapter_description": null,
+            "is_software_renderer": false,
+            "hardware_accelerated_verified": false,
+            "wasm_simd_supported": true,
+            "cross_origin_isolated": true,
+            "threading_supported": true,
+            "max_buffer_size_bytes": null,
+            "max_storage_buffer_binding_size_bytes": null,
+            "failure_reason": null,
+            "fallback_from": null
+          },
+          {
+            "schema_version": "cryptolens.runtime_capability.v1",
+            "backend": "webgpu",
+            "requested_provider": "webgpu",
+            "actual_provider": "none",
+            "outcome": "unsupported",
+            "browser_user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+            "adapter_vendor": null,
+            "adapter_architecture": null,
+            "adapter_description": null,
+            "is_software_renderer": false,
+            "hardware_accelerated_verified": false,
+            "wasm_simd_supported": true,
+            "cross_origin_isolated": true,
+            "threading_supported": true,
+            "max_buffer_size_bytes": null,
+            "max_storage_buffer_binding_size_bytes": null,
+            "failure_reason": "navigator.gpu.requestAdapter() returned null (no WebGPU adapter exposed)",
+            "fallback_from": null
+          }
+        ],
+        "timingsMs": {
+          "wasmCompileInitMs": 54.08999999985099,
+          "gpuProbeMs": 379.85500000044703
+        }
+      },
+      "signedVerifyOut": {
+        "skipped": false,
+        "progressStages": [
+          "init_wasm",
+          "media_ingestion",
+          "scheduler",
+          "c2pa",
+          "spatial",
+          "reconcile"
+        ],
+        "c2pa": {
+          "active_manifest_label": "urn:c2pa:e1ab77cc-b810-489f-b308-6a983784e67f",
+          "asset_id": "sha256:c533463e492ed163db2037ede56e8991b5cd464832b8bb64734e1d3b0d00202d",
+          "byte_len": 3563,
+          "claim_generator": null,
+          "failure_codes": [],
+          "format": "png",
+          "height": 128,
+          "informational_codes": [
+            "signingCredential.ocsp.skipped"
+          ],
+          "manifest_present": true,
+          "observations": [
+            {
+              "algorithm_version": "0.92.5",
+              "asset_id": "sha256:c533463e492ed163db2037ede56e8991b5cd464832b8bb64734e1d3b0d00202d",
+              "attributes": {
+                "raw_codes": [
+                  "signingCredential.trusted",
+                  "claimSignature.insideValidity",
+                  "claimSignature.validated",
+                  "assertion.hashedURI.match",
+                  "assertion.hashedURI.match",
+                  "assertion.dataHash.match",
+                  "signingCredential.ocsp.skipped"
+                ],
+                "sdk_validation_state": "Trusted"
+              },
+              "calibration": {
+                "calibrated": false,
+                "calibration_method": null,
+                "ece": null,
+                "empirical_fpr": null,
+                "is_probabilistic": false,
+                "score": null,
+                "threshold_applied": null
+              },
+              "claim_type": "c2pa.hard_binding_and_signature",
+              "evidence_class": "CRYPTOGRAPHIC_FACT",
+              "evidence_id": "c2pa-crypto-binding",
+              "evidence_source": "c2pa-rs-0.92.5",
+              "execution_environment": {
+                "mode": "offline_strict",
+                "network_egress_allowed": false,
+                "runtime": "rust-c2pa-0.92.5"
+              },
+              "failure_reason": null,
+              "limitations": [
+                "Cryptographic binding verifies only byte integrity under the embedded key, not real-world scene truthfulness (Rule 6)."
+              ],
+              "model_version": null,
+              "observed_at": "2026-12-08T12:00:00Z",
+              "policy_version": "1.0.0",
+              "schema_version": "cryptolens.evidence.v1",
+              "subject_region": {
+                "scope": "WHOLE_ASSET"
+              },
+              "supporting_artifact_hashes": {
+                "analyzed_input": "sha256:c533463e492ed163db2037ede56e8991b5cd464832b8bb64734e1d3b0d00202d"
+              },
+              "trust_status": "NOT_APPLICABLE",
+              "verification_status": "VALID"
+            },
+            {
+              "algorithm_version": "rfc5280-offline-v1",
+              "asset_id": "sha256:c533463e492ed163db2037ede56e8991b5cd464832b8bb64734e1d3b0d00202d",
+              "attributes": {
+                "production_trusted": false,
+                "revocation_checked": false,
+                "trust_policy_digest_sha256": "sha256:7c54e49c90e608266710057e2b9743008b6eae40003ff148f2728990571b2015",
+                "trust_profile": "RESEARCH_ONLY_TEST"
+              },
+              "calibration": {
+                "calibrated": false,
+                "calibration_method": null,
+                "ece": null,
+                "empirical_fpr": null,
+                "is_probabilistic": false,
+                "score": null,
+                "threshold_applied": null
+              },
+              "claim_type": "pki.x509_offline_policy",
+              "evidence_class": "TRUST_POLICY_OBSERVATION",
+              "evidence_id": "c2pa-pki-trust",
+              "evidence_source": "cryptolens-trust-research-pki-1.0.0",
+              "execution_environment": {
+                "mode": "offline_strict",
+                "network_egress_allowed": false,
+                "runtime": "rust-c2pa-0.92.5"
+              },
+              "failure_reason": null,
+              "limitations": [
+                "Research-only test trust profile: credentials MUST NEVER be represented as production-trusted.",
+                "Certificate anchor validated without verified live/stapled revocation status (offline uncertainty preserved)."
+              ],
+              "model_version": null,
+              "observed_at": "2026-12-08T12:00:00Z",
+              "policy_version": "1.0.0",
+              "schema_version": "cryptolens.evidence.v1",
+              "subject_region": {
+                "detail": "c2pa.signature",
+                "scope": "METADATA_BOX"
+              },
+              "supporting_artifact_hashes": {
+                "analyzed_input": "sha256:c533463e492ed163db2037ede56e8991b5cd464832b8bb64734e1d3b0d00202d"
+              },
+              "trust_status": "TRUSTED_OFFLINE_UNCHECKED",
+              "verification_status": "INDETERMINATE"
+            },
+            {
+              "algorithm_version": "0.92.5",
+              "asset_id": "sha256:c533463e492ed163db2037ede56e8991b5cd464832b8bb64734e1d3b0d00202d",
+              "attributes": {
+                "digital_source_type": "digitalCapture",
+                "full_uri": "http://cv.iptc.org/newscodes/digitalsourcetype/digitalCapture"
+              },
+              "calibration": null,
+              "claim_type": "c2pa.actions.digital_source_type",
+              "evidence_class": "SIGNER_ASSERTION",
+              "evidence_id": "c2pa-signer-assertions",
+              "evidence_source": "c2pa-rs-0.92.5",
+              "execution_environment": {
+                "mode": "offline_strict",
+                "network_egress_allowed": false,
+                "runtime": "rust-c2pa-0.92.5"
+              },
+              "failure_reason": null,
+              "limitations": [
+                "Declared digitalSourceType is a self-asserted claim bound to the manifest, not independent capture proof."
+              ],
+              "model_version": null,
+              "observed_at": "2026-12-08T12:00:00Z",
+              "policy_version": "1.0.0",
+              "schema_version": "cryptolens.evidence.v1",
+              "subject_region": {
+                "detail": "c2pa.actions",
+                "scope": "METADATA_BOX"
+              },
+              "supporting_artifact_hashes": {
+                "analyzed_input": "sha256:c533463e492ed163db2037ede56e8991b5cd464832b8bb64734e1d3b0d00202d"
+              },
+              "trust_status": "SELF_ASSERTED",
+              "verification_status": "VALID"
+            }
+          ],
+          "provenance_graph": {
+            "active_manifest_label": "urn:c2pa:e1ab77cc-b810-489f-b308-6a983784e67f",
+            "cycle_detected": false,
+            "edges": [],
+            "limitations": [
+              "Signer-declared editing actions and digitalSourceType assertions reflect creator metadata rather than independent ground truth."
+            ],
+            "max_depth_limit": 16,
+            "max_nodes_limit": 128,
+            "nodes": {
+              "urn:c2pa:e1ab77cc-b810-489f-b308-6a983784e67f": {
+                "claim_generator": null,
+                "declared_actions": [
+                  "c2pa.created"
+                ],
+                "declared_digital_source_types": [
+                  "http://cv.iptc.org/newscodes/digitalsourcetype/digitalCapture"
+                ],
+                "is_active": true,
+                "manifest_label": "urn:c2pa:e1ab77cc-b810-489f-b308-6a983784e67f",
+                "signer_trust_note": "issuer=unknown alg=es256",
+                "unsupported_assertions": []
+              }
+            },
+            "truncated": false
+          },
+          "raw_codes": [
+            "signingCredential.trusted",
+            "claimSignature.insideValidity",
+            "claimSignature.validated",
+            "assertion.hashedURI.match",
+            "assertion.hashedURI.match",
+            "assertion.dataHash.match",
+            "signingCredential.ocsp.skipped"
+          ],
+          "report": {
+            "abstention": {
+              "abstained": false,
+              "reasons": []
+            },
+            "asset_id": "sha256:c533463e492ed163db2037ede56e8991b5cd464832b8bb64734e1d3b0d00202d",
+            "axes": {
+              "content_integrity": "HARD_BINDING_INTACT",
+              "forensic_suspicion": "NOT_RUN",
+              "provenance_status": "VERIFIED_BINDING",
+              "signer_trust": "TRUSTED_OFFLINE_UNCHECKED",
+              "spatial_proof": "NOT_AVAILABLE",
+              "watermark_evidence": "WATERMARK_UNSUPPORTED_OR_NOT_RUN"
+            },
+            "conflicts": [],
+            "decision_trace": [
+              "Evaluated 3 typed evidence records under policy 1.0.0 (OfflineStrict).",
+              "Axes: provenance=VERIFIED_BINDING, trust=TRUSTED_OFFLINE_UNCHECKED, integrity=HARD_BINDING_INTACT, spatial=NOT_AVAILABLE, watermark=WATERMARK_UNSUPPORTED_OR_NOT_RUN, forensic=NOT_RUN.",
+              "Detected 0 conflict(s); abstained=false; primary_summary=VERIFIED_PROVENANCE."
+            ],
+            "execution_environment": {
+              "mode": "offline_strict",
+              "network_egress_allowed": false,
+              "runtime": "rust-c2pa-0.92.5"
+            },
+            "generated_at": "2026-12-08T12:00:00Z",
+            "limitations": [
+              "Automated media verification cannot establish real-world truthfulness of depicted scenes (Rule 6).",
+              "Offline verification mode could not check live OCSP/CRL certificate revocation after bundle issuance.",
+              "Cryptographic binding verifies only byte integrity under the embedded key, not real-world scene truthfulness (Rule 6).",
+              "Research-only test trust profile: credentials MUST NEVER be represented as production-trusted.",
+              "Certificate anchor validated without verified live/stapled revocation status (offline uncertainty preserved).",
+              "Declared digitalSourceType is a self-asserted claim bound to the manifest, not independent capture proof."
+            ],
+            "observations": [
+              {
+                "algorithm_version": "0.92.5",
+                "asset_id": "sha256:c533463e492ed163db2037ede56e8991b5cd464832b8bb64734e1d3b0d00202d",
+                "attributes": {
+                  "raw_codes": [
+                    "signingCredential.trusted",
+                    "claimSignature.insideValidity",
+                    "claimSignature.validated",
+                    "assertion.hashedURI.match",
+                    "assertion.hashedURI.match",
+                    "assertion.dataHash.match",
+                    "signingCredential.ocsp.skipped"
+                  ],
+                  "sdk_validation_state": "Trusted"
+                },
+                "calibration": {
+                  "calibrated": false,
+                  "calibration_method": null,
+                  "ece": null,
+                  "empirical_fpr": null,
+                  "is_probabilistic": false,
+                  "score": null,
+                  "threshold_applied": null
+                },
+                "claim_type": "c2pa.hard_binding_and_signature",
+                "evidence_class": "CRYPTOGRAPHIC_FACT",
+                "evidence_id": "c2pa-crypto-binding",
+                "evidence_source": "c2pa-rs-0.92.5",
+                "execution_environment": {
+                  "mode": "offline_strict",
+                  "network_egress_allowed": false,
+                  "runtime": "rust-c2pa-0.92.5"
+                },
+                "failure_reason": null,
+                "limitations": [
+                  "Cryptographic binding verifies only byte integrity under the embedded key, not real-world scene truthfulness (Rule 6)."
+                ],
+                "model_version": null,
+                "observed_at": "2026-12-08T12:00:00Z",
+                "policy_version": "1.0.0",
+                "schema_version": "cryptolens.evidence.v1",
+                "subject_region": {
+                  "scope": "WHOLE_ASSET"
+                },
+                "supporting_artifact_hashes": {
+                  "analyzed_input": "sha256:c533463e492ed163db2037ede56e8991b5cd464832b8bb64734e1d3b0d00202d"
+                },
+                "trust_status": "NOT_APPLICABLE",
+                "verification_status": "VALID"
+              },
+              {
+                "algorithm_version": "rfc5280-offline-v1",
+                "asset_id": "sha256:c533463e492ed163db2037ede56e8991b5cd464832b8bb64734e1d3b0d00202d",
+                "attributes": {
+                  "production_trusted": false,
+                  "revocation_checked": false,
+                  "trust_policy_digest_sha256": "sha256:7c54e49c90e608266710057e2b9743008b6eae40003ff148f2728990571b2015",
+                  "trust_profile": "RESEARCH_ONLY_TEST"
+                },
+                "calibration": {
+                  "calibrated": false,
+                  "calibration_method": null,
+                  "ece": null,
+                  "empirical_fpr": null,
+                  "is_probabilistic": false,
+                  "score": null,
+                  "threshold_applied": null
+                },
+                "claim_type": "pki.x509_offline_policy",
+                "evidence_class": "TRUST_POLICY_OBSERVATION",
+                "evidence_id": "c2pa-pki-trust",
+                "evidence_source": "cryptolens-trust-research-pki-1.0.0",
+                "execution_environment": {
+                  "mode": "offline_strict",
+                  "network_egress_allowed": false,
+                  "runtime": "rust-c2pa-0.92.5"
+                },
+                "failure_reason": null,
+                "limitations": [
+                  "Research-only test trust profile: credentials MUST NEVER be represented as production-trusted.",
+                  "Certificate anchor validated without verified live/stapled revocation status (offline uncertainty preserved)."
+                ],
+                "model_version": null,
+                "observed_at": "2026-12-08T12:00:00Z",
+                "policy_version": "1.0.0",
+                "schema_version": "cryptolens.evidence.v1",
+                "subject_region": {
+                  "detail": "c2pa.signature",
+                  "scope": "METADATA_BOX"
+                },
+                "supporting_artifact_hashes": {
+                  "analyzed_input": "sha256:c533463e492ed163db2037ede56e8991b5cd464832b8bb64734e1d3b0d00202d"
+                },
+                "trust_status": "TRUSTED_OFFLINE_UNCHECKED",
+                "verification_status": "INDETERMINATE"
+              },
+              {
+                "algorithm_version": "0.92.5",
+                "asset_id": "sha256:c533463e492ed163db2037ede56e8991b5cd464832b8bb64734e1d3b0d00202d",
+                "attributes": {
+                  "digital_source_type": "digitalCapture",
+                  "full_uri": "http://cv.iptc.org/newscodes/digitalsourcetype/digitalCapture"
+                },
+                "calibration": null,
+                "claim_type": "c2pa.actions.digital_source_type",
+                "evidence_class": "SIGNER_ASSERTION",
+                "evidence_id": "c2pa-signer-assertions",
+                "evidence_source": "c2pa-rs-0.92.5",
+                "execution_environment": {
+                  "mode": "offline_strict",
+                  "network_egress_allowed": false,
+                  "runtime": "rust-c2pa-0.92.5"
+                },
+                "failure_reason": null,
+                "limitations": [
+                  "Declared digitalSourceType is a self-asserted claim bound to the manifest, not independent capture proof."
+                ],
+                "model_version": null,
+                "observed_at": "2026-12-08T12:00:00Z",
+                "policy_version": "1.0.0",
+                "schema_version": "cryptolens.evidence.v1",
+                "subject_region": {
+                  "detail": "c2pa.actions",
+                  "scope": "METADATA_BOX"
+                },
+                "supporting_artifact_hashes": {
+                  "analyzed_input": "sha256:c533463e492ed163db2037ede56e8991b5cd464832b8bb64734e1d3b0d00202d"
+                },
+                "trust_status": "SELF_ASSERTED",
+                "verification_status": "VALID"
+              }
+            ],
+            "policy_version": "1.0.0",
+            "primary_summary": "VERIFIED_PROVENANCE",
+            "report_id": "rep-de64964a14f47d05",
+            "schema_version": "cryptolens.verification_report.v1",
+            "summary_labels": [
+              "VERIFIED_PROVENANCE"
+            ]
+          },
+          "sdk_validation_state": "Trusted",
+          "success_codes": [
+            "signingCredential.trusted",
+            "claimSignature.insideValidity",
+            "claimSignature.validated",
+            "assertion.hashedURI.match",
+            "assertion.hashedURI.match",
+            "assertion.dataHash.match"
+          ],
+          "trust_assessment": {
+            "anchor_id": null,
+            "constraints_valid": true,
+            "path_valid_to_anchor": true,
+            "policy_notes": [
+              "Research-only test trust profile: credentials MUST NEVER be represented as production-trusted.",
+              "Certificate anchor validated without verified live/stapled revocation status (offline uncertainty preserved)."
+            ],
+            "production_trusted": false,
+            "profile": "RESEARCH_ONLY_TEST",
+            "resolved_trust_status": "TRUSTED_OFFLINE_UNCHECKED",
+            "revocation_status": "SKIPPED_OFFLINE",
+            "signature_math_valid": true,
+            "timestamp_status": "ABSENT",
+            "trust_list_stale": false,
+            "trust_policy_digest_sha256": "sha256:7c54e49c90e608266710057e2b9743008b6eae40003ff148f2728990571b2015",
+            "trust_policy_version": "research-pki-1.0.0",
+            "within_validity_period": true
+          },
+          "unknown_codes": [],
+          "warnings": [
+            "Certificate revocation not verified (signingCredential.ocsp.skipped)."
+          ],
+          "width": 128
+        },
+        "spatial": {
+          "authenticated_tile_count": 16,
+          "binary_mismatch_mask_rle": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "cols": 4,
+          "geometry_compatible": true,
+          "height": 128,
+          "invalid_proof_count": 0,
+          "limitations": [
+            "Tile granularity is 32x32px; mismatch identifies affected tile(s), not exact modified pixels within each tile."
+          ],
+          "matching_tile_count": 16,
+          "mismatched_coords": [],
+          "mismatching_tile_count": 0,
+          "proof_mode": "FULL_AUTHENTICATED_LEAVES",
+          "reference_height": 128,
+          "reference_width": 128,
+          "root_only_broken_unlocalizable": false,
+          "rows": 4,
+          "spatial_coverage": 1,
+          "tile_h": 32,
+          "tile_states": {
+            "0,0": "VERIFIED_UNCHANGED",
+            "0,1": "VERIFIED_UNCHANGED",
+            "0,2": "VERIFIED_UNCHANGED",
+            "0,3": "VERIFIED_UNCHANGED",
+            "1,0": "VERIFIED_UNCHANGED",
+            "1,1": "VERIFIED_UNCHANGED",
+            "1,2": "VERIFIED_UNCHANGED",
+            "1,3": "VERIFIED_UNCHANGED",
+            "2,0": "VERIFIED_UNCHANGED",
+            "2,1": "VERIFIED_UNCHANGED",
+            "2,2": "VERIFIED_UNCHANGED",
+            "2,3": "VERIFIED_UNCHANGED",
+            "3,0": "VERIFIED_UNCHANGED",
+            "3,1": "VERIFIED_UNCHANGED",
+            "3,2": "VERIFIED_UNCHANGED",
+            "3,3": "VERIFIED_UNCHANGED"
+          },
+          "tile_w": 32,
+          "total_tiles": 16,
+          "unknown_tile_count": 0,
+          "width": 128
+        },
+        "reconciliation": {
+          "asset_id": "sha256:c533463e492ed163db2037ede56e8991b5cd464832b8bb64734e1d3b0d00202d",
+          "claim_states": [
+            {
+              "abstained_count": 0,
+              "asset_id": "sha256:c533463e492ed163db2037ede56e8991b5cd464832b8bb64734e1d3b0d00202d",
+              "belnap_state": "SUPPORTED_ONLY",
+              "claim_id": "clm-001-current_hard_binding_intact",
+              "epistemic_tier": "CRYPTOGRAPHIC_FACT",
+              "independence_groups": [
+                "singleton:c2pa-crypto-binding"
+              ],
+              "independent_oppose_count": 0,
+              "independent_support_count": 1,
+              "limitations": [
+                "Cryptographic binding verifies only byte integrity under the embedded key, not real-world scene truthfulness (Rule 6)."
+              ],
+              "predicate": "CURRENT_HARD_BINDING_INTACT",
+              "raw_oppose_count": 0,
+              "raw_support_count": 1,
+              "reference_id": null,
+              "source_evidence_ids": [
+                "c2pa-crypto-binding"
+              ],
+              "spatial_scope": "WHOLE_ASSET",
+              "subject_id": "sha256:c533463e492ed163db2037ede56e8991b5cd464832b8bb64734e1d3b0d00202d",
+              "temporal_scope": "CURRENT_ASSET",
+              "unavailable_count": 0
+            },
+            {
+              "abstained_count": 0,
+              "asset_id": "sha256:c533463e492ed163db2037ede56e8991b5cd464832b8bb64734e1d3b0d00202d",
+              "belnap_state": "SUPPORTED_ONLY",
+              "claim_id": "clm-002-declared_origin_human_capture",
+              "epistemic_tier": "SIGNER_ASSERTION",
+              "independence_groups": [
+                "singleton:c2pa-signer-assertions"
+              ],
+              "independent_oppose_count": 0,
+              "independent_support_count": 1,
+              "limitations": [
+                "Declared digitalSourceType is a self-asserted claim bound to the manifest, not independent capture proof."
+              ],
+              "predicate": "DECLARED_ORIGIN_HUMAN_CAPTURE",
+              "raw_oppose_count": 0,
+              "raw_support_count": 1,
+              "reference_id": null,
+              "source_evidence_ids": [
+                "c2pa-signer-assertions"
+              ],
+              "spatial_scope": "METADATA_BOX",
+              "subject_id": "sha256:c533463e492ed163db2037ede56e8991b5cd464832b8bb64734e1d3b0d00202d",
+              "temporal_scope": "CREATION_TIME",
+              "unavailable_count": 0
+            },
+            {
+              "abstained_count": 0,
+              "asset_id": "sha256:c533463e492ed163db2037ede56e8991b5cd464832b8bb64734e1d3b0d00202d",
+              "belnap_state": "SUPPORTED_ONLY",
+              "claim_id": "clm-003-signer_credential_trusted",
+              "epistemic_tier": "TRUST_POLICY_OBSERVATION",
+              "independence_groups": [
+                "singleton:c2pa-pki-trust"
+              ],
+              "independent_oppose_count": 0,
+              "independent_support_count": 1,
+              "limitations": [
+                "Research-only test trust profile: credentials MUST NEVER be represented as production-trusted.",
+                "Certificate anchor validated without verified live/stapled revocation status (offline uncertainty preserved)."
+              ],
+              "predicate": "SIGNER_CREDENTIAL_TRUSTED",
+              "raw_oppose_count": 0,
+              "raw_support_count": 1,
+              "reference_id": null,
+              "source_evidence_ids": [
+                "c2pa-pki-trust"
+              ],
+              "spatial_scope": "METADATA_BOX",
+              "subject_id": "sha256:c533463e492ed163db2037ede56e8991b5cd464832b8bb64734e1d3b0d00202d",
+              "temporal_scope": "OFFLINE_POLICY_TIME",
+              "unavailable_count": 0
+            }
+          ],
+          "dependency_graph": {
+            "collapsed_duplicate_evidence": [],
+            "cycle_detected": false,
+            "edge_count": 0,
+            "invalid_dependency_ids": [],
+            "missing_dependency_ids": [],
+            "node_count": 3,
+            "shared_ancestor_groups": {}
+          },
+          "discrepancies": [],
+          "policy_version": "1.0.0",
+          "schema_version": "cryptolens.fusion_report.v2",
+          "selective_decision": {
+            "abstention_reasons": [],
+            "abstention_triggered": false,
+            "coverage_eligible": true,
+            "decision": "VERIFIED_PROVENANCE",
+            "established_integrity_violations_preserved": []
+          },
+          "v1_compatibility_report": {
+            "abstention": {
+              "abstained": false,
+              "reasons": []
+            },
+            "asset_id": "sha256:c533463e492ed163db2037ede56e8991b5cd464832b8bb64734e1d3b0d00202d",
+            "axes": {
+              "content_integrity": "HARD_BINDING_INTACT",
+              "forensic_suspicion": "NOT_RUN",
+              "provenance_status": "VERIFIED_BINDING",
+              "signer_trust": "TRUSTED_OFFLINE_UNCHECKED",
+              "spatial_proof": "NOT_AVAILABLE",
+              "watermark_evidence": "WATERMARK_UNSUPPORTED_OR_NOT_RUN"
+            },
+            "conflicts": [],
+            "decision_trace": [
+              "Evaluated 3 typed evidence records under policy 1.0.0 (OfflineStrict).",
+              "Axes: provenance=VERIFIED_BINDING, trust=TRUSTED_OFFLINE_UNCHECKED, integrity=HARD_BINDING_INTACT, spatial=NOT_AVAILABLE, watermark=WATERMARK_UNSUPPORTED_OR_NOT_RUN, forensic=NOT_RUN.",
+              "Detected 0 conflict(s); abstained=false; primary_summary=VERIFIED_PROVENANCE."
+            ],
+            "execution_environment": {
+              "mode": "offline_strict",
+              "network_egress_allowed": false,
+              "runtime": "rust-c2pa-0.92.5"
+            },
+            "generated_at": "2026-12-08T12:00:00Z",
+            "limitations": [
+              "Automated media verification cannot establish real-world truthfulness of depicted scenes (Rule 6).",
+              "Offline verification mode could not check live OCSP/CRL certificate revocation after bundle issuance.",
+              "Cryptographic binding verifies only byte integrity under the embedded key, not real-world scene truthfulness (Rule 6).",
+              "Research-only test trust profile: credentials MUST NEVER be represented as production-trusted.",
+              "Certificate anchor validated without verified live/stapled revocation status (offline uncertainty preserved).",
+              "Declared digitalSourceType is a self-asserted claim bound to the manifest, not independent capture proof."
+            ],
+            "observations": [
+              {
+                "algorithm_version": "0.92.5",
+                "asset_id": "sha256:c533463e492ed163db2037ede56e8991b5cd464832b8bb64734e1d3b0d00202d",
+                "attributes": {
+                  "raw_codes": [
+                    "signingCredential.trusted",
+                    "claimSignature.insideValidity",
+                    "claimSignature.validated",
+                    "assertion.hashedURI.match",
+                    "assertion.hashedURI.match",
+                    "assertion.dataHash.match",
+                    "signingCredential.ocsp.skipped"
+                  ],
+                  "sdk_validation_state": "Trusted"
+                },
+                "calibration": {
+                  "calibrated": false,
+                  "calibration_method": null,
+                  "ece": null,
+                  "empirical_fpr": null,
+                  "is_probabilistic": false,
+                  "score": null,
+                  "threshold_applied": null
+                },
+                "claim_type": "c2pa.hard_binding_and_signature",
+                "evidence_class": "CRYPTOGRAPHIC_FACT",
+                "evidence_id": "c2pa-crypto-binding",
+                "evidence_source": "c2pa-rs-0.92.5",
+                "execution_environment": {
+                  "mode": "offline_strict",
+                  "network_egress_allowed": false,
+                  "runtime": "rust-c2pa-0.92.5"
+                },
+                "failure_reason": null,
+                "limitations": [
+                  "Cryptographic binding verifies only byte integrity under the embedded key, not real-world scene truthfulness (Rule 6)."
+                ],
+                "model_version": null,
+                "observed_at": "2026-12-08T12:00:00Z",
+                "policy_version": "1.0.0",
+                "schema_version": "cryptolens.evidence.v1",
+                "subject_region": {
+                  "scope": "WHOLE_ASSET"
+                },
+                "supporting_artifact_hashes": {
+                  "analyzed_input": "sha256:c533463e492ed163db2037ede56e8991b5cd464832b8bb64734e1d3b0d00202d"
+                },
+                "trust_status": "NOT_APPLICABLE",
+                "verification_status": "VALID"
+              },
+              {
+                "algorithm_version": "rfc5280-offline-v1",
+                "asset_id": "sha256:c533463e492ed163db2037ede56e8991b5cd464832b8bb64734e1d3b0d00202d",
+                "attributes": {
+                  "production_trusted": false,
+                  "revocation_checked": false,
+                  "trust_policy_digest_sha256": "sha256:7c54e49c90e608266710057e2b9743008b6eae40003ff148f2728990571b2015",
+                  "trust_profile": "RESEARCH_ONLY_TEST"
+                },
+                "calibration": {
+                  "calibrated": false,
+                  "calibration_method": null,
+                  "ece": null,
+                  "empirical_fpr": null,
+                  "is_probabilistic": false,
+                  "score": null,
+                  "threshold_applied": null
+                },
+                "claim_type": "pki.x509_offline_policy",
+                "evidence_class": "TRUST_POLICY_OBSERVATION",
+                "evidence_id": "c2pa-pki-trust",
+                "evidence_source": "cryptolens-trust-research-pki-1.0.0",
+                "execution_environment": {
+                  "mode": "offline_strict",
+                  "network_egress_allowed": false,
+                  "runtime": "rust-c2pa-0.92.5"
+                },
+                "failure_reason": null,
+                "limitations": [
+                  "Research-only test trust profile: credentials MUST NEVER be represented as production-trusted.",
+                  "Certificate anchor validated without verified live/stapled revocation status (offline uncertainty preserved)."
+                ],
+                "model_version": null,
+                "observed_at": "2026-12-08T12:00:00Z",
+                "policy_version": "1.0.0",
+                "schema_version": "cryptolens.evidence.v1",
+                "subject_region": {
+                  "detail": "c2pa.signature",
+                  "scope": "METADATA_BOX"
+                },
+                "supporting_artifact_hashes": {
+                  "analyzed_input": "sha256:c533463e492ed163db2037ede56e8991b5cd464832b8bb64734e1d3b0d00202d"
+                },
+                "trust_status": "TRUSTED_OFFLINE_UNCHECKED",
+                "verification_status": "INDETERMINATE"
+              },
+              {
+                "algorithm_version": "0.92.5",
+                "asset_id": "sha256:c533463e492ed163db2037ede56e8991b5cd464832b8bb64734e1d3b0d00202d",
+                "attributes": {
+                  "digital_source_type": "digitalCapture",
+                  "full_uri": "http://cv.iptc.org/newscodes/digitalsourcetype/digitalCapture"
+                },
+                "calibration": null,
+                "claim_type": "c2pa.actions.digital_source_type",
+                "evidence_class": "SIGNER_ASSERTION",
+                "evidence_id": "c2pa-signer-assertions",
+                "evidence_source": "c2pa-rs-0.92.5",
+                "execution_environment": {
+                  "mode": "offline_strict",
+                  "network_egress_allowed": false,
+                  "runtime": "rust-c2pa-0.92.5"
+                },
+                "failure_reason": null,
+                "limitations": [
+                  "Declared digitalSourceType is a self-asserted claim bound to the manifest, not independent capture proof."
+                ],
+                "model_version": null,
+                "observed_at": "2026-12-08T12:00:00Z",
+                "policy_version": "1.0.0",
+                "schema_version": "cryptolens.evidence.v1",
+                "subject_region": {
+                  "detail": "c2pa.actions",
+                  "scope": "METADATA_BOX"
+                },
+                "supporting_artifact_hashes": {
+                  "analyzed_input": "sha256:c533463e492ed163db2037ede56e8991b5cd464832b8bb64734e1d3b0d00202d"
+                },
+                "trust_status": "SELF_ASSERTED",
+                "verification_status": "VALID"
+              }
+            ],
+            "policy_version": "1.0.0",
+            "primary_summary": "VERIFIED_PROVENANCE",
+            "report_id": "rep-de64964a14f47d05",
+            "schema_version": "cryptolens.verification_report.v1",
+            "summary_labels": [
+              "VERIFIED_PROVENANCE"
+            ]
+          }
+        },
+        "schedulerPlan": {
+          "absence_of_evidence_is_not_authenticity": true,
+          "admission_rejection_reason": null,
+          "admitted": true,
+          "incomplete_evidence_reasons": {
+            "neural_localization": "Skipped under fast profile",
+            "watermark_recovery": "Skipped by FAST profile (non-authenticity)"
+          },
+          "limits": {
+            "allow_cancellation": true,
+            "max_concurrent_jobs": 1,
+            "max_decoded_pixels": 24000000,
+            "max_file_bytes": 33554432,
+            "max_gpu_buffer_bytes": 134217728,
+            "max_height_px": 8192,
+            "max_model_memory_mb": 512,
+            "max_queue_size": 4,
+            "max_stage_duration_ms": 15000,
+            "max_width_px": 8192,
+            "unload_models_after_stage": true
+          },
+          "profile": "fast",
+          "stages": [
+            {
+              "assigned_backend": "wasm_simd",
+              "estimated_memory_mb": 32,
+              "implies_authenticity": false,
+              "reason": "Primary cryptographic provenance & trust-policy evaluation",
+              "stage": "c2pa_provenance",
+              "status": "scheduled"
+            },
+            {
+              "assigned_backend": "wasm_simd",
+              "estimated_memory_mb": 48,
+              "implies_authenticity": false,
+              "reason": "Deterministic tile Merkle verification scheduled",
+              "stage": "spatial_merkle",
+              "status": "scheduled"
+            },
+            {
+              "assigned_backend": "wasm_simd",
+              "estimated_memory_mb": 64,
+              "implies_authenticity": false,
+              "reason": "Lightweight classical ELA & noise residual indicators",
+              "stage": "classical_forensics",
+              "status": "scheduled"
+            },
+            {
+              "assigned_backend": null,
+              "estimated_memory_mb": 0,
+              "implies_authenticity": false,
+              "reason": "FAST profile prioritizes C2PA, spatial, and lightweight forensics",
+              "stage": "watermark_recovery",
+              "status": "skipped_by_profile"
+            },
+            {
+              "assigned_backend": null,
+              "estimated_memory_mb": 0,
+              "implies_authenticity": false,
+              "reason": "Heavy neural localization reserved for deep_research profile",
+              "stage": "neural_localization",
+              "status": "skipped_by_profile"
+            }
+          ]
+        },
+        "stageTimingsMs": {
+          "wasm_init": 54.08999999985099,
+          "capability_probe": 150.035000000149,
+          "ingestion": 2.0650000013411045,
+          "c2pa": 53.63500000163913,
+          "spatial": 5.03999999910593,
+          "reconcile": 3.3150000013411045
+        },
+        "telemetry": {
+          "crossOriginIsolated": true,
+          "threadingMode": "shared_memory_multi_thread",
+          "jsHeapUsedBytes": null,
+          "gpuMemoryMeasured": false,
+          "gpuMemoryNote": "WebGPU API does not expose authoritative process VRAM telemetry in standard browser sandbox"
+        }
+      },
+      "malformedOut": {
+        "rejected": true,
+        "message": "WORKER_EXECUTION_ERROR: INGESTION_ERROR: malformed or truncated media container (FAILED_TRUNCATED_CONTAINER): PNG missing IEND terminator chunk",
+        "xssTriggered": false
+      },
+      "cancelTest": {
+        "cancelledCorrectly": true
+      },
+      "modelAudit": {
+        "skipped": false,
+        "deviceLossOut": {
+          "skipped": false,
+          "watermarkResult": {
+            "model_sha256": "sha256:ee3268f057c9dabef680e169302f5973d0589feea86189ed229a896cc3aa88df",
+            "requested_ep": "wasm",
+            "actual_ep": "wasm",
+            "fallback_reason": null,
+            "output_dims": [
+              1,
+              100
+            ],
+            "mean_abs_logit_preview": 0.048755
+          },
+          "capabilities": [
+            {
+              "schema_version": "cryptolens.runtime_capability.v1",
+              "backend": "wasm_simd",
+              "requested_provider": "wasm-simd",
+              "actual_provider": "wasm-simd",
+              "outcome": "supported",
+              "browser_user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+              "adapter_vendor": null,
+              "adapter_architecture": null,
+              "adapter_description": null,
+              "is_software_renderer": false,
+              "hardware_accelerated_verified": false,
+              "wasm_simd_supported": true,
+              "cross_origin_isolated": true,
+              "threading_supported": true,
+              "max_buffer_size_bytes": null,
+              "max_storage_buffer_binding_size_bytes": null,
+              "failure_reason": null,
+              "fallback_from": null
+            },
+            {
+              "schema_version": "cryptolens.runtime_capability.v1",
+              "backend": "webgpu",
+              "requested_provider": "webgpu",
+              "actual_provider": "wasm",
+              "outcome": "runtime_failure",
+              "browser_user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+              "adapter_vendor": null,
+              "adapter_architecture": null,
+              "adapter_description": null,
+              "is_software_renderer": false,
+              "hardware_accelerated_verified": false,
+              "wasm_simd_supported": true,
+              "cross_origin_isolated": true,
+              "threading_supported": true,
+              "max_buffer_size_bytes": null,
+              "max_storage_buffer_binding_size_bytes": null,
+              "failure_reason": "navigator.gpu.requestAdapter() returned null (no WebGPU adapter exposed)",
+              "fallback_from": "webgpu"
+            }
+          ],
+          "stageTimingsMs": {
+            "wasm_init": 54.08999999985099,
+            "capability_probe": 1.3100000005215406,
+            "ingestion": 0.26999999955296516,
+            "c2pa": 10.805000001564622,
+            "model_load": 914.1549999993294,
+            "preprocess": 49.85499999858439,
+            "inference": 163.160000000149,
+            "postprocess": 0.08499999903142452,
+            "reconcile": 0.8449999988079071
+          }
+        },
+        "tamperCheck": {
+          "rejectedTamperedModel": true,
+          "error": "Error: WORKER_EXECUTION_ERROR: MODEL_HASH_MISMATCH: expected=sha256:ee3268f057c9dabef680e169302f5973d0589feea86189ed229a896cc3aa88df actual=sha256:a24dc6ceb19f4258b0ffa32504acf6a2a29771addf9ed2a11f8b41650899362d"
+        },
+        "benchNoReuse": {
+          "capabilitiesBefore": [
+            {
+              "schema_version": "cryptolens.runtime_capability.v1",
+              "backend": "wasm_simd",
+              "requested_provider": "wasm-simd",
+              "actual_provider": "wasm-simd",
+              "outcome": "supported",
+              "browser_user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+              "adapter_vendor": null,
+              "adapter_architecture": null,
+              "adapter_description": null,
+              "is_software_renderer": false,
+              "hardware_accelerated_verified": false,
+              "wasm_simd_supported": true,
+              "cross_origin_isolated": true,
+              "threading_supported": true,
+              "max_buffer_size_bytes": null,
+              "max_storage_buffer_binding_size_bytes": null,
+              "failure_reason": null,
+              "fallback_from": null
+            },
+            {
+              "schema_version": "cryptolens.runtime_capability.v1",
+              "backend": "webgpu",
+              "requested_provider": "webgpu",
+              "actual_provider": "none",
+              "outcome": "unsupported",
+              "browser_user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+              "adapter_vendor": null,
+              "adapter_architecture": null,
+              "adapter_description": null,
+              "is_software_renderer": false,
+              "hardware_accelerated_verified": false,
+              "wasm_simd_supported": true,
+              "cross_origin_isolated": true,
+              "threading_supported": true,
+              "max_buffer_size_bytes": null,
+              "max_storage_buffer_binding_size_bytes": null,
+              "failure_reason": "navigator.gpu.requestAdapter() returned null (no WebGPU adapter exposed)",
+              "fallback_from": null
+            }
+          ],
+          "verifiedModelSha256": "sha256:ee3268f057c9dabef680e169302f5973d0589feea86189ed229a896cc3aa88df",
+          "canTryWebGpu": false,
+          "providers": {
+            "wasm": {
+              "status": "successful_execution",
+              "loadMs": 229.11500000022352,
+              "coldMs": 134.2949999999255,
+              "warmLatenciesMs": [
+                146.9050000011921,
+                133.55499999970198,
+                135.410000000149,
+                132.9699999988079,
+                131.74499999918044
+              ],
+              "outputPreview": [
+                -0.3346267342567444,
+                -0.2095518410205841,
+                -0.2958165407180786,
+                -0.10524271428585052,
+                -0.35968345403671265,
+                -0.27504995465278625,
+                -0.21809732913970947,
+                -0.02587616816163063
+              ],
+              "tensorReuse": false
+            }
+          }
+        },
+        "benchReuse": {
+          "capabilitiesBefore": [
+            {
+              "schema_version": "cryptolens.runtime_capability.v1",
+              "backend": "wasm_simd",
+              "requested_provider": "wasm-simd",
+              "actual_provider": "wasm-simd",
+              "outcome": "supported",
+              "browser_user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+              "adapter_vendor": null,
+              "adapter_architecture": null,
+              "adapter_description": null,
+              "is_software_renderer": false,
+              "hardware_accelerated_verified": false,
+              "wasm_simd_supported": true,
+              "cross_origin_isolated": true,
+              "threading_supported": true,
+              "max_buffer_size_bytes": null,
+              "max_storage_buffer_binding_size_bytes": null,
+              "failure_reason": null,
+              "fallback_from": null
+            },
+            {
+              "schema_version": "cryptolens.runtime_capability.v1",
+              "backend": "webgpu",
+              "requested_provider": "webgpu",
+              "actual_provider": "none",
+              "outcome": "unsupported",
+              "browser_user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+              "adapter_vendor": null,
+              "adapter_architecture": null,
+              "adapter_description": null,
+              "is_software_renderer": false,
+              "hardware_accelerated_verified": false,
+              "wasm_simd_supported": true,
+              "cross_origin_isolated": true,
+              "threading_supported": true,
+              "max_buffer_size_bytes": null,
+              "max_storage_buffer_binding_size_bytes": null,
+              "failure_reason": "navigator.gpu.requestAdapter() returned null (no WebGPU adapter exposed)",
+              "fallback_from": null
+            }
+          ],
+          "verifiedModelSha256": "sha256:ee3268f057c9dabef680e169302f5973d0589feea86189ed229a896cc3aa88df",
+          "canTryWebGpu": false,
+          "providers": {
+            "wasm": {
+              "status": "successful_execution",
+              "loadMs": 121.78500000014901,
+              "coldMs": 96.17500000074506,
+              "warmLatenciesMs": [
+                99.79000000096858,
+                116.30500000156462,
+                102.77999999932945,
+                93.10999999940395,
+                99.79000000096858
+              ],
+              "outputPreview": [
+                -0.3346267342567444,
+                -0.2095518410205841,
+                -0.2958165407180786,
+                -0.10524271428585052,
+                -0.35968345403671265,
+                -0.27504995465278625,
+                -0.21809732913970947,
+                -0.02587616816163063
+              ],
+              "tensorReuse": true
+            }
+          }
+        }
+      }
+    }
+  ]
+}

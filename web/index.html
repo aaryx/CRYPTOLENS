@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta
+    http-equiv="Content-Security-Policy"
+    content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self'; style-src 'self'; img-src 'self' blob: data:; object-src 'none'; connect-src 'self';"
+  />
+  <title>CRYPTOLENS Local Browser Verification Laboratory</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <main class="container">
+    <header class="header">
+      <div>
+        <h1>CRYPTOLENS Local Verification Lab (FORGEMESH)</h1>
+        <div class="subtitle">Offline-First Rust/WASM + Web Worker + Bounded ONNX Browser Harness</div>
+      </div>
+      <span id="privacyBadge" class="status-badge">Offline Mode: Zero External Network</span>
+    </header>
+
+    <section class="grid">
+      <article class="card">
+        <h2>1. Local Media &amp; Verification Controls</h2>
+        <div class="controls">
+          <label>
+            JPEG or PNG Input (processed locally, never uploaded)
+            <input id="mediaInput" type="file" accept=".jpg,.jpeg,.png,image/jpeg,image/png" />
+          </label>
+          <label>
+            Execution Profile
+            <select id="profileSelect">
+              <option value="fast">FAST (C2PA + Spatial + Classical)</option>
+              <option value="balanced" selected>BALANCED (adds bounded Watermark if ONNX supplied)</option>
+              <option value="deep_research">DEEP RESEARCH (opt-in research tier)</option>
+            </select>
+          </label>
+          <label>
+            <input id="allowWebGpu" type="checkbox" checked />
+            Prefer WebGPU when non-software hardware adapter succeeds
+          </label>
+          <label>
+            Optional Pinned Trust Anchor PEM
+            <textarea id="anchorPem" rows="2" placeholder="-----BEGIN CERTIFICATE-----"></textarea>
+          </label>
+          <label>
+            Optional Spatial Proof JSON
+            <textarea id="spatialProofJson" rows="2" placeholder="Optional cryptolens.spatial_proof.v1 JSON"></textarea>
+          </label>
+          <label>
+            Optional Local TrustMark Q Decoder ONNX (SHA-256 verified)
+            <input id="modelInput" type="file" accept=".onnx" />
+          </label>
+          <div class="button-row">
+            <button id="probeBtn" type="button" class="secondary">Probe Capabilities</button>
+            <button id="runBtn" type="button">Verify Local File</button>
+            <button id="cancelBtn" type="button" class="secondary" disabled>Cancel</button>
+            <button id="exportBtn" type="button" class="secondary" disabled>Export Audit JSON</button>
+          </div>
+          <div id="statusLine" class="subtitle">Idle — ready to verify local JPEG/PNG assets.</div>
+        </div>
+      </article>
+
+      <article class="card">
+        <h2>2. Canvas Preview &amp; Spatial Overlay</h2>
+        <canvas id="previewCanvas" width="384" height="256"></canvas>
+        <div id="axesSummary" class="subtitle">No media analyzed yet.</div>
+      </article>
+    </section>
+
+    <section class="grid">
+      <article class="card">
+        <h2>3. Hardware &amp; Runtime Capabilities</h2>
+        <pre id="capabilitiesOut">Click "Probe Capabilities" or verify a file.</pre>
+      </article>
+
+      <article class="card">
+        <h2>4. Reconciliation Verdict, Conflicts &amp; Limitations</h2>
+        <pre id="verdictOut">Awaiting verification run.</pre>
+      </article>
+    </section>
+  </main>
+
+  <script type="module" src="./dist/main.js"></script>
+</body>
+</html>

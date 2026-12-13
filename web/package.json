@@ -1,0 +1,20 @@
+{
+  "name": "cryptolens-browser-lab",
+  "version": "0.2.0",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "description": "Local-first WebAssembly, Web Worker, and WebGPU verification research harness for CRYPTOLENS (Mission 08 FORGEMESH).",
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "build": "tsc",
+    "prepare:assets": "node scripts/prepare_assets.mjs"
+  },
+  "dependencies": {
+    "onnxruntime-web": "1.31.1"
+  },
+  "devDependencies": {
+    "playwright-core": "1.66.0",
+    "typescript": "7.0.2"
+  }
+}
