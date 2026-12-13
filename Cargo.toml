@@ -4,6 +4,7 @@ members = [
     "crates/cryptolens-types",
     "crates/cryptolens-spatial",
     "crates/cryptolens-policy",
+    "crates/cryptolens-video",
     "crates/cryptolens-provenance",
     "crates/cryptolens-fixtures",
 ]
@@ -28,6 +29,7 @@ c2pa = { version = "0.92.5", default-features = false, features = ["rust_native_
 cryptolens-types = { path = "crates/cryptolens-types" }
 cryptolens-spatial = { path = "crates/cryptolens-spatial" }
 cryptolens-policy = { path = "crates/cryptolens-policy" }
+cryptolens-video = { path = "crates/cryptolens-video" }
 cryptolens-provenance = { path = "crates/cryptolens-provenance" }
 image = { version = "0.25.10", default-features = false, features = ["png", "jpeg"] }
 

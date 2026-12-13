@@ -684,6 +684,7 @@ dependencies = [
  "cryptolens-provenance",
  "cryptolens-spatial",
  "cryptolens-types",
+ "cryptolens-video",
  "serde_json",
 ]
 
@@ -708,6 +709,7 @@ dependencies = [
  "cryptolens-policy",
  "cryptolens-spatial",
  "cryptolens-types",
+ "cryptolens-video",
  "hex",
  "proptest",
  "serde",
@@ -739,6 +741,19 @@ dependencies = [
  "serde_json",
  "sha2 0.10.9",
  "thiserror 2.0.21",
+]
+
+[[package]]
+name = "cryptolens-video"
+version = "0.2.0"
+dependencies = [
+ "cryptolens-spatial",
+ "cryptolens-types",
+ "hex",
+ "proptest",
+ "serde",
+ "serde_json",
+ "sha2 0.10.9",
 ]
 
 [[package]]
