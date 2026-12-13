@@ -1,0 +1,3757 @@
+{
+  "schema_version": "cryptolens.m07_source_manifest.v1",
+  "acquired_at": "2026-12-13",
+  "summary": {
+    "total_source_clusters": 190,
+    "natural_cc0_clusters": 160,
+    "public_domain_disjoint_clusters": 10,
+    "procedural_isp_control_clusters": 20,
+    "c2pa_official_fixtures": 15,
+    "trufor_external_research_samples": 4,
+    "zero_overlap_with_m05_m06_verified": true,
+    "near_duplicate_phash_hamming_threshold": 8
+  },
+  "source_clusters": [
+    {
+      "origin": "Unsplash-CC0-via-Wikimedia",
+      "stratum": "natural_photography",
+      "wikimedia_title": "File:\"Hand-made art and design\u201d sign (Unsplash).jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:%22Hand-made_art_and_design%E2%80%9D_sign_(Unsplash).jpg",
+      "download_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e0/%22Hand-made_art_and_design%E2%80%9D_sign_%28Unsplash%29.jpg/960px-%22Hand-made_art_and_design%E2%80%9D_sign_%28Unsplash%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "license": "CC0",
+      "redistribution_allowed": true,
+      "is_synthetic": false,
+      "attribution": "Peter Miranda petermiranda",
+      "orig_dimensions": [
+        3861,
+        2390
+      ],
+      "local_relpath": "data/raw/m07_natural_cc0/unsplash_000_937182abad.jpg",
+      "sha256": "sha256:937182abade271765cc056e4b1c9f8bbe3a5afa35fa462fdc561389ff524f5dd",
+      "phash64": "69366d9620a1b5eb",
+      "bytes": 96685,
+      "source_cluster_id": "m07_src_000"
+    },
+    {
+      "origin": "Unsplash-CC0-via-Wikimedia",
+      "stratum": "natural_photography",
+      "wikimedia_title": "File:\"My Life Through A Lens\" 2016-07-06 (Unsplash).jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:%22My_Life_Through_A_Lens%22_2016-07-06_(Unsplash).jpg",
+      "download_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/30/%22My_Life_Through_A_Lens%22_2016-07-06_%28Unsplash%29.jpg/960px-%22My_Life_Through_A_Lens%22_2016-07-06_%28Unsplash%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "license": "CC0",
+      "redistribution_allowed": true,
+      "is_synthetic": false,
+      "attribution": "\"My Life Through A Lens\" bamagal",
+      "orig_dimensions": [
+        2803,
+        1869
+      ],
+      "local_relpath": "data/raw/m07_natural_cc0/unsplash_001_4bff7cb44a.jpg",
+      "sha256": "sha256:4bff7cb44a8852f7fbfaba98c5bc89e5a0a08dad3e3cacc021d5b33f38b32f7f",
+      "phash64": "71d086d92939da67",
+      "bytes": 88752,
+      "source_cluster_id": "m07_src_001"
+    },
+    {
+      "origin": "Unsplash-CC0-via-Wikimedia",
+      "stratum": "natural_photography",
+      "wikimedia_title": "File:\"Hello beautiful\u201d sign on building (Unsplash).jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:%22Hello_beautiful%E2%80%9D_sign_on_building_(Unsplash).jpg",
+      "download_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ea/%22Hello_beautiful%E2%80%9D_sign_on_building_%28Unsplash%29.jpg/960px-%22Hello_beautiful%E2%80%9D_sign_on_building_%28Unsplash%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "license": "CC0",
+      "redistribution_allowed": true,
+      "is_synthetic": false,
+      "attribution": "Ian Schneider goian",
+      "orig_dimensions": [
+        5710,
+        3812
+      ],
+      "local_relpath": "data/raw/m07_natural_cc0/unsplash_002_4e8d55711c.jpg",
+      "sha256": "sha256:4e8d55711cf0afdbff4c71ae115502cc198315e266a90e805650d7661514e4ba",
+      "phash64": "eb15d1ae8b501f61",
+      "bytes": 158358,
+      "source_cluster_id": "m07_src_002"
+    },
+    {
+      "origin": "Unsplash-CC0-via-Wikimedia",
+      "stratum": "natural_photography",
+      "wikimedia_title": "File:\"Make art not war\u201d mural (Unsplash pJu2NCjopwQ).jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:%22Make_art_not_war%E2%80%9D_mural_(Unsplash_pJu2NCjopwQ).jpg",
+      "download_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/46/%22Make_art_not_war%E2%80%9D_mural_%28Unsplash_pJu2NCjopwQ%29.jpg/960px-%22Make_art_not_war%E2%80%9D_mural_%28Unsplash_pJu2NCjopwQ%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "license": "CC0",
+      "redistribution_allowed": true,
+      "is_synthetic": false,
+      "attribution": "Randy Tarampi randytarampi",
+      "orig_dimensions": [
+        3073,
+        2195
+      ],
+      "local_relpath": "data/raw/m07_natural_cc0/unsplash_003_11eaa747d1.jpg",
+      "sha256": "sha256:11eaa747d1258aec502c7d6ef3289b8d64118ea9494f8b17951adb1261594d10",
+      "phash64": "2ee56ec75a4a3c81",
+      "bytes": 254430,
+      "source_cluster_id": "m07_src_003"
+    },
+    {
+      "origin": "Unsplash-CC0-via-Wikimedia",
+      "stratum": "natural_photography",
+      "wikimedia_title": "File:\"wink\u201d (Unsplash).jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:%22wink%E2%80%9D_(Unsplash).jpg",
+      "download_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/08/%22wink%E2%80%9D_%28Unsplash%29.jpg/960px-%22wink%E2%80%9D_%28Unsplash%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "license": "CC0",
+      "redistribution_allowed": true,
+      "is_synthetic": false,
+      "attribution": "marc liu notmarcliu",
+      "orig_dimensions": [
+        4988,
+        3312
+      ],
+      "local_relpath": "data/raw/m07_natural_cc0/unsplash_004_e515793f85.jpg",
+      "sha256": "sha256:e515793f852c982be66c5a600476cf2b875a69a2745ba33369d4118f06f81be2",
+      "phash64": "992e6626d9993267",
+      "bytes": 62631,
+      "source_cluster_id": "m07_src_004"
+    },
+    {
+      "origin": "Unsplash-CC0-via-Wikimedia",
+      "stratum": "natural_photography",
+      "wikimedia_title": "File:\"Together, we create!\u201d on brick wall (Unsplash).jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:%22Together,_we_create!%E2%80%9D_on_brick_wall_(Unsplash).jpg",
+      "download_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4f/%22Together%2C_we_create%21%E2%80%9D_on_brick_wall_%28Unsplash%29.jpg/960px-%22Together%2C_we_create%21%E2%80%9D_on_brick_wall_%28Unsplash%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "license": "CC0",
+      "redistribution_allowed": true,
+      "is_synthetic": false,
+      "attribution": "\"My Life Through A Lens\" bamagal",
+      "orig_dimensions": [
+        3052,
+        1717
+      ],
+      "local_relpath": "data/raw/m07_natural_cc0/unsplash_005_f1f3b966e0.jpg",
+      "sha256": "sha256:f1f3b966e02f3ddf12df4ec066c11ea351bf9a105106287d84cccdfabc59b43c",
+      "phash64": "81c1760a3e6edbc9",
+      "bytes": 240731,
+      "source_cluster_id": "m07_src_005"
+    },
+    {
+      "origin": "Unsplash-CC0-via-Wikimedia",
+      "stratum": "natural_photography",
+      "wikimedia_title": "File:'Friendship alleys' in Yazd, Iran. (Unsplash).jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:%27Friendship_alleys%27_in_Yazd,_Iran._(Unsplash).jpg",
+      "download_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/38/%27Friendship_alleys%27_in_Yazd%2C_Iran._%28Unsplash%29.jpg/960px-%27Friendship_alleys%27_in_Yazd%2C_Iran._%28Unsplash%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "license": "CC0",
+      "redistribution_allowed": true,
+      "is_synthetic": false,
+      "attribution": "Sander van Dijk sandervd",
+      "orig_dimensions": [
+        4808,
+        3205
+      ],
+      "local_relpath": "data/raw/m07_natural_cc0/unsplash_006_d1122815bc.jpg",
+      "sha256": "sha256:d1122815bc75f241c9b8948dbaa5f2afd76c85efbc7a26068206578cce4423bc",
+      "phash64": "9831db3d33d8e483",
+      "bytes": 68147,
+      "source_cluster_id": "m07_src_006"
+    },
+    {
+      "origin": "Unsplash-CC0-via-Wikimedia",
+      "stratum": "natural_photography",
+      "wikimedia_title": "File:(NOT A) Drone view of golden gate bridge (Unsplash).jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:(NOT_A)_Drone_view_of_golden_gate_bridge_(Unsplash).jpg",
+      "download_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d3/%28NOT_A%29_Drone_view_of_golden_gate_bridge_%28Unsplash%29.jpg/960px-%28NOT_A%29_Drone_view_of_golden_gate_bridge_%28Unsplash%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "license": "CC0",
+      "redistribution_allowed": true,
+      "is_synthetic": false,
+      "attribution": "Chris Leipelt cleipelt",
+      "orig_dimensions": [
+        4623,
+        2942
+      ],
+      "local_relpath": "data/raw/m07_natural_cc0/unsplash_007_6f100dd714.jpg",
+      "sha256": "sha256:6f100dd714309e741b35e1dcffc8d67a872773f2e5c6ae629bdb6a4335e39f16",
+      "phash64": "d21b6d498d33c723",
+      "bytes": 203236,
+      "source_cluster_id": "m07_src_007"
+    },
+    {
+      "origin": "Unsplash-CC0-via-Wikimedia",
+      "stratum": "natural_photography",
+      "wikimedia_title": "File:042217 (Unsplash).jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:042217_(Unsplash).jpg",
+      "download_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d4/042217_%28Unsplash%29.jpg/960px-042217_%28Unsplash%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "license": "CC0",
+      "redistribution_allowed": true,
+      "is_synthetic": false,
+      "attribution": "Omair Khan omairk",
+      "orig_dimensions": [
+        4784,
+        3189
+      ],
+      "local_relpath": "data/raw/m07_natural_cc0/unsplash_008_2afb0e720e.jpg",
+      "sha256": "sha256:2afb0e720ef8fa923c51dd31b2c91bee8c101101bd902757086b88941b3af7c9",
+      "phash64": "56e9244aeacd3c33",
+      "bytes": 112728,
+      "source_cluster_id": "m07_src_008"
+    },
+    {
+      "origin": "Unsplash-CC0-via-Wikimedia",
+      "stratum": "natural_photography",
+      "wikimedia_title": "File:1-u002F2 of a dome (Unsplash).jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:1-u002F2_of_a_dome_(Unsplash).jpg",
+      "download_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/27/1-u002F2_of_a_dome_%28Unsplash%29.jpg/960px-1-u002F2_of_a_dome_%28Unsplash%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "license": "CC0",
+      "redistribution_allowed": true,
+      "is_synthetic": false,
+      "attribution": "Hayden Hunt haydenhunt",
+      "orig_dimensions": [
+        3072,
+        3840
+      ],
+      "local_relpath": "data/raw/m07_natural_cc0/unsplash_009_204fe2e8e6.jpg",
+      "sha256": "sha256:204fe2e8e6fabfa8fd4342a25ec7ffec14262278f94fe5a60a8530a4f54490cd",
+      "phash64": "268e17b8f0630fd5",
+      "bytes": 313100,
+      "source_cluster_id": "m07_src_009"
+    },
+    {
+      "origin": "Unsplash-CC0-via-Wikimedia",
+      "stratum": "natural_photography",
+      "wikimedia_title": "File:10 Bands. 50 Bands. 100 Bands- (Unsplash).jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:10_Bands._50_Bands._100_Bands-_(Unsplash).jpg",
+      "download_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/56/10_Bands._50_Bands._100_Bands-_%28Unsplash%29.jpg/960px-10_Bands._50_Bands._100_Bands-_%28Unsplash%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "license": "CC0",
+      "redistribution_allowed": true,
+      "is_synthetic": false,
+      "attribution": "Khachik Simonian khachiksimonian",
+      "orig_dimensions": [
+        5184,
+        3456
+      ],
+      "local_relpath": "data/raw/m07_natural_cc0/unsplash_010_11ae100fcb.jpg",
+      "sha256": "sha256:11ae100fcb9c62365de04755fece7739ccbb398eabf48602689df862f8655f65",
+      "phash64": "1ff80fec64d2cc03",
+      "bytes": 207218,
+      "source_cluster_id": "m07_src_010"
+    },
+    {
+      "origin": "Unsplash-CC0-via-Wikimedia",
+      "stratum": "natural_photography",
+      "wikimedia_title": "File:10,000 Ft (Unsplash).jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:10,000_Ft_(Unsplash).jpg",
+      "download_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c3/10%2C000_Ft_%28Unsplash%29.jpg/960px-10%2C000_Ft_%28Unsplash%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "license": "CC0",
+      "redistribution_allowed": true,
+      "is_synthetic": false,
+      "attribution": "Lisa Ung lisau04",
+      "orig_dimensions": [
+        4896,
+        3264
+      ],
+      "local_relpath": "data/raw/m07_natural_cc0/unsplash_011_a587139275.jpg",
+      "sha256": "sha256:a5871392752dcf4ee18382d97e3ff4782037de8515010125879751c5b5178b85",
+      "phash64": "491c4c8656e773f1",
+      "bytes": 259143,
+      "source_cluster_id": "m07_src_011"
+    },
+    {
+      "origin": "Unsplash-CC0-via-Wikimedia",
+      "stratum": "natural_photography",
+      "wikimedia_title": "File:100DaysOfCode (Unsplash).jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:100DaysOfCode_(Unsplash).jpg",
+      "download_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/07/100DaysOfCode_%28Unsplash%29.jpg/960px-100DaysOfCode_%28Unsplash%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "license": "CC0",
+      "redistribution_allowed": true,
+      "is_synthetic": false,
+      "attribution": "Lewis Ngugi ngeshlew",
+      "orig_dimensions": [
+        4117,
+        2972
+      ],
+      "local_relpath": "data/raw/m07_natural_cc0/unsplash_012_0c9a103753.jpg",
+      "sha256": "sha256:0c9a103753a9a1eb089aeed8f4b454f541412519e664bb3764b5937f41174ab8",
+      "phash64": "aea4e2f26267250f",
+      "bytes": 147646,
+      "source_cluster_id": "m07_src_012"
+    },
+    {
+      "origin": "Unsplash-CC0-via-Wikimedia",
+      "stratum": "natural_photography",
+      "wikimedia_title": "File:102-stop elevator ride to heaven (Unsplash).jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:102-stop_elevator_ride_to_heaven_(Unsplash).jpg",
+      "download_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ae/102-stop_elevator_ride_to_heaven_%28Unsplash%29.jpg/960px-102-stop_elevator_ride_to_heaven_%28Unsplash%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "license": "CC0",
+      "redistribution_allowed": true,
+      "is_synthetic": false,
+      "attribution": "Mark Asthoff qa9de",
+      "orig_dimensions": [
+        5559,
+        3706
+      ],
+      "local_relpath": "data/raw/m07_natural_cc0/unsplash_013_68a0a1e673.jpg",
+      "sha256": "sha256:68a0a1e6737e03cc0ded6bb5b0faf2752cae08e98fa5274aec051284d23e3a2c",
+      "phash64": "76cf8f52703c8383",
+      "bytes": 189200,
+      "source_cluster_id": "m07_src_013"
+    },
+    {
+      "origin": "Unsplash-CC0-via-Wikimedia",
+      "stratum": "natural_photography",
+      "wikimedia_title": "File:1022 SW Stark St, Portland, United States (Unsplash).jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:1022_SW_Stark_St,_Portland,_United_States_(Unsplash).jpg",
+      "download_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4d/1022_SW_Stark_St%2C_Portland%2C_United_States_%28Unsplash%29.jpg/960px-1022_SW_Stark_St%2C_Portland%2C_United_States_%28Unsplash%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "license": "CC0",
+      "redistribution_allowed": true,
+      "is_synthetic": false,
+      "attribution": "Bill Anastas banastas",
+      "orig_dimensions": [
+        7360,
+        4912
+      ],
+      "local_relpath": "data/raw/m07_natural_cc0/unsplash_014_9e4d087951.jpg",
+      "sha256": "sha256:9e4d08795103854351229041c669d15b10b51264157bff3fa6638e5a46138353",
+      "phash64": "d6f88d23cc9ef009",
+      "bytes": 141495,
+      "source_cluster_id": "m07_src_014"
+    },
+    {
+      "origin": "Unsplash-CC0-via-Wikimedia",
+      "stratum": "natural_photography",
+      "wikimedia_title": "File:10th Street Bridge, Pittsburgh, United States (Unsplash).jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:10th_Street_Bridge,_Pittsburgh,_United_States_(Unsplash).jpg",
+      "download_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1c/10th_Street_Bridge%2C_Pittsburgh%2C_United_States_%28Unsplash%29.jpg/960px-10th_Street_Bridge%2C_Pittsburgh%2C_United_States_%28Unsplash%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "license": "CC0",
+      "redistribution_allowed": true,
+      "is_synthetic": false,
+      "attribution": "Willie Fineberg willie_f",
+      "orig_dimensions": [
+        5732,
+        4000
+      ],
+      "local_relpath": "data/raw/m07_natural_cc0/unsplash_015_cbfefba8bf.jpg",
+      "sha256": "sha256:cbfefba8bfb7e7278ae4c9936a7291be2ca046fba9dfab46011b25592190f295",
+      "phash64": "c0ace99430ee9f93",
+      "bytes": 150336,
+      "source_cluster_id": "m07_src_015"
+    },
+    {
+      "origin": "Unsplash-CC0-via-Wikimedia",
+      "stratum": "natural_photography",
+      "wikimedia_title": "File:11 Beacon St, Boston, United States (Unsplash).jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:11_Beacon_St,_Boston,_United_States_(Unsplash).jpg",
+      "download_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ab/11_Beacon_St%2C_Boston%2C_United_States_%28Unsplash%29.jpg/960px-11_Beacon_St%2C_Boston%2C_United_States_%28Unsplash%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "license": "CC0",
+      "redistribution_allowed": true,
+      "is_synthetic": false,
+      "attribution": "Matthew Landers mlanders87",
+      "orig_dimensions": [
+        3936,
+        2624
+      ],
+      "local_relpath": "data/raw/m07_natural_cc0/unsplash_016_b983e40986.jpg",
+      "sha256": "sha256:b983e40986fe0f8edb354dd17bb9de767aa0cc1e4af95a0c188bb84879ce1b3a",
+      "phash64": "bca28b2ce6da09ad",
+      "bytes": 121628,
+      "source_cluster_id": "m07_src_016"
+    },
+    {
+      "origin": "Unsplash-CC0-via-Wikimedia",
+      "stratum": "natural_photography",
+      "wikimedia_title": "File:1145 Market St, San Francisco, United States (Unsplash).jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:1145_Market_St,_San_Francisco,_United_States_(Unsplash).jpg",
+      "download_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/81/1145_Market_St%2C_San_Francisco%2C_United_States_%28Unsplash%29.jpg/960px-1145_Market_St%2C_San_Francisco%2C_United_States_%28Unsplash%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "license": "CC0",
+      "redistribution_allowed": true,
+      "is_synthetic": false,
+      "attribution": "Andrew Collins andrewcollins",
+      "orig_dimensions": [
+        4908,
+        3244
+      ],
+      "local_relpath": "data/raw/m07_natural_cc0/unsplash_017_1dcf7aa6a5.jpg",
+      "sha256": "sha256:1dcf7aa6a5cde379e6d38ff2ea69dc80fc1f56dab4cbd398b239c4388bda6207",
+      "phash64": "41f609f2ed02fd0b",
+      "bytes": 55023,
+      "source_cluster_id": "m07_src_017"
+    },
+    {
+      "origin": "Unsplash-CC0-via-Wikimedia",
+      "stratum": "natural_photography",
+      "wikimedia_title": "File:11 Depot St, Concord, United States (Unsplash).jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:11_Depot_St,_Concord,_United_States_(Unsplash).jpg",
+      "download_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/33/11_Depot_St%2C_Concord%2C_United_States_%28Unsplash%29.jpg/960px-11_Depot_St%2C_Concord%2C_United_States_%28Unsplash%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "license": "CC0",
+      "redistribution_allowed": true,
+      "is_synthetic": false,
+      "attribution": "Michael Browning michaelwb",
+      "orig_dimensions": [
+        5694,
+        3796
+      ],
+      "local_relpath": "data/raw/m07_natural_cc0/unsplash_018_7ddbd4f0fb.jpg",
+      "sha256": "sha256:7ddbd4f0fb27540533d07b53f915e7ad2552a595d3e75a6c2577287fb0a07bd1",
+      "phash64": "a54873bff2bc0603",
+      "bytes": 131477,
+      "source_cluster_id": "m07_src_018"
+    },
+    {
+      "origin": "Unsplash-CC0-via-Wikimedia",
+      "stratum": "natural_photography",
+      "wikimedia_title": "File:11gemiler(VolkanOlmez).jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:11gemiler(VolkanOlmez).jpg",
+      "download_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fa/11gemiler%28VolkanOlmez%29.jpg/960px-11gemiler%28VolkanOlmez%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "license": "CC0",
+      "redistribution_allowed": true,
+      "is_synthetic": false,
+      "attribution": "Volkan Olmez",
+      "orig_dimensions": [
+        4896,
+        2760
+      ],
+      "local_relpath": "data/raw/m07_natural_cc0/unsplash_019_9f63c16bfe.jpg",
+      "sha256": "sha256:9f63c16bfe823c49520cbeeae13a1ef7009c29e0c46496f764ce3794c6971733",
+      "phash64": "cff897f883781501",
+      "bytes": 19201,
+      "source_cluster_id": "m07_src_019"
+    },
+    {
+      "origin": "Unsplash-CC0-via-Wikimedia",
+      "stratum": "natural_photography",
+      "wikimedia_title": "File:120 E 8th St, Los Angeles, United States (Unsplash).jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:120_E_8th_St,_Los_Angeles,_United_States_(Unsplash).jpg",
+      "download_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d5/120_E_8th_St%2C_Los_Angeles%2C_United_States_%28Unsplash%29.jpg/960px-120_E_8th_St%2C_Los_Angeles%2C_United_States_%28Unsplash%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "license": "CC0",
+      "redistribution_allowed": true,
+      "is_synthetic": false,
+      "attribution": "Breather breather",
+      "orig_dimensions": [
+        3612,
+        2314
+      ],
+      "local_relpath": "data/raw/m07_natural_cc0/unsplash_020_beeee68e11.jpg",
+      "sha256": "sha256:beeee68e11636d9f4d0c7bef86eddb044f706e421e38db661e6d7f6c1c7c2f5e",
+      "phash64": "6eb41b4fa45a8563",
+      "bytes": 135885,
+      "source_cluster_id": "m07_src_020"
+    },
+    {
+      "origin": "Unsplash-CC0-via-Wikimedia",
+      "stratum": "natural_photography",
+      "wikimedia_title": "File:120 E 8th Street, Los Angeles, California (Unsplash).jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:120_E_8th_Street,_Los_Angeles,_California_(Unsplash).jpg",
+      "download_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/63/120_E_8th_Street%2C_Los_Angeles%2C_California_%28Unsplash%29.jpg/960px-120_E_8th_Street%2C_Los_Angeles%2C_California_%28Unsplash%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "license": "CC0",
+      "redistribution_allowed": true,
+      "is_synthetic": false,
+      "attribution": "Breather breather",
+      "orig_dimensions": [
+        3600,
+        2400
+      ],
+      "local_relpath": "data/raw/m07_natural_cc0/unsplash_021_58861fbb66.jpg",
+      "sha256": "sha256:58861fbb66872c12a61eef5a865c27fc2b49d0c0bdaea3d92d8950522f87171e",
+      "phash64": "cd75abae1944192b",
+      "bytes": 91171,
+      "source_cluster_id": "m07_src_021"
+    },
+    {
+      "origin": "Unsplash-CC0-via-Wikimedia",
+      "stratum": "natural_photography",
+      "wikimedia_title": "File:12 Apostles Carpark, Princetown, Australia (Unsplash).jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:12_Apostles_Carpark,_Princetown,_Australia_(Unsplash).jpg",
+      "download_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9f/12_Apostles_Carpark%2C_Princetown%2C_Australia_%28Unsplash%29.jpg/960px-12_Apostles_Carpark%2C_Princetown%2C_Australia_%28Unsplash%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "license": "CC0",
+      "redistribution_allowed": true,
+      "is_synthetic": false,
+      "attribution": "Stas Kulesh kulesh",
+      "orig_dimensions": [
+        5095,
+        4983
+      ],
+      "local_relpath": "data/raw/m07_natural_cc0/unsplash_022_ad353b27bd.jpg",
+      "sha256": "sha256:ad353b27bd22aa2acc3d76152e5cfe9e227fcad5f9ec523f6b0934b00859cf02",
+      "phash64": "ac935aac508e07fd",
+      "bytes": 295921,
+      "source_cluster_id": "m07_src_022"
+    },
+    {
+      "origin": "Unsplash-CC0-via-Wikimedia",
+      "stratum": "natural_photography",
+      "wikimedia_title": "File:1235 Ala Kapuna St, Honolulu, United States (Unsplash).jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:1235_Ala_Kapuna_St,_Honolulu,_United_States_(Unsplash).jpg",
+      "download_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e8/1235_Ala_Kapuna_St%2C_Honolulu%2C_United_States_%28Unsplash%29.jpg/960px-1235_Ala_Kapuna_St%2C_Honolulu%2C_United_States_%28Unsplash%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "license": "CC0",
+      "redistribution_allowed": true,
+      "is_synthetic": false,
+      "attribution": "Coby Shimabukuro cobyshimabukuro",
+      "orig_dimensions": [
+        5184,
+        3456
+      ],
+      "local_relpath": "data/raw/m07_natural_cc0/unsplash_023_39ba52768d.jpg",
+      "sha256": "sha256:39ba52768dc48de96788cf8c335f16dba7cafb6c5d567b958c3262ddf19f95ed",
+      "phash64": "26d4f536d65456a1",
+      "bytes": 209330,
+      "source_cluster_id": "m07_src_023"
+    },
+    {
+      "origin": "Unsplash-CC0-via-Wikimedia",
+      "stratum": "natural_photography",
+      "wikimedia_title": "File:153 W 27th St, New York, United States (Unsplash).jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:153_W_27th_St,_New_York,_United_States_(Unsplash).jpg",
+      "download_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d0/153_W_27th_St%2C_New_York%2C_United_States_%28Unsplash%29.jpg/960px-153_W_27th_St%2C_New_York%2C_United_States_%28Unsplash%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "license": "CC0",
+      "redistribution_allowed": true,
+      "is_synthetic": false,
+      "attribution": "Breather breather",
+      "orig_dimensions": [
+        5517,
+        3678
+      ],
+      "local_relpath": "data/raw/m07_natural_cc0/unsplash_024_ee20bdc42c.jpg",
+      "sha256": "sha256:ee20bdc42ce67682c20b9f417d87119d69941c8850881766a2bd822350a183d8",
+      "phash64": "6994ceadf223ad41",
+      "bytes": 75522,
+      "source_cluster_id": "m07_src_024"
+    },
+    {
+      "origin": "Unsplash-CC0-via-Wikimedia",
+      "stratum": "natural_photography",
+      "wikimedia_title": "File:1421 S Old Baltimore Pike, Newark, United States (Unsplash).jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:1421_S_Old_Baltimore_Pike,_Newark,_United_States_(Unsplash).jpg",
+      "download_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/da/1421_S_Old_Baltimore_Pike%2C_Newark%2C_United_States_%28Unsplash%29.jpg/960px-1421_S_Old_Baltimore_Pike%2C_Newark%2C_United_States_%28Unsplash%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "license": "CC0",
+      "redistribution_allowed": true,
+      "is_synthetic": false,
+      "attribution": "Mike Petrucci mikepetrucci",
+      "orig_dimensions": [
+        3204,
+        2136
+      ],
+      "local_relpath": "data/raw/m07_natural_cc0/unsplash_025_c7be2e0cfd.jpg",
+      "sha256": "sha256:c7be2e0cfd997ea3ce031d3f51caa9a46064c6671eaf343750d5822070daa480",
+      "phash64": "5cf43664914bf30d",
+      "bytes": 162834,
+      "source_cluster_id": "m07_src_025"
+    },
+    {
+      "origin": "Unsplash-CC0-via-Wikimedia",
+      "stratum": "natural_photography",
+      "wikimedia_title": "File:15th street stop (Unsplash).jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:15th_street_stop_(Unsplash).jpg",
+      "download_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ef/15th_street_stop_%28Unsplash%29.jpg/960px-15th_street_stop_%28Unsplash%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "license": "CC0",
+      "redistribution_allowed": true,
+      "is_synthetic": false,
+      "attribution": "Joren Frielink jorenfrielink",
+      "orig_dimensions": [
+        4256,
+        2832
+      ],
+      "local_relpath": "data/raw/m07_natural_cc0/unsplash_026_6ef9ce158d.jpg",
+      "sha256": "sha256:6ef9ce158dcdafe8f5141d711373a6ec22b6a725773ee54ce3f1a9f0e0eba614",
+      "phash64": "dae6ae59436c4835",
+      "bytes": 131947,
+      "source_cluster_id": "m07_src_026"
+    },
+    {
+      "origin": "Unsplash-CC0-via-Wikimedia",
+      "stratum": "natural_photography",
+      "wikimedia_title": "File:15A Hanover St interior (Unsplash).jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:15A_Hanover_St_interior_(Unsplash).jpg",
+      "download_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/00/15A_Hanover_St_interior_%28Unsplash%29.jpg/960px-15A_Hanover_St_interior_%28Unsplash%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "license": "CC0",
+      "redistribution_allowed": true,
+      "is_synthetic": false,
+      "attribution": "Breather breather",
+      "orig_dimensions": [
+        5249,
+        3499
+      ],
+      "local_relpath": "data/raw/m07_natural_cc0/unsplash_027_19fe038879.jpg",
+      "sha256": "sha256:19fe03887927cb6d278bb1d08b0a13d6c030a9aef5def1a7c197c0811915e6ae",
+      "phash64": "cc3ce30c6cc91f39",
+      "bytes": 157712,
+      "source_cluster_id": "m07_src_027"
+    },
+    {
+      "origin": "Unsplash-CC0-via-Wikimedia",
+      "stratum": "natural_photography",
+      "wikimedia_title": "File:16004 Devonshire St, Los Angeles, United States (Unsplash).jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:16004_Devonshire_St,_Los_Angeles,_United_States_(Unsplash).jpg",
+      "download_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/15/16004_Devonshire_St%2C_Los_Angeles%2C_United_States_%28Unsplash%29.jpg/960px-16004_Devonshire_St%2C_Los_Angeles%2C_United_States_%28Unsplash%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "license": "CC0",
+      "redistribution_allowed": true,
+      "is_synthetic": false,
+      "attribution": "Hugo Alfredo Aguilar Jr onexmost",
+      "orig_dimensions": [
+        4272,
+        2848
+      ],
+      "local_relpath": "data/raw/m07_natural_cc0/unsplash_028_a73cbc63a0.jpg",
+      "sha256": "sha256:a73cbc63a030718b12ae111ceb71e14360a9f5292c7d134dd59614577f5a6981",
+      "phash64": "07e0b9c6c9cc347b",
+      "bytes": 133286,
+      "source_cluster_id": "m07_src_028"
+    },
+    {
+      "origin": "Unsplash-CC0-via-Wikimedia",
+      "stratum": "natural_photography",
+      "wikimedia_title": "File:1611 Telegraph Ave, Oakland, United States (Unsplash).jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:1611_Telegraph_Ave,_Oakland,_United_States_(Unsplash).jpg",
+      "download_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4d/1611_Telegraph_Ave%2C_Oakland%2C_United_States_%28Unsplash%29.jpg/960px-1611_Telegraph_Ave%2C_Oakland%2C_United_States_%28Unsplash%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "license": "CC0",
+      "redistribution_allowed": true,
+      "is_synthetic": false,
+      "attribution": "Breather breather",
+      "orig_dimensions": [
+        4928,
+        3280
+      ],
+      "local_relpath": "data/raw/m07_natural_cc0/unsplash_029_8f58a7328d.jpg",
+      "sha256": "sha256:8f58a7328d46efe7070c6983e8d03693fdc3a0ff3f5f5f058f1f5b78cba2cbc8",
+      "phash64": "d988233689d8a7d7",
+      "bytes": 61801,
+      "source_cluster_id": "m07_src_029"
+    },
+    {
+      "origin": "Unsplash-CC0-via-Wikimedia",
+      "stratum": "natural_photography",
+      "wikimedia_title": "File:16825 Co Rd 162, Nathrop, United States (Unsplash).jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:16825_Co_Rd_162,_Nathrop,_United_States_(Unsplash).jpg",
+      "download_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/ff/16825_Co_Rd_162%2C_Nathrop%2C_United_States_%28Unsplash%29.jpg/960px-16825_Co_Rd_162%2C_Nathrop%2C_United_States_%28Unsplash%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "license": "CC0",
+      "redistribution_allowed": true,
+      "is_synthetic": false,
+      "attribution": "David Schertz dschertzphoto",
+      "orig_dimensions": [
+        7952,
+        5304
+      ],
+      "local_relpath": "data/raw/m07_natural_cc0/unsplash_030_04a38eb7ea.jpg",
+      "sha256": "sha256:04a38eb7ea36c259a0d400ff896b3d765f191c560a189a3b6d0f61e6fea5be6f",
+      "phash64": "3998464bc8b4f769",
+      "bytes": 147639,
+      "source_cluster_id": "m07_src_030"
+    },
+    {
+      "origin": "Unsplash-CC0-via-Wikimedia",
+      "stratum": "natural_photography",
+      "wikimedia_title": "File:1731 Berkeley Avenue, Los Angeles, California (Unsplash).jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:1731_Berkeley_Avenue,_Los_Angeles,_California_(Unsplash).jpg",
+      "download_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/23/1731_Berkeley_Avenue%2C_Los_Angeles%2C_California_%28Unsplash%29.jpg/960px-1731_Berkeley_Avenue%2C_Los_Angeles%2C_California_%28Unsplash%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "license": "CC0",
+      "redistribution_allowed": true,
+      "is_synthetic": false,
+      "attribution": "Breather breather",
+      "orig_dimensions": [
+        3542,
+        2387
+      ],
+      "local_relpath": "data/raw/m07_natural_cc0/unsplash_031_e791e1c7c1.jpg",
+      "sha256": "sha256:e791e1c7c1922301b6c72cdf27585d99105625badd00ff6d004adb09ce14e180",
+      "phash64": "0cbf70639649b695",
+      "bytes": 209196,
+      "source_cluster_id": "m07_src_031"
+    },
+    {
+      "origin": "Unsplash-CC0-via-Wikimedia",
+      "stratum": "natural_photography",
+      "wikimedia_title": "File:2 Arctic Foxes, in blue and white morphs, central Iceland (Unsplash).jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:2_Arctic_Foxes,_in_blue_and_white_morphs,_central_Iceland_(Unsplash).jpg",
+      "download_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d2/2_Arctic_Foxes%2C_in_blue_and_white_morphs%2C_central_Iceland_%28Unsplash%29.jpg/960px-2_Arctic_Foxes%2C_in_blue_and_white_morphs%2C_central_Iceland_%28Unsplash%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "license": "CC0",
+      "redistribution_allowed": true,
+      "is_synthetic": false,
+      "attribution": "Jonatan Pie r3dmax",
+      "orig_dimensions": [
+        7112,
+        4736
+      ],
+      "local_relpath": "data/raw/m07_natural_cc0/unsplash_032_bf9ca0d9f1.jpg",
+      "sha256": "sha256:bf9ca0d9f1a4e1aea9a7474c1fac00c7a73badfe4fe0a429afcedb33636b51b1",
+      "phash64": "7c23dce38c30738d",
+      "bytes": 59408,
+      "source_cluster_id": "m07_src_032"
+    },
+    {
+      "origin": "Unsplash-CC0-via-Wikimedia",
+      "stratum": "natural_photography",
+      "wikimedia_title": "File:18 Broad St, Charleston, United States (Unsplash).jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:18_Broad_St,_Charleston,_United_States_(Unsplash).jpg",
+      "download_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a7/18_Broad_St%2C_Charleston%2C_United_States_%28Unsplash%29.jpg/960px-18_Broad_St%2C_Charleston%2C_United_States_%28Unsplash%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "license": "CC0",
+      "redistribution_allowed": true,
+      "is_synthetic": false,
+      "attribution": "Adam DeHaven adamdehaven",
+      "orig_dimensions": [
+        5329,
+        3553
+      ],
+      "local_relpath": "data/raw/m07_natural_cc0/unsplash_033_d9cd1d416f.jpg",
+      "sha256": "sha256:d9cd1d416f90c8b7d185f72a20ba6d4de096b4b06deca690f62d1015f2fc16f3",
+      "phash64": "69e023b1130b3dfd",
+      "bytes": 216297,
+      "source_cluster_id": "m07_src_033"
+    },
+    {
+      "origin": "Unsplash-CC0-via-Wikimedia",
+      "stratum": "natural_photography",
+      "wikimedia_title": "File:2 sleepy (Unsplash).jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:2_sleepy_(Unsplash).jpg",
+      "download_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/ff/2_sleepy_%28Unsplash%29.jpg/960px-2_sleepy_%28Unsplash%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "license": "CC0",
+      "redistribution_allowed": true,
+      "is_synthetic": false,
+      "attribution": "Olya Kuzovkina o_l_l_a",
+      "orig_dimensions": [
+        5184,
+        3456
+      ],
+      "local_relpath": "data/raw/m07_natural_cc0/unsplash_034_0b8a33687c.jpg",
+      "sha256": "sha256:0b8a33687c890356af7f18ca0ffa11e61c158c7a7d17ed9e6c971bd512f3cdd0",
+      "phash64": "6369ccdab29e4c61",
+      "bytes": 124899,
+      "source_cluster_id": "m07_src_034"
+    },
+    {
+      "origin": "Unsplash-CC0-via-Wikimedia",
+      "stratum": "natural_photography",
+      "wikimedia_title": "File:21 Poland St, London, United Kingdom (Unsplash).jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:21_Poland_St,_London,_United_Kingdom_(Unsplash).jpg",
+      "download_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/30/21_Poland_St%2C_London%2C_United_Kingdom_%28Unsplash%29.jpg/960px-21_Poland_St%2C_London%2C_United_Kingdom_%28Unsplash%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "license": "CC0",
+      "redistribution_allowed": true,
+      "is_synthetic": false,
+      "attribution": "Breather breather",
+      "orig_dimensions": [
+        5606,
+        3738
+      ],
+      "local_relpath": "data/raw/m07_natural_cc0/unsplash_035_7c885fda90.jpg",
+      "sha256": "sha256:7c885fda906f939d993a9f4938ba642823008e3241dab0e85d2549b95a2ce1e8",
+      "phash64": "70d69e6dd4620f91",
+      "bytes": 137908,
+      "source_cluster_id": "m07_src_035"
+    },
+    {
+      "origin": "Unsplash-CC0-via-Wikimedia",
+      "stratum": "natural_photography",
+      "wikimedia_title": "File:223 edit (1 of 1) (Unsplash).jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:223_edit_(1_of_1)_(Unsplash).jpg",
+      "download_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/04/223_edit_%281_of_1%29_%28Unsplash%29.jpg/960px-223_edit_%281_of_1%29_%28Unsplash%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "license": "CC0",
+      "redistribution_allowed": true,
+      "is_synthetic": false,
+      "attribution": "Kim Cafferky cafferkyphotography",
+      "orig_dimensions": [
+        5184,
+        3456
+      ],
+      "local_relpath": "data/raw/m07_natural_cc0/unsplash_036_8ae344fbdb.jpg",
+      "sha256": "sha256:8ae344fbdbfd4b90402ef39e0ebd09eeb37adc15beeee2557d35bead10a07f67",
+      "phash64": "68b7cb0ec63813e9",
+      "bytes": 133780,
+      "source_cluster_id": "m07_src_036"
+    },
+    {
+      "origin": "Unsplash-CC0-via-Wikimedia",
+      "stratum": "natural_photography",
+      "wikimedia_title": "File:22, Bridal bouquet (Unsplash).jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:22,_Bridal_bouquet_(Unsplash).jpg",
+      "download_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6a/22%2C_Bridal_bouquet_%28Unsplash%29.jpg/960px-22%2C_Bridal_bouquet_%28Unsplash%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "license": "CC0",
+      "redistribution_allowed": true,
+      "is_synthetic": false,
+      "attribution": "Alvin Mahmudov alvinmahmudov",
+      "orig_dimensions": [
+        5472,
+        3648
+      ],
+      "local_relpath": "data/raw/m07_natural_cc0/unsplash_037_79c81c5133.jpg",
+      "sha256": "sha256:79c81c5133b851b330a1e73b237bf702409efeed8847596d094c004838abdca3",
+      "phash64": "e98636be86121e79",
+      "bytes": 92817,
+      "source_cluster_id": "m07_src_037"
+    },
+    {
+      "origin": "Unsplash-CC0-via-Wikimedia",
+      "stratum": "natural_photography",
+      "wikimedia_title": "File:24 N 33rd St, Philadelphia, United States (Unsplash).jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:24_N_33rd_St,_Philadelphia,_United_States_(Unsplash).jpg",
+      "download_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f9/24_N_33rd_St%2C_Philadelphia%2C_United_States_%28Unsplash%29.jpg/960px-24_N_33rd_St%2C_Philadelphia%2C_United_States_%28Unsplash%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "license": "CC0",
+      "redistribution_allowed": true,
+      "is_synthetic": false,
+      "attribution": "Jerry Kiesewetter jerryinocmd",
+      "orig_dimensions": [
+        4928,
+        3264
+      ],
+      "local_relpath": "data/raw/m07_natural_cc0/unsplash_038_adaf4317dc.jpg",
+      "sha256": "sha256:adaf4317dc9922fd6674a97f718eecc54ca68349c0db5accf5f5d73e0446e5ba",
+      "phash64": "55f5a52919e10b67",
+      "bytes": 182571,
+      "source_cluster_id": "m07_src_038"
+    },
+    {
+      "origin": "Unsplash-CC0-via-Wikimedia",
+      "stratum": "natural_photography",
+      "wikimedia_title": "File:26 Broadway, New York, United States (Unsplash).jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:26_Broadway,_New_York,_United_States_(Unsplash).jpg",
+      "download_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7b/26_Broadway%2C_New_York%2C_United_States_%28Unsplash%29.jpg/960px-26_Broadway%2C_New_York%2C_United_States_%28Unsplash%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "license": "CC0",
+      "redistribution_allowed": true,
+      "is_synthetic": false,
+      "attribution": "Breather breather",
+      "orig_dimensions": [
+        5446,
+        3631
+      ],
+      "local_relpath": "data/raw/m07_natural_cc0/unsplash_039_3c8cc34541.jpg",
+      "sha256": "sha256:3c8cc34541186119a5a1f3b03879e192e8ba54654ac6e70713537464f90c7398",
+      "phash64": "2ec139e68678d7a1",
+      "bytes": 103384,
+      "source_cluster_id": "m07_src_039"
+    },
+    {
+      "origin": "Unsplash-CC0-via-Wikimedia",
+      "stratum": "natural_photography",
+      "wikimedia_title": "File:26 E Mallory Ave, Memphis, United States (Unsplash).jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:26_E_Mallory_Ave,_Memphis,_United_States_(Unsplash).jpg",
+      "download_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/36/26_E_Mallory_Ave%2C_Memphis%2C_United_States_%28Unsplash%29.jpg/960px-26_E_Mallory_Ave%2C_Memphis%2C_United_States_%28Unsplash%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "license": "CC0",
+      "redistribution_allowed": true,
+      "is_synthetic": false,
+      "attribution": "Khara Woods kharaoke",
+      "orig_dimensions": [
+        5544,
+        3960
+      ],
+      "local_relpath": "data/raw/m07_natural_cc0/unsplash_040_e5cb8284c0.jpg",
+      "sha256": "sha256:e5cb8284c040417f127a867acc314073002654a3b93b3f6593a633446114720c",
+      "phash64": "0da68fa62b593387",
+      "bytes": 100825,
+      "source_cluster_id": "m07_src_040"
+    },
+    {
+      "origin": "Unsplash-CC0-via-Wikimedia",
+      "stratum": "natural_photography",
+      "wikimedia_title": "File:271 Divers (Unsplash).jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:271_Divers_(Unsplash).jpg",
+      "download_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/69/271_Divers_%28Unsplash%29.jpg/960px-271_Divers_%28Unsplash%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "license": "CC0",
+      "redistribution_allowed": true,
+      "is_synthetic": false,
+      "attribution": "Adam Sherez mr_sherez",
+      "orig_dimensions": [
+        4000,
+        2291
+      ],
+      "local_relpath": "data/raw/m07_natural_cc0/unsplash_041_446be10706.jpg",
+      "sha256": "sha256:446be10706562ecc6345097df08c162ad9705c66ee67c52aac146fadfcee494e",
+      "phash64": "33619e714798394f",
+      "bytes": 93618,
+      "source_cluster_id": "m07_src_041"
+    },
+    {
+      "origin": "Unsplash-CC0-via-Wikimedia",
+      "stratum": "natural_photography",
+      "wikimedia_title": "File:240sx (Unsplash).jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:240sx_(Unsplash).jpg",
+      "download_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d0/240sx_%28Unsplash%29.jpg/960px-240sx_%28Unsplash%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "license": "CC0",
+      "redistribution_allowed": true,
+      "is_synthetic": false,
+      "attribution": "Ivan Sean ivsean",
+      "orig_dimensions": [
+        3000,
+        2000
+      ],
+      "local_relpath": "data/raw/m07_natural_cc0/unsplash_042_24bed4920e.jpg",
+      "sha256": "sha256:24bed4920e23cc1ea66f9e783475e1690b1ae625f6b6de3b8e2c316c8ea6a6e2",
+      "phash64": "c86a2a0be3b1fc33",
+      "bytes": 206388,
+      "source_cluster_id": "m07_src_042"
+    },
+    {
+      "origin": "Unsplash-CC0-via-Wikimedia",
+      "stratum": "natural_photography",
+      "wikimedia_title": "File:272 Brunswick St, Fitzroy, Australia (Unsplash).jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:272_Brunswick_St,_Fitzroy,_Australia_(Unsplash).jpg",
+      "download_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/ff/272_Brunswick_St%2C_Fitzroy%2C_Australia_%28Unsplash%29.jpg/960px-272_Brunswick_St%2C_Fitzroy%2C_Australia_%28Unsplash%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "license": "CC0",
+      "redistribution_allowed": true,
+      "is_synthetic": false,
+      "attribution": "Anthony Indraus aindraus",
+      "orig_dimensions": [
+        4592,
+        2584
+      ],
+      "local_relpath": "data/raw/m07_natural_cc0/unsplash_043_a70f72d325.jpg",
+      "sha256": "sha256:a70f72d3256fc8c60e8ecc5c28583a53f55fc0953613a2bc90d0646df30c2b78",
+      "phash64": "12567676808cefb3",
+      "bytes": 94610,
+      "source_cluster_id": "m07_src_043"
+    },
+    {
+      "origin": "Unsplash-CC0-via-Wikimedia",
+      "stratum": "natural_photography",
+      "wikimedia_title": "File:280 SL Automatic car (Unsplash Xg8teremqDc).jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:280_SL_Automatic_car_(Unsplash_Xg8teremqDc).jpg",
+      "download_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/93/280_SL_Automatic_car_%28Unsplash_Xg8teremqDc%29.jpg/960px-280_SL_Automatic_car_%28Unsplash_Xg8teremqDc%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "license": "CC0",
+      "redistribution_allowed": true,
+      "is_synthetic": false,
+      "attribution": "Clem Onojeghuo clemono2",
+      "orig_dimensions": [
+        5400,
+        3600
+      ],
+      "local_relpath": "data/raw/m07_natural_cc0/unsplash_044_eceee88f8c.jpg",
+      "sha256": "sha256:eceee88f8c21b049c010f22d31c4e53a27622171a86428437315a564f370da8b",
+      "phash64": "af7259a667195125",
+      "bytes": 130134,
+      "source_cluster_id": "m07_src_044"
+    },
+    {
+      "origin": "Unsplash-CC0-via-Wikimedia",
+      "stratum": "natural_photography",
+      "wikimedia_title": "File:2K Life (Unsplash).jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:2K_Life_(Unsplash).jpg",
+      "download_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bd/2K_Life_%28Unsplash%29.jpg/960px-2K_Life_%28Unsplash%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "license": "CC0",
+      "redistribution_allowed": true,
+      "is_synthetic": false,
+      "attribution": "Rhett Noonan rhett_noonan",
+      "orig_dimensions": [
+        7952,
+        5304
+      ],
+      "local_relpath": "data/raw/m07_natural_cc0/unsplash_045_4136470c11.jpg",
+      "sha256": "sha256:4136470c11e21587d0e6ee56cfca50138e90ef28ac1bd5b3cb96ca8ce2f212e9",
+      "phash64": "eb3c3a1c1f0e07c3",
+      "bytes": 74593,
+      "source_cluster_id": "m07_src_045"
+    },
+    {
+      "origin": "Unsplash-CC0-via-Wikimedia",
+      "stratum": "natural_photography",
+      "wikimedia_title": "File:2775 Mesa Verde Dr E, Costa Mesa, United States (Unsplash).jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:2775_Mesa_Verde_Dr_E,_Costa_Mesa,_United_States_(Unsplash).jpg",
+      "download_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cf/2775_Mesa_Verde_Dr_E%2C_Costa_Mesa%2C_United_States_%28Unsplash%29.jpg/960px-2775_Mesa_Verde_Dr_E%2C_Costa_Mesa%2C_United_States_%28Unsplash%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "license": "CC0",
+      "redistribution_allowed": true,
+      "is_synthetic": false,
+      "attribution": "Albert Dera albertdera",
+      "orig_dimensions": [
+        7630,
+        5087
+      ],
+      "local_relpath": "data/raw/m07_natural_cc0/unsplash_046_12a3259ce8.jpg",
+      "sha256": "sha256:12a3259ce87f84a8fbbf0c87664a65408f79a238bfc17e0ff919c0279fa5ac40",
+      "phash64": "883f0f2463da9f85",
+      "bytes": 232382,
+      "source_cluster_id": "m07_src_046"
+    },
+    {
+      "origin": "Unsplash-CC0-via-Wikimedia",
+      "stratum": "natural_photography",
+      "wikimedia_title": "File:2amarelos@SLuzia.JPG",
+      "source_url": "https://commons.wikimedia.org/wiki/File:2amarelos@SLuzia.JPG",
+      "download_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/22/2amarelos%40SLuzia.JPG/960px-2amarelos%40SLuzia.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "license": "CC0",
+      "redistribution_allowed": true,
+      "is_synthetic": false,
+      "attribution": "D. Gomes Ascens\u00e3o\n\nhttp://www.por7o.com/\nhttps://twitter.com/POR7O",
+      "orig_dimensions": [
+        3456,
+        2304
+      ],
+      "local_relpath": "data/raw/m07_natural_cc0/unsplash_047_333eb485db.jpg",
+      "sha256": "sha256:333eb485db7de51b816ac6c20b17520dafb490006698d2127b699f454711d5ac",
+      "phash64": "6139bee0df805353",
+      "bytes": 187781,
+      "source_cluster_id": "m07_src_047"
+    },
+    {
+      "origin": "Unsplash-CC0-via-Wikimedia",
+      "stratum": "natural_photography",
+      "wikimedia_title": "File:2piers2lighthouses.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:2piers2lighthouses.jpg",
+      "download_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4b/2piers2lighthouses.jpg/960px-2piers2lighthouses.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "license": "CC0",
+      "redistribution_allowed": true,
+      "is_synthetic": false,
+      "attribution": "Yinan Chen",
+      "orig_dimensions": [
+        2500,
+        1662
+      ],
+      "local_relpath": "data/raw/m07_natural_cc0/unsplash_048_0ead9919a1.jpg",
+      "sha256": "sha256:0ead9919a1b7bd6382a88a49047ad71691bbd4a49260458f583b4a1675254215",
+      "phash64": "54a2d964927c877b",
+      "bytes": 151750,
+      "source_cluster_id": "m07_src_048"
+    },
+    {
+      "origin": "Unsplash-CC0-via-Wikimedia",
+      "stratum": "natural_photography",
+      "wikimedia_title": "File:2sitting@seewall(byElisabettaFoco).jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:2sitting@seewall(byElisabettaFoco).jpg",
+      "download_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/28/2sitting%40seewall%28byElisabettaFoco%29.jpg/960px-2sitting%40seewall%28byElisabettaFoco%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "license": "CC0",
+      "redistribution_allowed": true,
+      "is_synthetic": false,
+      "attribution": "Elisabetta Foco",
+      "orig_dimensions": [
+        2972,
+        1932
+      ],
+      "local_relpath": "data/raw/m07_natural_cc0/unsplash_049_1149b5493d.jpg",
+      "sha256": "sha256:1149b5493d8505a37959d3884b16083eb50911fe9657c154ffa35fdb1dfaa9ea",
+      "phash64": "9a844ec23578f9ad",
+      "bytes": 165657,
+      "source_cluster_id": "m07_src_049"
+    },
+    {
+      "origin": "Pixabay-CC0-via-Wikimedia",
+      "stratum": "natural_photography",
+      "wikimedia_title": "File:\"The cross\", an anchor.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:%22The_cross%22,_an_anchor.jpg",
+      "download_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7c/%22The_cross%22%2C_an_anchor.jpg/960px-%22The_cross%22%2C_an_anchor.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "license": "CC0",
+      "redistribution_allowed": true,
+      "is_synthetic": false,
+      "attribution": "Pixabay user \"eroc1999\".",
+      "orig_dimensions": [
+        2965,
+        1458
+      ],
+      "local_relpath": "data/raw/m07_natural_cc0/pixabay_000_4af655f3ef.jpg",
+      "sha256": "sha256:4af655f3efb7a1c66e6c4427ea1c34a1ed1ca64c5edacc4f818953d9b5f46cee",
+      "phash64": "014d2727339bd9cb",
+      "bytes": 42658,
+      "source_cluster_id": "m07_src_050"
+    },
+    {
+      "origin": "Pixabay-CC0-via-Wikimedia",
+      "stratum": "natural_photography",
+      "wikimedia_title": "File:\"Cross\" (2).jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:%22Cross%22_(2).jpg",
+      "download_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/16/%22Cross%22_%282%29.jpg/960px-%22Cross%22_%282%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "license": "CC0",
+      "redistribution_allowed": true,
+      "is_synthetic": false,
+      "attribution": "\"Geralt\", Pixabay User",
+      "orig_dimensions": [
+        5928,
+        3941
+      ],
+      "local_relpath": "data/raw/m07_natural_cc0/pixabay_001_857606432d.jpg",
+      "sha256": "sha256:857606432db48b2894f8111b301338bc69a3444efaeb766eda4d710df37f535f",
+      "phash64": "b696b364484cb9b3",
+      "bytes": 40375,
+      "source_cluster_id": "m07_src_051"
+    },
+    {
+      "origin": "Pixabay-CC0-via-Wikimedia",
+      "stratum": "natural_photography",
+      "wikimedia_title": "File:\"Organizar un proyecto\".jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:%22Organizar_un_proyecto%22.jpg",
+      "download_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/52/%22Organizar_un_proyecto%22.jpg/960px-%22Organizar_un_proyecto%22.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "license": "CC0",
+      "redistribution_allowed": true,
+      "is_synthetic": false,
+      "attribution": "Geralt",
+      "orig_dimensions": [
+        3718,
+        2129
+      ],
+      "local_relpath": "data/raw/m07_natural_cc0/pixabay_002_6261391f3c.jpg",
+      "sha256": "sha256:6261391f3c7165c06febfde6fefcf55d8bb84f47dc01b4955916bf4d68296bb0",
+      "phash64": "907638e77c07da25",
+      "bytes": 101942,
+      "source_cluster_id": "m07_src_052"
+    },
+    {
+      "origin": "Pixabay-CC0-via-Wikimedia",
+      "stratum": "natural_photography",
+      "wikimedia_title": "File:\"Celestial Symphony\".jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:%22Celestial_Symphony%22.jpg",
+      "download_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6b/%22Celestial_Symphony%22.jpg/960px-%22Celestial_Symphony%22.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "license": "CC0",
+      "redistribution_allowed": true,
+      "is_synthetic": false,
+      "attribution": "bogitw",
+      "orig_dimensions": [
+        3161,
+        2107
+      ],
+      "local_relpath": "data/raw/m07_natural_cc0/pixabay_003_ef317ed3cb.jpg",
+      "sha256": "sha256:ef317ed3cb16cbd41273aecddbdac19e989e8567a143b300e60586f30ce94fd9",
+      "phash64": "cb231cdc3b34ccc3",
+      "bytes": 110434,
+      "source_cluster_id": "m07_src_053"
+    },
+    {
+      "origin": "Pixabay-CC0-via-Wikimedia",
+      "stratum": "natural_photography",
+      "wikimedia_title": "File:'The Seed'... - Flickr - KatinkavomWolfenmond.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:%27The_Seed%27..._-_Flickr_-_KatinkavomWolfenmond.jpg",
+      "download_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/86/%27The_Seed%27..._-_Flickr_-_KatinkavomWolfenmond.jpg/960px-%27The_Seed%27..._-_Flickr_-_KatinkavomWolfenmond.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "license": "CC0",
+      "redistribution_allowed": true,
+      "is_synthetic": false,
+      "attribution": "Katinka vom Wolfenmond from Germany",
+      "orig_dimensions": [
+        3507,
+        2806
+      ],
+      "local_relpath": "data/raw/m07_natural_cc0/pixabay_004_24de9d2b23.jpg",
+      "sha256": "sha256:24de9d2b231b93f6238955bd45dee941e174fdb819b804b7e62d5c05e73cec59",
+      "phash64": "3699c964663699d9",
+      "bytes": 62762,
+      "source_cluster_id": "m07_src_054"
+    },
+    {
+      "origin": "Pixabay-CC0-via-Wikimedia",
+      "stratum": "natural_photography",
+      "wikimedia_title": "File:\"Walker\" military vehicle.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:%22Walker%22_military_vehicle.jpg",
+      "download_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f5/%22Walker%22_military_vehicle.jpg/960px-%22Walker%22_military_vehicle.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "license": "CC0",
+      "redistribution_allowed": true,
+      "is_synthetic": false,
+      "attribution": "Computerizer",
+      "orig_dimensions": [
+        3500,
+        2200
+      ],
+      "local_relpath": "data/raw/m07_natural_cc0/pixabay_005_f06a343e30.jpg",
+      "sha256": "sha256:f06a343e3023e9d0166e4d43e3ec15e96f452da0d1e419e1ac858c7109b6b40f",
+      "phash64": "f2b2c81730d04f6f",
+      "bytes": 125529,
+      "source_cluster_id": "m07_src_055"
+    },
+    {
+      "origin": "Pixabay-CC0-via-Wikimedia",
+      "stratum": "natural_photography",
+      "wikimedia_title": "File:(1218241) \"Parrot bird\" Psittaciformes - Amazon, Brazil.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:(1218241)_%22Parrot_bird%22_Psittaciformes_-_Amazon,_Brazil.jpg",
+      "download_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7a/%281218241%29_%22Parrot_bird%22_Psittaciformes_-_Amazon%2C_Brazil.jpg/960px-%281218241%29_%22Parrot_bird%22_Psittaciformes_-_Amazon%2C_Brazil.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "license": "CC0",
+      "redistribution_allowed": true,
+      "is_synthetic": false,
+      "attribution": "Christian Matos",
+      "orig_dimensions": [
+        2560,
+        1600
+      ],
+      "local_relpath": "data/raw/m07_natural_cc0/pixabay_006_d70a91464f.jpg",
+      "sha256": "sha256:d70a91464f5c1caf8a2b2073d060b42f827def6149a05c334edf8ff0cd10960c",
+      "phash64": "fb020646d6c4e9bb",
+      "bytes": 125455,
+      "source_cluster_id": "m07_src_056"
+    },
+    {
+      "origin": "Pixabay-CC0-via-Wikimedia",
+      "stratum": "natural_photography",
+      "wikimedia_title": "File:01. Pitbull-2723863 1920.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:01._Pitbull-2723863_1920.jpg",
+      "download_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b0/01._Pitbull-2723863_1920.jpg/960px-01._Pitbull-2723863_1920.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "license": "CC0",
+      "redistribution_allowed": true,
+      "is_synthetic": false,
+      "attribution": "https://pixabay.com/pt/users/fe31lopz-6328899/",
+      "orig_dimensions": [
+        5184,
+        3456
+      ],
+      "local_relpath": "data/raw/m07_natural_cc0/pixabay_007_88dd39b428.jpg",
+      "sha256": "sha256:88dd39b4280886b167e647b0032dde63264ff0679849c0e71934158580b67b77",
+      "phash64": "8ebc3027ceec3833",
+      "bytes": 327476,
+      "source_cluster_id": "m07_src_057"
+    },
+    {
+      "origin": "Pixabay-CC0-via-Wikimedia",
+      "stratum": "natural_photography",
+      "wikimedia_title": "File:0Dogo-argentino-22122251920.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:0Dogo-argentino-22122251920.jpg",
+      "download_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f9/0Dogo-argentino-22122251920.jpg/960px-0Dogo-argentino-22122251920.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "license": "CC0",
+      "redistribution_allowed": true,
+      "is_synthetic": false,
+      "attribution": "joseltr",
+      "orig_dimensions": [
+        3648,
+        2736
+      ],
+      "local_relpath": "data/raw/m07_natural_cc0/pixabay_008_6620b349b0.jpg",
+      "sha256": "sha256:6620b349b0697344c64ac1ded0f1bc9a74fb044ac1972895c0123589d42f16d8",
+      "phash64": "d4d1f1392e9643c3",
+      "bytes": 201370,
+      "source_cluster_id": "m07_src_058"
+    },
+    {
+      "origin": "Pixabay-CC0-via-Wikimedia",
+      "stratum": "natural_photography",
+      "wikimedia_title": "File:12019-russia-82130.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:12019-russia-82130.jpg",
+      "download_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/31/12019-russia-82130.jpg/960px-12019-russia-82130.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "license": "CC0",
+      "redistribution_allowed": true,
+      "is_synthetic": false,
+      "attribution": "Unknown authorUnknown author",
+      "orig_dimensions": [
+        4000,
+        3000
+      ],
+      "local_relpath": "data/raw/m07_natural_cc0/pixabay_009_2000173c2c.jpg",
+      "sha256": "sha256:2000173c2c3e80ee699e4fb00c3d646f06169d9fb4b2779a1350e70c623eb1da",
+      "phash64": "52bab54f4aa2926d",
+      "bytes": 201648,
+      "source_cluster_id": "m07_src_059"
+    },
+    {
+      "origin": "Pixabay-CC0-via-Wikimedia",
+      "stratum": "natural_photography",
+      "wikimedia_title": "File:1964 Lotus-Climax 25.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:1964_Lotus-Climax_25.jpg",
+      "download_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/aa/1964_Lotus-Climax_25.jpg/960px-1964_Lotus-Climax_25.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "license": "CC0",
+      "redistribution_allowed": true,
+      "is_synthetic": false,
+      "attribution": "Chris Peeters",
+      "orig_dimensions": [
+        2386,
+        1591
+      ],
+      "local_relpath": "data/raw/m07_natural_cc0/pixabay_010_1bd887f44b.jpg",
+      "sha256": "sha256:1bd887f44b5ddf1e163eaa436d4bc3aa25e6292ceef9790c8a83e468d596b300",
+      "phash64": "69d6837836e0ec2b",
+      "bytes": 141181,
+      "source_cluster_id": "m07_src_060"
+    },
+    {
+      "origin": "Pixabay-CC0-via-Wikimedia",
+      "stratum": "natural_photography",
+      "wikimedia_title": "File:133 tram in Norra Hamngatan, Gothenburg, 9 June 2017.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:133_tram_in_Norra_Hamngatan,_Gothenburg,_9_June_2017.jpg",
+      "download_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a9/133_tram_in_Norra_Hamngatan%2C_Gothenburg%2C_9_June_2017.jpg/960px-133_tram_in_Norra_Hamngatan%2C_Gothenburg%2C_9_June_2017.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "license": "CC0",
+      "redistribution_allowed": true,
+      "is_synthetic": false,
+      "attribution": "TheoHengelmolen",
+      "orig_dimensions": [
+        2799,
+        2173
+      ],
+      "local_relpath": "data/raw/m07_natural_cc0/pixabay_011_2d99ee9211.jpg",
+      "sha256": "sha256:2d99ee9211804549bc263020128d97c28e29564477e0e52d039202e111e528d4",
+      "phash64": "e4c99348868d575f",
+      "bytes": 336293,
+      "source_cluster_id": "m07_src_061"
+    },
+    {
+      "origin": "Pixabay-CC0-via-Wikimedia",
+      "stratum": "natural_photography",
+      "wikimedia_title": "File:1Yorkshire-terrier-171701 640.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:1Yorkshire-terrier-171701_640.jpg",
+      "download_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1b/1Yorkshire-terrier-171701_640.jpg/960px-1Yorkshire-terrier-171701_640.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "license": "CC0",
+      "redistribution_allowed": true,
+      "is_synthetic": false,
+      "attribution": "Liza",
+      "orig_dimensions": [
+        3888,
+        2592
+      ],
+      "local_relpath": "data/raw/m07_natural_cc0/pixabay_012_cd8b984cb9.jpg",
+      "sha256": "sha256:cd8b984cb9fa143163f033ea88985ad0dfd19781adda5fe8adfc6b6ae17b6dbb",
+      "phash64": "97916321a699d9c7",
+      "bytes": 80939,
+      "source_cluster_id": "m07_src_062"
+    },
+    {
+      "origin": "Pixabay-CC0-via-Wikimedia",
+      "stratum": "natural_photography",
+      "wikimedia_title": "File:2 Bluecheek butterflyfishes (px-380037).jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:2_Bluecheek_butterflyfishes_(px-380037).jpg",
+      "download_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/41/2_Bluecheek_butterflyfishes_%28px-380037%29.jpg/960px-2_Bluecheek_butterflyfishes_%28px-380037%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "license": "CC0",
+      "redistribution_allowed": true,
+      "is_synthetic": false,
+      "attribution": "joakant",
+      "orig_dimensions": [
+        2323,
+        1442
+      ],
+      "local_relpath": "data/raw/m07_natural_cc0/pixabay_013_824eec2849.jpg",
+      "sha256": "sha256:824eec284935756de17e41653f450ae98dfe518c0adb5b8db14c7cf8ec249037",
+      "phash64": "8fa07335f24cde09",
+      "bytes": 199014,
+      "source_cluster_id": "m07_src_063"
+    },
+    {
+      "origin": "Pixabay-CC0-via-Wikimedia",
+      "stratum": "natural_photography",
+      "wikimedia_title": "File:2012-03-03 - Animal (21668).jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:2012-03-03_-_Animal_(21668).jpg",
+      "download_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ed/2012-03-03_-_Animal_%2821668%29.jpg/960px-2012-03-03_-_Animal_%2821668%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "license": "CC0",
+      "redistribution_allowed": true,
+      "is_synthetic": false,
+      "attribution": "PublicDomainPictures",
+      "orig_dimensions": [
+        5000,
+        3333
+      ],
+      "local_relpath": "data/raw/m07_natural_cc0/pixabay_014_801bc54470.jpg",
+      "sha256": "sha256:801bc544707030fcf4c3b5587db41678a36570d1d82d7a0b281a9adce6a2c34f",
+      "phash64": "96f664798c946969",
+      "bytes": 111763,
+      "source_cluster_id": "m07_src_064"
+    },
+    {
+      "origin": "Pixabay-CC0-via-Wikimedia",
+      "stratum": "natural_photography",
+      "wikimedia_title": "File:2011 Vtesse Vigier Stakes.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:2011_Vtesse_Vigier_Stakes.jpg",
+      "download_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dd/2011_Vtesse_Vigier_Stakes.jpg/960px-2011_Vtesse_Vigier_Stakes.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "license": "CC0",
+      "redistribution_allowed": true,
+      "is_synthetic": false,
+      "attribution": "jeux-en-ligne",
+      "orig_dimensions": [
+        3264,
+        2448
+      ],
+      "local_relpath": "data/raw/m07_natural_cc0/pixabay_015_acae606e74.jpg",
+      "sha256": "sha256:acae606e741964d95056106dabe30a3b7920387b50d8c52ac097830c5045f047",
+      "phash64": "b4e0c1da3d3f0e07",
+      "bytes": 238873,
+      "source_cluster_id": "m07_src_065"
+    },
+    {
+      "origin": "Pixabay-CC0-via-Wikimedia",
+      "stratum": "natural_photography",
+      "wikimedia_title": "File:2015 Solar eclipse progression in Wennigsen, Germany.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:2015_Solar_eclipse_progression_in_Wennigsen,_Germany.jpg",
+      "download_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f8/2015_Solar_eclipse_progression_in_Wennigsen%2C_Germany.jpg/960px-2015_Solar_eclipse_progression_in_Wennigsen%2C_Germany.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "license": "CC0",
+      "redistribution_allowed": true,
+      "is_synthetic": false,
+      "attribution": "Dirk Rabe",
+      "orig_dimensions": [
+        6296,
+        2592
+      ],
+      "local_relpath": "data/raw/m07_natural_cc0/pixabay_016_9d58857071.jpg",
+      "sha256": "sha256:9d588570711a4df6146410f658a6ecf56d29fee7d1fefb384c5baeae8b2eb188",
+      "phash64": "f2d20d2df2d20d2d",
+      "bytes": 14722,
+      "source_cluster_id": "m07_src_066"
+    },
+    {
+      "origin": "Pixabay-CC0-via-Wikimedia",
+      "stratum": "natural_photography",
+      "wikimedia_title": "File:2015 total lunar eclipse progression image from Paris.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:2015_total_lunar_eclipse_progression_image_from_Paris.jpg",
+      "download_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/da/2015_total_lunar_eclipse_progression_image_from_Paris.jpg/960px-2015_total_lunar_eclipse_progression_image_from_Paris.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "license": "CC0",
+      "redistribution_allowed": true,
+      "is_synthetic": false,
+      "attribution": "Denis Doukhan",
+      "orig_dimensions": [
+        9834,
+        3526
+      ],
+      "local_relpath": "data/raw/m07_natural_cc0/pixabay_017_8d68f5bf11.jpg",
+      "sha256": "sha256:8d68f5bf11fa3a3a933dcd870ec6fc035ef0c5040438c1b42108972b8713c716",
+      "phash64": "446e2cbe9253297d",
+      "bytes": 17802,
+      "source_cluster_id": "m07_src_067"
+    },
+    {
+      "origin": "Pixabay-CC0-via-Wikimedia",
+      "stratum": "natural_photography",
+      "wikimedia_title": "File:2015 Super blood moon in Highlands Ranch CO.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:2015_Super_blood_moon_in_Highlands_Ranch_CO.jpg",
+      "download_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/28/2015_Super_blood_moon_in_Highlands_Ranch_CO.jpg/960px-2015_Super_blood_moon_in_Highlands_Ranch_CO.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "license": "CC0",
+      "redistribution_allowed": true,
+      "is_synthetic": false,
+      "attribution": "Kerry Barbour",
+      "orig_dimensions": [
+        6000,
+        4000
+      ],
+      "local_relpath": "data/raw/m07_natural_cc0/pixabay_018_9afe0cfd23.jpg",
+      "sha256": "sha256:9afe0cfd2313778f0fe26a9fe33e7f62304d6c33e69ea3383385da722ab0d29e",
+      "phash64": "7986699ee11886f9",
+      "bytes": 61570,
+      "source_cluster_id": "m07_src_068"
+    },
+    {
+      "origin": "Pixabay-CC0-via-Wikimedia",
+      "stratum": "natural_photography",
+      "wikimedia_title": "File:2016 European Athletics Championships Men's 800 metres semifinal.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:2016_European_Athletics_Championships_Men%27s_800_metres_semifinal.jpg",
+      "download_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/50/2016_European_Athletics_Championships_Men%27s_800_metres_semifinal.jpg/960px-2016_European_Athletics_Championships_Men%27s_800_metres_semifinal.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "license": "CC0",
+      "redistribution_allowed": true,
+      "is_synthetic": false,
+      "attribution": "cjber",
+      "orig_dimensions": [
+        3882,
+        2588
+      ],
+      "local_relpath": "data/raw/m07_natural_cc0/pixabay_019_1aff8b3588.jpg",
+      "sha256": "sha256:1aff8b35881e18ea7b61bdc8c5dfd5d189496ba1976cfc7cad53a41e266bc0c3",
+      "phash64": "3a27e39ca42553d3",
+      "bytes": 221964,
+      "source_cluster_id": "m07_src_069"
+    },
+    {
+      "origin": "Pixabay-CC0-via-Wikimedia",
+      "stratum": "natural_photography",
+      "wikimedia_title": "File:2016 Mercedes-Benz Sprinter 519 CDI BlueTec 4x4, Iceland.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:2016_Mercedes-Benz_Sprinter_519_CDI_BlueTec_4x4,_Iceland.jpg",
+      "download_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/93/2016_Mercedes-Benz_Sprinter_519_CDI_BlueTec_4x4%2C_Iceland.jpg/960px-2016_Mercedes-Benz_Sprinter_519_CDI_BlueTec_4x4%2C_Iceland.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "license": "CC0",
+      "redistribution_allowed": true,
+      "is_synthetic": false,
+      "attribution": "guntakursisa",
+      "orig_dimensions": [
+        3840,
+        2160
+      ],
+      "local_relpath": "data/raw/m07_natural_cc0/pixabay_020_17d2cd940e.jpg",
+      "sha256": "sha256:17d2cd940e5c082c06d18a1cc8c1d10884ab365f6daf8a3dfa2cd7c732519aa6",
+      "phash64": "cc364471e4ab934f",
+      "bytes": 172862,
+      "source_cluster_id": "m07_src_070"
+    },
+    {
+      "origin": "Pixabay-CC0-via-Wikimedia",
+      "stratum": "natural_photography",
+      "wikimedia_title": "File:2016 Olympics Rio closing ceremony.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:2016_Olympics_Rio_closing_ceremony.jpg",
+      "download_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4d/2016_Olympics_Rio_closing_ceremony.jpg/960px-2016_Olympics_Rio_closing_ceremony.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "license": "CC0",
+      "redistribution_allowed": true,
+      "is_synthetic": false,
+      "attribution": "Matthias Lemm",
+      "orig_dimensions": [
+        4752,
+        3168
+      ],
+      "local_relpath": "data/raw/m07_natural_cc0/pixabay_021_6597633c96.jpg",
+      "sha256": "sha256:6597633c96906792163183c21b147d1e3aea787e388218afcb4183a513ede776",
+      "phash64": "037efda80556f80b",
+      "bytes": 148846,
+      "source_cluster_id": "m07_src_071"
+    },
+    {
+      "origin": "Pixabay-CC0-via-Wikimedia",
+      "stratum": "natural_photography",
+      "wikimedia_title": "File:2017 Partial eclipse in Traverse City MI.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:2017_Partial_eclipse_in_Traverse_City_MI.jpg",
+      "download_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8d/2017_Partial_eclipse_in_Traverse_City_MI.jpg/960px-2017_Partial_eclipse_in_Traverse_City_MI.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "license": "CC0",
+      "redistribution_allowed": true,
+      "is_synthetic": false,
+      "attribution": "Jason Gillman",
+      "orig_dimensions": [
+        2898,
+        1933
+      ],
+      "local_relpath": "data/raw/m07_natural_cc0/pixabay_022_209996090d.jpg",
+      "sha256": "sha256:209996090d10f6700f03d1c0acf58b94f61e03fc44704ed3618df4df016ac978",
+      "phash64": "99393366e68c1973",
+      "bytes": 14102,
+      "source_cluster_id": "m07_src_072"
+    },
+    {
+      "origin": "Pixabay-CC0-via-Wikimedia",
+      "stratum": "natural_photography",
+      "wikimedia_title": "File:2016-09-01 - Black-headed Gull, Venice (1635657).jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:2016-09-01_-_Black-headed_Gull,_Venice_(1635657).jpg",
+      "download_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b0/2016-09-01_-_Black-headed_Gull%2C_Venice_%281635657%29.jpg/960px-2016-09-01_-_Black-headed_Gull%2C_Venice_%281635657%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "license": "CC0",
+      "redistribution_allowed": true,
+      "is_synthetic": false,
+      "attribution": "Pf\u00fcderi",
+      "orig_dimensions": [
+        3433,
+        4807
+      ],
+      "local_relpath": "data/raw/m07_natural_cc0/pixabay_023_023c5fa78a.jpg",
+      "sha256": "sha256:023c5fa78ad10379e7a790eedb24fa4bd066423f4c1a73586d09fc862ab8be38",
+      "phash64": "25262d48cbd8b7b5",
+      "bytes": 51983,
+      "source_cluster_id": "m07_src_073"
+    },
+    {
+      "origin": "Pixabay-CC0-via-Wikimedia",
+      "stratum": "natural_photography",
+      "wikimedia_title": "File:2016 Rally Portugal - S\u00e9bastien Ogier.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:2016_Rally_Portugal_-_S%C3%A9bastien_Ogier.jpg",
+      "download_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/00/2016_Rally_Portugal_-_S%C3%A9bastien_Ogier.jpg/960px-2016_Rally_Portugal_-_S%C3%A9bastien_Ogier.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "license": "CC0",
+      "redistribution_allowed": true,
+      "is_synthetic": false,
+      "attribution": "Xtip",
+      "orig_dimensions": [
+        4288,
+        2856
+      ],
+      "local_relpath": "data/raw/m07_natural_cc0/pixabay_024_dc64aa5b41.jpg",
+      "sha256": "sha256:dc64aa5b41d7b8025f1d2ce96a6f78d27a193fc36742cbffe0d426948b11b43e",
+      "phash64": "d983cc4f90b3c34d",
+      "bytes": 263157,
+      "source_cluster_id": "m07_src_074"
+    },
+    {
+      "origin": "Pixabay-CC0-via-Wikimedia",
+      "stratum": "natural_photography",
+      "wikimedia_title": "File:2017 Total solar eclipse viewed from Clemson, SC.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:2017_Total_solar_eclipse_viewed_from_Clemson,_SC.jpg",
+      "download_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c2/2017_Total_solar_eclipse_viewed_from_Clemson%2C_SC.jpg/960px-2017_Total_solar_eclipse_viewed_from_Clemson%2C_SC.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "license": "CC0",
+      "redistribution_allowed": true,
+      "is_synthetic": false,
+      "attribution": "bdabney",
+      "orig_dimensions": [
+        5760,
+        3840
+      ],
+      "local_relpath": "data/raw/m07_natural_cc0/pixabay_025_3274dfbe73.jpg",
+      "sha256": "sha256:3274dfbe7392095ab6f4f4db81f99d85ae96d366b809f7a564e93c7a844a9fec",
+      "phash64": "666e999946669c99",
+      "bytes": 21119,
+      "source_cluster_id": "m07_src_075"
+    },
+    {
+      "origin": "Pixabay-CC0-via-Wikimedia",
+      "stratum": "natural_photography",
+      "wikimedia_title": "File:2018 London Marathon Rose Chelimo.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:2018_London_Marathon_Rose_Chelimo.jpg",
+      "download_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6d/2018_London_Marathon_Rose_Chelimo.jpg/960px-2018_London_Marathon_Rose_Chelimo.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "license": "CC0",
+      "redistribution_allowed": true,
+      "is_synthetic": false,
+      "attribution": "ianwakefield1967",
+      "orig_dimensions": [
+        4272,
+        2848
+      ],
+      "local_relpath": "data/raw/m07_natural_cc0/pixabay_026_a98e3cb379.jpg",
+      "sha256": "sha256:a98e3cb379e7652fbb0fc402f3ab02549f193fba97e1eff453ca5c588ceeafd6",
+      "phash64": "c16a6d29c96c85b7",
+      "bytes": 99819,
+      "source_cluster_id": "m07_src_076"
+    },
+    {
+      "origin": "Pixabay-CC0-via-Wikimedia",
+      "stratum": "natural_photography",
+      "wikimedia_title": "File:2018 London Marathon Pacers.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:2018_London_Marathon_Pacers.jpg",
+      "download_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/40/2018_London_Marathon_Pacers.jpg/960px-2018_London_Marathon_Pacers.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "license": "CC0",
+      "redistribution_allowed": true,
+      "is_synthetic": false,
+      "attribution": "ianwakefield1967",
+      "orig_dimensions": [
+        4272,
+        2848
+      ],
+      "local_relpath": "data/raw/m07_natural_cc0/pixabay_027_a91a705561.jpg",
+      "sha256": "sha256:a91a7055611d063bcd14cef50e69f8d3c286fa7bf13333bfb64680813d651641",
+      "phash64": "5b1ad0be960a48f7",
+      "bytes": 146612,
+      "source_cluster_id": "m07_src_077"
+    },
+    {
+      "origin": "Pixabay-CC0-via-Wikimedia",
+      "stratum": "natural_photography",
+      "wikimedia_title": "File:2018 London Marathon Eliud Kipchoge.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:2018_London_Marathon_Eliud_Kipchoge.jpg",
+      "download_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/23/2018_London_Marathon_Eliud_Kipchoge.jpg/960px-2018_London_Marathon_Eliud_Kipchoge.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "license": "CC0",
+      "redistribution_allowed": true,
+      "is_synthetic": false,
+      "attribution": "ianwakefield1967",
+      "orig_dimensions": [
+        4272,
+        2848
+      ],
+      "local_relpath": "data/raw/m07_natural_cc0/pixabay_028_176d57e175.jpg",
+      "sha256": "sha256:176d57e175cdb5faf2544324b403d22c8ba6202f2386cfe52e30ba2f27fdbf9c",
+      "phash64": "af12355b38a5c30f",
+      "bytes": 165100,
+      "source_cluster_id": "m07_src_078"
+    },
+    {
+      "origin": "Pixabay-CC0-via-Wikimedia",
+      "stratum": "natural_photography",
+      "wikimedia_title": "File:2018 Total lunar eclipse in Sonthofen, Germany.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:2018_Total_lunar_eclipse_in_Sonthofen,_Germany.jpg",
+      "download_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ec/2018_Total_lunar_eclipse_in_Sonthofen%2C_Germany.jpg/960px-2018_Total_lunar_eclipse_in_Sonthofen%2C_Germany.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "license": "CC0",
+      "redistribution_allowed": true,
+      "is_synthetic": false,
+      "attribution": "D Mz",
+      "orig_dimensions": [
+        4155,
+        2770
+      ],
+      "local_relpath": "data/raw/m07_natural_cc0/pixabay_029_7074c31fa9.jpg",
+      "sha256": "sha256:7074c31fa9b1fb440554d5b602f722d55ab4a5c0cbebda646c415112c32c601e",
+      "phash64": "4929a7b6b6b64949",
+      "bytes": 17385,
+      "source_cluster_id": "m07_src_079"
+    },
+    {
+      "origin": "Pixabay-CC0-via-Wikimedia",
+      "stratum": "natural_photography",
+      "wikimedia_title": "File:2018 lunar eclipse over Gelterkinden, Switzerland.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:2018_lunar_eclipse_over_Gelterkinden,_Switzerland.jpg",
+      "download_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ce/2018_lunar_eclipse_over_Gelterkinden%2C_Switzerland.jpg/960px-2018_lunar_eclipse_over_Gelterkinden%2C_Switzerland.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "license": "CC0",
+      "redistribution_allowed": true,
+      "is_synthetic": false,
+      "attribution": "adege",
+      "orig_dimensions": [
+        5184,
+        3456
+      ],
+      "local_relpath": "data/raw/m07_natural_cc0/pixabay_030_68f23853e5.jpg",
+      "sha256": "sha256:68f23853e5197f385bc0bf7f644c75356a13e75371aebf4de04cbb44665f4769",
+      "phash64": "669d8c3333cccc33",
+      "bytes": 20641,
+      "source_cluster_id": "m07_src_080"
+    },
+    {
+      "origin": "Pixabay-CC0-via-Wikimedia",
+      "stratum": "natural_photography",
+      "wikimedia_title": "File:2018-08 Countryside view under a blue sky.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:2018-08_Countryside_view_under_a_blue_sky.jpg",
+      "download_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a6/2018-08_Countryside_view_under_a_blue_sky.jpg/960px-2018-08_Countryside_view_under_a_blue_sky.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "license": "CC0",
+      "redistribution_allowed": true,
+      "is_synthetic": false,
+      "attribution": "jplenio",
+      "orig_dimensions": [
+        10523,
+        3456
+      ],
+      "local_relpath": "data/raw/m07_natural_cc0/pixabay_031_5abcfeb485.jpg",
+      "sha256": "sha256:5abcfeb485080c36088539386fb08c8d11b9fa27b9f6c346549b1fdf615662c8",
+      "phash64": "ef0878f0067fe303",
+      "bytes": 106869,
+      "source_cluster_id": "m07_src_081"
+    },
+    {
+      "origin": "Pixabay-CC0-via-Wikimedia",
+      "stratum": "natural_photography",
+      "wikimedia_title": "File:2018 fireworks purple.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:2018_fireworks_purple.jpg",
+      "download_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/46/2018_fireworks_purple.jpg/960px-2018_fireworks_purple.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "license": "CC0",
+      "redistribution_allowed": true,
+      "is_synthetic": false,
+      "attribution": "_vane_",
+      "orig_dimensions": [
+        4800,
+        4800
+      ],
+      "local_relpath": "data/raw/m07_natural_cc0/pixabay_032_a8b7a6aa6b.jpg",
+      "sha256": "sha256:a8b7a6aa6bf77dee99d66221a82f191c81e0c8b4d9ad323892dc5bfc8c3fc453",
+      "phash64": "c38de8331cd6c3a9",
+      "bytes": 177005,
+      "source_cluster_id": "m07_src_082"
+    },
+    {
+      "origin": "Pixabay-CC0-via-Wikimedia",
+      "stratum": "natural_photography",
+      "wikimedia_title": "File:2427999-israel-3148297.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:2427999-israel-3148297.jpg",
+      "download_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/15/2427999-israel-3148297.jpg/960px-2427999-israel-3148297.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "license": "CC0",
+      "redistribution_allowed": true,
+      "is_synthetic": false,
+      "attribution": "unknown",
+      "orig_dimensions": [
+        5506,
+        3880
+      ],
+      "local_relpath": "data/raw/m07_natural_cc0/pixabay_033_1333edfffd.jpg",
+      "sha256": "sha256:1333edfffde62a20bb7231da847108abec646033bc824fb06863142eace7f925",
+      "phash64": "5225585eb2ba636d",
+      "bytes": 161724,
+      "source_cluster_id": "m07_src_083"
+    },
+    {
+      "origin": "Pixabay-CC0-via-Wikimedia",
+      "stratum": "natural_photography",
+      "wikimedia_title": "File:25662122 Mann Obdachlos.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:25662122_Mann_Obdachlos.jpg",
+      "download_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/02/25662122_Mann_Obdachlos.jpg/960px-25662122_Mann_Obdachlos.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "license": "CC0",
+      "redistribution_allowed": true,
+      "is_synthetic": false,
+      "attribution": "lannyboy89",
+      "orig_dimensions": [
+        3888,
+        2592
+      ],
+      "local_relpath": "data/raw/m07_natural_cc0/pixabay_034_e4dcd15eac.jpg",
+      "sha256": "sha256:e4dcd15eac37b55094cfc931e9ff1a56a63d5018995e3bf173c464d455cbf236",
+      "phash64": "b446368b69f4f055",
+      "bytes": 167757,
+      "source_cluster_id": "m07_src_084"
+    },
+    {
+      "origin": "Pixabay-CC0-via-Wikimedia",
+      "stratum": "natural_photography",
+      "wikimedia_title": "File:52 8060 BW Engelsdorf 2017.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:52_8060_BW_Engelsdorf_2017.jpg",
+      "download_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5a/52_8060_BW_Engelsdorf_2017.jpg/960px-52_8060_BW_Engelsdorf_2017.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "license": "CC0",
+      "redistribution_allowed": true,
+      "is_synthetic": false,
+      "attribution": "Ernst Stradl",
+      "orig_dimensions": [
+        2000,
+        1333
+      ],
+      "local_relpath": "data/raw/m07_natural_cc0/pixabay_035_bea5cc1b2e.jpg",
+      "sha256": "sha256:bea5cc1b2e29973d43e3d7a5a1160001a6d0b7b32a70dd908c616ae6dc1430c6",
+      "phash64": "843681278cf5e9f3",
+      "bytes": 210564,
+      "source_cluster_id": "m07_src_085"
+    },
+    {
+      "origin": "Pixabay-CC0-via-Wikimedia",
+      "stratum": "natural_photography",
+      "wikimedia_title": "File:756crystal-south-china-sea-2446353.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:756crystal-south-china-sea-2446353.jpg",
+      "download_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1c/756crystal-south-china-sea-2446353.jpg/960px-756crystal-south-china-sea-2446353.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "license": "CC0",
+      "redistribution_allowed": true,
+      "is_synthetic": false,
+      "attribution": "756crystal",
+      "orig_dimensions": [
+        6016,
+        3298
+      ],
+      "local_relpath": "data/raw/m07_natural_cc0/pixabay_036_b45e9fae95.jpg",
+      "sha256": "sha256:b45e9fae95db362ca8da8900458ad930335a9eb262bb48cf6486ef3137ea02a1",
+      "phash64": "69cec9dac392164d",
+      "bytes": 109308,
+      "source_cluster_id": "m07_src_086"
+    },
+    {
+      "origin": "Pixabay-CC0-via-Wikimedia",
+      "stratum": "natural_photography",
+      "wikimedia_title": "File:504KingAtPortland.JPG",
+      "source_url": "https://commons.wikimedia.org/wiki/File:504KingAtPortland.JPG",
+      "download_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b3/504KingAtPortland.JPG/960px-504KingAtPortland.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "license": "CC0",
+      "redistribution_allowed": true,
+      "is_synthetic": false,
+      "attribution": "Raysonho @ Open Grid Scheduler / Grid Engine",
+      "orig_dimensions": [
+        4928,
+        3264
+      ],
+      "local_relpath": "data/raw/m07_natural_cc0/pixabay_037_cead3cf7a4.jpg",
+      "sha256": "sha256:cead3cf7a4a6516715e8c187161762c2d3c144f974904954411483f21975a74b",
+      "phash64": "d369175c469d7071",
+      "bytes": 189609,
+      "source_cluster_id": "m07_src_087"
+    },
+    {
+      "origin": "Pixabay-CC0-via-Wikimedia",
+      "stratum": "natural_photography",
+      "wikimedia_title": "File:6428 tram, Austria.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:6428_tram,_Austria.jpg",
+      "download_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cd/6428_tram%2C_Austria.jpg/960px-6428_tram%2C_Austria.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "license": "CC0",
+      "redistribution_allowed": true,
+      "is_synthetic": false,
+      "attribution": "LNLNLN",
+      "orig_dimensions": [
+        3083,
+        4657
+      ],
+      "local_relpath": "data/raw/m07_natural_cc0/pixabay_038_d5bd6ceb9d.jpg",
+      "sha256": "sha256:d5bd6ceb9d3d70956c91fde06811662b00b99cdade0e09939e4efff5c7a8339e",
+      "phash64": "5bb43453adf10f09",
+      "bytes": 392690,
+      "source_cluster_id": "m07_src_088"
+    },
+    {
+      "origin": "Pixabay-CC0-via-Wikimedia",
+      "stratum": "natural_photography",
+      "wikimedia_title": "File:9M-MTA (2).jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:9M-MTA_(2).jpg",
+      "download_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6e/9M-MTA_%282%29.jpg/960px-9M-MTA_%282%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "license": "CC0",
+      "redistribution_allowed": true,
+      "is_synthetic": false,
+      "attribution": "tigertravel",
+      "orig_dimensions": [
+        2000,
+        1126
+      ],
+      "local_relpath": "data/raw/m07_natural_cc0/pixabay_039_e758d0e12d.jpg",
+      "sha256": "sha256:e758d0e12d6bf5c3582adc9e86cab4162bb5dba4bd04dd301adb8df610b69165",
+      "phash64": "f6792986f2782c85",
+      "bytes": 45138,
+      "source_cluster_id": "m07_src_089"
+    },
+    {
+      "origin": "Pixabay-CC0-via-Wikimedia",
+      "stratum": "natural_photography",
+      "wikimedia_title": "File:A Iceland Arctic Fox.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:A_Iceland_Arctic_Fox.jpg",
+      "download_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/20/A_Iceland_Arctic_Fox.jpg/960px-A_Iceland_Arctic_Fox.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "license": "CC0",
+      "redistribution_allowed": true,
+      "is_synthetic": false,
+      "attribution": "David Mark",
+      "orig_dimensions": [
+        2200,
+        1468
+      ],
+      "local_relpath": "data/raw/m07_natural_cc0/pixabay_040_bdb0c7c1e1.jpg",
+      "sha256": "sha256:bdb0c7c1e1980c5e1b08de22c29cc16a057f08fe08db9648d0b9d1839bacdbc3",
+      "phash64": "e5a31c12cce3639d",
+      "bytes": 46834,
+      "source_cluster_id": "m07_src_090"
+    },
+    {
+      "origin": "Pixabay-CC0-via-Wikimedia",
+      "stratum": "natural_photography",
+      "wikimedia_title": "File:A German fireboat 813021.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:A_German_fireboat_813021.jpg",
+      "download_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/32/A_German_fireboat_813021.jpg/960px-A_German_fireboat_813021.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "license": "CC0",
+      "redistribution_allowed": true,
+      "is_synthetic": false,
+      "attribution": "klaushh",
+      "orig_dimensions": [
+        5184,
+        3456
+      ],
+      "local_relpath": "data/raw/m07_natural_cc0/pixabay_041_4906da5090.jpg",
+      "sha256": "sha256:4906da509024c8bc455ecffe6b264d6cf3d61d565f642e708ff9a50f5b0c48c1",
+      "phash64": "214fcea3134c4bf5",
+      "bytes": 186193,
+      "source_cluster_id": "m07_src_091"
+    },
+    {
+      "origin": "Pixabay-CC0-via-Wikimedia",
+      "stratum": "natural_photography",
+      "wikimedia_title": "File:A Mercedes Car.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:A_Mercedes_Car.jpg",
+      "download_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/61/A_Mercedes_Car.jpg/960px-A_Mercedes_Car.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "license": "CC0",
+      "redistribution_allowed": true,
+      "is_synthetic": false,
+      "attribution": "PIRO4D",
+      "orig_dimensions": [
+        2800,
+        1422
+      ],
+      "local_relpath": "data/raw/m07_natural_cc0/pixabay_042_fc9863b1ae.jpg",
+      "sha256": "sha256:fc9863b1ae66b5c3830d1754c3dad929df1af077e37db4d53c4dd446cf50f56b",
+      "phash64": "4c3ca5c3739ccd45",
+      "bytes": 128380,
+      "source_cluster_id": "m07_src_092"
+    },
+    {
+      "origin": "Pixabay-CC0-via-Wikimedia",
+      "stratum": "natural_photography",
+      "wikimedia_title": "File:A Palestinian girl with a kaffiyeh.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:A_Palestinian_girl_with_a_kaffiyeh.jpg",
+      "download_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2c/A_Palestinian_girl_with_a_kaffiyeh.jpg/960px-A_Palestinian_girl_with_a_kaffiyeh.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "license": "CC0",
+      "redistribution_allowed": true,
+      "is_synthetic": false,
+      "attribution": "Niki Vogt",
+      "orig_dimensions": [
+        3456,
+        2304
+      ],
+      "local_relpath": "data/raw/m07_natural_cc0/pixabay_043_dac944bbe5.jpg",
+      "sha256": "sha256:dac944bbe5d3ac719de0f1e563b54ad81091086515a97487dbc6aef4f418e4c6",
+      "phash64": "c8f05d0e86f91f23",
+      "bytes": 109309,
+      "source_cluster_id": "m07_src_093"
+    },
+    {
+      "origin": "Pixabay-CC0-via-Wikimedia",
+      "stratum": "natural_photography",
+      "wikimedia_title": "File:A Woman in a Red Sundress.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:A_Woman_in_a_Red_Sundress.jpg",
+      "download_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7d/A_Woman_in_a_Red_Sundress.jpg/960px-A_Woman_in_a_Red_Sundress.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "license": "CC0",
+      "redistribution_allowed": true,
+      "is_synthetic": false,
+      "attribution": "ZigmarsBerzins",
+      "orig_dimensions": [
+        4928,
+        3264
+      ],
+      "local_relpath": "data/raw/m07_natural_cc0/pixabay_044_cafe997478.jpg",
+      "sha256": "sha256:cafe9974787339e87568c2b74d4b0ef375674adacc424ff204c88dfb5085afec",
+      "phash64": "84b55bcd9a398639",
+      "bytes": 171492,
+      "source_cluster_id": "m07_src_094"
+    },
+    {
+      "origin": "Pexels-CC0-via-Wikimedia",
+      "stratum": "natural_photography",
+      "wikimedia_title": "File:2015 Lunar eclipse in Munich by J. Plenio.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:2015_Lunar_eclipse_in_Munich_by_J._Plenio.jpg",
+      "download_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/91/2015_Lunar_eclipse_in_Munich_by_J._Plenio.jpg/960px-2015_Lunar_eclipse_in_Munich_by_J._Plenio.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "license": "CC0",
+      "redistribution_allowed": true,
+      "is_synthetic": false,
+      "attribution": "Johannes Plenio",
+      "orig_dimensions": [
+        2400,
+        1600
+      ],
+      "local_relpath": "data/raw/m07_natural_cc0/pexels_000_d1a14cfd69.jpg",
+      "sha256": "sha256:d1a14cfd69ada6bb18dc94dee072cb8cf185a7ec97927c24dcb063c47ad7aceb",
+      "phash64": "33cccc3336cc9933",
+      "bytes": 15557,
+      "source_cluster_id": "m07_src_095"
+    },
+    {
+      "origin": "Pexels-CC0-via-Wikimedia",
+      "stratum": "natural_photography",
+      "wikimedia_title": "File:2 women walking on shore.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:2_women_walking_on_shore.jpg",
+      "download_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d8/2_women_walking_on_shore.jpg/960px-2_women_walking_on_shore.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "license": "CC0",
+      "redistribution_allowed": true,
+      "is_synthetic": false,
+      "attribution": "Tirachard Kumtanom",
+      "orig_dimensions": [
+        6000,
+        2400
+      ],
+      "local_relpath": "data/raw/m07_natural_cc0/pexels_001_d4b5d3c83d.jpg",
+      "sha256": "sha256:d4b5d3c83d2511286ef1006de97951531a1da15bc2153b566004dd3bd9e7edcb",
+      "phash64": "59b4b7e5484949b5",
+      "bytes": 54330,
+      "source_cluster_id": "m07_src_096"
+    },
+    {
+      "origin": "Pexels-CC0-via-Wikimedia",
+      "stratum": "natural_photography",
+      "wikimedia_title": "File:2 Persons Holding Their Hands.jpeg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:2_Persons_Holding_Their_Hands.jpeg",
+      "download_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/05/2_Persons_Holding_Their_Hands.jpeg/960px-2_Persons_Holding_Their_Hands.jpeg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "license": "CC0",
+      "redistribution_allowed": true,
+      "is_synthetic": false,
+      "attribution": "Matthias Zomer",
+      "orig_dimensions": [
+        4684,
+        2635
+      ],
+      "local_relpath": "data/raw/m07_natural_cc0/pexels_002_fa00fe794d.jpg",
+      "sha256": "sha256:fa00fe794d66890541fc8082433a95d8807c3e24d8cc15b73b100876db654fdc",
+      "phash64": "140acf27e43e193f",
+      "bytes": 143682,
+      "source_cluster_id": "m07_src_097"
+    },
+    {
+      "origin": "Pexels-CC0-via-Wikimedia",
+      "stratum": "natural_photography",
+      "wikimedia_title": "File:2 Woman Kneeling on White Sand Beach.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:2_Woman_Kneeling_on_White_Sand_Beach.jpg",
+      "download_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/21/2_Woman_Kneeling_on_White_Sand_Beach.jpg/960px-2_Woman_Kneeling_on_White_Sand_Beach.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "license": "CC0",
+      "redistribution_allowed": true,
+      "is_synthetic": false,
+      "attribution": "The Lazy Artist",
+      "orig_dimensions": [
+        6000,
+        4286
+      ],
+      "local_relpath": "data/raw/m07_natural_cc0/pexels_003_1acdcaa719.jpg",
+      "sha256": "sha256:1acdcaa719afa5b85180f73b67560df581c26084e630b072a89cd6adeded587e",
+      "phash64": "e16ab4979862639d",
+      "bytes": 129345,
+      "source_cluster_id": "m07_src_098"
+    },
+    {
+      "origin": "Pexels-CC0-via-Wikimedia",
+      "stratum": "natural_photography",
+      "wikimedia_title": "File:2iphone.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:2iphone.jpg",
+      "download_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e5/2iphone.jpg/960px-2iphone.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "license": "CC0",
+      "redistribution_allowed": true,
+      "is_synthetic": false,
+      "attribution": "thiago japyassu",
+      "orig_dimensions": [
+        4608,
+        3072
+      ],
+      "local_relpath": "data/raw/m07_natural_cc0/pexels_004_19b2254259.jpg",
+      "sha256": "sha256:19b2254259f633cf78f9af22d56f7652b5fb30f286670799a4c96e4e019bfb24",
+      "phash64": "9aaa53d2ada4aaa5",
+      "bytes": 182663,
+      "source_cluster_id": "m07_src_099"
+    },
+    {
+      "origin": "Pexels-CC0-via-Wikimedia",
+      "stratum": "natural_photography",
+      "wikimedia_title": "File:A.M. in front of the Hungarian Parliament.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:A.M._in_front_of_the_Hungarian_Parliament.jpg",
+      "download_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4c/A.M._in_front_of_the_Hungarian_Parliament.jpg/960px-A.M._in_front_of_the_Hungarian_Parliament.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "license": "CC0",
+      "redistribution_allowed": true,
+      "is_synthetic": false,
+      "attribution": "A. M",
+      "orig_dimensions": [
+        4032,
+        3024
+      ],
+      "local_relpath": "data/raw/m07_natural_cc0/pexels_005_93cf4971dd.jpg",
+      "sha256": "sha256:93cf4971dd9b42ef207c192d781ca3df66cdf83dcbf691fcbaad3927dbfe4778",
+      "phash64": "232a23204bbcaff7",
+      "bytes": 115354,
+      "source_cluster_id": "m07_src_100"
+    },
+    {
+      "origin": "Pexels-CC0-via-Wikimedia",
+      "stratum": "natural_photography",
+      "wikimedia_title": "File:4x4 restos.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:4x4_restos.jpg",
+      "download_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d7/4x4_restos.jpg/960px-4x4_restos.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "license": "CC0",
+      "redistribution_allowed": true,
+      "is_synthetic": false,
+      "attribution": "Pixbay",
+      "orig_dimensions": [
+        3840,
+        2160
+      ],
+      "local_relpath": "data/raw/m07_natural_cc0/pexels_006_53e5ffd426.jpg",
+      "sha256": "sha256:53e5ffd426f60f4ff0766659885b390a61791e7b65c770d8992ba48f20dc481c",
+      "phash64": "9fcc80023b7d8fa3",
+      "bytes": 131446,
+      "source_cluster_id": "m07_src_101"
+    },
+    {
+      "origin": "Pexels-CC0-via-Wikimedia",
+      "stratum": "natural_photography",
+      "wikimedia_title": "File:A woman involved in daydreaming.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:A_woman_involved_in_daydreaming.jpg",
+      "download_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f9/A_woman_involved_in_daydreaming.jpg/960px-A_woman_involved_in_daydreaming.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "license": "CC0",
+      "redistribution_allowed": true,
+      "is_synthetic": false,
+      "attribution": "Balazs Kiss",
+      "orig_dimensions": [
+        1733,
+        1300
+      ],
+      "local_relpath": "data/raw/m07_natural_cc0/pexels_007_0c6bdb9df2.jpg",
+      "sha256": "sha256:0c6bdb9df2d8da2c57c2c51d12b87e609eeca80a8a4d7d88cf0085088e03e2c1",
+      "phash64": "1c0c7c7cf3a00bf3",
+      "bytes": 104583,
+      "source_cluster_id": "m07_src_102"
+    },
+    {
+      "origin": "Pexels-CC0-via-Wikimedia",
+      "stratum": "natural_photography",
+      "wikimedia_title": "File:AMIX RMC55 DJ mixer (right-side angled), with AMP 24 power supply, and NI Audio 8 DJ audio interface (2017-03-10 17.11 by Lorenzo Clubbing Tracks @pexels 366707).jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:AMIX_RMC55_DJ_mixer_(right-side_angled),_with_AMP_24_power_supply,_and_NI_Audio_8_DJ_audio_interface_(2017-03-10_17.11_by_Lorenzo_Clubbing_Tracks_@pexels_366707).jpg",
+      "download_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/80/AMIX_RMC55_DJ_mixer_%28right-side_angled%29%2C_with_AMP_24_power_supply%2C_and_NI_Audio_8_DJ_audio_interface_%282017-03-10_17.11_by_Lorenzo_Clubbing_Tracks_%40pexels_366707%29.jpg/960px-thumbnail.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "license": "CC0",
+      "redistribution_allowed": true,
+      "is_synthetic": false,
+      "attribution": "Pexels: Lorenzo Clubbing Tracks",
+      "orig_dimensions": [
+        3456,
+        2304
+      ],
+      "local_relpath": "data/raw/m07_natural_cc0/pexels_008_455be2e0f0.jpg",
+      "sha256": "sha256:455be2e0f0be0b2c29013dac752da911d50eba82434842c4ea13fac53bf63961",
+      "phash64": "26c3bc0749fca34b",
+      "bytes": 150454,
+      "source_cluster_id": "m07_src_103"
+    },
+    {
+      "origin": "Pexels-CC0-via-Wikimedia",
+      "stratum": "natural_photography",
+      "wikimedia_title": "File:AOC verres vin ros\u00e9.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:AOC_verres_vin_ros%C3%A9.jpg",
+      "download_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c1/AOC_verres_vin_ros%C3%A9.jpg/960px-AOC_verres_vin_ros%C3%A9.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "license": "CC0",
+      "redistribution_allowed": true,
+      "is_synthetic": false,
+      "attribution": "Karolina Grabowska",
+      "orig_dimensions": [
+        3645,
+        2367
+      ],
+      "local_relpath": "data/raw/m07_natural_cc0/pexels_009_a8a04c698c.jpg",
+      "sha256": "sha256:a8a04c698c19d96513e2a9a6f8f21fd4ebfcbf2668696dfc6bcf317315e40415",
+      "phash64": "3cda45a19bdda4a1",
+      "bytes": 93446,
+      "source_cluster_id": "m07_src_104"
+    },
+    {
+      "origin": "Pexels-CC0-via-Wikimedia",
+      "stratum": "natural_photography",
+      "wikimedia_title": "File:Adult-affection-baby-755028.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Adult-affection-baby-755028.jpg",
+      "download_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bc/Adult-affection-baby-755028.jpg/960px-Adult-affection-baby-755028.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "license": "CC0",
+      "redistribution_allowed": true,
+      "is_synthetic": false,
+      "attribution": "bruce mars",
+      "orig_dimensions": [
+        2900,
+        1933
+      ],
+      "local_relpath": "data/raw/m07_natural_cc0/pexels_010_baf8e13d2a.jpg",
+      "sha256": "sha256:baf8e13d2a5f7c494591250a1abb73623bcb6c818459798ca6d83a649aa09c22",
+      "phash64": "19922669b9a4c73f",
+      "bytes": 95267,
+      "source_cluster_id": "m07_src_105"
+    },
+    {
+      "origin": "Pexels-CC0-via-Wikimedia",
+      "stratum": "natural_photography",
+      "wikimedia_title": "File:AOC Vin rouge.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:AOC_Vin_rouge.jpg",
+      "download_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a5/AOC_Vin_rouge.jpg/960px-AOC_Vin_rouge.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "license": "CC0",
+      "redistribution_allowed": true,
+      "is_synthetic": false,
+      "attribution": "Breakingpic",
+      "orig_dimensions": [
+        3264,
+        4928
+      ],
+      "local_relpath": "data/raw/m07_natural_cc0/pexels_011_0fa3ae3c7c.jpg",
+      "sha256": "sha256:0fa3ae3c7c9e50b8a47ab0a1fe5b9121f98bd969e55d153c535e771bda142cd3",
+      "phash64": "012b679acac9b2f9",
+      "bytes": 177072,
+      "source_cluster_id": "m07_src_106"
+    },
+    {
+      "origin": "Pexels-CC0-via-Wikimedia",
+      "stratum": "natural_photography",
+      "wikimedia_title": "File:Adult-baby-bed-225744.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Adult-baby-bed-225744.jpg",
+      "download_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/99/Adult-baby-bed-225744.jpg/960px-Adult-baby-bed-225744.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "license": "CC0",
+      "redistribution_allowed": true,
+      "is_synthetic": false,
+      "attribution": "Wayne Evans",
+      "orig_dimensions": [
+        6016,
+        4000
+      ],
+      "local_relpath": "data/raw/m07_natural_cc0/pexels_012_4a12c75b0b.jpg",
+      "sha256": "sha256:4a12c75b0b774a2fbeaef3f56ec18425bea12979b598848dac8c3922d4aea700",
+      "phash64": "30464f2b4edd9c1d",
+      "bytes": 83474,
+      "source_cluster_id": "m07_src_107"
+    },
+    {
+      "origin": "Pexels-CC0-via-Wikimedia",
+      "stratum": "natural_photography",
+      "wikimedia_title": "File:Adult-air-beautiful-321576.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Adult-air-beautiful-321576.jpg",
+      "download_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e8/Adult-air-beautiful-321576.jpg/960px-Adult-air-beautiful-321576.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "license": "CC0",
+      "redistribution_allowed": true,
+      "is_synthetic": false,
+      "attribution": "Oleksandr Pidvalnyi",
+      "orig_dimensions": [
+        4256,
+        2832
+      ],
+      "local_relpath": "data/raw/m07_natural_cc0/pexels_013_bfa23ceca7.jpg",
+      "sha256": "sha256:bfa23ceca79e98c85fc04eb57faad14b413d1c9988ad9508a95d54b7677962d5",
+      "phash64": "4dd2999626a9f649",
+      "bytes": 155513,
+      "source_cluster_id": "m07_src_108"
+    },
+    {
+      "origin": "Pexels-CC0-via-Wikimedia",
+      "stratum": "natural_photography",
+      "wikimedia_title": "File:Adult-book-business-297755.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Adult-book-business-297755.jpg",
+      "download_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/20/Adult-book-business-297755.jpg/960px-Adult-book-business-297755.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "license": "CC0",
+      "redistribution_allowed": true,
+      "is_synthetic": false,
+      "attribution": "Rawpixel",
+      "orig_dimensions": [
+        1200,
+        784
+      ],
+      "local_relpath": "data/raw/m07_natural_cc0/pexels_014_f9bce3833b.jpg",
+      "sha256": "sha256:f9bce3833b54a2471b69f8c9ee1c8ff5aad606168d45a7ccafcc009376806e03",
+      "phash64": "4f79c71c2cccb449",
+      "bytes": 230774,
+      "source_cluster_id": "m07_src_109"
+    },
+    {
+      "origin": "Pexels-CC0-via-Wikimedia",
+      "stratum": "natural_photography",
+      "wikimedia_title": "File:Adult-coding-collaborate-1181472.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Adult-coding-collaborate-1181472.jpg",
+      "download_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/65/Adult-coding-collaborate-1181472.jpg/960px-Adult-coding-collaborate-1181472.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "license": "CC0",
+      "redistribution_allowed": true,
+      "is_synthetic": false,
+      "attribution": "Christina Morillo",
+      "orig_dimensions": [
+        6016,
+        4016
+      ],
+      "local_relpath": "data/raw/m07_natural_cc0/pexels_015_3f9167c307.jpg",
+      "sha256": "sha256:3f9167c3073e0982c6ff8b46f717c52da6cc35c35cd4961e390c4b2cb470efc3",
+      "phash64": "ad5c15713689a1e7",
+      "bytes": 115371,
+      "source_cluster_id": "m07_src_110"
+    },
+    {
+      "origin": "Pexels-CC0-via-Wikimedia",
+      "stratum": "natural_photography",
+      "wikimedia_title": "File:Adventure-beach-compass-691637.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Adventure-beach-compass-691637.jpg",
+      "download_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c6/Adventure-beach-compass-691637.jpg/960px-Adventure-beach-compass-691637.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "license": "CC0",
+      "redistribution_allowed": true,
+      "is_synthetic": false,
+      "attribution": "Valentin Antonucci",
+      "orig_dimensions": [
+        5184,
+        3456
+      ],
+      "local_relpath": "data/raw/m07_natural_cc0/pexels_016_8949dfcd92.jpg",
+      "sha256": "sha256:8949dfcd92318cbf80a686106bae65047ea30173136490c12545467673ff113e",
+      "phash64": "75a72b03f09d6d41",
+      "bytes": 98640,
+      "source_cluster_id": "m07_src_111"
+    },
+    {
+      "origin": "Pexels-CC0-via-Wikimedia",
+      "stratum": "natural_photography",
+      "wikimedia_title": "File:Adventure-Alpine-Altitude-Climb-279473.JPG",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Adventure-Alpine-Altitude-Climb-279473.JPG",
+      "download_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/ba/Adventure-Alpine-Altitude-Climb-279473.JPG/960px-Adventure-Alpine-Altitude-Climb-279473.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "license": "CC0",
+      "redistribution_allowed": true,
+      "is_synthetic": false,
+      "attribution": "Simon",
+      "orig_dimensions": [
+        4608,
+        2592
+      ],
+      "local_relpath": "data/raw/m07_natural_cc0/pexels_017_80acf0e4bf.jpg",
+      "sha256": "sha256:80acf0e4bf3a632b40a0e6a33e825547ab1b4e6b08db6573e494e3aefc1fc788",
+      "phash64": "74926de49a2ce719",
+      "bytes": 124851,
+      "source_cluster_id": "m07_src_112"
+    },
+    {
+      "origin": "Pexels-CC0-via-Wikimedia",
+      "stratum": "natural_photography",
+      "wikimedia_title": "File:Adventure-clouds-environment-672358.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Adventure-clouds-environment-672358.jpg",
+      "download_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b4/Adventure-clouds-environment-672358.jpg/960px-Adventure-clouds-environment-672358.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "license": "CC0",
+      "redistribution_allowed": true,
+      "is_synthetic": false,
+      "attribution": "Archie Binamira",
+      "orig_dimensions": [
+        1200,
+        800
+      ],
+      "local_relpath": "data/raw/m07_natural_cc0/pexels_018_669b839d44.jpg",
+      "sha256": "sha256:669b839d444d2fc677bf9f6022e0c28bba2df38e7958ad9104abc924e2b1740c",
+      "phash64": "7a9a6564daf2b181",
+      "bytes": 212624,
+      "source_cluster_id": "m07_src_113"
+    },
+    {
+      "origin": "Pexels-CC0-via-Wikimedia",
+      "stratum": "natural_photography",
+      "wikimedia_title": "File:Adventure-paysage-soleil.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Adventure-paysage-soleil.jpg",
+      "download_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d4/Adventure-paysage-soleil.jpg/960px-Adventure-paysage-soleil.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "license": "CC0",
+      "redistribution_allowed": true,
+      "is_synthetic": false,
+      "attribution": "Pexels",
+      "orig_dimensions": [
+        1920,
+        1280
+      ],
+      "local_relpath": "data/raw/m07_natural_cc0/pexels_019_37cf97cd29.jpg",
+      "sha256": "sha256:37cf97cd293c16fce8dcf2b038860dbb8a521e4177734a0ee2baac602b9a3c78",
+      "phash64": "e01f53832eb825db",
+      "bytes": 229408,
+      "source_cluster_id": "m07_src_114"
+    },
+    {
+      "origin": "Pexels-CC0-via-Wikimedia",
+      "stratum": "natural_photography",
+      "wikimedia_title": "File:Agriculture-environment-flower-33044.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Agriculture-environment-flower-33044.jpg",
+      "download_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a9/Agriculture-environment-flower-33044.jpg/960px-Agriculture-environment-flower-33044.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "license": "CC0",
+      "redistribution_allowed": true,
+      "is_synthetic": false,
+      "attribution": "mploscar",
+      "orig_dimensions": [
+        4752,
+        3168
+      ],
+      "local_relpath": "data/raw/m07_natural_cc0/pexels_020_59da73a683.jpg",
+      "sha256": "sha256:59da73a68374b6201fb47800b2b1c44d503acc3664cbcca5181c41ad52601f39",
+      "phash64": "7f178fc609239391",
+      "bytes": 146623,
+      "source_cluster_id": "m07_src_115"
+    },
+    {
+      "origin": "Pexels-CC0-via-Wikimedia",
+      "stratum": "natural_photography",
+      "wikimedia_title": "File:Aerial view of both the Golden Temple and Baba Atal Rai Gurdwara visible behind (cropped).jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Aerial_view_of_both_the_Golden_Temple_and_Baba_Atal_Rai_Gurdwara_visible_behind_(cropped).jpg",
+      "download_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/91/Aerial_view_of_both_the_Golden_Temple_and_Baba_Atal_Rai_Gurdwara_visible_behind_%28cropped%29.jpg/960px-Aerial_view_of_both_the_Golden_Temple_and_Baba_Atal_Rai_Gurdwara_visible_behind_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "license": "CC0",
+      "redistribution_allowed": true,
+      "is_synthetic": false,
+      "attribution": "shyam mishra",
+      "orig_dimensions": [
+        2150,
+        2114
+      ],
+      "local_relpath": "data/raw/m07_natural_cc0/pexels_021_a0c16e49ea.jpg",
+      "sha256": "sha256:a0c16e49eac895ab71edf0df317cf4eaaed751937571476f49ed3d4723e82a59",
+      "phash64": "05fe139c233ecf81",
+      "bytes": 293195,
+      "source_cluster_id": "m07_src_116"
+    },
+    {
+      "origin": "Pexels-CC0-via-Wikimedia",
+      "stratum": "natural_photography",
+      "wikimedia_title": "File:Airlander-144002.jpeg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Airlander-144002.jpeg",
+      "download_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2c/Airlander-144002.jpeg/960px-Airlander-144002.jpeg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "license": "CC0",
+      "redistribution_allowed": true,
+      "is_synthetic": false,
+      "attribution": "Mikes Photos",
+      "orig_dimensions": [
+        6000,
+        3376
+      ],
+      "local_relpath": "data/raw/m07_natural_cc0/pexels_022_2efdd2d2ea.jpg",
+      "sha256": "sha256:2efdd2d2ea6b179a5a8d394ecddcb513369b69a6bcba209d30049f116c6a6e5c",
+      "phash64": "5b74a44b5eaaa313",
+      "bytes": 96255,
+      "source_cluster_id": "m07_src_117"
+    },
+    {
+      "origin": "Pexels-CC0-via-Wikimedia",
+      "stratum": "natural_photography",
+      "wikimedia_title": "File:Agriculture123456789.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Agriculture123456789.jpg",
+      "download_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d3/Agriculture123456789.jpg/960px-Agriculture123456789.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "license": "CC0",
+      "redistribution_allowed": true,
+      "is_synthetic": false,
+      "attribution": "Anton Atanasoc",
+      "orig_dimensions": [
+        4878,
+        3044
+      ],
+      "local_relpath": "data/raw/m07_natural_cc0/pexels_023_11317b4b80.jpg",
+      "sha256": "sha256:11317b4b806e2dc07dcfff73d1d7bd26634b06b47d2a975234fab720cab0b2d6",
+      "phash64": "7c7ccd8dce5a0981",
+      "bytes": 171547,
+      "source_cluster_id": "m07_src_118"
+    },
+    {
+      "origin": "Pexels-CC0-via-Wikimedia",
+      "stratum": "natural_photography",
+      "wikimedia_title": "File:Alarm-clock-art-background-1037993.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Alarm-clock-art-background-1037993.jpg",
+      "download_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/03/Alarm-clock-art-background-1037993.jpg/960px-Alarm-clock-art-background-1037993.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "license": "CC0",
+      "redistribution_allowed": true,
+      "is_synthetic": false,
+      "attribution": "Mosse photos",
+      "orig_dimensions": [
+        5866,
+        3916
+      ],
+      "local_relpath": "data/raw/m07_natural_cc0/pexels_024_36bb242348.jpg",
+      "sha256": "sha256:36bb2423480d74face466e4e1d9f8de50b44a2c88117b514fbaff4672f5cddb2",
+      "phash64": "ffcc676c81984389",
+      "bytes": 27052,
+      "source_cluster_id": "m07_src_119"
+    },
+    {
+      "origin": "Pxhere-CC0-via-Wikimedia",
+      "stratum": "natural_photography",
+      "wikimedia_title": "File:A zoomed up picture of an orange (cropped).jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:A_zoomed_up_picture_of_an_orange_(cropped).jpg",
+      "download_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/30/A_zoomed_up_picture_of_an_orange_%28cropped%29.jpg/960px-A_zoomed_up_picture_of_an_orange_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "license": "CC0",
+      "redistribution_allowed": true,
+      "is_synthetic": false,
+      "attribution": "Pxhere",
+      "orig_dimensions": [
+        2890,
+        2890
+      ],
+      "local_relpath": "data/raw/m07_natural_cc0/pxhere_000_88a4edf3bb.jpg",
+      "sha256": "sha256:88a4edf3bb1a569a3d5387af0cde543dd334d16fdaf6798c0efd3accc7c18da9",
+      "phash64": "5bec061398cebc33",
+      "bytes": 198334,
+      "source_cluster_id": "m07_src_120"
+    },
+    {
+      "origin": "Pxhere-CC0-via-Wikimedia",
+      "stratum": "natural_photography",
+      "wikimedia_title": "File:27-pxhere.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:27-pxhere.jpg",
+      "download_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/96/27-pxhere.jpg/960px-27-pxhere.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "license": "CC0",
+      "redistribution_allowed": true,
+      "is_synthetic": false,
+      "attribution": "Unknown authorUnknown author",
+      "orig_dimensions": [
+        5274,
+        3516
+      ],
+      "local_relpath": "data/raw/m07_natural_cc0/pxhere_001_34b2f5312e.jpg",
+      "sha256": "sha256:34b2f5312e9d750b7e96c9fd1439ed544176ef0cf708e1ad8532138d5f8a8739",
+      "phash64": "a4b558bd3c74e303",
+      "bytes": 183633,
+      "source_cluster_id": "m07_src_121"
+    },
+    {
+      "origin": "Pxhere-CC0-via-Wikimedia",
+      "stratum": "natural_photography",
+      "wikimedia_title": "File:A basenji.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:A_basenji.jpg",
+      "download_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/06/A_basenji.jpg/960px-A_basenji.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "license": "CC0",
+      "redistribution_allowed": true,
+      "is_synthetic": false,
+      "attribution": "PxHere",
+      "orig_dimensions": [
+        2559,
+        3412
+      ],
+      "local_relpath": "data/raw/m07_natural_cc0/pxhere_002_6d88753cdf.jpg",
+      "sha256": "sha256:6d88753cdfe2dbf24bcad4d9e5422f561ccbf7ee24696bc8998e8991c5fd863b",
+      "phash64": "b29c8dc3cc49b837",
+      "bytes": 192631,
+      "source_cluster_id": "m07_src_122"
+    },
+    {
+      "origin": "Pxhere-CC0-via-Wikimedia",
+      "stratum": "natural_photography",
+      "wikimedia_title": "File:A scene of kathakali performance in Kerala.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:A_scene_of_kathakali_performance_in_Kerala.jpg",
+      "download_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b1/A_scene_of_kathakali_performance_in_Kerala.jpg/960px-A_scene_of_kathakali_performance_in_Kerala.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "license": "CC0",
+      "redistribution_allowed": true,
+      "is_synthetic": false,
+      "attribution": "https://pxhere.com/en/photo/617369/unknown",
+      "orig_dimensions": [
+        2472,
+        2920
+      ],
+      "local_relpath": "data/raw/m07_natural_cc0/pxhere_003_4f5c519797.jpg",
+      "sha256": "sha256:4f5c51979740a118daa8cdb7dd8f22340dbf739d4f85f1231e680de676484e3a",
+      "phash64": "58fe4fa0971642c7",
+      "bytes": 365323,
+      "source_cluster_id": "m07_src_123"
+    },
+    {
+      "origin": "Pxhere-CC0-via-Wikimedia",
+      "stratum": "natural_photography",
+      "wikimedia_title": "File:Air france F-GKXM.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Air_france_F-GKXM.jpg",
+      "download_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/46/Air_france_F-GKXM.jpg/960px-Air_france_F-GKXM.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "license": "CC0",
+      "redistribution_allowed": true,
+      "is_synthetic": false,
+      "attribution": "pxhere",
+      "orig_dimensions": [
+        2200,
+        1650
+      ],
+      "local_relpath": "data/raw/m07_natural_cc0/pxhere_004_67fb0fd52f.jpg",
+      "sha256": "sha256:67fb0fd52f41f3398e92af24f9f6e05bd2745a13194ca159635bedfda12bf6ee",
+      "phash64": "310de6f3198ee629",
+      "bytes": 70423,
+      "source_cluster_id": "m07_src_124"
+    },
+    {
+      "origin": "Pxhere-CC0-via-Wikimedia",
+      "stratum": "natural_photography",
+      "wikimedia_title": "File:Agora of \u0130zmir, July 2012.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Agora_of_%C4%B0zmir,_July_2012.jpg",
+      "download_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/ba/Agora_of_%C4%B0zmir%2C_July_2012.jpg/960px-Agora_of_%C4%B0zmir%2C_July_2012.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "license": "CC0",
+      "redistribution_allowed": true,
+      "is_synthetic": false,
+      "attribution": "31774",
+      "orig_dimensions": [
+        4608,
+        3456
+      ],
+      "local_relpath": "data/raw/m07_natural_cc0/pxhere_005_a66621a202.jpg",
+      "sha256": "sha256:a66621a2029232b2716166b8fe573874f0178538b4a19057e0d4e91da4f56b13",
+      "phash64": "b768b7e518da0465",
+      "bytes": 166358,
+      "source_cluster_id": "m07_src_125"
+    },
+    {
+      "origin": "Pxhere-CC0-via-Wikimedia",
+      "stratum": "natural_photography",
+      "wikimedia_title": "File:Aikido self defense.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Aikido_self_defense.jpg",
+      "download_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/95/Aikido_self_defense.jpg/960px-Aikido_self_defense.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "license": "CC0",
+      "redistribution_allowed": true,
+      "is_synthetic": false,
+      "attribution": "Pxhere",
+      "orig_dimensions": [
+        2848,
+        4272
+      ],
+      "local_relpath": "data/raw/m07_natural_cc0/pxhere_006_1fba018afb.jpg",
+      "sha256": "sha256:1fba018afb00a64730a3339eeedf465b89869027ea88c4b4a1bf19e3c73c8ee9",
+      "phash64": "dce3334c6cb01979",
+      "bytes": 235710,
+      "source_cluster_id": "m07_src_126"
+    },
+    {
+      "origin": "Pxhere-CC0-via-Wikimedia",
+      "stratum": "natural_photography",
+      "wikimedia_title": "File:Al Wakrah Souq beachside view.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Al_Wakrah_Souq_beachside_view.jpg",
+      "download_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7e/Al_Wakrah_Souq_beachside_view.jpg/960px-Al_Wakrah_Souq_beachside_view.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "license": "CC0",
+      "redistribution_allowed": true,
+      "is_synthetic": false,
+      "attribution": "Bojan Mustur",
+      "orig_dimensions": [
+        4240,
+        2384
+      ],
+      "local_relpath": "data/raw/m07_natural_cc0/pxhere_007_5ac284b3aa.jpg",
+      "sha256": "sha256:5ac284b3aa10399fde2d71c1cb048634205971031e164066cdd5672f19846872",
+      "phash64": "a41ce9c65e2585eb",
+      "bytes": 143855,
+      "source_cluster_id": "m07_src_127"
+    },
+    {
+      "origin": "Pxhere-CC0-via-Wikimedia",
+      "stratum": "natural_photography",
+      "wikimedia_title": "File:Alaybey Shipyard, July 2012.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Alaybey_Shipyard,_July_2012.jpg",
+      "download_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/65/Alaybey_Shipyard%2C_July_2012.jpg/960px-Alaybey_Shipyard%2C_July_2012.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "license": "CC0",
+      "redistribution_allowed": true,
+      "is_synthetic": false,
+      "attribution": "AnonymousUnknown author",
+      "orig_dimensions": [
+        4608,
+        3456
+      ],
+      "local_relpath": "data/raw/m07_natural_cc0/pxhere_008_506385c4f5.jpg",
+      "sha256": "sha256:506385c4f584d374beb1011da19ded00f5c3b31a6228d18812f4b2d3699fb3a0",
+      "phash64": "fa552dfef2103901",
+      "bytes": 109105,
+      "source_cluster_id": "m07_src_128"
+    },
+    {
+      "origin": "Pxhere-CC0-via-Wikimedia",
+      "stratum": "natural_photography",
+      "wikimedia_title": "File:Al Wakrah Souq path and buildings.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Al_Wakrah_Souq_path_and_buildings.jpg",
+      "download_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/82/Al_Wakrah_Souq_path_and_buildings.jpg/960px-Al_Wakrah_Souq_path_and_buildings.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "license": "CC0",
+      "redistribution_allowed": true,
+      "is_synthetic": false,
+      "attribution": "Bojan Mustur",
+      "orig_dimensions": [
+        3721,
+        2091
+      ],
+      "local_relpath": "data/raw/m07_natural_cc0/pxhere_009_40356871b8.jpg",
+      "sha256": "sha256:40356871b86efaa9a5b76aba6b447f104db53995a412ad73bc5054f9281c4370",
+      "phash64": "56fa95b42449d9a3",
+      "bytes": 166555,
+      "source_cluster_id": "m07_src_129"
+    },
+    {
+      "origin": "Pxhere-CC0-via-Wikimedia",
+      "stratum": "natural_photography",
+      "wikimedia_title": "File:Amjad Afridi, male model seated.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Amjad_Afridi,_male_model_seated.jpg",
+      "download_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4e/Amjad_Afridi%2C_male_model_seated.jpg/960px-Amjad_Afridi%2C_male_model_seated.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "license": "CC0",
+      "redistribution_allowed": true,
+      "is_synthetic": false,
+      "attribution": "Razi Aslam",
+      "orig_dimensions": [
+        4496,
+        3000
+      ],
+      "local_relpath": "data/raw/m07_natural_cc0/pxhere_010_56ddee7536.jpg",
+      "sha256": "sha256:56ddee7536eeb5d35faad2c5578e6e3a2d61a11ae76820894a64f3bb2725c3d7",
+      "phash64": "98039f51bc03677d",
+      "bytes": 61889,
+      "source_cluster_id": "m07_src_130"
+    },
+    {
+      "origin": "Pxhere-CC0-via-Wikimedia",
+      "stratum": "natural_photography",
+      "wikimedia_title": "File:Algerian man with turban.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Algerian_man_with_turban.jpg",
+      "download_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f2/Algerian_man_with_turban.jpg/960px-Algerian_man_with_turban.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "license": "CC0",
+      "redistribution_allowed": true,
+      "is_synthetic": false,
+      "attribution": "Basel2019",
+      "orig_dimensions": [
+        2105,
+        3076
+      ],
+      "local_relpath": "data/raw/m07_natural_cc0/pxhere_011_334e8dbdd8.jpg",
+      "sha256": "sha256:334e8dbdd8201e652307d581a43292219c45945bfaf36c42a2d7ed4204e30d98",
+      "phash64": "d01ed87a29a18b5f",
+      "bytes": 296333,
+      "source_cluster_id": "m07_src_131"
+    },
+    {
+      "origin": "Pxhere-CC0-via-Wikimedia",
+      "stratum": "natural_photography",
+      "wikimedia_title": "File:Aphidius colemani by Laura Sorrensen at Pxhere 1453107.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Aphidius_colemani_by_Laura_Sorrensen_at_Pxhere_1453107.jpg",
+      "download_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2d/Aphidius_colemani_by_Laura_Sorrensen_at_Pxhere_1453107.jpg/960px-Aphidius_colemani_by_Laura_Sorrensen_at_Pxhere_1453107.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "license": "CC0",
+      "redistribution_allowed": true,
+      "is_synthetic": false,
+      "attribution": "Laura Sorrensen at Pxhere",
+      "orig_dimensions": [
+        1200,
+        900
+      ],
+      "local_relpath": "data/raw/m07_natural_cc0/pxhere_012_b4124c8bdc.jpg",
+      "sha256": "sha256:b4124c8bdc724aeb82bc3f3e19eecbf14be04f0e3876983307c2cfd65fee18d9",
+      "phash64": "21d7a9de3162552b",
+      "bytes": 92383,
+      "source_cluster_id": "m07_src_132"
+    },
+    {
+      "origin": "Pxhere-CC0-via-Wikimedia",
+      "stratum": "natural_photography",
+      "wikimedia_title": "File:Appareil photo.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Appareil_photo.jpg",
+      "download_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/70/Appareil_photo.jpg/960px-Appareil_photo.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "license": "CC0",
+      "redistribution_allowed": true,
+      "is_synthetic": false,
+      "attribution": "Unknown authorUnknown author",
+      "orig_dimensions": [
+        4928,
+        3264
+      ],
+      "local_relpath": "data/raw/m07_natural_cc0/pxhere_013_dbd1671f18.jpg",
+      "sha256": "sha256:dbd1671f189c39e9d759ead0475fcd620361335e0beebdc4cb6fe8a0fd0ab1d9",
+      "phash64": "8e6bb42c5eccb093",
+      "bytes": 131957,
+      "source_cluster_id": "m07_src_133"
+    },
+    {
+      "origin": "Pxhere-CC0-via-Wikimedia",
+      "stratum": "natural_photography",
+      "wikimedia_title": "File:Amsterdam Skyline View.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Amsterdam_Skyline_View.jpg",
+      "download_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/22/Amsterdam_Skyline_View.jpg/960px-Amsterdam_Skyline_View.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "license": "CC0",
+      "redistribution_allowed": true,
+      "is_synthetic": false,
+      "attribution": "pxhere photo",
+      "orig_dimensions": [
+        3648,
+        2736
+      ],
+      "local_relpath": "data/raw/m07_natural_cc0/pxhere_014_92ff92485d.jpg",
+      "sha256": "sha256:92ff92485d06d7c50d296b59da760d9e86ab3967fd2bbcb38c95c166feb22f3a",
+      "phash64": "41ae44da350ddba7",
+      "bytes": 276372,
+      "source_cluster_id": "m07_src_134"
+    },
+    {
+      "origin": "Pxhere-CC0-via-Wikimedia",
+      "stratum": "natural_photography",
+      "wikimedia_title": "File:Architecture-road-street-house-town-building-881148-pxhere.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Architecture-road-street-house-town-building-881148-pxhere.jpg",
+      "download_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e4/Architecture-road-street-house-town-building-881148-pxhere.jpg/960px-Architecture-road-street-house-town-building-881148-pxhere.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "license": "CC0",
+      "redistribution_allowed": true,
+      "is_synthetic": false,
+      "attribution": "PxHere",
+      "orig_dimensions": [
+        1496,
+        2256
+      ],
+      "local_relpath": "data/raw/m07_natural_cc0/pxhere_015_0ea885ced0.jpg",
+      "sha256": "sha256:0ea885ced047bb22582a70e54584e948f11c55f223432e249efd216dd12a0aa3",
+      "phash64": "49c2afb356598ec1",
+      "bytes": 518711,
+      "source_cluster_id": "m07_src_135"
+    },
+    {
+      "origin": "Pxhere-CC0-via-Wikimedia",
+      "stratum": "natural_photography",
+      "wikimedia_title": "File:Architecture-structure-antique-building-palace-old-763875.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Architecture-structure-antique-building-palace-old-763875.jpg",
+      "download_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/59/Architecture-structure-antique-building-palace-old-763875.jpg/960px-Architecture-structure-antique-building-palace-old-763875.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "license": "CC0",
+      "redistribution_allowed": true,
+      "is_synthetic": false,
+      "attribution": "https://pxhere.com/es/photo/763875",
+      "orig_dimensions": [
+        1961,
+        1440
+      ],
+      "local_relpath": "data/raw/m07_natural_cc0/pxhere_016_6c7df3ae7c.jpg",
+      "sha256": "sha256:6c7df3ae7cd5d4175fea61b92b81439e22b91ec8046234cfd4f36a90340bdaa3",
+      "phash64": "6785a8c5b839d653",
+      "bytes": 205244,
+      "source_cluster_id": "m07_src_136"
+    },
+    {
+      "origin": "Pxhere-CC0-via-Wikimedia",
+      "stratum": "natural_photography",
+      "wikimedia_title": "File:Architecture-villa-house-building-home-construction-542165.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Architecture-villa-house-building-home-construction-542165.jpg",
+      "download_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3a/Architecture-villa-house-building-home-construction-542165.jpg/960px-Architecture-villa-house-building-home-construction-542165.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "license": "CC0",
+      "redistribution_allowed": true,
+      "is_synthetic": false,
+      "attribution": "https://pxhere.com/es/photo/542165",
+      "orig_dimensions": [
+        2557,
+        1440
+      ],
+      "local_relpath": "data/raw/m07_natural_cc0/pxhere_017_26e57e21b2.jpg",
+      "sha256": "sha256:26e57e21b2f61c08b6491df6ab809f5d3859f1dd1a2ca3f5e8b50465b61cd2ac",
+      "phash64": "bf7344a7cc92b049",
+      "bytes": 139084,
+      "source_cluster_id": "m07_src_137"
+    },
+    {
+      "origin": "Pxhere-CC0-via-Wikimedia",
+      "stratum": "natural_photography",
+      "wikimedia_title": "File:Art in Education.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Art_in_Education.jpg",
+      "download_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bc/Art_in_Education.jpg/960px-Art_in_Education.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "license": "CC0",
+      "redistribution_allowed": true,
+      "is_synthetic": false,
+      "attribution": "AnonymousUnknown author",
+      "orig_dimensions": [
+        2816,
+        2112
+      ],
+      "local_relpath": "data/raw/m07_natural_cc0/pxhere_018_3af74361bb.jpg",
+      "sha256": "sha256:3af74361bb0e170624fc2c52aa1367c26ed8fd3a2bd935dbb8ed9c196448f1af",
+      "phash64": "5919a64959b7b28b",
+      "bytes": 277744,
+      "source_cluster_id": "m07_src_138"
+    },
+    {
+      "origin": "Pxhere-CC0-via-Wikimedia",
+      "stratum": "natural_photography",
+      "wikimedia_title": "File:Art paint wall in temple thailand.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Art_paint_wall_in_temple_thailand.jpg",
+      "download_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/33/Art_paint_wall_in_temple_thailand.jpg/960px-Art_paint_wall_in_temple_thailand.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "license": "CC0",
+      "redistribution_allowed": true,
+      "is_synthetic": false,
+      "attribution": "pxhere.com",
+      "orig_dimensions": [
+        3888,
+        2592
+      ],
+      "local_relpath": "data/raw/m07_natural_cc0/pxhere_019_36a3fc87c2.jpg",
+      "sha256": "sha256:36a3fc87c27242319f35a07db9ce81634fa36a37b0e1f5c1a4a8238aa3500026",
+      "phash64": "46ab837d019aede1",
+      "bytes": 362066,
+      "source_cluster_id": "m07_src_139"
+    },
+    {
+      "origin": "Pixnio-CC0-via-Wikimedia",
+      "stratum": "natural_photography",
+      "wikimedia_title": "File:2021-01-15-07-20-49-1800x1200.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:2021-01-15-07-20-49-1800x1200.jpg",
+      "download_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/db/2021-01-15-07-20-49-1800x1200.jpg/960px-2021-01-15-07-20-49-1800x1200.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "license": "CC0",
+      "redistribution_allowed": true,
+      "is_synthetic": false,
+      "attribution": "Milivojevic",
+      "orig_dimensions": [
+        1800,
+        1200
+      ],
+      "local_relpath": "data/raw/m07_natural_cc0/pixnio_000_42ae1a8344.jpg",
+      "sha256": "sha256:42ae1a8344f8392425700f6eb1c2b244a544dc058b4d2f02571c98376df3f7d5",
+      "phash64": "f44bafb0420d9d2b",
+      "bytes": 141993,
+      "source_cluster_id": "m07_src_140"
+    },
+    {
+      "origin": "Pixnio-CC0-via-Wikimedia",
+      "stratum": "natural_photography",
+      "wikimedia_title": "File:2020-08-07-10-30-41-1200x800.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:2020-08-07-10-30-41-1200x800.jpg",
+      "download_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8c/2020-08-07-10-30-41-1200x800.jpg/960px-2020-08-07-10-30-41-1200x800.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "license": "CC0",
+      "redistribution_allowed": true,
+      "is_synthetic": false,
+      "attribution": "Milivojevic",
+      "orig_dimensions": [
+        1200,
+        800
+      ],
+      "local_relpath": "data/raw/m07_natural_cc0/pixnio_001_34edadef9c.jpg",
+      "sha256": "sha256:34edadef9c53a972166322e1f0d6aef2af3f0ab2d25e90572c444d8d5ebe354a",
+      "phash64": "e9aaaa82c329eb8b",
+      "bytes": 168036,
+      "source_cluster_id": "m07_src_141"
+    },
+    {
+      "origin": "Pixnio-CC0-via-Wikimedia",
+      "stratum": "natural_photography",
+      "wikimedia_title": "File:2021-09-13-08-41-35-1350x900.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:2021-09-13-08-41-35-1350x900.jpg",
+      "download_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/86/2021-09-13-08-41-35-1350x900.jpg/960px-2021-09-13-08-41-35-1350x900.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "license": "CC0",
+      "redistribution_allowed": true,
+      "is_synthetic": false,
+      "attribution": "This image was posted by Bicanski and is stated on the website to be free to use with a tag CC0",
+      "orig_dimensions": [
+        1350,
+        900
+      ],
+      "local_relpath": "data/raw/m07_natural_cc0/pixnio_002_906aedb468.jpg",
+      "sha256": "sha256:906aedb468bd547742ecef3ad8522ae8e7f134ff5f51e8724f125c6ab386a5e4",
+      "phash64": "d1d2ce0a91f96f81",
+      "bytes": 160589,
+      "source_cluster_id": "m07_src_142"
+    },
+    {
+      "origin": "Pixnio-CC0-via-Wikimedia",
+      "stratum": "natural_photography",
+      "wikimedia_title": "File:18th Street on Broadway.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:18th_Street_on_Broadway.jpg",
+      "download_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/19/18th_Street_on_Broadway.jpg/960px-18th_Street_on_Broadway.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "license": "Public domain",
+      "redistribution_allowed": true,
+      "is_synthetic": false,
+      "attribution": "Steven Kreuzer",
+      "orig_dimensions": [
+        1600,
+        1200
+      ],
+      "local_relpath": "data/raw/m07_natural_cc0/pixnio_003_96a08066f4.jpg",
+      "sha256": "sha256:96a08066f4e27248af731860549096c1703b63edae826b64b1ee0c3a6af4c71c",
+      "phash64": "16f83393ecfc0703",
+      "bytes": 276557,
+      "source_cluster_id": "m07_src_143"
+    },
+    {
+      "origin": "Pixnio-CC0-via-Wikimedia",
+      "stratum": "natural_photography",
+      "wikimedia_title": "File:A little girl using a smart phone in public.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:A_little_girl_using_a_smart_phone_in_public.jpg",
+      "download_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8d/A_little_girl_using_a_smart_phone_in_public.jpg/960px-A_little_girl_using_a_smart_phone_in_public.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "license": "CC0",
+      "redistribution_allowed": true,
+      "is_synthetic": false,
+      "attribution": "Bicanski - https://pixnio.com/author/bicanski",
+      "orig_dimensions": [
+        1200,
+        800
+      ],
+      "local_relpath": "data/raw/m07_natural_cc0/pixnio_004_591e02c4ba.jpg",
+      "sha256": "sha256:591e02c4ba661765f8fda2d204d714a356873253f3c186cd1e39a91a8cf102eb",
+      "phash64": "88cb3133c985733f",
+      "bytes": 105106,
+      "source_cluster_id": "m07_src_144"
+    },
+    {
+      "origin": "Pixnio-CC0-via-Wikimedia",
+      "stratum": "natural_photography",
+      "wikimedia_title": "File:A house in Dhaka.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:A_house_in_Dhaka.jpg",
+      "download_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/70/A_house_in_Dhaka.jpg/960px-A_house_in_Dhaka.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "license": "Public domain",
+      "redistribution_allowed": true,
+      "is_synthetic": false,
+      "attribution": "Alex Langmuir",
+      "orig_dimensions": [
+        2728,
+        1786
+      ],
+      "local_relpath": "data/raw/m07_natural_cc0/pixnio_005_0fc28cf729.jpg",
+      "sha256": "sha256:0fc28cf7299cd813dba13041f7c6878ee6c5dd8e111e6a80ebfa6e4e41e24a48",
+      "phash64": "47e67c6c10b685cb",
+      "bytes": 190189,
+      "source_cluster_id": "m07_src_145"
+    },
+    {
+      "origin": "Pixnio-CC0-via-Wikimedia",
+      "stratum": "natural_photography",
+      "wikimedia_title": "File:A. quadrimaculatus.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:A._quadrimaculatus.jpg",
+      "download_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/56/A._quadrimaculatus.jpg/960px-A._quadrimaculatus.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "license": "CC0",
+      "redistribution_allowed": true,
+      "is_synthetic": false,
+      "attribution": "\u00a9Edward McCellan, USCDCP",
+      "orig_dimensions": [
+        4293,
+        2902
+      ],
+      "local_relpath": "data/raw/m07_natural_cc0/pixnio_006_04bd1f8163.jpg",
+      "sha256": "sha256:04bd1f81635f8f19cfbb5e65cfacbc553b8fb71c87edb61fd14478064d3105e5",
+      "phash64": "4c32934c66b3d967",
+      "bytes": 184910,
+      "source_cluster_id": "m07_src_146"
+    },
+    {
+      "origin": "Pixnio-CC0-via-Wikimedia",
+      "stratum": "natural_photography",
+      "wikimedia_title": "File:A family heads towards the beach.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:A_family_heads_towards_the_beach.jpg",
+      "download_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/be/A_family_heads_towards_the_beach.jpg/960px-A_family_heads_towards_the_beach.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "license": "Public domain",
+      "redistribution_allowed": true,
+      "is_synthetic": false,
+      "attribution": "Hillebrand Steve, U.S. Fish and Wildlife Service",
+      "orig_dimensions": [
+        3504,
+        2336
+      ],
+      "local_relpath": "data/raw/m07_natural_cc0/pixnio_007_011bc120f5.jpg",
+      "sha256": "sha256:011bc120f56505e993861c4ac16f26f4a7b8e4e5a82ca3fbc7c0f2a94c1f6f31",
+      "phash64": "23859379896f7493",
+      "bytes": 268017,
+      "source_cluster_id": "m07_src_147"
+    },
+    {
+      "origin": "Pixnio-CC0-via-Wikimedia",
+      "stratum": "natural_photography",
+      "wikimedia_title": "File:American Shad - Alosa Sapidissima.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:American_Shad_-_Alosa_Sapidissima.jpg",
+      "download_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9c/American_Shad_-_Alosa_Sapidissima.jpg/960px-American_Shad_-_Alosa_Sapidissima.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "license": "CC0",
+      "redistribution_allowed": true,
+      "is_synthetic": false,
+      "attribution": "Raver Duane",
+      "orig_dimensions": [
+        3384,
+        2096
+      ],
+      "local_relpath": "data/raw/m07_natural_cc0/pixnio_008_bae854569c.jpg",
+      "sha256": "sha256:bae854569c6295814d9069962a5f7a845878ad0089c3d230a23417daf33630db",
+      "phash64": "4d4c763233a9cc5d",
+      "bytes": 121463,
+      "source_cluster_id": "m07_src_148"
+    },
+    {
+      "origin": "Pixnio-CC0-via-Wikimedia",
+      "stratum": "natural_photography",
+      "wikimedia_title": "File:Anopheles Funetus.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Anopheles_Funetus.jpg",
+      "download_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/ff/Anopheles_Funetus.jpg/960px-Anopheles_Funetus.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "license": "CC0",
+      "redistribution_allowed": true,
+      "is_synthetic": false,
+      "attribution": "James Gathany, Dr. Frank Collins, University of Notre Dame, USCDCP",
+      "orig_dimensions": [
+        4177,
+        2806
+      ],
+      "local_relpath": "data/raw/m07_natural_cc0/pixnio_009_341b7caa41.jpg",
+      "sha256": "sha256:341b7caa4157d25120d91b30a41b3bd649f2acb658b54c600d8e9658b7cdeb54",
+      "phash64": "0c7bd31f8c4af681",
+      "bytes": 112742,
+      "source_cluster_id": "m07_src_149"
+    },
+    {
+      "origin": "MikePeel-CC0-via-Wikimedia",
+      "stratum": "natural_photography",
+      "wikimedia_title": "File:Adrien Sauzay Etaples.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Adrien_Sauzay_Etaples.jpg",
+      "download_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/df/Adrien_Sauzay_Etaples.jpg/960px-Adrien_Sauzay_Etaples.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "license": "Public domain",
+      "redistribution_allowed": true,
+      "is_synthetic": false,
+      "attribution": "Photograph by Mike Peel (www.mikepeel.net).",
+      "orig_dimensions": [
+        3344,
+        1764
+      ],
+      "local_relpath": "data/raw/m07_natural_cc0/mikepeel_000_50af996b09.jpg",
+      "sha256": "sha256:50af996b09a534bf54d92d965049233530c3840592fbead13e2b15401d1c36fd",
+      "phash64": "e55c7289dc22b9c9",
+      "bytes": 100171,
+      "source_cluster_id": "m07_src_150"
+    },
+    {
+      "origin": "MikePeel-CC0-via-Wikimedia",
+      "stratum": "natural_photography",
+      "wikimedia_title": "File:At Ashmolean Museum 2026 048.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:At_Ashmolean_Museum_2026_048.jpg",
+      "download_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d1/At_Ashmolean_Museum_2026_048.jpg/960px-At_Ashmolean_Museum_2026_048.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "license": "CC0",
+      "redistribution_allowed": true,
+      "is_synthetic": false,
+      "attribution": "Photograph by Mike Peel (www.mikepeel.net).",
+      "orig_dimensions": [
+        6048,
+        8064
+      ],
+      "local_relpath": "data/raw/m07_natural_cc0/mikepeel_001_2600a1def0.jpg",
+      "sha256": "sha256:2600a1def04c3954ca39d0f86ff1c6cf2b2250c562318291f6f855462607f43c",
+      "phash64": "89b9a36970a3915f",
+      "bytes": 220291,
+      "source_cluster_id": "m07_src_151"
+    },
+    {
+      "origin": "MikePeel-CC0-via-Wikimedia",
+      "stratum": "natural_photography",
+      "wikimedia_title": "File:At Amsterdam Airport Schiphol 2024 04.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:At_Amsterdam_Airport_Schiphol_2024_04.jpg",
+      "download_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e2/At_Amsterdam_Airport_Schiphol_2024_04.jpg/960px-At_Amsterdam_Airport_Schiphol_2024_04.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "license": "CC0",
+      "redistribution_allowed": true,
+      "is_synthetic": false,
+      "attribution": "Photograph by Mike Peel (www.mikepeel.net).",
+      "orig_dimensions": [
+        3024,
+        4032
+      ],
+      "local_relpath": "data/raw/m07_natural_cc0/mikepeel_002_c20f1a2646.jpg",
+      "sha256": "sha256:c20f1a264688ecb5bb142236b0f210fab1a8b69c53aa56437f7f84fce07c0965",
+      "phash64": "a63649d8a3729b8d",
+      "bytes": 485480,
+      "source_cluster_id": "m07_src_152"
+    },
+    {
+      "origin": "MikePeel-CC0-via-Wikimedia",
+      "stratum": "natural_photography",
+      "wikimedia_title": "File:Antoni van Leeuwenhoek letters to the Royal Society 1.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Antoni_van_Leeuwenhoek_letters_to_the_Royal_Society_1.jpg",
+      "download_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/96/Antoni_van_Leeuwenhoek_letters_to_the_Royal_Society_1.jpg/960px-Antoni_van_Leeuwenhoek_letters_to_the_Royal_Society_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "license": "Public domain",
+      "redistribution_allowed": true,
+      "is_synthetic": false,
+      "attribution": "Photographed at the Royal Society, London, with the kind permission of the Royal Society Library, as part of WikiProject",
+      "orig_dimensions": [
+        3456,
+        5184
+      ],
+      "local_relpath": "data/raw/m07_natural_cc0/mikepeel_003_7b78975f41.jpg",
+      "sha256": "sha256:7b78975f41fae574de1f034632de85f9b555758a5aeeddfcb161bd710f5d6a98",
+      "phash64": "f9dea980c9e8690b",
+      "bytes": 506381,
+      "source_cluster_id": "m07_src_153"
+    },
+    {
+      "origin": "MikePeel-CC0-via-Wikimedia",
+      "stratum": "natural_photography",
+      "wikimedia_title": "File:At Basildon Park 2024 36.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:At_Basildon_Park_2024_36.jpg",
+      "download_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/75/At_Basildon_Park_2024_36.jpg/960px-At_Basildon_Park_2024_36.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "license": "CC0",
+      "redistribution_allowed": true,
+      "is_synthetic": false,
+      "attribution": "Photograph by Mike Peel (www.mikepeel.net).",
+      "orig_dimensions": [
+        3514,
+        2872
+      ],
+      "local_relpath": "data/raw/m07_natural_cc0/mikepeel_004_beee74c596.jpg",
+      "sha256": "sha256:beee74c596c244e37bf252fc0d03efa81b5cd4235e8b23ce52a290ce1a0dc231",
+      "phash64": "23b917035c2d83f7",
+      "bytes": 291706,
+      "source_cluster_id": "m07_src_154"
+    },
+    {
+      "origin": "MikePeel-CC0-via-Wikimedia",
+      "stratum": "natural_photography",
+      "wikimedia_title": "File:At Berrington Hall 2022 096.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:At_Berrington_Hall_2022_096.jpg",
+      "download_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/37/At_Berrington_Hall_2022_096.jpg/960px-At_Berrington_Hall_2022_096.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "license": "CC0",
+      "redistribution_allowed": true,
+      "is_synthetic": false,
+      "attribution": "Photograph by Mike Peel (www.mikepeel.net).",
+      "orig_dimensions": [
+        6434,
+        4278
+      ],
+      "local_relpath": "data/raw/m07_natural_cc0/mikepeel_005_aaebfff6ac.jpg",
+      "sha256": "sha256:aaebfff6acb72668f7f2b5e6feb0eaed0d11d9591216ea14e09a2eb619f19ac6",
+      "phash64": "4e8956ad0659e997",
+      "bytes": 178707,
+      "source_cluster_id": "m07_src_155"
+    },
+    {
+      "origin": "MikePeel-CC0-via-Wikimedia",
+      "stratum": "natural_photography",
+      "wikimedia_title": "File:At Clock museum, Vienna 2025 062 - Marie von Ebner-Eschenbach's study.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:At_Clock_museum,_Vienna_2025_062_-_Marie_von_Ebner-Eschenbach%27s_study.jpg",
+      "download_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9c/At_Clock_museum%2C_Vienna_2025_062_-_Marie_von_Ebner-Eschenbach%27s_study.jpg/960px-At_Clock_museum%2C_Vienna_2025_062_-_Marie_von_Ebner-Eschenbach%27s_study.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "license": "CC0",
+      "redistribution_allowed": true,
+      "is_synthetic": false,
+      "attribution": "Photograph by Mike Peel (www.mikepeel.net).",
+      "orig_dimensions": [
+        6930,
+        5688
+      ],
+      "local_relpath": "data/raw/m07_natural_cc0/mikepeel_006_9f98bfab19.jpg",
+      "sha256": "sha256:9f98bfab199ee1f6d68dfb8a9c6e049a0f95f36291ce112bfc626f9224e11353",
+      "phash64": "3c61f88964299bd7",
+      "bytes": 239732,
+      "source_cluster_id": "m07_src_156"
+    },
+    {
+      "origin": "MikePeel-CC0-via-Wikimedia",
+      "stratum": "natural_photography",
+      "wikimedia_title": "File:At Hardwick Hall 2024 022.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:At_Hardwick_Hall_2024_022.jpg",
+      "download_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1f/At_Hardwick_Hall_2024_022.jpg/960px-At_Hardwick_Hall_2024_022.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "license": "CC0",
+      "redistribution_allowed": true,
+      "is_synthetic": false,
+      "attribution": "Photograph by Mike Peel (www.mikepeel.net).",
+      "orig_dimensions": [
+        4640,
+        5256
+      ],
+      "local_relpath": "data/raw/m07_natural_cc0/mikepeel_007_ecbd831645.jpg",
+      "sha256": "sha256:ecbd83164595dc1ffd39b6f6d7760c82c57e8c7d75fab1824b4e7313a19f1bdc",
+      "phash64": "e6d99c6366869c19",
+      "bytes": 266339,
+      "source_cluster_id": "m07_src_157"
+    },
+    {
+      "origin": "MikePeel-CC0-via-Wikimedia",
+      "stratum": "natural_photography",
+      "wikimedia_title": "File:At Johann Strauss Apartment 2025 010.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:At_Johann_Strauss_Apartment_2025_010.jpg",
+      "download_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/50/At_Johann_Strauss_Apartment_2025_010.jpg/960px-At_Johann_Strauss_Apartment_2025_010.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "license": "CC0",
+      "redistribution_allowed": true,
+      "is_synthetic": false,
+      "attribution": "Photograph by Mike Peel (www.mikepeel.net).",
+      "orig_dimensions": [
+        8064,
+        6048
+      ],
+      "local_relpath": "data/raw/m07_natural_cc0/mikepeel_008_ff3fb6c1e8.jpg",
+      "sha256": "sha256:ff3fb6c1e89f5977e76b779e1f84177a432fafaa57e07d3d8af85408a8b9d25d",
+      "phash64": "a9346ca7b40ecbd1",
+      "bytes": 278075,
+      "source_cluster_id": "m07_src_158"
+    },
+    {
+      "origin": "MikePeel-CC0-via-Wikimedia",
+      "stratum": "natural_photography",
+      "wikimedia_title": "File:At Katowice 2024 376.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:At_Katowice_2024_376.jpg",
+      "download_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a8/At_Katowice_2024_376.jpg/960px-At_Katowice_2024_376.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "license": "CC0",
+      "redistribution_allowed": true,
+      "is_synthetic": false,
+      "attribution": "Photograph by Mike Peel (www.mikepeel.net).",
+      "orig_dimensions": [
+        3024,
+        4032
+      ],
+      "local_relpath": "data/raw/m07_natural_cc0/mikepeel_009_ab348cc8ec.jpg",
+      "sha256": "sha256:ab348cc8ecf9936f586a5e0c2da719fb6db11c0f48391f5eee56affadffcabdd",
+      "phash64": "a12796935c29a1f7",
+      "bytes": 437095,
+      "source_cluster_id": "m07_src_159"
+    },
+    {
+      "origin": "skimage.data.camera",
+      "stratum": "public_domain_disjoint",
+      "license": "BSD-0 / PublicDomain (scikit-image)",
+      "redistribution_allowed": true,
+      "is_synthetic": false,
+      "local_relpath": "data/raw/m07_public_disjoint/sk_disjoint_camera_fe10d880ba.png",
+      "sha256": "sha256:fe10d880ba2653ffab56ce84355c6161a98deb9bda56417f60eb1879ac6f6753",
+      "phash64": "3d3172c203838ffd",
+      "bytes": 224180,
+      "source_cluster_id": "m07_src_160"
+    },
+    {
+      "origin": "skimage.data.clock",
+      "stratum": "public_domain_disjoint",
+      "license": "BSD-0 / PublicDomain (scikit-image)",
+      "redistribution_allowed": true,
+      "is_synthetic": false,
+      "local_relpath": "data/raw/m07_public_disjoint/sk_disjoint_clock_873dd962a5.png",
+      "sha256": "sha256:873dd962a5a1afd9bf02b797d910508709ca42924684a696ca99ff61d5c3ce76",
+      "phash64": "3326cc993966c99b",
+      "bytes": 80813,
+      "source_cluster_id": "m07_src_161"
+    },
+    {
+      "origin": "skimage.data.colorwheel",
+      "stratum": "public_domain_disjoint",
+      "license": "BSD-0 / PublicDomain (scikit-image)",
+      "redistribution_allowed": true,
+      "is_synthetic": false,
+      "local_relpath": "data/raw/m07_public_disjoint/sk_disjoint_colorwheel_af3409d491.png",
+      "sha256": "sha256:af3409d4911d580fa473708deb8ef283e65bcd71a8d7190ec8ec0da97ba30dfb",
+      "phash64": "ae2ce93630d6e629",
+      "bytes": 91152,
+      "source_cluster_id": "m07_src_162"
+    },
+    {
+      "origin": "skimage.data.coins",
+      "stratum": "public_domain_disjoint",
+      "license": "BSD-0 / PublicDomain (scikit-image)",
+      "redistribution_allowed": true,
+      "is_synthetic": false,
+      "local_relpath": "data/raw/m07_public_disjoint/sk_disjoint_coins_500fb0fed0.png",
+      "sha256": "sha256:500fb0fed0e4b2a6648953ba163cebe202828664530ba0c7688a6eeb6152b245",
+      "phash64": "5c4a2ad495adab27",
+      "bytes": 167423,
+      "source_cluster_id": "m07_src_163"
+    },
+    {
+      "origin": "skimage.data.grass",
+      "stratum": "public_domain_disjoint",
+      "license": "BSD-0 / PublicDomain (scikit-image)",
+      "redistribution_allowed": true,
+      "is_synthetic": false,
+      "local_relpath": "data/raw/m07_public_disjoint/sk_disjoint_grass_fd9c7159fa.png",
+      "sha256": "sha256:fd9c7159fab57641cc1f06f590cae3cea0540eec8df7345e99927404334b8774",
+      "phash64": "b0eed0c5d1874f49",
+      "bytes": 389716,
+      "source_cluster_id": "m07_src_164"
+    },
+    {
+      "origin": "skimage.data.gravel",
+      "stratum": "public_domain_disjoint",
+      "license": "BSD-0 / PublicDomain (scikit-image)",
+      "redistribution_allowed": true,
+      "is_synthetic": false,
+      "local_relpath": "data/raw/m07_public_disjoint/sk_disjoint_gravel_734b106c50.png",
+      "sha256": "sha256:734b106c506b11c8c04d2f1bc4d4851e4a8cb61eae67e03e2b1b5fc259aa1a87",
+      "phash64": "652424bc7d38ee63",
+      "bytes": 315439,
+      "source_cluster_id": "m07_src_165"
+    },
+    {
+      "origin": "skimage.data.horse",
+      "stratum": "public_domain_disjoint",
+      "license": "BSD-0 / PublicDomain (scikit-image)",
+      "redistribution_allowed": true,
+      "is_synthetic": false,
+      "local_relpath": "data/raw/m07_public_disjoint/sk_disjoint_horse_06b7bab89f.png",
+      "sha256": "sha256:06b7bab89f0aec7a2932668462a55a26bbfb64be68014da9579e1ea97798cc90",
+      "phash64": "2cadac4c614b5eb5",
+      "bytes": 13897,
+      "source_cluster_id": "m07_src_166"
+    },
+    {
+      "origin": "skimage.data.moon",
+      "stratum": "public_domain_disjoint",
+      "license": "BSD-0 / PublicDomain (scikit-image)",
+      "redistribution_allowed": true,
+      "is_synthetic": false,
+      "local_relpath": "data/raw/m07_public_disjoint/sk_disjoint_moon_7547bb391e.png",
+      "sha256": "sha256:7547bb391e4be5ae0ffc26a7c46e7a870b807261402da13d96d563e2fd59ae46",
+      "phash64": "ee196c284a6e9bc5",
+      "bytes": 59016,
+      "source_cluster_id": "m07_src_167"
+    },
+    {
+      "origin": "skimage.data.page",
+      "stratum": "public_domain_disjoint",
+      "license": "BSD-0 / PublicDomain (scikit-image)",
+      "redistribution_allowed": true,
+      "is_synthetic": false,
+      "local_relpath": "data/raw/m07_public_disjoint/sk_disjoint_page_015e800630.png",
+      "sha256": "sha256:015e80063090cdd3e181e87a1d46954c8c2efd9d51a11c92208897473296d112",
+      "phash64": "5b491b669525f781",
+      "bytes": 192265,
+      "source_cluster_id": "m07_src_168"
+    },
+    {
+      "origin": "skimage.data.brick",
+      "stratum": "public_domain_disjoint",
+      "license": "BSD-0 / PublicDomain (scikit-image)",
+      "redistribution_allowed": true,
+      "is_synthetic": false,
+      "local_relpath": "data/raw/m07_public_disjoint/sk_disjoint_brick_0beeb1bd86.png",
+      "sha256": "sha256:0beeb1bd8691ee38ff6c0472ddebe3cf471c4b3d0e23e02d309442652d823a67",
+      "phash64": "9f62bf66a8519145",
+      "bytes": 154494,
+      "source_cluster_id": "m07_src_169"
+    },
+    {
+      "origin": "procedural_isp_seed_7700",
+      "stratum": "procedural_isp_domain_shift",
+      "license": "MIT (CRYPTOLENS Synthetic Control)",
+      "redistribution_allowed": true,
+      "is_synthetic": true,
+      "local_relpath": "data/raw/m07_procedural_isp/proc_m07_00_6101d55ec6.png",
+      "sha256": "sha256:6101d55ec64ea05473cabe9a54385affa25b2084dd15243c30eaf639cd4a2a31",
+      "phash64": "aa07a89db6898977",
+      "bytes": 296961,
+      "source_cluster_id": "m07_src_170"
+    },
+    {
+      "origin": "procedural_isp_seed_7701",
+      "stratum": "procedural_isp_domain_shift",
+      "license": "MIT (CRYPTOLENS Synthetic Control)",
+      "redistribution_allowed": true,
+      "is_synthetic": true,
+      "local_relpath": "data/raw/m07_procedural_isp/proc_m07_01_f137f2c414.png",
+      "sha256": "sha256:f137f2c4143f0ef5d862ed6a7918418c55743cb9256c0ed47d46b95c56dd4af1",
+      "phash64": "73d48ddc9cc803e3",
+      "bytes": 296440,
+      "source_cluster_id": "m07_src_171"
+    },
+    {
+      "origin": "procedural_isp_seed_7702",
+      "stratum": "procedural_isp_domain_shift",
+      "license": "MIT (CRYPTOLENS Synthetic Control)",
+      "redistribution_allowed": true,
+      "is_synthetic": true,
+      "local_relpath": "data/raw/m07_procedural_isp/proc_m07_02_6e0e64706f.png",
+      "sha256": "sha256:6e0e64706fd041b28aa26633158a096bc755c529145335ce33f4b7e73d33aa8d",
+      "phash64": "236fc84976c9c857",
+      "bytes": 296444,
+      "source_cluster_id": "m07_src_172"
+    },
+    {
+      "origin": "procedural_isp_seed_7703",
+      "stratum": "procedural_isp_domain_shift",
+      "license": "MIT (CRYPTOLENS Synthetic Control)",
+      "redistribution_allowed": true,
+      "is_synthetic": true,
+      "local_relpath": "data/raw/m07_procedural_isp/proc_m07_03_69c32ee48d.png",
+      "sha256": "sha256:69c32ee48d99e6e8eb14a9f9229808dec1f581fbd5b9f99c1e6faf8d3d258da6",
+      "phash64": "c59739cc36c929a3",
+      "bytes": 296141,
+      "source_cluster_id": "m07_src_173"
+    },
+    {
+      "origin": "procedural_isp_seed_7704",
+      "stratum": "procedural_isp_domain_shift",
+      "license": "MIT (CRYPTOLENS Synthetic Control)",
+      "redistribution_allowed": true,
+      "is_synthetic": true,
+      "local_relpath": "data/raw/m07_procedural_isp/proc_m07_04_129581701e.png",
+      "sha256": "sha256:129581701e32c6c68d27d31f6d56e5028d950bf6342a8a8177ad012dcc6794f5",
+      "phash64": "62839dfc9de82383",
+      "bytes": 296327,
+      "source_cluster_id": "m07_src_174"
+    },
+    {
+      "origin": "procedural_isp_seed_7705",
+      "stratum": "procedural_isp_domain_shift",
+      "license": "MIT (CRYPTOLENS Synthetic Control)",
+      "redistribution_allowed": true,
+      "is_synthetic": true,
+      "local_relpath": "data/raw/m07_procedural_isp/proc_m07_05_1615ff92c2.png",
+      "sha256": "sha256:1615ff92c24a9cf0a2b60ac60f99e7506d53f3b1a631190f31f27cd1c4bc1375",
+      "phash64": "11421fbd36b92997",
+      "bytes": 296190,
+      "source_cluster_id": "m07_src_175"
+    },
+    {
+      "origin": "procedural_isp_seed_7706",
+      "stratum": "procedural_isp_domain_shift",
+      "license": "MIT (CRYPTOLENS Synthetic Control)",
+      "redistribution_allowed": true,
+      "is_synthetic": true,
+      "local_relpath": "data/raw/m07_procedural_isp/proc_m07_06_5b41e08746.png",
+      "sha256": "sha256:5b41e087466e875357d798a604dc1b9b56a49880a9ae0e8b89676869704f2e2e",
+      "phash64": "4be6491db6c9a817",
+      "bytes": 296105,
+      "source_cluster_id": "m07_src_176"
+    },
+    {
+      "origin": "procedural_isp_seed_7707",
+      "stratum": "procedural_isp_domain_shift",
+      "license": "MIT (CRYPTOLENS Synthetic Control)",
+      "redistribution_allowed": true,
+      "is_synthetic": true,
+      "local_relpath": "data/raw/m07_procedural_isp/proc_m07_07_ba3e1e296c.png",
+      "sha256": "sha256:ba3e1e296c6ce36fbd96a6ccf8404700a84888d9637cdc0e93f8be2298e71171",
+      "phash64": "23c28d5ddc8932b7",
+      "bytes": 296012,
+      "source_cluster_id": "m07_src_177"
+    },
+    {
+      "origin": "procedural_isp_seed_7708",
+      "stratum": "procedural_isp_domain_shift",
+      "license": "MIT (CRYPTOLENS Synthetic Control)",
+      "redistribution_allowed": true,
+      "is_synthetic": true,
+      "local_relpath": "data/raw/m07_procedural_isp/proc_m07_08_0836851c99.png",
+      "sha256": "sha256:0836851c9994bb32715b3d1e521b29fd073bbda2b412abc00e50b4b2dd6b3c29",
+      "phash64": "2007a40f5ef95bb5",
+      "bytes": 296041,
+      "source_cluster_id": "m07_src_178"
+    },
+    {
+      "origin": "procedural_isp_seed_7709",
+      "stratum": "procedural_isp_domain_shift",
+      "license": "MIT (CRYPTOLENS Synthetic Control)",
+      "redistribution_allowed": true,
+      "is_synthetic": true,
+      "local_relpath": "data/raw/m07_procedural_isp/proc_m07_09_5416784cac.png",
+      "sha256": "sha256:5416784cac6a1ba1ae62ad031fb694493d7254dce5aca564ad6a8053d62c02ac",
+      "phash64": "aa07a8ddb689e923",
+      "bytes": 296837,
+      "source_cluster_id": "m07_src_179"
+    },
+    {
+      "origin": "procedural_isp_seed_7710",
+      "stratum": "procedural_isp_domain_shift",
+      "license": "MIT (CRYPTOLENS Synthetic Control)",
+      "redistribution_allowed": true,
+      "is_synthetic": true,
+      "local_relpath": "data/raw/m07_procedural_isp/proc_m07_10_a4e220d5c0.png",
+      "sha256": "sha256:a4e220d5c09a6518a45ff4c357274365d09631594a3b064e053897a7fc473155",
+      "phash64": "77d49ddc9dc80303",
+      "bytes": 296646,
+      "source_cluster_id": "m07_src_180"
+    },
+    {
+      "origin": "procedural_isp_seed_7711",
+      "stratum": "procedural_isp_domain_shift",
+      "license": "MIT (CRYPTOLENS Synthetic Control)",
+      "redistribution_allowed": true,
+      "is_synthetic": true,
+      "local_relpath": "data/raw/m07_procedural_isp/proc_m07_11_4b7bd302b4.png",
+      "sha256": "sha256:4b7bd302b435dcf9dbab60d7356ae424502e0de9f456a349b51f186ead7fd70b",
+      "phash64": "237bc81d768948b7",
+      "bytes": 296517,
+      "source_cluster_id": "m07_src_181"
+    },
+    {
+      "origin": "procedural_isp_seed_7712",
+      "stratum": "procedural_isp_domain_shift",
+      "license": "MIT (CRYPTOLENS Synthetic Control)",
+      "redistribution_allowed": true,
+      "is_synthetic": true,
+      "local_relpath": "data/raw/m07_procedural_isp/proc_m07_12_ce19b3f3ad.png",
+      "sha256": "sha256:ce19b3f3ad74fb4a099e62d30e3d2dcb1f963b029f7ab2287019161294441632",
+      "phash64": "c19738cc36c92977",
+      "bytes": 296356,
+      "source_cluster_id": "m07_src_182"
+    },
+    {
+      "origin": "procedural_isp_seed_7713",
+      "stratum": "procedural_isp_domain_shift",
+      "license": "MIT (CRYPTOLENS Synthetic Control)",
+      "redistribution_allowed": true,
+      "is_synthetic": true,
+      "local_relpath": "data/raw/m07_procedural_isp/proc_m07_13_8312056bc8.png",
+      "sha256": "sha256:8312056bc8e760cd08115c11c735d5283fa2ab70b23e902152a4a0e2950e145a",
+      "phash64": "42039dfc9da82377",
+      "bytes": 296067,
+      "source_cluster_id": "m07_src_183"
+    },
+    {
+      "origin": "procedural_isp_seed_7714",
+      "stratum": "procedural_isp_domain_shift",
+      "license": "MIT (CRYPTOLENS Synthetic Control)",
+      "redistribution_allowed": true,
+      "is_synthetic": true,
+      "local_relpath": "data/raw/m07_procedural_isp/proc_m07_14_d716d94949.png",
+      "sha256": "sha256:d716d949494a433fd43d4b4fdd9f42a5ba0f0374d76639934d0d9649840c878d",
+      "phash64": "03421fbd36b9296b",
+      "bytes": 295965,
+      "source_cluster_id": "m07_src_184"
+    },
+    {
+      "origin": "procedural_isp_seed_7715",
+      "stratum": "procedural_isp_domain_shift",
+      "license": "MIT (CRYPTOLENS Synthetic Control)",
+      "redistribution_allowed": true,
+      "is_synthetic": true,
+      "local_relpath": "data/raw/m07_procedural_isp/proc_m07_15_ee243fed3d.png",
+      "sha256": "sha256:ee243fed3da97bc81f3d1cd72228ccab189eb6844c76889d292c4d9a5b382bd9",
+      "phash64": "4be6491db6c9a863",
+      "bytes": 296228,
+      "source_cluster_id": "m07_src_185"
+    },
+    {
+      "origin": "procedural_isp_seed_7716",
+      "stratum": "procedural_isp_domain_shift",
+      "license": "MIT (CRYPTOLENS Synthetic Control)",
+      "redistribution_allowed": true,
+      "is_synthetic": true,
+      "local_relpath": "data/raw/m07_procedural_isp/proc_m07_16_26f9b5bf8e.png",
+      "sha256": "sha256:26f9b5bf8eebd7805e20e4536cf3fc2346f903c7fcf53a29e750a0d1ae763444",
+      "phash64": "2352cd5ddcc93263",
+      "bytes": 296037,
+      "source_cluster_id": "m07_src_186"
+    },
+    {
+      "origin": "procedural_isp_seed_7717",
+      "stratum": "procedural_isp_domain_shift",
+      "license": "MIT (CRYPTOLENS Synthetic Control)",
+      "redistribution_allowed": true,
+      "is_synthetic": true,
+      "local_relpath": "data/raw/m07_procedural_isp/proc_m07_17_4f0a9c4e38.png",
+      "sha256": "sha256:4f0a9c4e38cb1d5cea1a1b4f665174d29c0bd212215dc423f2673df741520647",
+      "phash64": "240fa40f5ed95b4b",
+      "bytes": 295938,
+      "source_cluster_id": "m07_src_187"
+    },
+    {
+      "origin": "procedural_isp_seed_7718",
+      "stratum": "procedural_isp_domain_shift",
+      "license": "MIT (CRYPTOLENS Synthetic Control)",
+      "redistribution_allowed": true,
+      "is_synthetic": true,
+      "local_relpath": "data/raw/m07_procedural_isp/proc_m07_18_5f112c9233.png",
+      "sha256": "sha256:5f112c92337a97f886b8fa5fa903ddae45ce44e5baa170d43de47869a42f75b3",
+      "phash64": "aa07a89db6898977",
+      "bytes": 296820,
+      "source_cluster_id": "m07_src_188"
+    },
+    {
+      "origin": "procedural_isp_seed_7719",
+      "stratum": "procedural_isp_domain_shift",
+      "license": "MIT (CRYPTOLENS Synthetic Control)",
+      "redistribution_allowed": true,
+      "is_synthetic": true,
+      "local_relpath": "data/raw/m07_procedural_isp/proc_m07_19_fd6a3c38e4.png",
+      "sha256": "sha256:fd6a3c38e44013af628e40d1a25742d254e3c9d22c5faecf25f1f8af085ad610",
+      "phash64": "71d08ddc9cc803f7",
+      "bytes": 296547,
+      "source_cluster_id": "m07_src_189"
+    }
+  ],
+  "external_validation": {
+    "c2pa_official_fixtures": [
+      {
+        "filename": "C.jpg",
+        "source_url": "https://raw.githubusercontent.com/contentauth/c2pa-rs/main/sdk/tests/fixtures/C.jpg",
+        "license": "Apache-2.0 OR MIT (contentauth/c2pa-rs)",
+        "redistribution_allowed": true,
+        "local_relpath": "data/raw/m07_c2pa_official/C.jpg",
+        "sha256": "sha256:a2d14755db55de67a47c04090340d8266e892367be4104a45626d7a6fa6e9ffd",
+        "bytes": 132518
+      },
+      {
+        "filename": "CA.jpg",
+        "source_url": "https://raw.githubusercontent.com/contentauth/c2pa-rs/main/sdk/tests/fixtures/CA.jpg",
+        "license": "Apache-2.0 OR MIT (contentauth/c2pa-rs)",
+        "redistribution_allowed": true,
+        "local_relpath": "data/raw/m07_c2pa_official/CA.jpg",
+        "sha256": "sha256:e71bff58fc57640803e6e65f7534e2fb0c2f99018c85276cc14b30f04427cc76",
+        "bytes": 166864
+      },
+      {
+        "filename": "CACA.jpg",
+        "source_url": "https://raw.githubusercontent.com/contentauth/c2pa-rs/main/sdk/tests/fixtures/CACA.jpg",
+        "license": "Apache-2.0 OR MIT (contentauth/c2pa-rs)",
+        "redistribution_allowed": true,
+        "local_relpath": "data/raw/m07_c2pa_official/CACA.jpg",
+        "sha256": "sha256:e735fe9e50057f8280baf96182a38d516a4acfb144da7f1e6aad32de44c76aea",
+        "bytes": 279782
+      },
+      {
+        "filename": "CA_ct.jpg",
+        "source_url": "https://raw.githubusercontent.com/contentauth/c2pa-rs/main/sdk/tests/fixtures/CA_ct.jpg",
+        "license": "Apache-2.0 OR MIT (contentauth/c2pa-rs)",
+        "redistribution_allowed": true,
+        "local_relpath": "data/raw/m07_c2pa_official/CA_ct.jpg",
+        "sha256": "sha256:e7d6cb48303593c0a34de44aadf9b6f4386a8b263c74e76b6c19ea97eb87e853",
+        "bytes": 166864
+      },
+      {
+        "filename": "E-sig-CA.jpg",
+        "source_url": "https://raw.githubusercontent.com/contentauth/c2pa-rs/main/sdk/tests/fixtures/E-sig-CA.jpg",
+        "license": "Apache-2.0 OR MIT (contentauth/c2pa-rs)",
+        "redistribution_allowed": true,
+        "local_relpath": "data/raw/m07_c2pa_official/E-sig-CA.jpg",
+        "sha256": "sha256:20dc072a4c843d3b7d7cb4f4002fbb4d8f20d7ee859ca726f2458c1e0358a98c",
+        "bytes": 166864
+      },
+      {
+        "filename": "boxhash.jpg",
+        "source_url": "https://raw.githubusercontent.com/contentauth/c2pa-rs/main/sdk/tests/fixtures/boxhash.jpg",
+        "license": "Apache-2.0 OR MIT (contentauth/c2pa-rs)",
+        "redistribution_allowed": true,
+        "local_relpath": "data/raw/m07_c2pa_official/boxhash.jpg",
+        "sha256": "sha256:b63a8df44b09d78cbe60b2c828b0a76b97b953407942fd9a2d0698c77c29b176",
+        "bytes": 174308
+      },
+      {
+        "filename": "cloud.jpg",
+        "source_url": "https://raw.githubusercontent.com/contentauth/c2pa-rs/main/sdk/tests/fixtures/cloud.jpg",
+        "license": "Apache-2.0 OR MIT (contentauth/c2pa-rs)",
+        "redistribution_allowed": true,
+        "local_relpath": "data/raw/m07_c2pa_official/cloud.jpg",
+        "sha256": "sha256:e6ad9f51be5bb83f137322a3f260b5881738e3528aee208727e75b6daaba6092",
+        "bytes": 183901
+      },
+      {
+        "filename": "no_alg.jpg",
+        "source_url": "https://raw.githubusercontent.com/contentauth/c2pa-rs/main/sdk/tests/fixtures/no_alg.jpg",
+        "license": "Apache-2.0 OR MIT (contentauth/c2pa-rs)",
+        "redistribution_allowed": true,
+        "local_relpath": "data/raw/m07_c2pa_official/no_alg.jpg",
+        "sha256": "sha256:7c91641416c18319b823c292ae603c5354892ac365c05543519154c48c6a1f8a",
+        "bytes": 86499
+      },
+      {
+        "filename": "no_manifest.jpg",
+        "source_url": "https://raw.githubusercontent.com/contentauth/c2pa-rs/main/sdk/tests/fixtures/no_manifest.jpg",
+        "license": "Apache-2.0 OR MIT (contentauth/c2pa-rs)",
+        "redistribution_allowed": true,
+        "local_relpath": "data/raw/m07_c2pa_official/no_manifest.jpg",
+        "sha256": "sha256:9ac395ca04fc9d348acf6f81920f5e894d336341c3f764ca86c354eec6f7c2d6",
+        "bytes": 97591
+      },
+      {
+        "filename": "ocsp.jpg",
+        "source_url": "https://raw.githubusercontent.com/contentauth/c2pa-rs/main/sdk/tests/fixtures/ocsp.jpg",
+        "license": "Apache-2.0 OR MIT (contentauth/c2pa-rs)",
+        "redistribution_allowed": true,
+        "local_relpath": "data/raw/m07_c2pa_official/ocsp.jpg",
+        "sha256": "sha256:49a6b089bf3fe610960ef91b2beb81c86b62e7d531c97f33fc029841d864b2cb",
+        "bytes": 285562
+      },
+      {
+        "filename": "polyglot_signed.jpg",
+        "source_url": "https://raw.githubusercontent.com/contentauth/c2pa-rs/main/sdk/tests/fixtures/polyglot_signed.jpg",
+        "license": "Apache-2.0 OR MIT (contentauth/c2pa-rs)",
+        "redistribution_allowed": true,
+        "local_relpath": "data/raw/m07_c2pa_official/polyglot_signed.jpg",
+        "sha256": "sha256:8b20ef272ce93df15d547d929029c593794c2f40d85c498c5ac4b8b5065cf4da",
+        "bytes": 72263
+      },
+      {
+        "filename": "sample1.png",
+        "source_url": "https://raw.githubusercontent.com/contentauth/c2pa-rs/main/sdk/tests/fixtures/sample1.png",
+        "license": "Apache-2.0 OR MIT (contentauth/c2pa-rs)",
+        "redistribution_allowed": true,
+        "local_relpath": "data/raw/m07_c2pa_official/sample1.png",
+        "sha256": "sha256:0bd72c972c14e5fd27d8473c5599e801031576e1398f384c40c3394696a2619a",
+        "bytes": 299257
+      },
+      {
+        "filename": "update_manifest.jpg",
+        "source_url": "https://raw.githubusercontent.com/contentauth/c2pa-rs/main/sdk/tests/fixtures/update_manifest.jpg",
+        "license": "Apache-2.0 OR MIT (contentauth/c2pa-rs)",
+        "redistribution_allowed": true,
+        "local_relpath": "data/raw/m07_c2pa_official/update_manifest.jpg",
+        "sha256": "sha256:c855bbce1e2ea50bfc1da939f55b7d1bce97a9afa5a0e671ed05d59dc7950b3b",
+        "bytes": 227319
+      },
+      {
+        "filename": "exp-test1.png",
+        "source_url": "https://raw.githubusercontent.com/contentauth/c2pa-rs/main/sdk/tests/fixtures/exp-test1.png",
+        "license": "Apache-2.0 OR MIT (contentauth/c2pa-rs)",
+        "redistribution_allowed": true,
+        "local_relpath": "data/raw/m07_c2pa_official/exp-test1.png",
+        "sha256": "sha256:8794b09652ab0585b9337f9c85981407ee297eda20f5885964057fca59648bd3",
+        "bytes": 5884439
+      },
+      {
+        "filename": "libpng-test.png",
+        "source_url": "https://raw.githubusercontent.com/contentauth/c2pa-rs/main/sdk/tests/fixtures/libpng-test.png",
+        "license": "Apache-2.0 OR MIT (contentauth/c2pa-rs)",
+        "redistribution_allowed": true,
+        "local_relpath": "data/raw/m07_c2pa_official/libpng-test.png",
+        "sha256": "sha256:c5c635a1dbbec9a768c3bb4527dbaea62a1be05efcee17d66799cc07b673b29b",
+        "bytes": 3700
+      }
+    ],
+    "trufor_external_samples": [
+      {
+        "filename": "pristine1.jpg",
+        "source_url": "https://raw.githubusercontent.com/grip-unina/TruFor/main/test_docker/images/pristine1.jpg",
+        "license": "Research-Only / Non-Commercial (grip-unina/TruFor)",
+        "redistribution_allowed": false,
+        "is_research_only": true,
+        "local_relpath": "data/raw/m07_external_research/pristine1.jpg",
+        "sha256": "sha256:b09e0a4600f7e7bf0caedb1bc42454b4b7ebbc2d1af7dcdf1ab219c9a33c250c",
+        "bytes": 35319
+      },
+      {
+        "filename": "pristine2.jpg",
+        "source_url": "https://raw.githubusercontent.com/grip-unina/TruFor/main/test_docker/images/pristine2.jpg",
+        "license": "Research-Only / Non-Commercial (grip-unina/TruFor)",
+        "redistribution_allowed": false,
+        "is_research_only": true,
+        "local_relpath": "data/raw/m07_external_research/pristine2.jpg",
+        "sha256": "sha256:fa17cc498c5557536c20a91ab6788fbd70a85a38fe963cbe24299891f687adcd",
+        "bytes": 382750
+      },
+      {
+        "filename": "tampered1.png",
+        "source_url": "https://raw.githubusercontent.com/grip-unina/TruFor/main/test_docker/images/tampered1.png",
+        "license": "Research-Only / Non-Commercial (grip-unina/TruFor)",
+        "redistribution_allowed": false,
+        "is_research_only": true,
+        "local_relpath": "data/raw/m07_external_research/tampered1.png",
+        "sha256": "sha256:7a03e3bf871ba63d10a5d625f563ece4ed51f7dae7b578cb5c1caacf6c6466fe",
+        "bytes": 3491019
+      },
+      {
+        "filename": "tampered2.png",
+        "source_url": "https://raw.githubusercontent.com/grip-unina/TruFor/main/test_docker/images/tampered2.png",
+        "license": "Research-Only / Non-Commercial (grip-unina/TruFor)",
+        "redistribution_allowed": false,
+        "is_research_only": true,
+        "local_relpath": "data/raw/m07_external_research/tampered2.png",
+        "sha256": "sha256:893e4a9079b82d4d657b1e1b47fa69ab79345c30074637aa8c77b7e604f7f3b2",
+        "bytes": 123170
+      }
+    ]
+  }
+}

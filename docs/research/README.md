@@ -1,14 +1,12 @@
-# CRYPTOLENS Research Documentation Index
+# CRYPTOLENS — Research Artifacts & Reproducibility Index
 
-- **Corpus & Dataset Cards:**
-  - [pilot-dataset-card.md](./pilot-dataset-card.md) — `48` deterministic provenance/spatial/watermark pilot assets (`6` sources, `18` masks).
-  - [forensics-dataset-card.md](./forensics-dataset-card.md) — `100` source-disjoint forensics dev/calibration & pilot assets (`16` sources, `60` masks).
-- **Reproducibility & Frozen Protocols:**
-  - [reproducibility-guide.md](./reproducibility-guide.md) — Pinned runtimes, offline seeds, and deterministic reproduction commands for Missions 01–06.
-  - [mission-07-frozen-evaluation-protocol.md](../../research/methodology/mission-07-frozen-evaluation-protocol.md) — Pre-registered `N >= 150`-source confirmatory benchmark protocol, Holm-McNemar power (`0.8419`), frozen `logit_temperature` calibration (`M06-T15`).
-- **Literature, Prior-Art & Hypotheses (`../research/`):**
-  - Verified bibliography: [`research/bibliography/references.bib`](../../research/bibliography/references.bib)
-  - Targeted literature reviews: [`research/literature/`](../../research/literature/) (`formal-evidence-fusion-review.md` added in `M06`)
-  - Novelty matrices & research hypotheses: [`research/prior-art/`](../../research/prior-art/) and [`research/hypotheses/`](../../research/hypotheses/)
-- **Mission Closure & Audit Trails (`../reports/`):**
-  - Mission 00–06 closure reports under [`reports/mission-00/`](../../reports/mission-00/) through [`reports/mission-06/`](../../reports/mission-06/).
+This directory tracks frozen research methodology, dataset governance, statistical power verification, and full standalone experiment reproduction guides for CRYPTOLENS (`Missions 00–07`).
+
+## Key Artifacts
+
+- **Frozen Confirmatory Protocol:** [`research/methodology/mission-07-frozen-evaluation-protocol.md`](file:///d:/Project/CRYPTOLENS/research/methodology/mission-07-frozen-evaluation-protocol.md)
+- **Hypothesis Traceability Matrix (`H1`–`H3`, `S1`–`S2`):** [`research/methodology/hypothesis-traceability-matrix.md`](file:///d:/Project/CRYPTOLENS/research/methodology/hypothesis-traceability-matrix.md)
+- **Protocol Integrity Audit & Pre-Data Deviations:** [`research/methodology/protocol-integrity-audit.md`](file:///d:/Project/CRYPTOLENS/research/methodology/protocol-integrity-audit.md) | [`research/methodology/preregistration-deviations.json`](file:///d:/Project/CRYPTOLENS/research/methodology/preregistration-deviations.json)
+- **Rare-Event & Zero-Event Inference Policy:** [`research/methodology/rare-event-inference.md`](file:///d:/Project/CRYPTOLENS/research/methodology/rare-event-inference.md)
+- **Mission 07 Corpus Register & Dataset Card (`N = 190` clusters):** [`research/datasets/mission-07-dataset-register.md`](file:///d:/Project/CRYPTOLENS/research/datasets/mission-07-dataset-register.md) | [`docs/research/mission-07-dataset-card.md`](file:///d:/Project/CRYPTOLENS/docs/research/mission-07-dataset-card.md)
+- **Standalone Reproduction Commands:** [`docs/research/reproducibility-guide.md`](file:///d:/Project/CRYPTOLENS/docs/research/reproducibility-guide.md)

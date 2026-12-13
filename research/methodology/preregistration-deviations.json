@@ -1,0 +1,51 @@
+{
+  "schema_version": "cryptolens.preregistration_deviations.v1",
+  "recorded_at": "2026-12-13T11:55:00+05:30",
+  "recorded_before_mission_07_outcomes": true,
+  "baseline_protocol": {
+    "document": "research/methodology/mission-07-frozen-evaluation-protocol.md",
+    "version": "1.0.0",
+    "frozen_calibration_sha256": "sha256:2ad5adb8a1dbd11c0dfc9cb078074ef92fa367caed6487df1814a4ee61a28ee8",
+    "frozen_policy": {
+      "policy_version": "1.0.0",
+      "mode": "offline_strict",
+      "passive_suspicion_threshold": 0.61,
+      "watermark_max_fpr": 0.001,
+      "abstain_on_degraded_input": true
+    }
+  },
+  "clarifications_and_amendments": [
+    {
+      "id": "DEV-M07-01",
+      "type": "terminology_disambiguation",
+      "timing": "pre_data",
+      "original_ambiguity": "M01 defined MVR as Misleading Verdict Rate over accepted verdicts (N_accepted); M06 defined MVR as Major Violation Rate over full cohort (N_total) alongside selective_risk over N_covered.",
+      "frozen_resolution": "Define distinct non-overlapping identifiers: MVR_MAJOR_FULL (N_total denominator, primary M06/M07 endpoint), SELECTIVE_RISK_COVERED / MVR_MISLEADING_COVERED (N_accepted denominator, co-primary with COVERAGE), and preserve historical M06 metrics under original M06 semantics without relabeling.",
+      "threshold_peeking_involved": false
+    },
+    {
+      "id": "DEV-M07-02",
+      "type": "cluster_unit_and_scope",
+      "timing": "pre_data",
+      "original_ambiguity": "M01 power summary used 150 source assets per cohort x 6 variants (clustered DEFF=3.0); M06 frozen protocol used 150-200 source clusters in paired McNemar power with minor wording ambiguity between total clusters vs per-stratum clusters.",
+      "frozen_resolution": "Each source_cluster_id serves as the independent matched experimental unit by generating controlled authentic/benign and manipulated/conflicting scenario items per cluster (so N_clusters >= 160 participates across H1, H2, and H3 with within-cluster correlation strictly preserved via cluster-level aggregation and cluster bootstrap). Any resource-bounded sub-stratum (e.g., slow CPU ViT-B SAFIRE sub-cohort if < 150 clusters) is pre-classified as secondary/exploratory.",
+      "threshold_peeking_involved": false
+    },
+    {
+      "id": "DEV-M07-03",
+      "type": "rare_event_confidence_intervals",
+      "timing": "pre_data",
+      "original_ambiguity": "Percentile bootstrap yields degenerate [0.000, 0.000] intervals when zero violations occur.",
+      "frozen_resolution": "Pre-register exact two-sided Clopper-Pearson 95% CIs, one-sided 95% binomial upper bounds (1 - 0.05^(1/N_clusters)), and paired Wilson/Newcombe intervals at the source-cluster level for all zero-event cells.",
+      "threshold_peeking_involved": false
+    },
+    {
+      "id": "DEV-M07-04",
+      "type": "multiplicity_transparency",
+      "timing": "pre_data",
+      "original_ambiguity": "M01 specified Holm m=4 at alpha=0.01 (alpha_1=0.0025); M06 froze Holm m=5 at alpha=0.05 (alpha_1=0.01).",
+      "frozen_resolution": "Use frozen M06 Holm-Bonferroni family alpha=0.05 (m=5) for confirmatory decisions, while additionally tabulating comparison against M01 alpha_1=0.0025.",
+      "threshold_peeking_involved": false
+    }
+  ]
+}

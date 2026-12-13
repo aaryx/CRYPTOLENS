@@ -37,6 +37,7 @@ secrets/
 third-party/
 data/raw/
 datasets/cache/
+experiments/mission-07/results/sealed_predictions_v1.jsonl
 weights/
 *.onnx
 *.safetensors

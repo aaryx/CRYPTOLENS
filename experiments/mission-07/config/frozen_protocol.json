@@ -1,0 +1,44 @@
+{
+  "schema_version": "cryptolens.m07_frozen_config.v1",
+  "frozen_date": "2026-12-13",
+  "policy": {
+    "policy_version": "1.0.0",
+    "mode": "offline_strict",
+    "forbid_scalar_averaging": true,
+    "require_revocation_check_for_full_trust": true,
+    "trust_list_max_age_days": 30,
+    "passive_suspicion_threshold": 0.61,
+    "watermark_max_fpr": 0.001,
+    "min_image_dimension_px": 64,
+    "max_file_bytes": 67108864,
+    "max_total_pixels": 24000000,
+    "abstain_on_degraded_input": true
+  },
+  "frozen_calibration_reference": {
+    "path": "experiments/forensics-benchmark/frozen_calibration_m06_v2.json",
+    "file_sha256": "90233673e42ef7add557e8fc57e5a6960631cabbb9600ed58acb75cea3592ad5",
+    "embedded_config_sha256": "sha256:2ad5adb8a1dbd11c0dfc9cb078074ef92fa367caed6487df1814a4ee61a28ee8",
+    "selected_method": "logit_temperature",
+    "inv_temp": 0.5,
+    "bias": -0.05,
+    "platt_linear_coef": 2.966268,
+    "platt_linear_intercept": -1.352082
+  },
+  "watermark_frozen_params": {
+    "trustmark_logit_margin_threshold": 5.794,
+    "trustmark_resolution_attenuation_boundary_px": 768
+  },
+  "statistical_inference": {
+    "fwer_alpha": 0.05,
+    "holm_comparisons": 5,
+    "m01_stricter_reference_alpha1": 0.0025,
+    "cluster_bootstrap_resamples": 5000,
+    "seed": 20261213,
+    "rare_event_bounds": [
+      "clopper_pearson_two_sided_95",
+      "exact_one_sided_upper_95",
+      "rule_of_three_3_over_N",
+      "newcombe_paired_score_95"
+    ]
+  }
+}
