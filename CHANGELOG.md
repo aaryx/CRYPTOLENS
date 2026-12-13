@@ -2,6 +2,16 @@
 
 All notable research and engineering milestones of CRYPTOLENS are recorded chronologically here. No stable production release has been published yet.
 
+## [Mission 07: VERITAS] - 2026-12-13
+
+### Confirmatory Empirical Benchmarking, Statistical Integrity & Uncertainty Correction
+- Audited and disambiguated preregistered endpoints pre-data (`research/methodology/{hypothesis-traceability-matrix.md, protocol-integrity-audit.md, preregistration-deviations.json}`): separated `MVR_MAJOR_FULL` ($N_{\text{total}}$) from `SELECTIVE_RISK_COVERED` ($N_{\text{covered}}$) and clarified per-cluster evaluation independence (`experiments/mission-07/power-analysis/verify_power.py`, reproducing `0.8419` paired McNemar power at $N=150$ and `0.9375` at $N=180$).
+- Acquired a license-verified, pHash-deduplicated corpus (`scripts/acquire_m07_datasets.py`, `datasets/mission-07/dataset-manifest.json`) totaling **`190` independent source clusters** (`160` Wikimedia CC0 natural photographs + `10` disjoint BSD-0 `skimage` + `20` isolated procedural ISP domain-shift controls), `15` upstream `contentauth/c2pa-rs` fixtures, and `4` non-redistributable `TruFor` research check samples.
+- Conducted fairness audit (`baseline-fairness-audit.md`) adding `calibrated_crypto_gated_v2` (fixing `0.62 -> 0.61` drift and PKI/Spatial hard gating) alongside all 8 legacy baselines.
+- Executed blinded hash-locked 4-signal E2E inference across all **`1,140` real-pixel cohort assets** (`sealed_predictions_v1.lock.json`) plus a **`300`-image `15`-regime adversarial transformation sweep** and stratified neural checks (`TruFor` `[RESEARCH-ONLY]` `N=40` nat + `N=20` proc; `SAFIRE` `CC-BY-4.0` `N=8` nat).
+- Evaluated confirmatory Holm–Bonferroni family tests ($m=5, \alpha=0.05$) on $N=170$ natural/public clusters: confirmed **`H1a/b/c`** (`MVR 0.0049` vs `0.1108`/`0.3333`, $p < 10^{-12}$) and **`H2`** (`FPR_BENIGN 0.0000` with exact Clopper–Pearson `[0.0000, 0.0215]` vs `0.1793`, $p = 4.66 \times 10^{-10}$), while preserving **`H3` null** (`0.0402 vs 0.0382`, $p=1.0$), `5` residual MVR cases, `TruFor` `80%` procedural FPR (`RR-M07-03`), `50%`-crop watermark collapse (`0/20`), and real OS Peak Working Set (`4.30 GB` SAFIRE vs `220 MB` tracemalloc).
+- Expanded automated suite to **`788` passing tests** (`572` Python + `216` Rust, `+66` net new Mission 07 integrity tests) and killed **`18/18` (`100%`)** targeted benchmark-integrity mutants (`scripts/run_m07_mutation_campaign.py`).
+
 ## [Mission 06: NEXUS] - 2026-12-11
 
 ### Phase A — GitHub Publication & DevSecOps (`de013aa`..`a8ded07`)

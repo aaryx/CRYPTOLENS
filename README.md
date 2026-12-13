@@ -17,15 +17,15 @@
 
 ## 3. Research Status
 
-| Track | Current Status (`Mission 00` – `Mission 06: NEXUS`) | Public Distribution Note |
+| Track | Current Status (`Mission 00` – `Mission 07: VERITAS`) | Public Distribution Note |
 |---|---|---|
-| C2PA Provenance & Offline PKI Trust | **Implemented** (`cryptolens-provenance`, `cryptolens-policy`) | Bounded JPEG/PNG ingestion + `c2pa-rs 0.92.5` + explicit trust anchors |
-| Authenticated Spatial Integrity | **Implemented** (`cryptolens-spatial`) | SHA-256 domain-separated tile Merkle trees + full/selective proofs |
-| Robust Watermark Recovery & Offline Registry | **Implemented** (`cryptolens_ref.watermark`) | BCH(100,61,5) locator + offline registry + external `TrustMark Q` ONNX |
-| Passive Forensic Localization | **Implemented (Dev/Pilot)** (`cryptolens_ref.forensics`) | Classical suite + external `SAFIRE` (permissive) / `TruFor` (nonprofit-only) ONNX + LOO-CV `logit_temperature` calibration |
-| Paraconsistent Hybrid Evidence Fusion & Orchestrator | **Implemented (`NEXUS v2`)** (`fusion_v2`, `dependency_graph`, `orchestrator`) | Belnap 4-valued claim states, cycle-safe dependency DAG (`MAX_GRAPH_NODES=256`), asymmetric abstention, Python/Rust v2 parity |
+| C2PA Provenance & Offline PKI Trust | **Implemented & Externally Checked** (`cryptolens-provenance`, `cryptolens-policy`) | Bounded JPEG/PNG ingestion + `c2pa-rs 0.92.5` + explicit trust anchors; verified on `15` upstream `c2pa-rs` fixtures |
+| Authenticated Spatial Integrity | **Implemented & Benchmarked** (`cryptolens-spatial`) | SHA-256 domain-separated tile Merkle trees + full/selective proofs |
+| Robust Watermark Recovery & Offline Registry | **Implemented & Swept** (`cryptolens_ref.watermark`) | BCH(100,61,5) locator + offline registry + `TrustMark Q` ONNX; evaluated across `15` transformation regimes |
+| Passive Forensic Localization | **Evaluated in Stratified Domains** (`cryptolens_ref.forensics`) | Classical suite + `SAFIRE` (`CC-BY-4.0`, `4.30 GB` OS Peak RSS) / `TruFor` (`[RESEARCH-ONLY]`, `0.7979` F1 natural vs `80%` FPR procedural) |
+| Paraconsistent Hybrid Evidence Fusion & Orchestrator | **Confirmatory Benchmarked (`NEXUS v2`)** (`fusion_v2`, `dependency_graph`, `orchestrator`) | `H1` & `H2` confirmed across `N=170` natural/public source clusters ($p < 10^{-9}$ Holm); **`H3` selective-risk null ($p=1.0$) disclosed honestly** |
 | Browser Inference / Chrome MV3 Extension | **Experimental / Planned** | Headless Chromium WASM C2PA/Spatial verified; hardware WebGPU `[UNVERIFIED]`; MV3 extension planned |
-| Video Temporal Forensics & Powered H1–H3 Study | **Protocol Frozen for Mission 07** | Confirmatory `N >= 150`-source protocol pre-registered (`research/methodology/mission-07-frozen-evaluation-protocol.md`) |
+| Video Temporal Forensics & Compact Passive Model (`<50 MB`) | **Planned (`Mission 08`)** | Deferred pending `< 50 MB` Apache-2.0/MIT localizer & BMFF video evaluation |
 
 > [!IMPORTANT]
 > CRYPTOLENS is a **research-first engine**. It does **not** ship a stable production CLI release, hosted verification API, or Chrome extension yet, and never claims cryptographic certainty of real-world event truthfulness (`Rule 6`) or courtroom admissibility (`Rule 19`).
@@ -82,8 +82,32 @@ flowchart LR
     WM --> NORM
     PASSIVE --> NORM
 
-    NORM --> REC["Deterministic Four-Signal Reconciliation (CF-01..CF-09 + Parity Oracle)"]
+    NORM --> REC["Belnap 4-Valued Reconciliation + Corroboration DAG (`fusion_v2`)"]
     REC --> REP["Draft 2020-12 Uncertainty-Preserving Verification Report"]
+```
+
+### 7.1 Belnap Claim-State Fusion, Trust Boundary, Leakage Hygiene & Confirmatory Flow
+
+```mermaid
+flowchart TD
+    subgraph TrustBoundary["Zero-Egress Local Trust Boundary"]
+        direction TB
+        ATOMS["Typed EvidenceRecord[] + Dependency IDs"] --> DAG["Cycle-Safe Corroboration DAG (`MAX_NODES=256`)"]
+        DAG --> BEL["Belnap 4-Valued Per-Predicate Claims (SUPPORTED / OPPOSED / BOTH / NEITHER)"]
+        BEL --> TAX["Discrepancy Taxonomy (`CF-01..09`, `TP-01`, `OP-01`)"]
+        TAX --> ABST{"Established Hard/Trust Violation?"}
+        ABST -- "Yes" --> PRES["Preserve Violation (`INVALID_PROVENANCE` / `SPATIAL_VIOLATION` / `UNTRUSTED_SIGNER`)"]
+        ABST -- "No + Degraded/Ambiguous" --> REFUSE["Explicit `ABSTAIN` (Never Fabricate Certainty)"]
+        ABST -- "No + Clean" --> VER["Verified Provenance or `LOW_ANOMALY_NO_PROVENANCE`"]
+    end
+```
+
+```mermaid
+flowchart LR
+    SRC["190 Independent Source Clusters (`160` CC0 + `10` BSD-0 + `20` Procedural Controls)"] --> DEDUP["Exact SHA-256 + 64-bit pHash (Hamming > 8) & Stem Deduplication"]
+    DEDUP --> SPLIT["Frozen Config & M06 LOO-CV Calibration (`sha256` Locked)"]
+    SPLIT --> SEAL["Blinded 4-Signal E2E Inference -> `sealed_predictions_v1.jsonl` + Lock"]
+    SEAL --> JOIN["Cluster-Level Aggregation (`source_cluster_id`) + Exact Clopper-Pearson & Holm Tests"]
 ```
 
 ## 8. End-to-End Verification Flow
@@ -219,14 +243,14 @@ CRYPTOLENS/
 ├── src/cryptolens_ref/   # Python reference oracle, watermarking & passive forensics subsystems
 ├── schemas/              # Versioned Draft 2020-12 JSON Schemas (evidence, report, policy, forensics)
 ├── models/               # model-lock.json (ONNX binaries excluded from Git via .gitignore)
-├── scripts/              # Explicit model acquisition (--verify-only), skill & mutation validators
-├── datasets/             # Bounded pilot (48) & forensics dev/calibration (100) SHA-256 manifests
-├── experiments/          # Reproducible C2PA, spatial, watermark, forensics & canary experiments
+├── scripts/              # Model acquisition (--verify-only), M07 dataset fetch, skill & mutation validators
+├── datasets/             # Pilot (48), forensics dev/cal (100), & M07 source/cohort manifests (raw images gitignored)
+├── experiments/          # Reproducible C2PA, spatial, watermark, forensics, NEXUS pilot & M07 VERITAS suite
 ├── fuzz/                 # 5 Linux libFuzzer harnesses (ingestion, c2pa, reconcile, spatial)
-├── tests/                # Python unit, property-based, schema, privacy & Rust differential tests
-├── docs/                 # Architecture ADRs, specifications, threat models & dataset cards
-├── research/             # Verified BibTeX, literature reviews, novelty matrices & protocols
-└── reports/              # Mission 00–05 verification, security & publication audit reports
+├── tests/                # Python unit, property, schema, privacy, stats integrity & Rust parity tests
+├── docs/                 # Architecture ADRs, specifications, threat models, dataset cards & repro guides
+├── research/             # Verified BibTeX, literature reviews, novelty matrices, rare-event & frozen protocols
+└── reports/              # Mission 00–07 verification, confirmatory stats, peer review & publication reports
 ```
 
 ---
@@ -326,8 +350,11 @@ cargo test --workspace
 # Build release CLI before running Python differential tests
 cargo build --release -p cryptolens-fixtures
 
-# Full Python + differential test suite (506 tests locally; external ONNX tests report SKIP if weights absent)
+# Full Python + differential + M07 stats integrity test suite (572 tests locally; ONNX tests skip if weights absent)
 .\.venv\Scripts\python.exe -m pytest tests -rs -v --cov=cryptolens_ref --cov-branch
+
+# Verify 18/18 M07 benchmark-integrity mutants cleanly in isolated copy
+.\.venv\Scripts\python.exe .\scripts\run_m07_mutation_campaign.py
 
 # Verify 71 project skills & routing rules (read-only CI check)
 .\.venv\Scripts\python.exe .\scripts\validate_skills.py --check
@@ -336,38 +363,46 @@ cargo build --release -p cryptolens-fixtures
 
 ---
 
-## 19. Verified Experimental Results (Missions 00–06)
+## 19. Verified Experimental Results (Missions 00–07)
 
 | Milestone | Scope Verified (`[VERIFIED]`) | Key Measured Outcomes |
 |---|---|---|
-| **M01–M02 (`AXIOMA`)** | C2PA + Offline PKI + Rust Parity | `207` tests; `42` adversarial C2PA variants; `1,000` seeded parser mutations; `30/30` Rust mutants killed; `0` outbound sockets in native canary; `4/4` WASM/native parity |
-| **M03 (`SPATIUM`)** | Spatial Merkle Commitments + `c2pa-rs` Binding | `329` tests; `44` spatial adversarial fixtures; `32/32` spatial mutants killed; `5,000` deterministic mutations; `2048x1536` memory/latency benchmarked |
-| **M04 (`SIGNUM`)** | Watermarking (`TrustMark Q` ONNX + DCT-QIM + Registry) | `460` tests; TrustMark survived `47/54` robustness conditions vs `19/54` DCT-QIM; `14/14` differential watermark parity; `16/16` spatial mismatch detection under watermark transplantation |
-| **M05 (`SPECTRA`)** | Passive Forensics (Classical + `SAFIRE` + `TruFor` ONNX) | `583` tests (`374` Py `93%` branch cov + `209` Rust); `54/54` parity tests; `32/32` M05 mutants killed (`100%`); `0` HTTP/socket egress across `8/8` offline stages |
-| **M06 (`NEXUS`)** | Formal Belnap v2 Fusion, Orchestrator, Casebook & GitHub CI | **`722` tests** (`506` Py `92%` branch cov + `216` Rust); **`71/71` Python/Rust v2 parity tests**; **`576` exhaustive invariants**; **`32/32` M06 mutants killed (`100%`)**; **`0.0000` MVR** & **`1.0000` conflict detection** vs `0.1970` (`v1`) / `0.2879` (`c2pa_only`) across `66` adversarial scenarios (`63` clusters) |
+| **M01–M02 (`AXIOMA`)** | C2PA + Offline PKI + Rust Parity | `207` tests; `42` adversarial C2PA variants; `1,000` seeded parser mutations; `30/30` Rust mutants killed; `0` outbound sockets; `4/4` WASM/native parity |
+| **M03 (`SPATIUM`)** | Spatial Merkle Commitments + `c2pa-rs` Binding | `329` tests; `44` spatial adversarial fixtures; `32/32` spatial mutants killed; `5,000` deterministic mutations |
+| **M04 (`SIGNUM`)** | Watermarking (`TrustMark Q` ONNX + DCT-QIM + Registry) | `460` tests; TrustMark `47/54` vs DCT-QIM `19/54`; `14/14` differential watermark parity; `16/16` spatial catch on transplantation |
+| **M05 (`SPECTRA`)** | Passive Forensics (Classical + `SAFIRE` + `TruFor` ONNX) | `583` tests (`374` Py + `209` Rust); `54/54` parity tests; `32/32` M05 mutants killed (`100%`) |
+| **M06 (`NEXUS`)** | Formal Belnap v2 Fusion, Orchestrator & Pilot | `722` tests (`506` Py + `216` Rust); `71/71` v2 parity; `576` exhaustive invariants; `32/32` M06 mutants killed; `0.0000` MVR pilot |
+| **M07 (`VERITAS`)** | Confirmatory `N=190`-Cluster Study, Adversarial Sweep & OS Profiling | **`788` tests** (**`572` Py** `92%` branch cov + **`216` Rust**); **`18/18` (`100%`)** benchmark-integrity mutants killed; **`1,140`** real-pixel cohort assets (`N=170` natural/public + `20` procedural); **`300`**-image transformation sweep; **`15`** `c2pa-rs` fixtures; **`0`** outbound HTTP/DNS/socket calls |
 
-### Hybrid Fusion Pilot & Calibration Remediation (`M06`, `66` Scenarios / `63` Clusters & `LOO-Cluster-CV`)
+### Confirmatory Empirical Benchmark (`M07`, $N = 170$ Independent Natural + Public Source Clusters, $1,020$ Assets)
 
-- **Hybrid Ablation Benchmark (`cryptolens_v2_nexus_abstain`):** Major Violation Rate **`0.0000`** (`95%` cluster CI `[0.00, 0.00]`), Selective Risk **`0.0385`** (`78.8%` coverage, `0.0000` FPR, `1.0000` conflict detection, `1.0000` verified-fact preservation); ablating C2PA (`0.2121` MVR), Spatial (`0.1667` MVR), Watermark (`0.1061` MVR), or Conflict Rules (`0.2121` MVR) degrades safety substantially.
-- **Unified Local E2E Orchestrator (`256x256` PNG, Ryzen 5 5600H CPU):** `classical_fast` (`94.02 ms`, `3.133 MB` traced peak Python memory); `safire_cpu` (`19,957.39 ms`, `220.133 MB` traced peak).
-- **LOO-Cluster-CV Calibration (`k=6`, `n=48`):** `logit_temperature` (`0.1952` Brier, `0.1126` ECE) and `reliability_shrunk_platt` (`0.0816` CV ECE -> `0.1332` `pilot_eval` ECE) beat uncalibrated (`0.1797 -> 0.2323` ECE). Synthetic procedural ISP images bias raw TruFor scores (`0.7658` / `0.8744` auth mean vs `0.3396` / `0.1315` natural). `TrustMark Q` `>= 1024 px` attenuates (`0/4` at `5.794` margin threshold, mean `4.659`).
+| Comparator (`M07-T10`, Frozen `threshold=0.61`) | `MVR_MAJOR_FULL` $\downarrow$ | Coverage | `SELECTIVE_RISK` $\downarrow$ | `CONFLICT_DET` $\uparrow$ | `FPR_BENIGN` $\downarrow$ | Holm-Adjusted vs `v2` |
+|---|---:|---:|---:|---:|---:|---|
+| **`cryptolens_v2_nexus_abstain`** *(Proposed)* | **`0.0049`** `[0.0010, 0.0098]` | `0.9265` | `0.0402` `[0.0286, 0.0521]` | **`0.7401`** `[0.6743, 0.8000]` | **`0.0000`** *(CP $\le 0.0215$)* | Reference (`5/170` clusters any-MVR) |
+| `calibrated_crypto_gated_v2` *(Fairness-hardened)* | `0.1108` `[0.0990, 0.1225]` | `0.9441` | `0.1755` `[0.1553, 0.1951]` | `0.0000` | `0.0000` | **`H1b` Confirmed** ($p < 10^{-12}$, Newcombe $+0.6353$) |
+| `simple_rule_based_fusion` | `0.1108` `[0.0990, 0.1225]` | `0.6520` | `0.1955` `[0.1600, 0.2330]` | `0.0000` | **`0.1793`** `[0.1247, 0.2380]` | **`H2` Confirmed** ($p = 4.66 \times 10^{-10}$, Newcombe $+0.1941$) |
+| `cryptolens_v1_reconcile` | `0.1824` `[0.1598, 0.2059]` | `0.8912` | `0.1760` `[0.1541, 0.1969]` | `0.4890` | `0.0000` | **`H1c` Confirmed** ($p < 10^{-12}$) |
+| `calibrated_statistical_fusion` | `0.3333` `[0.3127, 0.3539]` | `0.9186` | `0.4055` `[0.3842, 0.4256]` | `0.0000` | `0.0000` | **`H1a` Confirmed** ($p < 10^{-12}$) |
+| `ablation_without_abstention` *(Forced `coverage=1.0`)* | `0.0049` | `1.0000` | **`0.0382`** | `0.7401` | `0.0000` | **`H3` NULL** ($p = 1.0000$ cluster Wilcoxon) |
 
-| Hybrid Baselines & Ablations (`M06`) | Selective Risk vs Coverage Trade-Off (`M06`) |
+- **Honest Failure, Null & Rare-Event Disclosure (`M07-T11` / `T16`):**
+  - **H3 Selective Risk Null:** Abstention (`92.65%` coverage) yielded `0.0402` selective risk vs `0.0382` forced classification ($p = 1.0$) because forced refusal fallback on `<64px` benign inputs was not penalized as false tamper accusation. Abstention enforces refusal honesty on unreadable inputs rather than improving covered binary risk here.
+  - **5 Observed `v2` Major Violations (`MVR=0.0049`):** `3` JUMBF box-header erasures downgraded to `ABSENT`, and `2/56` `CF-01` fixtures attenuated TrustMark Q below threshold `5.794`, demonstrating watermarks are non-infallible.
+  - **Rare-Event Clopper–Pearson Upper Bounds (`M07-T11`):** Zero observed benign FPs in `170` clusters bounds true cluster FPR only to $\le 0.0215$ (`one-sided <= 0.0175`); zero MVR on `20` procedural ISP clusters bounds true risk to $\le 0.1684$ (`one-sided <= 0.1391`).
+  - **Real Neural Localization & OS Peak RSS (`M07-T13` / `T14`):** `TruFor` (`[RESEARCH-ONLY]`, `N=40` natural): **`0.9175` Image AUROC**, **`0.7979` Pixel F1**, `3.98 s`, `691.3 MB` OS Peak RSS, vs **`0.8000` Authentic FPR** on procedural ISP (`N=20`, replicating `RR-M06-02`). **`SAFIRE` (`CC-BY-4.0`, `N=8`):** `0.6470` Pixel F1, `22.1–31.5 s`, **`3,168–4,298 MB` (`3.17–4.30 GB`) OS Peak Working Set** vs `220 MB` Python `tracemalloc`.
+  - **Transformation Sweep (`300` images, `M07-T09`):** TrustMark Q survives JPEG `95/82/60/40` at `100%/95%/75%/55%`, resize `0.75x` at `100%`, yet drops to **`30%`** at `75%` crop and **`0%`** at `50%` crop; Gaussian blur (`r=1.5`) evades classical passive detection `20/20` (`0%`).
+
+| Baseline Comparison (`N=170` Clusters) | Confirmatory 7-Component Ablations (`M07-T12`) |
 |---|---|
-| ![M06 hybrid ablation comparison](./experiments/hybrid-fusion/figures/ablation_comparison.png) | ![M06 selective risk coverage tradeoff](./experiments/hybrid-fusion/figures/risk_coverage_tradeoff.png) |
+| ![M07 baseline comparison](./experiments/mission-07/plots/fig1_baseline_comparison.png) | ![M07 ablation forest](./experiments/mission-07/plots/fig2_ablation_forest.png) |
 
-### Passive Forensic Pilot Localization & Failure Modes (`M05`, `16` Source Clusters, `100` Assets)
-
-- **Pilot `pilot_eval` (`trufor_research`, `n=48` non-synthetic):** Image AUROC `0.7500` (`95%` CI `[0.6463, 0.8759]`), Pixel IoU `0.6877`, Pixel F1 **`0.8004`**, Pixel AUPRC `0.8582`, Selective AURC `0.1520` (`50%` coverage risk `0.1667` vs `0.3333` full), **Benign-Edit FPR `0.2500`** (`calibration -> eval` ECE `0.1022 -> 0.1511`).
-- **Adversarial Sensitivity (`20` perturbation families):** `gaussian_blur_s1.5` drops manipulated TruFor score (`0.7226 -> 0.5270`) and reliability (`0.9658 -> 0.8139`); `rotate_5deg` elevates authentic false-positive score (`0.2679 -> 0.8155`); `C2PA ES256` signing produces `0.000000` pixel/score delta.
-
-| Spatial Merkle Tamper Localization (`M03`) | Passive Forensic State Overlay on Q60 Splice (`M05`) |
+| Risk-Coverage Frontier (`N=170` Clusters) | Adversarial & Benign Transformation Sweep (`N=300`) |
 |---|---|
-| ![Spatial tamper localization map](./experiments/spatial-signing/visualizations/map_tampered_tile_0_0.png) | ![Passive forensic splice overlay](./experiments/forensics-benchmark/figures/qual_fsrc_06_chelsea_splice_q60.png) |
+| ![M07 risk coverage frontier](./experiments/mission-07/plots/fig3_risk_coverage_frontier.png) | ![M07 adversarial robustness](./experiments/mission-07/plots/fig4_adversarial_robustness.png) |
 
-| Watermark Robustness Across Perturbation Families (`M04`) | Selective Risk-Coverage Curves (`M05`) |
+| Research-Only TruFor Natural vs Procedural ISP Stratum (`M07-T13`) | Statistical Power Curves (`M07-T03`) |
 |---|---|
-| ![Watermark family robustness comparison](./experiments/watermark-robustness/plots/family_recovery_comparison.png) | ![Passive forensic risk-coverage curves](./experiments/forensics-benchmark/figures/risk_coverage_curves.png) |
+| ![M07 passive stratum localization](./experiments/mission-07/plots/fig5_passive_stratum_localization.png) | ![M07 statistical power curves](./experiments/mission-07/power-analysis/power_curves.png) |
 
 ---
 
@@ -381,14 +416,15 @@ cargo build --release -p cryptolens-fixtures
 ## 21. Research Limitations
 
 - Passive forensics (`16.7%–41.7%` Benign-Edit FPR in pilot) is statistical anomaly evidence only, vulnerable to smoothing, affine rotation, and domain shift.
-- `SAFIRE` ViT-B CPU latency (`18.9s–73.95s` per image on Ryzen 5 5600H) is practical for offline research audits, not interactive browser latency.
+- `SAFIRE` ViT-B CPU latency (`22.1–31.5 s` cold/batch) and OS Peak Working Set (`3.17–4.30 GB` measured via `GetProcessMemoryInfo`) preclude mobile/browser deployment without compact `< 50 MB` distillation (`Mission 08`).
+- `TrustMark Q` collapses under `50%` cropping (`0/20`) and loses `3.6%` (`2/56`) natural `CF-01` cases below fixed `5.794` margin.
 - Headless Chromium (`158.0.0.0`) verified WASM execution (`wasmExecOk = true`) while WebGPU returned `adapterAcquired = false`; interactive hardware WebGPU execution stays `[UNVERIFIED]`.
-- Mission 05's `100`-asset corpus (`16` sources) is for development calibration and pilot testing; powered confirmatory H1–H3 evaluation (`>= 150` independent source clusters) is deferred until formal fusion freezes cleanly.
+- Confirmatory `H3` hypothesis (`SELECTIVE_RISK_COVERED`) returned null ($p = 1.0$) on `N = 170` source clusters, and controlled manipulations over real natural sources do not substitute for unlabelled wild platform scraping.
 
 ## 22. Development Roadmap
 
-- **Missions 00–06 (`[VERIFIED]`):** Research foundation, C2PA + PKI, spatial Merkle proofs, watermarking, passive forensics, initial GitHub CI/Security publication, formal Belnap paraconsistent v2 fusion, unified four-signal orchestrator, and frozen M07 protocol complete.
-- **Mission 07+ (`[PROPOSAL]`):** Powered `>= 150`-source confirmatory benchmark (`H1–H3`), compact permissive localization models (`< 50 MB`), video/BMFF forensics, and hardware WebGPU / MV3 browser prototype.
+- **Missions 00–07 (`[VERIFIED]`):** Research foundation, C2PA + PKI, spatial Merkle proofs, watermarking, passive forensics, initial GitHub CI/Security publication, formal Belnap v2 fusion, and powered `N=190`-cluster confirmatory empirical benchmark (`H1` & `H2` confirmed; `H3` honestly null) complete.
+- **Mission 08+ (`[PROPOSAL]`):** Compact permissive localization models (`< 50 MB`) with sliding-window tiling, crop-resilient soft-binding watermarking, video/BMFF forensics, and hardware WebGPU / Chrome MV3 prototype.
 
 ## 23. Citation Instructions
 

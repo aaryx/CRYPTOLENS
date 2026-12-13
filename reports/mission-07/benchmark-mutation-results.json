@@ -1,0 +1,135 @@
+{
+  "schema_version": "cryptolens.m07_mutation_campaign.v1",
+  "total_mutants": 18,
+  "killed": 18,
+  "survived": 0,
+  "kill_rate": 1.0,
+  "results": [
+    {
+      "mutant_id": "M07-MUT-01",
+      "file": "experiments/mission-07/analysis/rare_event_stats.py",
+      "severity": "CRITICAL",
+      "description": "Clopper-Pearson collapses k=0 upper bound to 0.0 (fake zero uncertainty)",
+      "status": "KILLED"
+    },
+    {
+      "mutant_id": "M07-MUT-02",
+      "file": "experiments/mission-07/analysis/rare_event_stats.py",
+      "severity": "CRITICAL",
+      "description": "Disable exact one-sided zero-event bound 1 - alpha^(1/n)",
+      "status": "KILLED"
+    },
+    {
+      "mutant_id": "M07-MUT-03",
+      "file": "experiments/mission-07/analysis/rare_event_stats.py",
+      "severity": "HIGH",
+      "description": "Remove Rule-of-Three 3/N bound on zero events",
+      "status": "KILLED"
+    },
+    {
+      "mutant_id": "M07-MUT-04",
+      "file": "experiments/mission-07/analysis/rare_event_stats.py",
+      "severity": "MEDIUM",
+      "description": "Allow invalid negative/overflow counts in clopper_pearson_ci",
+      "status": "KILLED"
+    },
+    {
+      "mutant_id": "M07-MUT-05",
+      "file": "experiments/mission-07/analysis/rare_event_stats.py",
+      "severity": "HIGH",
+      "description": "Collapse Wilson score upper bound at k=0",
+      "status": "KILLED"
+    },
+    {
+      "mutant_id": "M07-MUT-06",
+      "file": "experiments/mission-07/analysis/rare_event_stats.py",
+      "severity": "HIGH",
+      "description": "Zero out Newcombe paired CI width on concordant 0/0 pairs",
+      "status": "KILLED"
+    },
+    {
+      "mutant_id": "M07-MUT-07",
+      "file": "experiments/mission-07/analysis/rare_event_stats.py",
+      "severity": "CRITICAL",
+      "description": "Drop factor of 2 (use one-sided instead of two-sided McNemar)",
+      "status": "KILLED"
+    },
+    {
+      "mutant_id": "M07-MUT-08",
+      "file": "experiments/mission-07/analysis/rare_event_stats.py",
+      "severity": "CRITICAL",
+      "description": "Disable Holm-Bonferroni step-down multiplier (no multiplicity adjustment)",
+      "status": "KILLED"
+    },
+    {
+      "mutant_id": "M07-MUT-09",
+      "file": "experiments/mission-07/analysis/rare_event_stats.py",
+      "severity": "HIGH",
+      "description": "Break Holm-Bonferroni monotonicity running_max",
+      "status": "KILLED"
+    },
+    {
+      "mutant_id": "M07-MUT-10",
+      "file": "experiments/mission-07/analysis/rare_event_stats.py",
+      "severity": "CRITICAL",
+      "description": "Invert clean-image empty-mask retention condition",
+      "status": "KILLED"
+    },
+    {
+      "mutant_id": "M07-MUT-11",
+      "file": "experiments/mission-07/analysis/rare_event_stats.py",
+      "severity": "HIGH",
+      "description": "Drop Pixel F1 numerator factor of 2",
+      "status": "KILLED"
+    },
+    {
+      "mutant_id": "M07-MUT-12",
+      "file": "experiments/mission-07/runners/cache_store.py",
+      "severity": "CRITICAL",
+      "description": "Bypass SignalCache payload SHA-256 tamper verification",
+      "status": "KILLED"
+    },
+    {
+      "mutant_id": "M07-MUT-13",
+      "file": "experiments/mission-07/runners/cache_store.py",
+      "severity": "CRITICAL",
+      "description": "Drop config_sha256 from SignalCache key (leaks stale calibration)",
+      "status": "KILLED"
+    },
+    {
+      "mutant_id": "M07-MUT-14",
+      "file": "experiments/mission-07/analysis/run_confirmatory_stats.py",
+      "severity": "CRITICAL",
+      "description": "Bypass PKI hard gate in calibrated_crypto_gated_v2",
+      "status": "KILLED"
+    },
+    {
+      "mutant_id": "M07-MUT-15",
+      "file": "experiments/mission-07/analysis/run_confirmatory_stats.py",
+      "severity": "CRITICAL",
+      "description": "Bypass Spatial hard gate in calibrated_crypto_gated_v2",
+      "status": "KILLED"
+    },
+    {
+      "mutant_id": "M07-MUT-16",
+      "file": "experiments/mission-07/analysis/run_confirmatory_stats.py",
+      "severity": "MEDIUM",
+      "description": "Raise statistical threshold parity from policy 0.61 to 0.62",
+      "status": "KILLED"
+    },
+    {
+      "mutant_id": "M07-MUT-17",
+      "file": "experiments/mission-07/analysis/rare_event_stats.py",
+      "severity": "LOW",
+      "description": "Ignore unequal-length mask input validation",
+      "status": "KILLED"
+    },
+    {
+      "mutant_id": "M07-MUT-18",
+      "file": "experiments/mission-07/analysis/rare_event_stats.py",
+      "severity": "LOW",
+      "description": "Ignore empty contingency table in newcombe_paired_diff_ci",
+      "status": "KILLED"
+    }
+  ]
+}

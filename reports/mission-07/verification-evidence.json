@@ -1,0 +1,46 @@
+{
+  "schema_version": "cryptolens.m07_verification_evidence.v1",
+  "verified_at": "2026-12-13",
+  "tests": {
+    "python_passed": 572,
+    "python_failed": 0,
+    "python_coverage_percent": 92,
+    "rust_passed": 216,
+    "rust_failed": 0,
+    "total_passed": 788,
+    "net_new_mission07_tests": 66
+  },
+  "mutation_testing": {
+    "campaign": "scripts/run_m07_mutation_campaign.py",
+    "total_mutants": 18,
+    "killed": 18,
+    "survived": 0,
+    "kill_rate": 1.0
+  },
+  "skills_validation": {
+    "total_skills": 71,
+    "passed": 71,
+    "failed": 0,
+    "activation_scenarios_passed": 12
+  },
+  "rust_quality_gates": {
+    "cargo_fmt": "PASS",
+    "cargo_clippy_deny_warnings": "PASS",
+    "cargo_deny_bans_licenses_sources": "PASS",
+    "cargo_audit": "TRANSPARENT_ADVISORIES_DISCLOSED (RUSTSEC-2023-0071, RUSTSEC-2026-0543, RUSTSEC-2024-0370)"
+  },
+  "empirical_summary": {
+    "total_source_clusters": 190,
+    "natural_public_clusters": 170,
+    "procedural_isp_clusters": 20,
+    "sealed_e2e_items": 1140,
+    "adversarial_sweep_items": 300,
+    "official_c2pa_fixtures": 15,
+    "h1_confirmed": true,
+    "h2_confirmed": true,
+    "h3_confirmed": false,
+    "mvr_major_full_natural": 0.0049,
+    "fpr_benign_natural": 0.0,
+    "fpr_benign_clopper_pearson_upper_95": 0.021466
+  }
+}
