@@ -16,6 +16,7 @@ cryptolens-types = { path = "../../crates/cryptolens-types" }
 cryptolens-spatial = { path = "../../crates/cryptolens-spatial" }
 cryptolens-policy = { path = "../../crates/cryptolens-policy" }
 cryptolens-provenance = { path = "../../crates/cryptolens-provenance" }
+cryptolens-video = { path = "../../crates/cryptolens-video" }
 
 [profile.release]
 opt-level = "z"

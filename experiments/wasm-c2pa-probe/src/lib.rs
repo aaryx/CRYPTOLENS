@@ -6,7 +6,7 @@ use cryptolens_policy::{
 };
 use cryptolens_provenance::{
     inspect_media_bytes, verify_c2pa_asset_bytes, verify_candidate_against_c2pa_reference,
-    C2paInspectOptions,
+    verify_video_c2pa_bytes, C2paInspectOptions,
 };
 use cryptolens_spatial::{
     build_commitment, canonicalize_image_bytes, verify_spatial_proof, CanonicalBounds, ProofMode,
@@ -15,6 +15,10 @@ use cryptolens_spatial::{
 use cryptolens_types::{
     canonical_json_string, sha256_prefixed, EvidenceRecord, ExecutionMode, PolicyConfig,
     RuntimeCapabilityRecord,
+};
+use cryptolens_video::{
+    extract_mp4_webcodecs_demux_index, inspect_bmff_bytes, verify_temporal_commitment,
+    TemporalFrameDigest, TemporalSequenceBundle, VideoBoundsConfig,
 };
 use wasm_bindgen::prelude::*;
 
@@ -272,4 +276,93 @@ pub fn schedule_plan_in_wasm(request_json: &str) -> String {
             .unwrap_or_else(|e| error_json("SERIALIZATION_ERROR", &e.to_string())),
         Err(e) => error_json("SCHEDULER_ERROR", &e.to_string()),
     }
+}
+
+#[wasm_bindgen]
+pub fn inspect_video_bmff_in_wasm(asset_bytes: &[u8]) -> String {
+    let record = inspect_bmff_bytes(asset_bytes, &VideoBoundsConfig::default());
+    canonical_json_string(&record)
+        .unwrap_or_else(|e| error_json("SERIALIZATION_ERROR", &e.to_string()))
+}
+
+#[wasm_bindgen]
+pub fn extract_mp4_webcodecs_index_in_wasm(asset_bytes: &[u8]) -> String {
+    match extract_mp4_webcodecs_demux_index(asset_bytes, &VideoBoundsConfig::default()) {
+        Ok(idx) => canonical_json_string(&idx)
+            .unwrap_or_else(|e| error_json("SERIALIZATION_ERROR", &e.to_string())),
+        Err(e) => error_json("BMFF_DEMUX_ERROR", &e.to_string()),
+    }
+}
+
+#[wasm_bindgen]
+pub fn verify_video_c2pa_in_wasm(
+    asset_bytes: &[u8],
+    expected_ext: &str,
+    anchor_pem: &str,
+    policy_json: &str,
+    research_profile: bool,
+    validation_epoch_secs: f64,
+    sidecar_bytes: &[u8],
+) -> String {
+    let policy: PolicyConfig = if policy_json.trim().is_empty() {
+        PolicyConfig::default()
+    } else {
+        match serde_json::from_str(policy_json) {
+            Ok(p) => p,
+            Err(e) => return error_json("POLICY_PARSE_ERROR", &e.to_string()),
+        }
+    };
+    let issued_epoch = 1_765_200_000_u64;
+    let tp = if research_profile {
+        TrustPolicyConfig::research_only_default(issued_epoch)
+    } else {
+        TrustPolicyConfig::explicit_user_default(issued_epoch)
+    };
+    let parsed_epoch = if validation_epoch_secs.is_finite()
+        && validation_epoch_secs >= 1.0
+        && validation_epoch_secs <= 9_007_199_254_740_991.0
+    {
+        #[allow(clippy::cast_possible_truncation, clippy::cast_sign_loss)]
+        Some(validation_epoch_secs.trunc() as u64)
+    } else {
+        None
+    };
+    let opts = C2paInspectOptions {
+        mode: ExecutionMode::OfflineStrict,
+        trust_anchors_pem: non_empty_opt(anchor_pem).map(str::to_string),
+        sidecar_manifest_bytes: if sidecar_bytes.is_empty() {
+            None
+        } else {
+            Some(sidecar_bytes.to_vec())
+        },
+        validation_epoch: parsed_epoch,
+        ..C2paInspectOptions::default()
+    };
+    match verify_video_c2pa_bytes(
+        asset_bytes,
+        non_empty_opt(expected_ext),
+        &policy,
+        &tp,
+        &opts,
+        &VideoBoundsConfig::default(),
+    ) {
+        Ok(out) => canonical_json_string(&out)
+            .unwrap_or_else(|e| error_json("SERIALIZATION_ERROR", &e.to_string())),
+        Err(e) => error_json("VIDEO_C2PA_VERIFY_ERROR", &e.to_string()),
+    }
+}
+
+#[wasm_bindgen]
+pub fn verify_temporal_commitment_in_wasm(candidate_frames_json: &str, bundle_json: &str) -> String {
+    let frames: Vec<TemporalFrameDigest> = match serde_json::from_str(candidate_frames_json) {
+        Ok(f) => f,
+        Err(e) => return error_json("TEMPORAL_FRAMES_PARSE_ERROR", &e.to_string()),
+    };
+    let bundle: TemporalSequenceBundle = match serde_json::from_str(bundle_json) {
+        Ok(b) => b,
+        Err(e) => return error_json("TEMPORAL_BUNDLE_PARSE_ERROR", &e.to_string()),
+    };
+    let out = verify_temporal_commitment(&frames, &bundle);
+    canonical_json_string(&out)
+        .unwrap_or_else(|e| error_json("SERIALIZATION_ERROR", &e.to_string()))
 }

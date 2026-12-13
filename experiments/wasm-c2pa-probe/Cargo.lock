@@ -653,6 +653,7 @@ dependencies = [
  "cryptolens-policy",
  "cryptolens-spatial",
  "cryptolens-types",
+ "cryptolens-video",
  "hex",
  "serde",
  "serde_json",
@@ -684,6 +685,18 @@ dependencies = [
 ]
 
 [[package]]
+name = "cryptolens-video"
+version = "0.2.0"
+dependencies = [
+ "cryptolens-spatial",
+ "cryptolens-types",
+ "hex",
+ "serde",
+ "serde_json",
+ "sha2 0.10.9",
+]
+
+[[package]]
 name = "cryptolens-wasm-probe"
 version = "0.2.0"
 dependencies = [
@@ -691,6 +704,7 @@ dependencies = [
  "cryptolens-provenance",
  "cryptolens-spatial",
  "cryptolens-types",
+ "cryptolens-video",
  "serde_json",
  "wasm-bindgen",
 ]

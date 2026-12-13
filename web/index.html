@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta
     http-equiv="Content-Security-Policy"
-    content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self'; style-src 'self'; img-src 'self' blob: data:; object-src 'none'; connect-src 'self';"
+    content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self'; style-src 'self'; img-src 'self' blob: data:; media-src 'self' blob:; object-src 'none'; connect-src 'self';"
   />
   <title>CRYPTOLENS Local Browser Verification Laboratory</title>
   <link rel="stylesheet" href="./styles.css" />
@@ -14,8 +14,8 @@
   <main class="container">
     <header class="header">
       <div>
-        <h1>CRYPTOLENS Local Verification Lab (FORGEMESH)</h1>
-        <div class="subtitle">Offline-First Rust/WASM + Web Worker + Bounded ONNX Browser Harness</div>
+        <h1>CRYPTOLENS Local Verification Lab (CHRONOS)</h1>
+        <div class="subtitle">Offline-First Rust/WASM + Web Worker + WebCodecs + Bounded ONNX Browser Harness</div>
       </div>
       <span id="privacyBadge" class="status-badge">Offline Mode: Zero External Network</span>
     </header>
@@ -25,8 +25,8 @@
         <h2>1. Local Media &amp; Verification Controls</h2>
         <div class="controls">
           <label>
-            JPEG or PNG Input (processed locally, never uploaded)
-            <input id="mediaInput" type="file" accept=".jpg,.jpeg,.png,image/jpeg,image/png" />
+            JPEG, PNG, or Short MP4 Input (processed locally, never uploaded)
+            <input id="mediaInput" type="file" accept=".jpg,.jpeg,.png,.mp4,image/jpeg,image/png,video/mp4" />
           </label>
           <label>
             Execution Profile
@@ -63,8 +63,10 @@
       </article>
 
       <article class="card">
-        <h2>2. Canvas Preview &amp; Spatial Overlay</h2>
+        <h2>2. Preview, Spatial Overlay &amp; Video Audit Timeline</h2>
         <canvas id="previewCanvas" width="384" height="256"></canvas>
+        <video id="videoPreview" controls hidden></video>
+        <div id="timelineContainer" class="timeline-box" hidden></div>
         <div id="axesSummary" class="subtitle">No media analyzed yet.</div>
       </article>
     </section>

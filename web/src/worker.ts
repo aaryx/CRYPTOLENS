@@ -8,7 +8,52 @@ import type {
   WorkerInboundMessage,
   WorkerOutboundMessage,
   WorkerVerifyRequest,
+  WorkerVideoSegment,
+  WorkerVideoSummary,
 } from "./protocol.js";
+
+interface WebCodecsSampleEntry {
+  sample_index: number;
+  byte_offset: number;
+  byte_size: number;
+  pts_us: number;
+  duration_us: number;
+  is_keyframe: boolean;
+}
+
+interface WebCodecsIndexJson {
+  codec_string: string;
+  avcc_description_hex: string;
+  width: number;
+  height: number;
+  timescale: number;
+  rotation_deg: number;
+  total_samples: number;
+  keyframe_indices: number[];
+  samples: WebCodecsSampleEntry[];
+}
+
+interface VideoFrameLike {
+  timestamp?: number;
+  close(): void;
+}
+
+interface VideoDecoderLike {
+  readonly decodeQueueSize: number;
+  configure(cfg: Record<string, unknown>): void;
+  decode(chunk: unknown): void;
+  flush(): Promise<void>;
+  close(): void;
+}
+
+interface VideoDecoderStaticLike {
+  new (init: { output: (f: VideoFrameLike) => void; error: (e: unknown) => void }): VideoDecoderLike;
+  isConfigSupported(cfg: Record<string, unknown>): Promise<{ supported?: boolean }>;
+}
+
+interface EncodedVideoChunkStaticLike {
+  new (init: { type: "key" | "delta"; timestamp: number; duration?: number; data: Uint8Array }): unknown;
+}
 
 const WASM_VENDOR_URL = new URL("../vendor/cryptolens-wasm/cryptolens_wasm_probe.js", import.meta.url).toString();
 const ORT_VENDOR_URL = new URL("../vendor/ort/ort.webgpu.min.mjs", import.meta.url).toString();
@@ -67,6 +112,526 @@ function checkCancelled(requestId: string): void {
     cancelledIds.delete(requestId);
     throw new Error("CANCELLED: job aborted in worker");
   }
+}
+
+function isMp4BytesOrExt(bytes: Uint8Array, ext: string): boolean {
+  if (ext.toLowerCase() === "mp4") return true;
+  if (bytes.length >= 8 && bytes[4] === 0x66 && bytes[5] === 0x74 && bytes[6] === 0x79 && bytes[7] === 0x70) {
+    return true;
+  }
+  return false;
+}
+
+function hexToUint8Array(hexStr: string): Uint8Array {
+  const clean = hexStr.trim();
+  const out = new Uint8Array(Math.floor(clean.length / 2));
+  for (let i = 0; i < out.length; i += 1) {
+    out[i] = Number.parseInt(clean.slice(i * 2, i * 2 + 2), 16) & 0xff;
+  }
+  return out;
+}
+
+async function preprocessBitmapToTensor256(
+  ort: typeof OrtModuleType,
+  canvasSource: OffscreenCanvas
+): Promise<OrtModuleType.Tensor> {
+  const scaled = new OffscreenCanvas(256, 256);
+  const ctx = scaled.getContext("2d");
+  if (!ctx) throw new Error("OFFSCREEN_CANVAS_UNAVAILABLE");
+  ctx.drawImage(canvasSource, 0, 0, 256, 256);
+  const imgData = ctx.getImageData(0, 0, 256, 256).data;
+  const chw = new Float32Array(3 * 256 * 256);
+  const plane = 256 * 256;
+  for (let i = 0; i < plane; i += 1) {
+    const base = i * 4;
+    chw[i] = ((imgData[base] ?? 0) / 127.5) - 1.0;
+    chw[plane + i] = ((imgData[base + 1] ?? 0) / 127.5) - 1.0;
+    chw[2 * plane + i] = ((imgData[base + 2] ?? 0) / 127.5) - 1.0;
+  }
+  return new ort.Tensor("float32", chw, [1, 3, 256, 256]);
+}
+
+async function decodeBoundedMp4WithWebCodecs(
+  bytes: Uint8Array,
+  demux: WebCodecsIndexJson,
+  requestId: string,
+  budgetFrames = 16
+): Promise<{
+  webCodecsSupported: boolean;
+  webCodecsUsed: boolean;
+  webCodecsFailureReason: string | null;
+  sampledIndices: number[];
+  decodedFramesCount: number;
+  frameDiagnostics: WorkerVideoSummary["frameDiagnostics"];
+  sampledIntervals: WorkerVideoSummary["sampledIntervals"];
+  candidates: WorkerVideoSegment[];
+  probeFrameCanvas: OffscreenCanvas | null;
+}> {
+  const total = demux.samples.length;
+  const maxUs = demux.samples.reduce((m, s) => Math.max(m, s.pts_us + s.duration_us), 0);
+
+  const g = globalThis as unknown as {
+    VideoDecoder?: VideoDecoderStaticLike;
+    EncodedVideoChunk?: EncodedVideoChunkStaticLike;
+  };
+  if (typeof g.VideoDecoder !== "function" || typeof g.EncodedVideoChunk !== "function") {
+    const unsampled: WorkerVideoSegment[] = maxUs > 0
+      ? [{
+          segment_index: 0,
+          start_us: 0,
+          end_us: maxUs,
+          kind: "UNKNOWN_UNSAMPLED",
+          label: "WebCodecs unavailable in runtime; frames not decoded",
+          severity: "unknown",
+        }]
+      : [];
+    return {
+      webCodecsSupported: false,
+      webCodecsUsed: false,
+      webCodecsFailureReason: "WebCodecs VideoDecoder API unavailable in current Worker environment",
+      sampledIndices: [],
+      decodedFramesCount: 0,
+      frameDiagnostics: [],
+      sampledIntervals: maxUs > 0 ? [{ start_us: 0, end_us: maxUs, sampled: false, frame_indices: [] }] : [],
+      candidates: unsampled,
+      probeFrameCanvas: null,
+    };
+  }
+
+  const desc = hexToUint8Array(demux.avcc_description_hex);
+  const decoderCfg: Record<string, unknown> = {
+    codec: demux.codec_string,
+    codedWidth: demux.width,
+    codedHeight: demux.height,
+    optimizeForLatency: true,
+    hardwareAcceleration: "no-preference",
+  };
+  if (desc.byteLength >= 4) {
+    decoderCfg.description = desc;
+  }
+
+  let supportRes: { supported?: boolean } = { supported: false };
+  try {
+    supportRes = await g.VideoDecoder.isConfigSupported(decoderCfg);
+  } catch (err) {
+    return {
+      webCodecsSupported: false,
+      webCodecsUsed: false,
+      webCodecsFailureReason: `isConfigSupported rejected: ${err instanceof Error ? err.message : String(err)}`,
+      sampledIndices: [],
+      decodedFramesCount: 0,
+      frameDiagnostics: [],
+      sampledIntervals: maxUs > 0 ? [{ start_us: 0, end_us: maxUs, sampled: false, frame_indices: [] }] : [],
+      candidates: maxUs > 0
+        ? [{ segment_index: 0, start_us: 0, end_us: maxUs, kind: "UNKNOWN_UNSAMPLED", label: "Codec unsupported", severity: "unknown" }]
+        : [],
+      probeFrameCanvas: null,
+    };
+  }
+  if (!supportRes.supported) {
+    return {
+      webCodecsSupported: false,
+      webCodecsUsed: false,
+      webCodecsFailureReason: `Codec ${demux.codec_string} unsupported by local WebCodecs decoder`,
+      sampledIndices: [],
+      decodedFramesCount: 0,
+      frameDiagnostics: [],
+      sampledIntervals: maxUs > 0 ? [{ start_us: 0, end_us: maxUs, sampled: false, frame_indices: [] }] : [],
+      candidates: maxUs > 0
+        ? [{ segment_index: 0, start_us: 0, end_us: maxUs, kind: "UNKNOWN_UNSAMPLED", label: "Codec unsupported", severity: "unknown" }]
+        : [],
+      probeFrameCanvas: null,
+    };
+  }
+
+  // Pick bounded continuous prefix starting at keyframe 0 up to min(total, budgetFrames)
+  // so P/B reference chains decode cleanly without dropping dependencies or exceeding memory.
+  const cap = Math.max(1, Math.min(total, budgetFrames));
+  const sampledIndices: number[] = [];
+  for (let i = 0; i < cap; i += 1) sampledIndices.push(i);
+  const sampleByPts = new Map<number, number>();
+  for (const i of sampledIndices) {
+    const s = demux.samples[i];
+    if (s) sampleByPts.set(s.pts_us, i);
+  }
+
+  const lumaGrid = 32;
+  const gridPixels = lumaGrid * lumaGrid;
+  const scratchCanvas = new OffscreenCanvas(lumaGrid, lumaGrid);
+  const scratchCtx = scratchCanvas.getContext("2d");
+  let probeFrameCanvas: OffscreenCanvas | null = null;
+  let prevLuma: Float32Array | null = null;
+  let prevMeanLuma = 0;
+  const frameDiagnostics: WorkerVideoSummary["frameDiagnostics"] = [];
+  let decodeError: string | null = null;
+
+  const decoder = new g.VideoDecoder({
+    output(frame: VideoFrameLike) {
+      try {
+        if (!scratchCtx) return;
+        const pts = typeof frame.timestamp === "number" ? frame.timestamp : 0;
+        const sIdx = sampleByPts.get(pts) ?? frameDiagnostics.length;
+        if (!probeFrameCanvas) {
+          probeFrameCanvas = new OffscreenCanvas(256, 256);
+          const pCtx = probeFrameCanvas.getContext("2d");
+          pCtx?.drawImage(frame as unknown as CanvasImageSource, 0, 0, 256, 256);
+        }
+        scratchCtx.drawImage(frame as unknown as CanvasImageSource, 0, 0, lumaGrid, lumaGrid);
+        const rgba = scratchCtx.getImageData(0, 0, lumaGrid, lumaGrid).data;
+        const curLuma = new Float32Array(gridPixels);
+        let sum = 0;
+        for (let p = 0; p < gridPixels; p += 1) {
+          const b = p * 4;
+          const y = 0.299 * (rgba[b] ?? 0) + 0.587 * (rgba[b + 1] ?? 0) + 0.114 * (rgba[b + 2] ?? 0);
+          const yn = y / 255.0;
+          curLuma[p] = yn;
+          sum += yn;
+        }
+        const meanLuma = sum / gridPixels;
+        let residual = 0;
+        if (prevLuma) {
+          let sad = 0;
+          for (let p = 0; p < gridPixels; p += 1) {
+            sad += Math.abs((curLuma[p] ?? 0) - (prevLuma[p] ?? 0));
+          }
+          residual = sad / gridPixels;
+        }
+        const lumaDiff = prevLuma ? Math.abs(meanLuma - prevMeanLuma) : 0;
+        prevLuma = curLuma;
+        prevMeanLuma = meanLuma;
+        frameDiagnostics.push({
+          sample_index: sIdx,
+          pts_us: pts,
+          mean_luma: Number(meanLuma.toFixed(6)),
+          luma_diff: Number(lumaDiff.toFixed(6)),
+          temporal_residual: Number(residual.toFixed(6)),
+        });
+      } finally {
+        frame.close();
+      }
+    },
+    error(err: unknown) {
+      decodeError = err instanceof Error ? err.message : String(err);
+    },
+  });
+
+  try {
+    decoder.configure(decoderCfg);
+    for (const idx of sampledIndices) {
+      checkCancelled(requestId);
+      const s = demux.samples[idx];
+      if (!s) continue;
+      // Bounded backpressure guard: never flood decoder queue
+      while (decoder.decodeQueueSize > 2) {
+        await new Promise((r) => setTimeout(r, 2));
+        checkCancelled(requestId);
+      }
+      const chunkBytes = bytes.subarray(s.byte_offset, s.byte_offset + s.byte_size);
+      const chunk = new g.EncodedVideoChunk({
+        type: s.is_keyframe ? "key" : "delta",
+        timestamp: s.pts_us,
+        duration: s.duration_us,
+        data: chunkBytes,
+      });
+      decoder.decode(chunk);
+    }
+    await decoder.flush();
+  } catch (err) {
+    const msg = err instanceof Error ? err.message : String(err);
+    if (msg.startsWith("CANCELLED:")) throw err;
+    decodeError = decodeError ?? msg;
+  } finally {
+    try {
+      decoder.close();
+    } catch {
+      // already closed
+    }
+  }
+
+  const lastSampledEnd = cap > 0 && demux.samples[cap - 1]
+    ? (demux.samples[cap - 1]!.pts_us + demux.samples[cap - 1]!.duration_us)
+    : 0;
+  const peakRes = frameDiagnostics.reduce((m, f) => Math.max(m, f.temporal_residual), 0);
+  const sampledIntervals: WorkerVideoSummary["sampledIntervals"] = [];
+  if (lastSampledEnd > 0) {
+    sampledIntervals.push({
+      start_us: 0,
+      end_us: lastSampledEnd,
+      sampled: frameDiagnostics.length > 0,
+      frame_indices: sampledIndices,
+      peak_residual: Number(peakRes.toFixed(6)),
+    });
+  }
+  if (maxUs > lastSampledEnd) {
+    sampledIntervals.push({
+      start_us: lastSampledEnd,
+      end_us: maxUs,
+      sampled: false,
+      frame_indices: [],
+    });
+  }
+
+  const candidates: WorkerVideoSegment[] = [];
+  let segCounter = 0;
+  for (let i = 1; i < frameDiagnostics.length; i += 1) {
+    const fd = frameDiagnostics[i]!;
+    if (fd.temporal_residual >= 0.14) {
+      const s = demux.samples[fd.sample_index];
+      candidates.push({
+        segment_index: segCounter++,
+        start_us: fd.pts_us,
+        end_us: fd.pts_us + (s?.duration_us ?? 33_333),
+        kind: "CANDIDATE",
+        label: `Temporal residual spike (${fd.temporal_residual.toFixed(3)}) — non-cryptographic heuristic cue`,
+        severity: "medium",
+      });
+    }
+  }
+  if (maxUs > lastSampledEnd) {
+    candidates.push({
+      segment_index: segCounter++,
+      start_us: lastSampledEnd,
+      end_us: maxUs,
+      kind: "UNKNOWN_UNSAMPLED",
+      label: `Unsampled tail (${((maxUs - lastSampledEnd) / 1e6).toFixed(2)}s beyond bounded decode budget ${cap}/${total})`,
+      severity: "unknown",
+    });
+  } else if (candidates.length === 0 && lastSampledEnd > 0) {
+    candidates.push({
+      segment_index: 0,
+      start_us: 0,
+      end_us: lastSampledEnd,
+      kind: "INTACT_SAMPLED",
+      label: `Sampled window ${frameDiagnostics.length}/${total} decoded without strong residual spikes`,
+      severity: "info",
+    });
+  }
+
+  return {
+    webCodecsSupported: true,
+    webCodecsUsed: frameDiagnostics.length > 0,
+    webCodecsFailureReason: decodeError,
+    sampledIndices,
+    decodedFramesCount: frameDiagnostics.length,
+    frameDiagnostics,
+    sampledIntervals,
+    candidates,
+    probeFrameCanvas,
+  };
+}
+
+async function handleVideoVerify(
+  req: WorkerVerifyRequest,
+  wasm: typeof WasmModuleType,
+  bytes: Uint8Array,
+  initialCaps: RuntimeCapabilityRecord[],
+  stageTimingsMs: Record<string, number>
+): Promise<void> {
+  let capabilities = initialCaps;
+  postOut({
+    type: "progress",
+    requestId: req.requestId,
+    stage: "bmff_inspection",
+    percent: 25,
+    detail: "Inspecting bounded ISO-BMFF container boxes and contract limits",
+  });
+  const tIng = performance.now();
+  const bmffMeta = parseJsonSafe(wasm.inspect_video_bmff_in_wasm(bytes), "VIDEO_BMFF");
+  stageTimingsMs.ingestion = performance.now() - tIng;
+  checkCancelled(req.requestId);
+
+  const widthPx = Number(bmffMeta.width ?? 0);
+  const heightPx = Number(bmffMeta.height ?? 0);
+  const schedulerPlan = parseJsonSafe(
+    wasm.schedule_plan_in_wasm(
+      JSON.stringify({
+        profile: req.profile,
+        limits: null,
+        input: {
+          file_bytes: bytes.byteLength,
+          width_px: widthPx,
+          height_px: heightPx,
+          active_queue_depth: 0,
+          has_spatial_reference: false,
+          allow_research_models: req.profile === "deep_research",
+          cancelled: false,
+        },
+        capabilities,
+      })
+    ),
+    "SCHEDULER"
+  );
+  checkCancelled(req.requestId);
+
+  postOut({
+    type: "progress",
+    requestId: req.requestId,
+    stage: "c2pa_bmff",
+    percent: 50,
+    detail: "Verifying offline MP4 C2PA manifest & BMFF hard bindings",
+  });
+  const tC2pa = performance.now();
+  const c2paOut = parseJsonSafe(
+    wasm.verify_video_c2pa_in_wasm(
+      bytes,
+      req.extensionHint,
+      req.anchorPem,
+      "",
+      req.researchProfile,
+      req.validationEpoch,
+      new Uint8Array(0)
+    ),
+    "VIDEO_C2PA"
+  );
+  stageTimingsMs.c2pa = performance.now() - tC2pa;
+  checkCancelled(req.requestId);
+
+  const c2paInner = (c2paOut.c2pa ?? {}) as Record<string, unknown>;
+  const allObservations: unknown[] = Array.isArray(c2paInner.observations)
+    ? [...c2paInner.observations]
+    : [];
+
+  postOut({
+    type: "progress",
+    requestId: req.requestId,
+    stage: "webcodecs_decode",
+    percent: 70,
+    detail: "Extracting bounded BMFF sample table and probing WebCodecs VideoDecoder",
+  });
+  let demux: WebCodecsIndexJson | null = null;
+  let demuxErr: string | null = null;
+  try {
+    demux = parseJsonSafe(
+      wasm.extract_mp4_webcodecs_index_in_wasm(bytes),
+      "VIDEO_DEMUX"
+    ) as unknown as WebCodecsIndexJson;
+  } catch (err) {
+    demuxErr = err instanceof Error ? err.message : String(err);
+  }
+
+  let webCodecsSupported = false;
+  let webCodecsUsed = false;
+  let webCodecsFailureReason: string | null = demuxErr;
+  let sampledIndices: number[] = [];
+  let decodedFramesCount = 0;
+  let frameDiagnostics: WorkerVideoSummary["frameDiagnostics"] = [];
+  let sampledIntervals: WorkerVideoSummary["sampledIntervals"] = [];
+  let candidates: WorkerVideoSegment[] = [];
+  let probeCanvas: OffscreenCanvas | null = null;
+
+  if (demux) {
+    const budget = req.profile === "fast" ? 8 : req.profile === "balanced" ? 16 : 24;
+    const tDec = performance.now();
+    const decRes = await decodeBoundedMp4WithWebCodecs(bytes, demux, req.requestId, budget);
+    stageTimingsMs.video_decode = performance.now() - tDec;
+    webCodecsSupported = decRes.webCodecsSupported;
+    webCodecsUsed = decRes.webCodecsUsed;
+    webCodecsFailureReason = decRes.webCodecsFailureReason;
+    sampledIndices = decRes.sampledIndices;
+    decodedFramesCount = decRes.decodedFramesCount;
+    frameDiagnostics = decRes.frameDiagnostics;
+    sampledIntervals = decRes.sampledIntervals;
+    candidates = decRes.candidates;
+    probeCanvas = decRes.probeFrameCanvas;
+  }
+
+  let watermarkResult: Record<string, unknown> | null = null;
+  if (req.profile !== "fast" && req.modelBytes && req.expectedModelSha256 && probeCanvas) {
+    postOut({
+      type: "progress",
+      requestId: req.requestId,
+      stage: "onnx_video_frame",
+      percent: 85,
+      detail: "Probing TrustMark Q ONNX decoder on sampled video keyframe",
+    });
+    const hashCheck = await verifyPinnedModelBytes(req.modelBytes, req.expectedModelSha256);
+    if (!hashCheck.ok) {
+      throw new Error(`MODEL_HASH_MISMATCH: expected=${req.expectedModelSha256} actual=${hashCheck.actualSha256}`);
+    }
+    const ort = await ensureOrtReady(capabilities);
+    const session = await ort.InferenceSession.create(new Uint8Array(req.modelBytes), {
+      executionProviders: ["wasm"],
+      graphOptimizationLevel: "all",
+    });
+    const tensor = await preprocessBitmapToTensor256(ort, probeCanvas);
+    try {
+      const inputName = session.inputNames[0] ?? "image";
+      const outMap = await session.run({ [inputName]: tensor });
+      const outName = session.outputNames[0] ?? Object.keys(outMap)[0] ?? "output";
+      const outTensor = outMap[outName];
+      const logits = outTensor ? await outTensor.getData() : new Float32Array();
+      let absSum = 0;
+      const n = Math.min(100, logits.length);
+      for (let i = 0; i < n; i += 1) absSum += Math.abs(Number(logits[i] ?? 0));
+      watermarkResult = {
+        probed_frame_index: sampledIndices[0] ?? 0,
+        model_sha256: hashCheck.actualSha256,
+        actual_ep: "wasm",
+        mean_abs_logit_preview: n > 0 ? Number((absSum / n).toFixed(6)) : 0,
+      };
+      for (const t of Object.values(outMap) as OrtModuleType.Tensor[]) t.dispose();
+    } finally {
+      tensor.dispose();
+      await session.release();
+    }
+  }
+
+  postOut({
+    type: "progress",
+    requestId: req.requestId,
+    stage: "reconcile",
+    percent: 95,
+    detail: "Executing paraconsistent v2 evidence reconciliation in WASM",
+  });
+  const tRec = performance.now();
+  const reconciliation = parseJsonSafe(
+    wasm.reconcile_v2_in_wasm(JSON.stringify(allObservations), ""),
+    "RECONCILE"
+  );
+  stageTimingsMs.reconcile = performance.now() - tRec;
+
+  const videoSummary: WorkerVideoSummary = {
+    metadata: bmffMeta,
+    demuxIndexSummary: demux
+      ? {
+          codec_string: demux.codec_string,
+          total_samples: demux.total_samples,
+          sampled_indices: sampledIndices,
+        }
+      : null,
+    webCodecsSupported,
+    webCodecsUsed,
+    webCodecsFailureReason,
+    decodedFramesCount,
+    sampledIntervals,
+    frameDiagnostics,
+    candidates,
+    telemetryNote:
+      "WebCodecs VideoDecoder capability or decode success NEVER establishes hardware GPU acceleration verification or footage authenticity.",
+  };
+
+  const isolated = typeof globalThis.crossOriginIsolated === "boolean" ? globalThis.crossOriginIsolated : false;
+  const mem = (performance as unknown as { memory?: { usedJSHeapSize?: number } }).memory;
+  postOut({
+    type: "verify_result",
+    requestId: req.requestId,
+    ingestion: bmffMeta,
+    c2pa: c2paOut,
+    spatial: null,
+    reconciliation,
+    schedulerPlan,
+    watermarkResult,
+    videoSummary,
+    capabilities,
+    stageTimingsMs,
+    telemetry: {
+      crossOriginIsolated: isolated,
+      threadingMode: isolated ? "shared_memory_multi_thread" : "single_threaded_fallback",
+      jsHeapUsedBytes: typeof mem?.usedJSHeapSize === "number" ? mem.usedJSHeapSize : null,
+      gpuMemoryMeasured: false,
+      gpuMemoryNote: "WebGPU API does not expose authoritative process VRAM telemetry in standard browser sandbox",
+    },
+  });
 }
 
 async function preprocessImageToTensor256(
@@ -273,6 +838,10 @@ async function handleVerify(req: WorkerVerifyRequest): Promise<void> {
   checkCancelled(req.requestId);
 
   const bytes = new Uint8Array(req.assetBytes);
+  if (isMp4BytesOrExt(bytes, req.extensionHint)) {
+    await handleVideoVerify(req, wasm, bytes, capabilities, stageTimingsMs);
+    return;
+  }
   postOut({
     type: "progress",
     requestId: req.requestId,
@@ -428,6 +997,7 @@ async function handleVerify(req: WorkerVerifyRequest): Promise<void> {
     reconciliation,
     schedulerPlan,
     watermarkResult,
+    videoSummary: null,
     capabilities,
     stageTimingsMs,
     telemetry: {

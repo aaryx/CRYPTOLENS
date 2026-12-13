@@ -98,6 +98,44 @@ export interface WorkerCapabilitiesEvent {
   };
 }
 
+export interface WorkerVideoSegment {
+  segment_index: number;
+  start_us: number;
+  end_us: number;
+  kind: "CANDIDATE" | "UNKNOWN_UNSAMPLED" | "INTACT_SAMPLED";
+  label: string;
+  severity: string;
+}
+
+export interface WorkerVideoSummary {
+  metadata: Record<string, unknown>;
+  demuxIndexSummary: {
+    codec_string: string;
+    total_samples: number;
+    sampled_indices: number[];
+  } | null;
+  webCodecsSupported: boolean;
+  webCodecsUsed: boolean;
+  webCodecsFailureReason: string | null;
+  decodedFramesCount: number;
+  sampledIntervals: Array<{
+    start_us: number;
+    end_us: number;
+    sampled: boolean;
+    frame_indices: number[];
+    peak_residual?: number;
+  }>;
+  frameDiagnostics: Array<{
+    sample_index: number;
+    pts_us: number;
+    mean_luma: number;
+    luma_diff: number;
+    temporal_residual: number;
+  }>;
+  candidates: WorkerVideoSegment[];
+  telemetryNote: string;
+}
+
 export interface WorkerVerifyResultEvent {
   type: "verify_result";
   requestId: string;
@@ -107,6 +145,7 @@ export interface WorkerVerifyResultEvent {
   reconciliation: Record<string, unknown>;
   schedulerPlan: Record<string, unknown>;
   watermarkResult: Record<string, unknown> | null;
+  videoSummary?: WorkerVideoSummary | null;
   capabilities: RuntimeCapabilityRecord[];
   stageTimingsMs: Record<string, number>;
   telemetry: {

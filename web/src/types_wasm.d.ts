@@ -34,3 +34,18 @@ export function verify_c2pa_spatial_in_wasm(
 ): string;
 export function reconcile_v2_in_wasm(records_json: string, policy_json: string): string;
 export function schedule_plan_in_wasm(request_json: string): string;
+export function inspect_video_bmff_in_wasm(asset_bytes: Uint8Array): string;
+export function extract_mp4_webcodecs_index_in_wasm(asset_bytes: Uint8Array): string;
+export function verify_video_c2pa_in_wasm(
+  asset_bytes: Uint8Array,
+  expected_ext: string,
+  anchor_pem: string,
+  policy_json: string,
+  research_profile: boolean,
+  validation_epoch: number,
+  sidecar_bytes: Uint8Array
+): string;
+export function verify_temporal_commitment_in_wasm(
+  candidate_frames_json: string,
+  bundle_json: string
+): string;
