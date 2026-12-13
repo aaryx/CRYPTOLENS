@@ -45,7 +45,7 @@ jobs:
 
       - name: Run bounded libFuzzer campaigns (15s per target)
         run: |
-          for target in fuzz_ingestion fuzz_c2pa_adapter fuzz_reconcile fuzz_spatial_canonical fuzz_spatial_proof; do
+          for target in fuzz_ingestion fuzz_c2pa_adapter fuzz_reconcile fuzz_spatial_canonical fuzz_spatial_proof fuzz_bmff_parser; do
             echo "=== Fuzzing $target ==="
             cargo +nightly fuzz run "$target" -- -max_total_time=15 -rss_limit_mb=2048
           done

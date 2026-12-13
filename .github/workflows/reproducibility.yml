@@ -60,10 +60,20 @@ jobs:
                   assert mf.exists(), f"Missing mask {mf}"
                   assert sha256(mf) == r["mask_sha256"].replace("sha256:", "")
 
-          # 3. models/model-lock.json structure without triggering binary download
+          # 3. datasets/mission-09/video-corpus-manifest.json & protocol lock verification (M09)
+          m09_m = json.loads(Path("datasets/mission-09/video-corpus-manifest.json").read_text(encoding="utf-8"))
+          assert set(m09_m["dev_clusters"]).isdisjoint(set(m09_m["confirmatory_clusters"])), "M09 dev/confirmatory cluster leakage!"
+          assert m09_m["counts"]["dev"] == 48 and m09_m["counts"]["confirmatory"] == 192
+          proto_sha = "sha256:" + sha256(Path("research/methodology/preregistered-video-protocol.json"))
+          lock_m09 = json.loads(Path("experiments/mission-09/results/sealed_confirmatory_video_predictions_v1.lock.json").read_text(encoding="utf-8"))
+          assert lock_m09["protocol_sha256"] == proto_sha, "M09 protocol hash mismatch vs sealed confirmatory lock!"
+          for vf in ("sample_synthetic_160x120.mp4", "sample_signed_research_160x120.mp4", "sample_edited_parent_160x120.mp4", "sample_signed_video_public_ca.crt"):
+              assert Path("experiments/video-fixtures", vf).exists(), f"Missing video fixture {vf}"
+
+          # 4. models/model-lock.json structure without triggering binary download
           lock = json.loads(Path("models/model-lock.json").read_text(encoding="utf-8"))
           assert lock.get("artifacts") and lock.get("models"), "Missing model-lock sections"
-          print(f"Verified {len(pilot['records'])} pilot + {len(for_m['records'])} forensics SHA-256 digests and model-lock JSON.")
+          print(f"Verified {len(pilot['records'])} pilot + {len(for_m['records'])} forensics SHA-256 digests, M09 video protocol lock, and model-lock JSON.")
           PY
 
       - name: Verify relative Markdown links in root docs and README
@@ -72,7 +82,7 @@ jobs:
           import re, sys
           from pathlib import Path
 
-          roots = [Path("README.md"), Path("CONTRIBUTING.md"), Path("SECURITY.md"), Path("docs/architecture/README.md"), Path("docs/research/README.md")]
+          roots = [Path("README.md"), Path("CONTRIBUTING.md"), Path("SECURITY.md"), Path("docs/architecture/README.md"), Path("docs/architecture/ADR-005-chronos-video-temporal-engine.md"), Path("docs/research/README.md")]
           link_re = re.compile(r"!\[[^\]]*\]\(([^)#?\s]+)\)|\[[^\]]+\]\(([^)#?\s]+)\)")
           missing = []
           for doc in roots:

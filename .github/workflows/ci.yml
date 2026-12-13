@@ -67,6 +67,9 @@ jobs:
 
       - name: Validate JSON schemas and run Python + differential suite (explicit skip reporting)
         run: |
+          if [ "${{ runner.os }}" = "Linux" ] && ! command -v ffmpeg >/dev/null 2>&1; then
+            sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          fi
           python -c "import glob, json, jsonschema; [jsonschema.Draft202012Validator.check_schema(json.load(open(p, encoding='utf-8'))) for p in sorted(glob.glob('schemas/*.schema.json'))]; print('Schemas OK')"
           pytest tests -rs -v --cov=cryptolens_ref --cov-branch --cov-report=term-missing
 
@@ -137,7 +140,7 @@ jobs:
         run: |
           pip install -r requirements-ci.txt
           pip install --no-deps -e .
-          pytest tests/test_m08_wasm_parity.py -v
+          pytest tests/test_m08_wasm_parity.py tests/test_m09_video_c2pa_and_bmff.py -v
 
       - name: Typecheck, test, and run headless Chrome WASM verification (no HW GPU claimed)
         run: |
@@ -156,7 +159,9 @@ jobs:
           assert rep["native_browser_parity_verified"] is True
           for r in rep["browser_runs"]:
               assert r["externalRequestsCount"] == 0
+              assert r["videoVerifyOut"]["c2paValid"] is True
+              assert r["videoVerifyOut"]["chipCount"] >= 1
               for cap in r["capProbe"]["capabilities"]:
                   assert cap["hardware_accelerated_verified"] is False
-          print("Headless CI Chrome WASM & Zero-Hardware-GPU-Spoofing audit PASSED.")
+          print("Headless CI Chrome WASM, Video BMFF/C2PA & Zero-Hardware-GPU-Spoofing audit PASSED.")
           PY
