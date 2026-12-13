@@ -15,12 +15,14 @@ __pycache__/
 # Rust build artifacts
 target/
 experiments/wasm-c2pa-probe/pkg/
+experiments/wasm-c2pa-probe/pkg-node/
 experiments/wasm-c2pa-probe/target/
 Cargo.lock.bak
 
 # Node & browser artifacts
 node_modules/
 dist/
+web/vendor/
 *.wasm.map
 
 # Sensitive materials, keys & test fixtures
