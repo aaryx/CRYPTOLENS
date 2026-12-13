@@ -1,0 +1,155 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://cryptolens.local/schemas/video-verification-report.v1.schema.json",
+  "title": "CRYPTOLENS Video Verification Report v1",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "report_id",
+    "asset_id",
+    "generated_at",
+    "mode",
+    "support_status",
+    "container_metadata",
+    "provenance",
+    "sampling_coverage",
+    "temporal_observations",
+    "frame_evidence",
+    "candidate_segments",
+    "watermark_evidence",
+    "runtime_capability",
+    "conflicts",
+    "reconciliation",
+    "limitations"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": { "const": "cryptolens.video_verification_report.v1" },
+    "report_id": { "type": "string", "minLength": 1 },
+    "asset_id": { "type": "string", "pattern": "^sha256:[0-9a-f]{64}$" },
+    "generated_at": { "type": "string", "minLength": 1 },
+    "mode": { "enum": ["offline_strict"] },
+    "support_status": {
+      "enum": [
+        "SUPPORTED",
+        "UNSUPPORTED",
+        "MALFORMED",
+        "RESOURCE_LIMIT_EXCEEDED",
+        "PARTIALLY_VERIFIED",
+        "SUCCESSFULLY_VERIFIED"
+      ]
+    },
+    "container_metadata": {
+      "type": "object",
+      "required": ["contract_version", "codec", "width", "height", "duration_secs", "rotation_deg", "is_vfr"],
+      "properties": {
+        "contract_version": { "type": "string" },
+        "codec": { "type": "string" },
+        "width": { "type": ["integer", "null"], "minimum": 0 },
+        "height": { "type": ["integer", "null"], "minimum": 0 },
+        "duration_secs": { "type": ["number", "null"], "minimum": 0 },
+        "rotation_deg": { "type": "integer", "enum": [0, 90, 180, 270] },
+        "is_vfr": { "type": "boolean" },
+        "has_audio_tracks": { "type": "boolean" }
+      }
+    },
+    "provenance": {
+      "type": "object",
+      "required": [
+        "manifest_present",
+        "bmff_hard_binding_present",
+        "bmff_hard_binding_valid",
+        "claim_signature_valid",
+        "trust_status",
+        "claimed_actions",
+        "ingredient_count"
+      ],
+      "properties": {
+        "manifest_present": { "type": "boolean" },
+        "bmff_hard_binding_present": { "type": "boolean" },
+        "bmff_hard_binding_valid": { "type": "boolean" },
+        "claim_signature_valid": { "type": "boolean" },
+        "trust_status": { "type": ["string", "null"] },
+        "claimed_actions": { "type": "array", "items": { "type": "string" } },
+        "ingredient_count": { "type": "integer", "minimum": 0 },
+        "failure_codes": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "sampling_coverage": {
+      "type": "object",
+      "required": [
+        "strategy",
+        "sampled_count",
+        "total_frames_scanned",
+        "frame_coverage_ratio",
+        "temporal_span_coverage_ratio",
+        "sampled_timestamps",
+        "unexamined_intervals",
+        "unsampled_regions_status"
+      ],
+      "properties": {
+        "strategy": { "enum": ["uniform", "keyframe", "scene_aware", "dense_bounded", "none"] },
+        "sampled_count": { "type": "integer", "minimum": 0 },
+        "total_frames_scanned": { "type": "integer", "minimum": 0 },
+        "frame_coverage_ratio": { "type": "number", "minimum": 0, "maximum": 1 },
+        "temporal_span_coverage_ratio": { "type": "number", "minimum": 0, "maximum": 1 },
+        "sampled_timestamps": { "type": "array" },
+        "unexamined_intervals": { "type": "array" },
+        "unsampled_regions_status": { "const": "UNKNOWN_UNSAMPLED" }
+      }
+    },
+    "temporal_observations": { "type": "array" },
+    "frame_evidence": { "type": "array" },
+    "candidate_segments": { "type": "array" },
+    "watermark_evidence": { "type": "object" },
+    "runtime_capability": { "type": "object" },
+    "conflicts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["code", "severity", "description"],
+        "properties": {
+          "code": { "type": "string" },
+          "severity": { "enum": ["INFO", "WARNING", "CRITICAL"] },
+          "description": { "type": "string" }
+        }
+      }
+    },
+    "reconciliation": {
+      "type": "object",
+      "required": [
+        "primary_decision",
+        "qualitative_uncertainty",
+        "calibrated_video_score",
+        "requires_human_review",
+        "skipped_stages_imply_authenticity",
+        "coverage_complete",
+        "abstained"
+      ],
+      "properties": {
+        "primary_decision": {
+          "enum": [
+            "VERIFIED_PROVENANCE_CLEAN",
+            "VERIFIED_PROVENANCE_WITH_VISUAL_ANOMALY",
+            "INVALID_PROVENANCE_BMFF_MISMATCH",
+            "UNTRUSTED_PROVENANCE",
+            "ABSENT_PROVENANCE_WITH_TEMPORAL_ANOMALY",
+            "ABSENT_PROVENANCE_INSUFFICIENT_EVIDENCE",
+            "UNSUPPORTED_OR_MALFORMED_MEDIA",
+            "ABSTAIN_RESOURCE_OR_DECODER_LIMITED"
+          ]
+        },
+        "qualitative_uncertainty": {
+          "enum": ["LOW_CRYPTO_BACKED", "MODERATE_PARTIAL_SAMPLING", "HIGH_UNSAMPLED_OR_UNCALIBRATED", "BLOCKED_ERROR"]
+        },
+        "calibrated_video_score": { "const": null },
+        "requires_human_review": { "type": "boolean" },
+        "skipped_stages_imply_authenticity": { "const": false },
+        "coverage_complete": { "type": "boolean" },
+        "abstained": { "type": "boolean" },
+        "reasons": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "limitations": { "type": "array", "minItems": 1, "items": { "type": "string" } }
+  }
+}
