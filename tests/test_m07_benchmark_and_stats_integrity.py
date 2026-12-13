@@ -351,13 +351,27 @@ def test_power_formulas_match_frozen_thresholds(n_cl: int, expected_min: float) 
 def test_frozen_protocol_sha_matches_calibration_m06_v2() -> None:
     frozen = json.loads((ROOT / "experiments" / "mission-07" / "config" / "frozen_protocol.json").read_text(encoding="utf-8"))
     cal_path = ROOT / frozen["frozen_calibration_reference"]["path"]
-    actual_sha = hashlib.sha256(cal_path.read_bytes()).hexdigest()
-    assert actual_sha == frozen["frozen_calibration_reference"]["file_sha256"]
-    cal_doc = json.loads(cal_path.read_text(encoding="utf-8"))
+    raw_bytes = cal_path.read_bytes()
+    lf_bytes = raw_bytes.replace(b"\r\n", b"\n")
+    crlf_bytes = lf_bytes.replace(b"\n", b"\r\n")
+    assert hashlib.sha256(crlf_bytes).hexdigest() == frozen["frozen_calibration_reference"]["file_sha256"]
+    assert hashlib.sha256(lf_bytes).hexdigest() == "f2576ceb823f2e02158fcf3ab462c11b89274bc9bab6d210e147eba9a5f8c3ab"
+    cal_doc = json.loads(lf_bytes.decode("utf-8"))
     assert cal_doc["config_sha256"] == frozen["frozen_calibration_reference"]["embedded_config_sha256"]
     assert frozen["policy"]["forbid_scalar_averaging"] is True
     assert frozen["policy"]["mode"] == "offline_strict"
     assert frozen["policy"]["passive_suspicion_threshold"] == 0.61
+
+
+def test_frozen_calibration_hash_invariant_across_crlf_and_lf() -> None:
+    """M08-T02 regression test: simulate both Windows CRLF and Linux LF Git checkouts."""
+    cal_path = ROOT / "experiments" / "forensics-benchmark" / "frozen_calibration_m06_v2.json"
+    lf_bytes = cal_path.read_bytes().replace(b"\r\n", b"\n")
+    crlf_bytes = lf_bytes.replace(b"\n", b"\r\n")
+    assert hashlib.sha256(lf_bytes).hexdigest() == "f2576ceb823f2e02158fcf3ab462c11b89274bc9bab6d210e147eba9a5f8c3ab"
+    assert hashlib.sha256(crlf_bytes).hexdigest() == "90233673e42ef7add557e8fc57e5a6960631cabbb9600ed58acb75cea3592ad5"
+    # Verify parsed semantic JSON parity regardless of line ending form
+    assert json.loads(lf_bytes.decode("utf-8")) == json.loads(crlf_bytes.decode("utf-8"))
 
 
 def test_preregistration_deviations_schema_logged_pre_data() -> None:
