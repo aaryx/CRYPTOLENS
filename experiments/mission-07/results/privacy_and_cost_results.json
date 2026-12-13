@@ -1,0 +1,146 @@
+{
+  "schema_version": "cryptolens.m07_privacy_and_cost.v1",
+  "privacy_audit": {
+    "zero_python_socket_dns_http_calls_observed": true,
+    "attempted_egress_calls": [],
+    "outcomes": [
+      {
+        "fixture": "c2pa_ocsp_official",
+        "filename": "ocsp.jpg",
+        "decision": "UNTRUSTED_SIGNER",
+        "network_egress_allowed_in_records": false
+      },
+      {
+        "fixture": "c2pa_cloud_remote_url_official",
+        "filename": "cloud.jpg",
+        "decision": "LOW_ANOMALY_NO_PROVENANCE",
+        "network_egress_allowed_in_records": false
+      },
+      {
+        "fixture": "natural_signed_s0",
+        "filename": "m07_src_000_S0_authentic.jpg",
+        "decision": "UNTRUSTED_SIGNER",
+        "network_egress_allowed_in_records": false
+      }
+    ]
+  },
+  "orchestrator_cost_profiles": [
+    {
+      "profile": "classical_fast",
+      "total_latency_ms": 192.12,
+      "decision": "INVALID_PROVENANCE",
+      "stage_diagnostics": {
+        "ingestion": {
+          "bytes": 49019,
+          "ext": "jpg",
+          "asset_id": "sha256:f6804ea58d039464099a46f5ead2f4cddbbd30be2b8a0aaaf920efe77f9d73bf"
+        },
+        "c2pa": {
+          "status": "INVALID_PROVENANCE",
+          "record_count": 3,
+          "ms": 37.11
+        },
+        "passive": {
+          "mode": "classical",
+          "ms": 152.59
+        }
+      },
+      "python_traced_peak_mb": 6.237,
+      "os_after_working_set_mb": 128.922,
+      "os_after_peak_working_set_mb": 370.512,
+      "os_after_private_bytes_mb": 806.625
+    },
+    {
+      "profile": "classical_plus_trustmark",
+      "total_latency_ms": 1062.13,
+      "decision": "INVALID_PROVENANCE",
+      "stage_diagnostics": {
+        "ingestion": {
+          "bytes": 49019,
+          "ext": "jpg",
+          "asset_id": "sha256:f6804ea58d039464099a46f5ead2f4cddbbd30be2b8a0aaaf920efe77f9d73bf"
+        },
+        "c2pa": {
+          "status": "INVALID_PROVENANCE",
+          "record_count": 3,
+          "ms": 42.46
+        },
+        "watermark": {
+          "mode": "trustmark",
+          "detected": true,
+          "ms": 845.54
+        },
+        "passive": {
+          "mode": "classical",
+          "ms": 169.86
+        }
+      },
+      "python_traced_peak_mb": 6.235,
+      "os_after_working_set_mb": 129.926,
+      "os_after_peak_working_set_mb": 370.512,
+      "os_after_private_bytes_mb": 807.48
+    },
+    {
+      "profile": "trufor_research_plus_trustmark",
+      "total_latency_ms": 6645.35,
+      "decision": "INVALID_PROVENANCE",
+      "stage_diagnostics": {
+        "ingestion": {
+          "bytes": 49019,
+          "ext": "jpg",
+          "asset_id": "sha256:f6804ea58d039464099a46f5ead2f4cddbbd30be2b8a0aaaf920efe77f9d73bf"
+        },
+        "c2pa": {
+          "status": "INVALID_PROVENANCE",
+          "record_count": 3,
+          "ms": 48.52
+        },
+        "watermark": {
+          "mode": "trustmark",
+          "detected": true,
+          "ms": 760.88
+        },
+        "passive": {
+          "mode": "trufor",
+          "localization_status": "PASSIVE_ANOMALY_OBSERVED",
+          "ms": 5677.01
+        }
+      },
+      "python_traced_peak_mb": 7.841,
+      "os_after_working_set_mb": 129.383,
+      "os_after_peak_working_set_mb": 691.336,
+      "os_after_private_bytes_mb": 805.922
+    },
+    {
+      "profile": "safire_oss_plus_trustmark",
+      "total_latency_ms": 31486.02,
+      "decision": "INVALID_PROVENANCE",
+      "stage_diagnostics": {
+        "ingestion": {
+          "bytes": 49019,
+          "ext": "jpg",
+          "asset_id": "sha256:f6804ea58d039464099a46f5ead2f4cddbbd30be2b8a0aaaf920efe77f9d73bf"
+        },
+        "c2pa": {
+          "status": "INVALID_PROVENANCE",
+          "record_count": 3,
+          "ms": 45.09
+        },
+        "watermark": {
+          "mode": "trustmark",
+          "detected": true,
+          "ms": 702.76
+        },
+        "passive": {
+          "mode": "safire",
+          "localization_status": "PASSIVE_ANOMALY_OBSERVED",
+          "ms": 30005.24
+        }
+      },
+      "python_traced_peak_mb": 219.459,
+      "os_after_working_set_mb": 74.531,
+      "os_after_peak_working_set_mb": 3168.066,
+      "os_after_private_bytes_mb": 838.402
+    }
+  ]
+}

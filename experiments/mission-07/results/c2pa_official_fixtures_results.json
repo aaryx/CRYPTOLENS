@@ -1,0 +1,255 @@
+{
+  "schema_version": "cryptolens.m07_official_c2pa_check.v1",
+  "total": 15,
+  "fixtures": [
+    {
+      "filename": "C.jpg",
+      "exit_code": 0,
+      "primary_summary": "UNTRUSTED_SIGNER",
+      "observation_statuses": [
+        [
+          "CRYPTOGRAPHIC_FACT",
+          "VALID",
+          "NOT_APPLICABLE"
+        ],
+        [
+          "TRUST_POLICY_OBSERVATION",
+          "INVALID",
+          "UNTRUSTED"
+        ],
+        [
+          "SIGNER_ASSERTION",
+          "VALID",
+          "UNTRUSTED"
+        ]
+      ]
+    },
+    {
+      "filename": "CA.jpg",
+      "exit_code": 0,
+      "primary_summary": "UNTRUSTED_SIGNER",
+      "observation_statuses": [
+        [
+          "CRYPTOGRAPHIC_FACT",
+          "VALID",
+          "NOT_APPLICABLE"
+        ],
+        [
+          "TRUST_POLICY_OBSERVATION",
+          "INVALID",
+          "UNTRUSTED"
+        ]
+      ]
+    },
+    {
+      "filename": "CACA.jpg",
+      "exit_code": 0,
+      "primary_summary": "UNTRUSTED_SIGNER",
+      "observation_statuses": [
+        [
+          "CRYPTOGRAPHIC_FACT",
+          "VALID",
+          "NOT_APPLICABLE"
+        ],
+        [
+          "SIGNER_ASSERTION",
+          "INVALID",
+          "NOT_APPLICABLE"
+        ],
+        [
+          "TRUST_POLICY_OBSERVATION",
+          "INVALID",
+          "UNTRUSTED"
+        ]
+      ]
+    },
+    {
+      "filename": "CA_ct.jpg",
+      "exit_code": 0,
+      "primary_summary": "UNTRUSTED_SIGNER",
+      "observation_statuses": [
+        [
+          "CRYPTOGRAPHIC_FACT",
+          "VALID",
+          "NOT_APPLICABLE"
+        ],
+        [
+          "TRUST_POLICY_OBSERVATION",
+          "INVALID",
+          "UNTRUSTED"
+        ]
+      ]
+    },
+    {
+      "filename": "E-sig-CA.jpg",
+      "exit_code": 0,
+      "primary_summary": "INVALID_PROVENANCE",
+      "observation_statuses": [
+        [
+          "CRYPTOGRAPHIC_FACT",
+          "INVALID",
+          "NOT_APPLICABLE"
+        ],
+        [
+          "TRUST_POLICY_OBSERVATION",
+          "INVALID",
+          "UNTRUSTED"
+        ]
+      ]
+    },
+    {
+      "filename": "boxhash.jpg",
+      "exit_code": 0,
+      "primary_summary": "UNTRUSTED_SIGNER",
+      "observation_statuses": [
+        [
+          "CRYPTOGRAPHIC_FACT",
+          "VALID",
+          "NOT_APPLICABLE"
+        ],
+        [
+          "TRUST_POLICY_OBSERVATION",
+          "INVALID",
+          "UNTRUSTED"
+        ]
+      ]
+    },
+    {
+      "filename": "cloud.jpg",
+      "exit_code": 0,
+      "primary_summary": "ABSTAIN",
+      "observation_statuses": [
+        [
+          "CRYPTOGRAPHIC_FACT",
+          "UNAVAILABLE",
+          "NOT_APPLICABLE"
+        ]
+      ]
+    },
+    {
+      "filename": "no_alg.jpg",
+      "exit_code": 0,
+      "primary_summary": "INVALID_PROVENANCE",
+      "observation_statuses": [
+        [
+          "CRYPTOGRAPHIC_FACT",
+          "FAILED",
+          "NOT_APPLICABLE"
+        ]
+      ]
+    },
+    {
+      "filename": "no_manifest.jpg",
+      "exit_code": 0,
+      "primary_summary": "NO_PROVENANCE",
+      "observation_statuses": [
+        [
+          "CRYPTOGRAPHIC_FACT",
+          "ABSENT",
+          "NOT_APPLICABLE"
+        ]
+      ]
+    },
+    {
+      "filename": "ocsp.jpg",
+      "exit_code": 0,
+      "primary_summary": "UNTRUSTED_SIGNER",
+      "observation_statuses": [
+        [
+          "CRYPTOGRAPHIC_FACT",
+          "VALID",
+          "NOT_APPLICABLE"
+        ],
+        [
+          "SIGNER_ASSERTION",
+          "INVALID",
+          "NOT_APPLICABLE"
+        ],
+        [
+          "TRUST_POLICY_OBSERVATION",
+          "INVALID",
+          "UNTRUSTED"
+        ],
+        [
+          "SIGNER_ASSERTION",
+          "VALID",
+          "UNTRUSTED"
+        ]
+      ]
+    },
+    {
+      "filename": "polyglot_signed.jpg",
+      "exit_code": 1,
+      "status": "OPERATIONAL_FAILURE_OR_BOUNDED_REJECT",
+      "error": "ERROR: malformed or truncated media container (FAILED_TRUNCATED_CONTAINER): JPEG stream truncated or missing EOI marker"
+    },
+    {
+      "filename": "sample1.png",
+      "exit_code": 0,
+      "primary_summary": "NO_PROVENANCE",
+      "observation_statuses": [
+        [
+          "CRYPTOGRAPHIC_FACT",
+          "ABSENT",
+          "NOT_APPLICABLE"
+        ]
+      ]
+    },
+    {
+      "filename": "update_manifest.jpg",
+      "exit_code": 0,
+      "primary_summary": "UNTRUSTED_SIGNER",
+      "observation_statuses": [
+        [
+          "CRYPTOGRAPHIC_FACT",
+          "VALID",
+          "NOT_APPLICABLE"
+        ],
+        [
+          "SIGNER_ASSERTION",
+          "INVALID",
+          "NOT_APPLICABLE"
+        ],
+        [
+          "TRUST_POLICY_OBSERVATION",
+          "INVALID",
+          "UNTRUSTED"
+        ]
+      ]
+    },
+    {
+      "filename": "exp-test1.png",
+      "exit_code": 0,
+      "primary_summary": "UNTRUSTED_SIGNER",
+      "observation_statuses": [
+        [
+          "CRYPTOGRAPHIC_FACT",
+          "VALID",
+          "NOT_APPLICABLE"
+        ],
+        [
+          "SIGNER_ASSERTION",
+          "INVALID",
+          "NOT_APPLICABLE"
+        ],
+        [
+          "TRUST_POLICY_OBSERVATION",
+          "INVALID",
+          "UNTRUSTED"
+        ]
+      ]
+    },
+    {
+      "filename": "libpng-test.png",
+      "exit_code": 0,
+      "primary_summary": "NO_PROVENANCE",
+      "observation_statuses": [
+        [
+          "CRYPTOGRAPHIC_FACT",
+          "ABSENT",
+          "NOT_APPLICABLE"
+        ]
+      ]
+    }
+  ]
+}

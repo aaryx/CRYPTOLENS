@@ -1,0 +1,48 @@
+{
+  "schema_version": "cryptolens.m07_sealed_lock.v1",
+  "sealed_at": "2026-12-13T07:00:43Z",
+  "total_items": 1140,
+  "frozen_config_sha256": "c1af751d5cc2d4705aa6f5c9ecc0740fe3b83ae65d2d3d29bb0839ba2190b20e",
+  "sealed_predictions_sha256": "sha256:ce1337100509bbdab836ef60a11aa59a9f445bd87eb494f2a6bc955e3c0f0d5c",
+  "total_runtime_sec": 148.64,
+  "cache_stats": {
+    "hits": 0,
+    "misses": 3420
+  },
+  "stage_latency_stats_ms": {
+    "c2pa": {
+      "p50_ms": 17.46,
+      "p95_ms": 27.37,
+      "mean_ms": 18.39
+    },
+    "spatial": {
+      "p50_ms": 4.82,
+      "p95_ms": 7.45,
+      "mean_ms": 5.03
+    },
+    "watermark": {
+      "p50_ms": 49.15,
+      "p95_ms": 76.7,
+      "mean_ms": 49.35
+    },
+    "classical_passive": {
+      "p50_ms": 57.4,
+      "p95_ms": 83.14,
+      "mean_ms": 57.2
+    }
+  },
+  "memory_before": {
+    "platform": "win32_GetProcessMemoryInfo",
+    "working_set_mb": 228.875,
+    "peak_working_set_mb": 343.535,
+    "private_bytes_mb": 908.648,
+    "peak_commit_mb": 1024.496
+  },
+  "memory_after": {
+    "platform": "win32_GetProcessMemoryInfo",
+    "working_set_mb": 189.695,
+    "peak_working_set_mb": 343.535,
+    "private_bytes_mb": 949.934,
+    "peak_commit_mb": 1024.496
+  }
+}

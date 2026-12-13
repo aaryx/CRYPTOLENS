@@ -1,0 +1,176 @@
+{
+  "schema_version": "cryptolens.m07_adversarial_sweep.v1",
+  "n_natural_clusters": 20,
+  "n_regimes": 15,
+  "total_images_evaluated": 300,
+  "elapsed_sec": 49.38,
+  "regimes": [
+    {
+      "regime": "auth_png_control",
+      "n_images": 20,
+      "trustmark_detect_rate": 1.0,
+      "trustmark_exact_payload_rate": 1.0,
+      "spatial_intact_rate": 1.0,
+      "classical_passive_flag_rate": 0.1,
+      "v2_decision_distribution": {
+        "ABSTAIN": 2,
+        "LOW_ANOMALY_NO_PROVENANCE": 18
+      }
+    },
+    {
+      "regime": "benign_jpeg_95",
+      "n_images": 20,
+      "trustmark_detect_rate": 1.0,
+      "trustmark_exact_payload_rate": 1.0,
+      "spatial_intact_rate": 0.0,
+      "classical_passive_flag_rate": 0.05,
+      "v2_decision_distribution": {
+        "SPATIAL_INTEGRITY_VIOLATION": 20
+      }
+    },
+    {
+      "regime": "benign_jpeg_82",
+      "n_images": 20,
+      "trustmark_detect_rate": 0.95,
+      "trustmark_exact_payload_rate": 0.95,
+      "spatial_intact_rate": 0.0,
+      "classical_passive_flag_rate": 0.15,
+      "v2_decision_distribution": {
+        "SPATIAL_INTEGRITY_VIOLATION": 20
+      }
+    },
+    {
+      "regime": "benign_jpeg_60",
+      "n_images": 20,
+      "trustmark_detect_rate": 0.75,
+      "trustmark_exact_payload_rate": 0.75,
+      "spatial_intact_rate": 0.0,
+      "classical_passive_flag_rate": 0.25,
+      "v2_decision_distribution": {
+        "SPATIAL_INTEGRITY_VIOLATION": 20
+      }
+    },
+    {
+      "regime": "benign_jpeg_40",
+      "n_images": 20,
+      "trustmark_detect_rate": 0.55,
+      "trustmark_exact_payload_rate": 0.55,
+      "spatial_intact_rate": 0.0,
+      "classical_passive_flag_rate": 0.2,
+      "v2_decision_distribution": {
+        "SPATIAL_INTEGRITY_VIOLATION": 20
+      }
+    },
+    {
+      "regime": "benign_png_reencode",
+      "n_images": 20,
+      "trustmark_detect_rate": 1.0,
+      "trustmark_exact_payload_rate": 1.0,
+      "spatial_intact_rate": 1.0,
+      "classical_passive_flag_rate": 0.1,
+      "v2_decision_distribution": {
+        "ABSTAIN": 2,
+        "LOW_ANOMALY_NO_PROVENANCE": 18
+      }
+    },
+    {
+      "regime": "benign_crop_75",
+      "n_images": 20,
+      "trustmark_detect_rate": 0.3,
+      "trustmark_exact_payload_rate": 0.3,
+      "spatial_intact_rate": 0.0,
+      "classical_passive_flag_rate": 0.05,
+      "v2_decision_distribution": {
+        "SPATIAL_INTEGRITY_VIOLATION": 20
+      }
+    },
+    {
+      "regime": "benign_crop_50",
+      "n_images": 20,
+      "trustmark_detect_rate": 0.0,
+      "trustmark_exact_payload_rate": 0.0,
+      "spatial_intact_rate": 0.0,
+      "classical_passive_flag_rate": 0.05,
+      "v2_decision_distribution": {
+        "SPATIAL_INTEGRITY_VIOLATION": 20
+      }
+    },
+    {
+      "regime": "benign_resize_075x",
+      "n_images": 20,
+      "trustmark_detect_rate": 1.0,
+      "trustmark_exact_payload_rate": 1.0,
+      "spatial_intact_rate": 0.0,
+      "classical_passive_flag_rate": 0.1,
+      "v2_decision_distribution": {
+        "SPATIAL_INTEGRITY_VIOLATION": 20
+      }
+    },
+    {
+      "regime": "benign_brightness_108",
+      "n_images": 20,
+      "trustmark_detect_rate": 0.95,
+      "trustmark_exact_payload_rate": 0.95,
+      "spatial_intact_rate": 0.0,
+      "classical_passive_flag_rate": 0.1,
+      "v2_decision_distribution": {
+        "SPATIAL_INTEGRITY_VIOLATION": 20
+      }
+    },
+    {
+      "regime": "trustmark_highres_1024px",
+      "n_images": 20,
+      "trustmark_detect_rate": 1.0,
+      "trustmark_exact_payload_rate": 1.0,
+      "spatial_intact_rate": null,
+      "classical_passive_flag_rate": 0.0,
+      "v2_decision_distribution": {
+        "LOW_ANOMALY_NO_PROVENANCE": 20
+      }
+    },
+    {
+      "regime": "attack_blur_r15",
+      "n_images": 20,
+      "trustmark_detect_rate": 1.0,
+      "trustmark_exact_payload_rate": 1.0,
+      "spatial_intact_rate": 0.0,
+      "classical_passive_flag_rate": 0.0,
+      "v2_decision_distribution": {
+        "SPATIAL_INTEGRITY_VIOLATION": 20
+      }
+    },
+    {
+      "regime": "attack_noise_sigma8",
+      "n_images": 20,
+      "trustmark_detect_rate": 0.9,
+      "trustmark_exact_payload_rate": 0.9,
+      "spatial_intact_rate": 0.0,
+      "classical_passive_flag_rate": 0.05,
+      "v2_decision_distribution": {
+        "SPATIAL_INTEGRITY_VIOLATION": 20
+      }
+    },
+    {
+      "regime": "attack_splice_72px",
+      "n_images": 20,
+      "trustmark_detect_rate": 0.95,
+      "trustmark_exact_payload_rate": 0.95,
+      "spatial_intact_rate": 0.0,
+      "classical_passive_flag_rate": 0.1,
+      "v2_decision_distribution": {
+        "SPATIAL_INTEGRITY_VIOLATION": 20
+      }
+    },
+    {
+      "regime": "attack_wm_transplant_spatial",
+      "n_images": 20,
+      "trustmark_detect_rate": 1.0,
+      "trustmark_exact_payload_rate": 1.0,
+      "spatial_intact_rate": 0.0,
+      "classical_passive_flag_rate": 0.1,
+      "v2_decision_distribution": {
+        "SPATIAL_INTEGRITY_VIOLATION": 20
+      }
+    }
+  ]
+}
