@@ -1,6 +1,9 @@
 #![forbid(unsafe_code)]
 
-use cryptolens_policy::{reconcile, reconcile_v2, TrustPolicyConfig};
+use cryptolens_policy::{
+    reconcile, reconcile_v2, schedule_execution, ExecutionProfile, RuntimeResourceLimits,
+    SchedulerInputDescriptor, TrustPolicyConfig,
+};
 use cryptolens_provenance::{
     sign_research_asset, sign_research_asset_with_spatial_commitment, verify_c2pa_asset_bytes,
     verify_candidate_against_c2pa_reference, C2paInspectOptions, MediaFormat, ResearchSigningInput,
@@ -12,7 +15,7 @@ use cryptolens_spatial::{
 };
 use cryptolens_types::{
     canonical_json_string, sha256_prefixed, CryptolensError, EvidenceRecord, ExecutionMode,
-    PolicyConfig,
+    PolicyConfig, RuntimeCapabilityRecord,
 };
 use std::path::Path;
 use std::process::ExitCode;
@@ -483,6 +486,39 @@ fn run_spatial_bench(args: &[String]) -> Result<(), String> {
     Ok(())
 }
 
+fn run_schedule_plan(args: &[String]) -> Result<(), String> {
+    let input_path = find_flag(args, "--input").ok_or("missing --input <json>")?;
+    let raw = std::fs::read_to_string(input_path)
+        .map_err(|e| format!("failed reading scheduler input JSON: {e}"))?;
+
+    let val: serde_json::Value =
+        serde_json::from_str(&raw).map_err(|e| format!("invalid scheduler JSON: {e}"))?;
+    let profile: ExecutionProfile =
+        serde_json::from_value(val.get("profile").cloned().ok_or("missing profile field")?)
+            .map_err(|e| format!("invalid profile: {e}"))?;
+    let limits: RuntimeResourceLimits = match val.get("limits") {
+        Some(v) if !v.is_null() => {
+            serde_json::from_value(v.clone()).map_err(|e| format!("invalid limits: {e}"))?
+        }
+        _ => RuntimeResourceLimits::for_profile(profile),
+    };
+    let input: SchedulerInputDescriptor =
+        serde_json::from_value(val.get("input").cloned().ok_or("missing input field")?)
+            .map_err(|e| format!("invalid input descriptor: {e}"))?;
+    let capabilities: Vec<RuntimeCapabilityRecord> = serde_json::from_value(
+        val.get("capabilities")
+            .cloned()
+            .ok_or("missing capabilities field")?,
+    )
+    .map_err(|e| format!("invalid capabilities: {e}"))?;
+
+    let plan =
+        schedule_execution(profile, &limits, &input, &capabilities).map_err(|e| e.to_string())?;
+    let json = canonical_json_string(&plan).map_err(|e| e.to_string())?;
+    println!("{json}");
+    Ok(())
+}
+
 fn main() -> ExitCode {
     let args: Vec<String> = std::env::args().skip(1).collect();
     let res = match args.first().map(String::as_str) {
@@ -490,13 +526,14 @@ fn main() -> ExitCode {
         Some("sign") => run_sign(&args[1..]),
         Some("reconcile-json") => run_reconcile_json(&args[1..]),
         Some("reconcile-v2-json") => run_reconcile_v2_json(&args[1..]),
+        Some("schedule-plan") => run_schedule_plan(&args[1..]),
         Some("bench") => run_bench(&args[1..]),
         Some("spatial-commit") => run_spatial_commit(&args[1..]),
         Some("spatial-verify") => run_spatial_verify(&args[1..]),
         Some("spatial-sign") => run_spatial_sign(&args[1..]),
         Some("spatial-verify-c2pa") => run_spatial_verify_c2pa(&args[1..]),
         Some("spatial-bench") => run_spatial_bench(&args[1..]),
-        _ => Err("usage: cryptolens-fixtures <verify|sign|reconcile-json|reconcile-v2-json|bench|spatial-commit|spatial-verify|spatial-sign|spatial-verify-c2pa|spatial-bench> [flags]".into()),
+        _ => Err("usage: cryptolens-fixtures <verify|sign|reconcile-json|reconcile-v2-json|schedule-plan|bench|spatial-commit|spatial-verify|spatial-sign|spatial-verify-c2pa|spatial-bench> [flags]".into()),
     };
     match res {
         Ok(()) => ExitCode::SUCCESS,

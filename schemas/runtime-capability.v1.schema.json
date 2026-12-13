@@ -1,0 +1,71 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://cryptolens.local/schemas/runtime-capability.v1.schema.json",
+  "title": "CRYPTOLENS Runtime Capability Descriptor v1",
+  "description": "Typed, honesty-enforced execution capability evidence separating requested backends, actual providers, software renderers, and verified GPU inference.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "backend",
+    "requested_provider",
+    "actual_provider",
+    "outcome",
+    "is_software_renderer",
+    "hardware_accelerated_verified",
+    "wasm_simd_supported",
+    "cross_origin_isolated",
+    "threading_supported"
+  ],
+  "properties": {
+    "schema_version": { "const": "cryptolens.runtime_capability.v1" },
+    "backend": {
+      "type": "string",
+      "enum": [
+        "native_cpu",
+        "wasm_cpu",
+        "wasm_simd",
+        "webgpu",
+        "native_gpu_directml",
+        "native_gpu_cuda"
+      ]
+    },
+    "requested_provider": { "type": "string", "minLength": 1 },
+    "actual_provider": { "type": "string", "minLength": 1 },
+    "outcome": {
+      "type": "string",
+      "enum": [
+        "supported",
+        "unsupported",
+        "explicitly_disabled",
+        "initialization_failure",
+        "runtime_failure",
+        "successful_execution"
+      ]
+    },
+    "browser_user_agent": { "type": ["string", "null"] },
+    "adapter_vendor": { "type": ["string", "null"] },
+    "adapter_architecture": { "type": ["string", "null"] },
+    "adapter_description": { "type": ["string", "null"] },
+    "is_software_renderer": { "type": "boolean" },
+    "hardware_accelerated_verified": { "type": "boolean" },
+    "wasm_simd_supported": { "type": "boolean" },
+    "cross_origin_isolated": { "type": "boolean" },
+    "threading_supported": { "type": "boolean" },
+    "max_buffer_size_bytes": { "type": ["integer", "null"], "minimum": 0 },
+    "max_storage_buffer_binding_size_bytes": { "type": ["integer", "null"], "minimum": 0 },
+    "failure_reason": { "type": ["string", "null"] },
+    "fallback_from": {
+      "type": ["string", "null"],
+      "enum": [
+        "native_cpu",
+        "wasm_cpu",
+        "wasm_simd",
+        "webgpu",
+        "native_gpu_directml",
+        "native_gpu_cuda",
+        null
+      ]
+    }
+  }
+}

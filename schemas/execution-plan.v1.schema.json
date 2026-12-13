@@ -1,0 +1,115 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://cryptolens.local/schemas/execution-plan.v1.schema.json",
+  "title": "CRYPTOLENS Bounded Execution Plan v1",
+  "description": "Deterministic resource-bounded schedule mapping input bounds and runtime capabilities across FAST, BALANCED, and DEEP RESEARCH profiles without treating skipped stages as authenticity.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "profile",
+    "limits",
+    "admitted",
+    "admission_rejection_reason",
+    "stages",
+    "incomplete_evidence_reasons",
+    "absence_of_evidence_is_not_authenticity"
+  ],
+  "properties": {
+    "profile": {
+      "type": "string",
+      "enum": ["fast", "balanced", "deep_research"]
+    },
+    "limits": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "max_file_bytes",
+        "max_width_px",
+        "max_height_px",
+        "max_decoded_pixels",
+        "max_model_memory_mb",
+        "max_concurrent_jobs",
+        "max_stage_duration_ms",
+        "max_gpu_buffer_bytes",
+        "max_queue_size",
+        "allow_cancellation",
+        "unload_models_after_stage"
+      ],
+      "properties": {
+        "max_file_bytes": { "type": "integer", "minimum": 1024 },
+        "max_width_px": { "type": "integer", "minimum": 1 },
+        "max_height_px": { "type": "integer", "minimum": 1 },
+        "max_decoded_pixels": { "type": "integer", "minimum": 256 },
+        "max_model_memory_mb": { "type": "integer", "minimum": 64 },
+        "max_concurrent_jobs": { "type": "integer", "minimum": 1, "maximum": 4 },
+        "max_stage_duration_ms": { "type": "integer", "minimum": 100 },
+        "max_gpu_buffer_bytes": { "type": "integer", "minimum": 1048576 },
+        "max_queue_size": { "type": "integer", "minimum": 1, "maximum": 32 },
+        "allow_cancellation": { "type": "boolean" },
+        "unload_models_after_stage": { "type": "boolean" }
+      }
+    },
+    "admitted": { "type": "boolean" },
+    "admission_rejection_reason": { "type": ["string", "null"] },
+    "stages": {
+      "type": "array",
+      "minItems": 5,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "stage",
+          "status",
+          "assigned_backend",
+          "estimated_memory_mb",
+          "reason",
+          "implies_authenticity"
+        ],
+        "properties": {
+          "stage": {
+            "type": "string",
+            "enum": [
+              "c2pa_provenance",
+              "spatial_merkle",
+              "classical_forensics",
+              "watermark_recovery",
+              "neural_localization"
+            ]
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "scheduled",
+              "skipped_by_profile",
+              "skipped_unavailable_backend",
+              "skipped_resource_limit",
+              "skipped_disabled_research",
+              "skipped_missing_reference",
+              "cancelled"
+            ]
+          },
+          "assigned_backend": {
+            "type": ["string", "null"],
+            "enum": [
+              "native_cpu",
+              "wasm_cpu",
+              "wasm_simd",
+              "webgpu",
+              "native_gpu_directml",
+              "native_gpu_cuda",
+              null
+            ]
+          },
+          "estimated_memory_mb": { "type": "integer", "minimum": 0 },
+          "reason": { "type": "string", "minLength": 1 },
+          "implies_authenticity": { "const": false }
+        }
+      }
+    },
+    "incomplete_evidence_reasons": {
+      "type": "object",
+      "additionalProperties": { "type": "string" }
+    },
+    "absence_of_evidence_is_not_authenticity": { "const": true }
+  }
+}
