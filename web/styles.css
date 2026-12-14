@@ -15,6 +15,10 @@
   box-sizing: border-box;
 }
 
+[hidden] {
+  display: none !important;
+}
+
 body {
   margin: 0;
   font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
@@ -174,4 +178,175 @@ video {
 .timeline-chip.unsampled {
   border-color: var(--warn);
   background: #422006;
+}
+
+.tab-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 10px;
+}
+
+.tab-btn {
+  background: #171d27;
+  border: 1px solid var(--border);
+  color: var(--muted);
+  padding: 6px 12px;
+  border-radius: 6px;
+  font-size: 0.85rem;
+}
+
+.tab-btn[aria-selected="true"] {
+  background: #1d4ed8;
+  border-color: #2563eb;
+  color: #ffffff;
+}
+
+.evidence-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px;
+}
+
+.evidence-card {
+  background: #0d1117;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 12px;
+  display: grid;
+  gap: 6px;
+}
+
+.evidence-card header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.pill {
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  border: 1px solid var(--border);
+  background: #1f2937;
+}
+
+.pill.valid {
+  color: #6ee7b7;
+  border-color: #059669;
+  background: #064e3b;
+}
+
+.pill.invalid {
+  color: #fca5a5;
+  border-color: #dc2626;
+  background: #450a0a;
+}
+
+.pill.review {
+  color: #fde68a;
+  border-color: #d97706;
+  background: #451a03;
+}
+
+.drop-zone {
+  border: 1px dashed #3b82f6;
+  border-radius: 8px;
+  padding: 12px;
+  text-align: center;
+  color: var(--muted);
+  font-size: 0.85rem;
+  background: #0b0f17;
+}
+
+.drop-zone.drag-over {
+  background: #172554;
+  border-color: #60a5fa;
+  color: #ffffff;
+}
+
+.viewer-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+
+.viewer-frame {
+  overflow: auto;
+  max-height: 420px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 6px;
+  background: #0b0e14;
+}
+
+.handoff-banner {
+  background: #1e293b;
+  border: 1px solid #38bdf8;
+  border-radius: 8px;
+  padding: 12px;
+  display: grid;
+  gap: 8px;
+}
+
+.tier-list {
+  display: grid;
+  gap: 8px;
+  font-size: 0.85rem;
+}
+
+.tier-item {
+  background: #0b0e14;
+  border-left: 3px solid var(--border);
+  padding: 6px 10px;
+}
+
+.tier-item.crypto {
+  border-left-color: var(--err);
+}
+
+.tier-item.review {
+  border-left-color: var(--warn);
+}
+
+.tier-item.benign {
+  border-left-color: var(--accent);
+}
+
+.popup-body {
+  width: 340px;
+  padding: 12px;
+}
+
+.popup-card {
+  display: grid;
+  gap: 10px;
+}
+
+.popup-card h1 {
+  font-size: 1.05rem;
+  margin: 0;
+}
+
+.popup-actions {
+  display: grid;
+  gap: 8px;
+}
+
+.badge-ok {
+  font-size: 0.78rem;
+  color: var(--ok);
+  margin: 0;
+}
+
+.muted-note {
+  font-size: 0.8rem;
+  color: var(--muted);
+  margin: 0;
 }

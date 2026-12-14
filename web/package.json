@@ -8,7 +8,9 @@
   "scripts": {
     "typecheck": "tsc --noEmit",
     "build": "tsc",
-    "prepare:assets": "node scripts/prepare_assets.mjs"
+    "prepare:assets": "node scripts/prepare_assets.mjs",
+    "build:extension": "npm run build && npm run prepare:assets && node scripts/build_extension.mjs",
+    "audit:extension": "node scripts/audit_extension.mjs"
   },
   "dependencies": {
     "onnxruntime-web": "1.31.1"

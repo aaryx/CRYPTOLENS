@@ -1,0 +1,32 @@
+{
+  "manifest_version": 3,
+  "name": "CRYPTOLENS PRISM — Local Media Provenance & Audit",
+  "short_name": "CRYPTOLENS",
+  "version": "0.3.0",
+  "description": "Local-first, offline-strict cryptographic provenance (C2PA), spatial integrity, and bounded video temporal audit workspace.",
+  "icons": {
+    "16": "icons/icon-16.png",
+    "48": "icons/icon-48.png",
+    "128": "icons/icon-128.png"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "CRYPTOLENS PRISM Local Audit",
+    "default_icon": {
+      "16": "icons/icon-16.png",
+      "48": "icons/icon-48.png"
+    }
+  },
+  "background": {
+    "service_worker": "dist/extension_background.js",
+    "type": "module"
+  },
+  "permissions": [
+    "activeTab",
+    "contextMenus",
+    "storage"
+  ],
+  "content_security_policy": {
+    "extension_pages": "default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self'; style-src 'self'; img-src 'self' blob: data:; media-src 'self' blob:; object-src 'none'; connect-src 'self';"
+  }
+}

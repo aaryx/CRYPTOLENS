@@ -7,79 +7,200 @@
     http-equiv="Content-Security-Policy"
     content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self'; style-src 'self'; img-src 'self' blob: data:; media-src 'self' blob:; object-src 'none'; connect-src 'self';"
   />
-  <title>CRYPTOLENS Local Browser Verification Laboratory</title>
+  <title>CRYPTOLENS PRISM — Explainable Local Media Audit Workspace</title>
   <link rel="stylesheet" href="./styles.css" />
 </head>
 <body>
   <main class="container">
     <header class="header">
       <div>
-        <h1>CRYPTOLENS Local Verification Lab (CHRONOS)</h1>
-        <div class="subtitle">Offline-First Rust/WASM + Web Worker + WebCodecs + Bounded ONNX Browser Harness</div>
+        <h1>CRYPTOLENS PRISM — Explainable Local Media Audit Workspace</h1>
+        <div class="subtitle">Offline-First C2PA Provenance, Spatial Merkle Integrity, Watermark Hints &amp; CHRONOS Video Audit (v0.3.0-preview)</div>
       </div>
-      <span id="privacyBadge" class="status-badge">Offline Mode: Zero External Network</span>
+      <span id="privacyBadge" class="status-badge">Offline Mode: Zero Background Network</span>
     </header>
 
-    <section class="grid">
-      <article class="card">
-        <h2>1. Local Media &amp; Verification Controls</h2>
-        <div class="controls">
-          <label>
-            JPEG, PNG, or Short MP4 Input (processed locally, never uploaded)
-            <input id="mediaInput" type="file" accept=".jpg,.jpeg,.png,.mp4,image/jpeg,image/png,video/mp4" />
-          </label>
-          <label>
-            Execution Profile
-            <select id="profileSelect">
-              <option value="fast">FAST (C2PA + Spatial + Classical)</option>
-              <option value="balanced" selected>BALANCED (adds bounded Watermark if ONNX supplied)</option>
-              <option value="deep_research">DEEP RESEARCH (opt-in research tier)</option>
-            </select>
-          </label>
-          <label>
-            <input id="allowWebGpu" type="checkbox" checked />
-            Prefer WebGPU when non-software hardware adapter succeeds
-          </label>
-          <label>
-            Optional Pinned Trust Anchor PEM
-            <textarea id="anchorPem" rows="2" placeholder="-----BEGIN CERTIFICATE-----"></textarea>
-          </label>
-          <label>
-            Optional Spatial Proof JSON
-            <textarea id="spatialProofJson" rows="2" placeholder="Optional cryptolens.spatial_proof.v1 JSON"></textarea>
-          </label>
-          <label>
-            Optional Local TrustMark Q Decoder ONNX (SHA-256 verified)
-            <input id="modelInput" type="file" accept=".onnx" />
-          </label>
-          <div class="button-row">
-            <button id="probeBtn" type="button" class="secondary">Probe Capabilities</button>
-            <button id="runBtn" type="button">Verify Local File</button>
-            <button id="cancelBtn" type="button" class="secondary" disabled>Cancel</button>
-            <button id="exportBtn" type="button" class="secondary" disabled>Export Audit JSON</button>
+    <div id="handoffBanner" class="handoff-banner" hidden>
+      <strong>Active-Tab Webpage Handoff (Source Retrieval Separated From Offline Verification)</strong>
+      <div id="handoffInfoText" class="subtitle"></div>
+      <div class="button-row">
+        <button id="decodeDataHandoffBtn" type="button" class="secondary" hidden>Verify Handed-Off Bytes Offline</button>
+        <button id="dismissHandoffBtn" type="button" class="secondary">Dismiss Notice</button>
+      </div>
+    </div>
+
+    <nav class="tab-bar" role="tablist" aria-label="PRISM Audit Sections">
+      <button id="tabBtnVerify" class="tab-btn" type="button" role="tab" aria-selected="true" data-tab="tabVerify">1. Verify &amp; Cards</button>
+      <button id="tabBtnProvenance" class="tab-btn" type="button" role="tab" aria-selected="false" data-tab="tabProvenance">2. Provenance &amp; Trust</button>
+      <button id="tabBtnSpatialVideo" class="tab-btn" type="button" role="tab" aria-selected="false" data-tab="tabSpatialVideo">3. Localization &amp; Timeline</button>
+      <button id="tabBtnCreator" class="tab-btn" type="button" role="tab" aria-selected="false" data-tab="tabCreator">4. Creator Mode</button>
+      <button id="tabBtnModels" class="tab-btn" type="button" role="tab" aria-selected="false" data-tab="tabModels">5. Local Models</button>
+      <button id="tabBtnAbout" class="tab-btn" type="button" role="tab" aria-selected="false" data-tab="tabAbout">6. Limits &amp; Privacy</button>
+    </nav>
+
+    <section id="tabVerify" class="controls">
+      <div class="grid">
+        <article class="card">
+          <h2>Local Media Input &amp; Bounded Execution</h2>
+          <div class="controls">
+            <div id="dropZone" class="drop-zone">Drop local JPEG, PNG, or short H.264 MP4 (&lt;=64 MiB) here or choose a file below</div>
+            <label>
+              JPEG, PNG, or Short MP4 Input (never uploaded; memory revoked on clear)
+              <input id="mediaInput" type="file" accept=".jpg,.jpeg,.png,.mp4,image/jpeg,image/png,video/mp4" />
+            </label>
+            <label>
+              Execution Profile
+              <select id="profileSelect">
+                <option value="fast">FAST (C2PA + Spatial + Bounded Video)</option>
+                <option value="balanced" selected>BALANCED (adds SHA-256 verified TrustMark Q when loaded)</option>
+                <option value="deep_research">DEEP RESEARCH (opt-in research tier)</option>
+              </select>
+            </label>
+            <label>
+              <input id="allowWebGpu" type="checkbox" checked />
+              Probe WebGPU adapter (automatically falls back to WASM SIMD/CPU when unverified)
+            </label>
+            <label>
+              Optional Pinned Trust Anchor PEM
+              <textarea id="anchorPem" rows="2" placeholder="-----BEGIN CERTIFICATE-----"></textarea>
+            </label>
+            <label>
+              Optional Spatial Proof JSON
+              <textarea id="spatialProofJson" rows="2" placeholder="Optional cryptolens.spatial_proof.v1 JSON"></textarea>
+            </label>
+            <label>
+              Optional Local TrustMark Q Decoder ONNX (SHA-256 checked)
+              <input id="modelInput" type="file" accept=".onnx" />
+            </label>
+            <div class="button-row">
+              <button id="probeBtn" type="button" class="secondary">Probe Capabilities</button>
+              <button id="runBtn" type="button">Verify Local File</button>
+              <button id="cancelBtn" type="button" class="secondary" disabled>Cancel</button>
+              <button id="exportBtn" type="button" class="secondary" disabled>Export Audit JSON</button>
+              <button id="exportHtmlBtn" type="button" class="secondary" disabled>Export Escaped HTML</button>
+              <button id="exportBundleBtn" type="button" class="secondary" disabled>Export Bundle Manifest</button>
+            </div>
+            <div id="statusLine" class="subtitle">Idle — select a local JPEG, PNG, or MP4 file.</div>
           </div>
-          <div id="statusLine" class="subtitle">Idle — ready to verify local JPEG/PNG assets.</div>
+        </article>
+
+        <article class="card">
+          <h2>Synchronized Preview, Overlay &amp; CHRONOS Timeline</h2>
+          <div class="viewer-toolbar">
+            <label>Overlay <input id="overlayToggle" type="checkbox" checked /></label>
+            <label>Opacity <input id="overlayOpacity" type="range" min="0" max="100" value="35" /></label>
+            <label>Zoom
+              <select id="viewerZoom">
+                <option value="fit" selected>Fit</option>
+                <option value="1">100%</option>
+                <option value="2">200%</option>
+                <option value="3">300%</option>
+              </select>
+            </label>
+            <button id="exportHeatmapBtn" type="button" class="secondary" disabled>Save Heatmap PNG</button>
+          </div>
+          <div class="viewer-frame">
+            <canvas id="previewCanvas" width="384" height="256"></canvas>
+            <video id="videoPreview" controls hidden></video>
+          </div>
+          <div id="samplingCoverageText" class="subtitle">Video sampling coverage appears here for MP4 inputs.</div>
+          <div id="timelineContainer" class="timeline-box" hidden></div>
+          <div id="axesSummary" class="subtitle">No media analyzed yet (never shows an AI authenticity percentage).</div>
+        </article>
+      </div>
+
+      <article class="card">
+        <h2>Explainable Five-Axis Evidence Cards</h2>
+        <div class="evidence-grid">
+          <section class="evidence-card">
+            <header><strong>1. C2PA Provenance</strong><span id="badgeC2pa" class="pill">MISSING</span></header>
+            <div id="descC2pa" class="subtitle">Signature math proves key possession at signing time, never factual truthfulness.</div>
+          </section>
+          <section class="evidence-card">
+            <header><strong>2. Content Binding</strong><span id="badgeIntegrity" class="pill">MISSING</span></header>
+            <div id="descIntegrity" class="subtitle">Evaluates hard C2PA dataHash/bmffHash bindings. Missing provenance is not forgery.</div>
+          </section>
+          <section class="evidence-card">
+            <header><strong>3. Watermark Hint</strong><span id="badgeWatermark" class="pill">MISSING</span></header>
+            <div id="descWatermark" class="subtitle">Advisory soft-binding hint only; cannot stand in for signed provenance.</div>
+          </section>
+          <section class="evidence-card">
+            <header><strong>4. Spatial Forensics</strong><span id="badgeSpatial" class="pill">MISSING</span></header>
+            <div id="descSpatial" class="subtitle">Tile hashes are cryptographic; forensic overlays are uncalibrated visual cues.</div>
+          </section>
+          <section class="evidence-card">
+            <header><strong>5. Temporal Video</strong><span id="badgeTemporal" class="pill">N/A</span></header>
+            <div id="descTemporal" class="subtitle">Sparse/keyframe checks explicitly disclose UNKNOWN_UNSAMPLED gaps.</div>
+          </section>
         </div>
       </article>
 
       <article class="card">
-        <h2>2. Preview, Spatial Overlay &amp; Video Audit Timeline</h2>
-        <canvas id="previewCanvas" width="384" height="256"></canvas>
-        <video id="videoPreview" controls hidden></video>
-        <div id="timelineContainer" class="timeline-box" hidden></div>
-        <div id="axesSummary" class="subtitle">No media analyzed yet.</div>
+        <h2>Warning Tiers (Crypto Failures vs Benign Alternatives vs Review Signals)</h2>
+        <div id="warningTiersOut" class="tier-list">
+          <div class="tier-item">Run a verification job to populate warning tiers cleanly.</div>
+        </div>
       </article>
     </section>
 
-    <section class="grid">
-      <article class="card">
-        <h2>3. Hardware &amp; Runtime Capabilities</h2>
-        <pre id="capabilitiesOut">Click "Probe Capabilities" or verify a file.</pre>
-      </article>
+    <section id="tabProvenance" class="controls" hidden>
+      <div class="grid">
+        <article class="card">
+          <h2>Hardware &amp; Runtime Capabilities</h2>
+          <pre id="capabilitiesOut">Click "Probe Capabilities" or verify a file.</pre>
+        </article>
+        <article class="card">
+          <h2>Structured Provenance, Policy &amp; Conflict Output</h2>
+          <pre id="verdictOut">Awaiting verification run.</pre>
+        </article>
+      </div>
+    </section>
 
+    <section id="tabSpatialVideo" class="controls" hidden>
       <article class="card">
-        <h2>4. Reconciliation Verdict, Conflicts &amp; Limitations</h2>
-        <pre id="verdictOut">Awaiting verification run.</pre>
+        <h2>Localization &amp; Video Timeline Details</h2>
+        <p class="subtitle">Heatmap overlays are NEVER labeled as calibrated probabilities. Unsampled video spans stay explicitly marked UNKNOWN_UNSAMPLED.</p>
+        <pre id="spatialVideoDetailsOut">No spatial or video frame telemetry captured yet.</pre>
+      </article>
+    </section>
+
+    <section id="tabCreator" class="controls" hidden>
+      <article class="card">
+        <h2>Non-Custodial Local Creator Signing</h2>
+        <p class="subtitle">
+          Browser key-custody disclosure: Private X.509 C2PA signing keys are NEVER persisted in extension storage or WebCrypto plaintext. Use the hardened native CLI command below for full C2PA ES256 image/MP4 signing, or generate an in-memory WebCrypto ES256 attestation key for exported evidence bundle receipts.
+        </p>
+        <div class="controls">
+          <label>Generated Native CLI Creator Command (non-overwriting; 7-step self-verified)
+            <textarea id="cliCreatorCmdOut" rows="3" readonly></textarea>
+          </label>
+          <div class="button-row">
+            <button id="genBundleKeyBtn" type="button" class="secondary">Generate Non-Exportable Report Signing Key (Memory Only)</button>
+          </div>
+          <pre id="creatorKeyStatusOut">No ephemeral WebCrypto bundle key generated in this session.</pre>
+        </div>
+      </article>
+    </section>
+
+    <section id="tabModels" class="controls" hidden>
+      <article class="card">
+        <h2>Local SHA-256 Model Governance &amp; Restrictions</h2>
+        <p class="subtitle">
+          Zero remote models are fetched during analysis. Any user-supplied .onnx file is hashed via WebCrypto SHA-256 and rejected if modified.
+        </p>
+        <pre id="modelStatusOut"></pre>
+      </article>
+    </section>
+
+    <section id="tabAbout" class="controls" hidden>
+      <article class="card">
+        <h2>Epistemic Limits, Supported Formats &amp; Privacy Boundaries</h2>
+        <ul>
+          <li>Supported local media: JPEG, PNG, monolithic H.264/AVC MP4 (&lt;=64 MiB, &lt;=24M pixels). WebP, APNG, MKV, encrypted tracks, and fMP4 fail closed cleanly.</li>
+          <li>Never treats valid signatures as factual truth, missing provenance as forgery, or heatmaps/residuals as cryptographic proof.</li>
+          <li>Benign video holds, exposure fades, and CRF transcodes can trigger review indicators (calibrated_video_score stays null).</li>
+          <li>Negative compact-model scope note: No qualifying compact (&lt;50 MB), permissively licensed pretrained pixel-level tamper localization model was identified within the documented Mission 09 search scope.</li>
+        </ul>
       </article>
     </section>
   </main>

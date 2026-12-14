@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta
+    http-equiv="Content-Security-Policy"
+    content="default-src 'self'; script-src 'self'; style-src 'self'; object-src 'none'; connect-src 'self';"
+  />
+  <title>CRYPTOLENS PRISM</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body class="popup-body">
+  <main class="popup-card">
+    <h1>CRYPTOLENS PRISM</h1>
+    <p class="subtitle">Offline-Strict Media Provenance &amp; Tamper Audit (v0.3.0-preview)</p>
+    <p class="badge-ok">Privacy Mode: Zero Background Network / Local WASM Worker</p>
+    <p class="muted-note">
+      Verification runs inside a dedicated persistent extension workspace tab so long analyses are never aborted by closing this popup.
+    </p>
+    <div class="popup-actions">
+      <button id="openWorkspaceBtn" type="button">Open Audit Workspace (Local File)</button>
+      <button id="captureTabBtn" type="button" class="secondary">Inspect Visible Tab Screenshot</button>
+    </div>
+    <p id="popupStatus" class="muted-note">Ready. No page data read without explicit action.</p>
+  </main>
+  <script type="module" src="./dist/extension_popup.js"></script>
+</body>
+</html>

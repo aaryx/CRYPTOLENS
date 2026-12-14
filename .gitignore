@@ -23,6 +23,7 @@ Cargo.lock.bak
 node_modules/
 dist/
 web/vendor/
+web/extension-dist/
 *.wasm.map
 
 # Sensitive materials, keys & test fixtures

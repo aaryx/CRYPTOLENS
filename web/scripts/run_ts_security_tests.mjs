@@ -3,6 +3,8 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
+import { buildUnifiedAuditReportFromWorker, renderEscapedAuditHtml } from "../dist/audit_adapter.js";
+import { sanitizeHandoffMessage } from "../dist/extension_background.js";
 import { isSoftwareAdapterInfo } from "../dist/capabilities.js";
 import { verifyPinnedModelBytes } from "../dist/model_registry.js";
 import { CryptolensWorkerClient } from "../dist/protocol.js";
@@ -111,7 +113,37 @@ async function main() {
     globalThis.Worker = origWorker;
   }
 
-  console.log(JSON.stringify({ ts_security_tests_passed: true, checks: 4 }));
+  // 5. MV3 Handoff URL sanitizer & HTML XSS escape tests (M10-T13, M10-T28, M10-T31)
+  assert.equal(sanitizeHandoffMessage("javascript:alert(1)", "https://example.org", 1), null);
+  assert.equal(sanitizeHandoffMessage("file:///etc/passwd", "https://example.org", 1), null);
+  const okHandoff = sanitizeHandoffMessage("https://example.org/img.png", "https://example.org/page", 7);
+  assert.ok(okHandoff !== null);
+  assert.equal(okHandoff.authorizedNetworkFetch, false);
+  const unifiedRep = buildUnifiedAuditReportFromWorker(
+    {
+      type: "verify_result",
+      requestId: "r1",
+      ingestion: { asset_id: "sha256:" + "a".repeat(64), format: "png", width: 32, height: 32, byte_len: 100 },
+      c2pa: { manifest_present: false, success_codes: [], failure_codes: [], raw_codes: [], observations: [] },
+      spatial: null,
+      reconciliation: {},
+      schedulerPlan: {},
+      watermarkResult: null,
+      videoSummary: null,
+      capabilities: [],
+      stageTimingsMs: {},
+      telemetry: { crossOriginIsolated: false, threadingMode: "single_threaded_fallback", jsHeapUsedBytes: null, gpuMemoryMeasured: false, gpuMemoryNote: "" },
+    },
+    { profile: "fast", sourceFileName: "/Users/secret/<img src=x onerror=alert(1)>.png", redacted: true }
+  );
+  assert.equal(unifiedRep.temporal_forensics.calibrated_video_score, null);
+  assert.equal(unifiedRep.spatial_forensics.overlay_calibrated_probabilities, false);
+  const escHtml = renderEscapedAuditHtml(unifiedRep);
+  assert.equal(escHtml.includes("<img"), false);
+  assert.ok(escHtml.includes("&lt;img src=x onerror=alert(1)&gt;.png"));
+  assert.equal(escHtml.includes("/Users/secret/"), false);
+
+  console.log(JSON.stringify({ ts_security_tests_passed: true, checks: 5 }));
 }
 
 main().catch((err) => {
