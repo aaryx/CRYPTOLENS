@@ -1,7 +1,7 @@
 {
   "schema_version": "cryptolens.mutation_campaign.v1",
   "mission": "Mission 10 PRISM",
-  "executed_at_utc": "2026-12-14T16:14:57.753792+00:00",
+  "executed_at_utc": "2026-12-14T16:38:48.170586+00:00",
   "total_mutants": 11,
   "killed": 11,
   "survived": 0,

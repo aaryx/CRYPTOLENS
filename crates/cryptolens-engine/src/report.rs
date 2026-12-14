@@ -164,15 +164,16 @@ impl From<RuntimeVersionInfo> for EngineSection {
     }
 }
 
-/// Derive a safe display label respecting shareable default redaction (`M10-T28`).
+/// Derive a safe display label respecting shareable default redaction (`M10-T28`) cross-platform.
 #[must_use]
 pub fn sanitize_source_label(raw: &str, mode: RedactMode) -> String {
     match mode {
-        RedactMode::ShareableDefault => Path::new(raw)
-            .file_name()
-            .and_then(|n| n.to_str())
+        RedactMode::ShareableDefault => raw
+            .trim_end_matches(['/', '\\'])
+            .rsplit(['/', '\\'])
+            .next()
             .filter(|s| !s.is_empty())
-            .map_or_else(|| "redacted-media".into(), |s| s.to_string()),
+            .map_or_else(|| "redacted-media".into(), ToString::to_string),
         RedactMode::FullLocal => raw.to_string(),
     }
 }

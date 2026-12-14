@@ -92,6 +92,13 @@ fn verify_cancellation_progress_redaction_and_exports_work() {
     assert!(rep.redacted);
     assert_eq!(rep.media.source_label, "secret_leak.png");
     assert!(!rep.media.source_label.contains("PrivatePerson"));
+    assert_eq!(
+        cryptolens_engine::report::sanitize_source_label(
+            "/home/secret/evidence.mp4",
+            RedactMode::ShareableDefault
+        ),
+        "evidence.mp4"
+    );
     assert_eq!(rep.temporal_forensics.calibrated_video_score, None);
     assert!(vs.0.iter().any(|(_, p)| *p == 100));
 

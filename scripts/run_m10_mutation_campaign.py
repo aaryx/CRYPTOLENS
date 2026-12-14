@@ -25,11 +25,12 @@ MUTATIONS: list[dict[str, Any]] = [
         "surface": "rust_engine",
         "file": "crates/cryptolens-engine/src/report.rs",
         "description": "Disable shareable path redaction by returning raw path under ShareableDefault",
-        "target": """        RedactMode::ShareableDefault => Path::new(raw)
-            .file_name()
-            .and_then(|n| n.to_str())
+        "target": """        RedactMode::ShareableDefault => raw
+            .trim_end_matches(['/', '\\\\'])
+            .rsplit(['/', '\\\\'])
+            .next()
             .filter(|s| !s.is_empty())
-            .map_or_else(|| "redacted-media".into(), |s| s.to_string()),""",
+            .map_or_else(|| "redacted-media".into(), ToString::to_string),""",
         "replacement": """        RedactMode::ShareableDefault => raw.to_string(),""",
         "test_cmd": RUST_TEST_CMD,
     },
