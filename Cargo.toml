@@ -6,6 +6,8 @@ members = [
     "crates/cryptolens-policy",
     "crates/cryptolens-video",
     "crates/cryptolens-provenance",
+    "crates/cryptolens-engine",
+    "crates/cryptolens-cli",
     "crates/cryptolens-fixtures",
 ]
 exclude = [
@@ -31,6 +33,7 @@ cryptolens-spatial = { path = "crates/cryptolens-spatial" }
 cryptolens-policy = { path = "crates/cryptolens-policy" }
 cryptolens-video = { path = "crates/cryptolens-video" }
 cryptolens-provenance = { path = "crates/cryptolens-provenance" }
+cryptolens-engine = { path = "crates/cryptolens-engine" }
 image = { version = "0.25.10", default-features = false, features = ["png", "jpeg"] }
 
 [workspace.lints.rust]

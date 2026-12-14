@@ -1,0 +1,28 @@
+[package]
+name = "cryptolens-cli"
+publish = false
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "User-facing local privacy-preserving media verification CLI for CRYPTOLENS PRISM."
+
+[[bin]]
+name = "cryptolens"
+path = "src/main.rs"
+
+[lints]
+workspace = true
+
+[dependencies]
+clap = { version = "4.5", features = ["derive", "std", "help", "usage", "error-context"] }
+cryptolens-engine.workspace = true
+cryptolens-policy.workspace = true
+cryptolens-provenance.workspace = true
+cryptolens-spatial.workspace = true
+cryptolens-types.workspace = true
+cryptolens-video.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+sha2.workspace = true
+hex.workspace = true
+zeroize = "1.9.2"

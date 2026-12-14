@@ -1,0 +1,248 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://cryptolens.local/schemas/audit-report.v1.schema.json",
+  "title": "CRYPTOLENS PRISM Unified Media Audit Report v1",
+  "description": "Production-facing unified verification audit contract strictly separating cryptographic provenance, proactive watermarks, classical/spatial/temporal heuristics, warning tiers, unexamined intervals, and epistemic disclosures without scalar authenticity percentages.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "report_id",
+    "generated_at",
+    "redacted",
+    "engine",
+    "media",
+    "execution",
+    "cryptographic_provenance",
+    "proactive_watermarks",
+    "spatial_forensics",
+    "temporal_forensics",
+    "warning_tiers",
+    "summary",
+    "raw_observations"
+  ],
+  "properties": {
+    "schema_version": { "const": "cryptolens.audit_report.v1" },
+    "report_id": { "type": "string", "minLength": 1 },
+    "generated_at": { "type": "string", "minLength": 1 },
+    "redacted": { "type": "boolean" },
+    "engine": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["product_version", "c2pa_sdk_version", "policy_version", "runtime_versions", "model_versions"],
+      "properties": {
+        "product_version": { "type": "string", "minLength": 1 },
+        "c2pa_sdk_version": { "type": "string", "minLength": 1 },
+        "policy_version": { "type": "string", "minLength": 1 },
+        "runtime_versions": {
+          "type": "object",
+          "additionalProperties": { "type": "string" }
+        },
+        "model_versions": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["model_id", "version", "sha256", "available"],
+            "properties": {
+              "model_id": { "type": "string" },
+              "version": { "type": "string" },
+              "sha256": { "type": ["string", "null"] },
+              "license": { "type": ["string", "null"] },
+              "available": { "type": "boolean" }
+            }
+          }
+        }
+      }
+    },
+    "media": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["asset_id", "media_type", "format", "file_size_bytes", "dimensions", "duration_secs", "source_label"],
+      "properties": {
+        "asset_id": { "type": "string", "pattern": "^sha256:[0-9a-f]{64}$" },
+        "media_type": { "type": "string", "enum": ["image", "video", "unsupported"] },
+        "format": { "type": "string", "minLength": 1 },
+        "file_size_bytes": { "type": "integer", "minimum": 0 },
+        "dimensions": {
+          "type": ["object", "null"],
+          "additionalProperties": false,
+          "required": ["width", "height"],
+          "properties": {
+            "width": { "type": "integer", "minimum": 0 },
+            "height": { "type": "integer", "minimum": 0 }
+          }
+        },
+        "duration_secs": { "type": ["number", "null"], "minimum": 0 },
+        "source_label": { "type": "string", "minLength": 1 },
+        "container_metadata": { "type": ["object", "null"] }
+      }
+    },
+    "execution": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["profile", "mode", "network_egress_allowed", "actual_backend", "cancelled", "resource_limits", "incomplete_or_unsupported", "capability_records"],
+      "properties": {
+        "profile": { "type": "string", "enum": ["fast", "balanced", "deep_research"] },
+        "mode": { "type": "string", "enum": ["offline_strict", "cached_trust_bundle"] },
+        "network_egress_allowed": { "const": false },
+        "actual_backend": { "type": "string", "minLength": 1 },
+        "cancelled": { "type": "boolean" },
+        "resource_limits": { "type": "object" },
+        "incomplete_or_unsupported": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "capability_records": {
+          "type": "array",
+          "items": { "type": "object" }
+        }
+      }
+    },
+    "cryptographic_provenance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "status",
+        "is_cryptographic_proof",
+        "manifest_present",
+        "claim_signature_valid",
+        "trust_state",
+        "content_binding_status",
+        "actions",
+        "ingredient_count",
+        "failed_ingredient_count",
+        "validation_codes",
+        "trust_policy_id"
+      ],
+      "properties": {
+        "status": { "type": "string", "enum": ["valid", "invalid", "missing", "unsupported", "inconclusive", "failed"] },
+        "is_cryptographic_proof": { "type": "boolean" },
+        "manifest_present": { "type": "boolean" },
+        "claim_signature_valid": { "type": "boolean" },
+        "trust_state": {
+          "type": "string",
+          "enum": ["trusted_revocation_checked", "trusted_offline_unchecked", "untrusted_signer", "revoked_signer", "expired_without_tsa", "not_applicable"]
+        },
+        "content_binding_status": { "type": "string", "enum": ["intact", "broken", "no_hard_binding", "not_applicable"] },
+        "actions": { "type": "array", "items": { "type": "string" } },
+        "ingredient_count": { "type": "integer", "minimum": 0 },
+        "failed_ingredient_count": { "type": "integer", "minimum": 0 },
+        "validation_codes": { "type": "array", "items": { "type": "string" } },
+        "trust_policy_id": { "type": "string" }
+      }
+    },
+    "proactive_watermarks": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["status", "advisory_only", "recovered_locator", "bound_to_signed_manifest", "backend", "bit_error_rate", "notes"],
+      "properties": {
+        "status": { "type": "string", "enum": ["valid", "invalid", "missing", "unsupported", "inconclusive", "review_recommended"] },
+        "advisory_only": { "const": true },
+        "recovered_locator": { "type": ["string", "null"] },
+        "bound_to_signed_manifest": { "type": "boolean" },
+        "backend": { "type": ["string", "null"] },
+        "bit_error_rate": { "type": ["number", "null"], "minimum": 0, "maximum": 1 },
+        "notes": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "spatial_forensics": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["status", "cryptographic_tile_status", "localization_backend", "mismatched_tile_count", "total_tile_count", "mismatched_coords", "has_heatmap_overlay", "overlay_calibrated_probabilities", "notes"],
+      "properties": {
+        "status": { "type": "string", "enum": ["valid", "invalid", "missing", "unsupported", "inconclusive", "review_recommended"] },
+        "cryptographic_tile_status": { "type": "string" },
+        "localization_backend": { "type": ["string", "null"] },
+        "mismatched_tile_count": { "type": ["integer", "null"], "minimum": 0 },
+        "total_tile_count": { "type": ["integer", "null"], "minimum": 0 },
+        "mismatched_coords": { "type": "array" },
+        "has_heatmap_overlay": { "type": "boolean" },
+        "overlay_calibrated_probabilities": { "const": false },
+        "notes": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "temporal_forensics": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "status",
+        "temporal_commitment_status",
+        "sampling_strategy",
+        "sampled_frames",
+        "frame_coverage_ratio",
+        "temporal_span_coverage_ratio",
+        "unexamined_intervals",
+        "candidate_segments",
+        "calibrated_video_score",
+        "benign_confounders",
+        "notes"
+      ],
+      "properties": {
+        "status": { "type": "string", "enum": ["valid", "invalid", "missing", "unsupported", "inconclusive", "review_recommended", "not_applicable"] },
+        "temporal_commitment_status": { "type": ["string", "null"] },
+        "sampling_strategy": { "type": ["string", "null"] },
+        "sampled_frames": { "type": "integer", "minimum": 0 },
+        "frame_coverage_ratio": { "type": ["number", "null"], "minimum": 0, "maximum": 1 },
+        "temporal_span_coverage_ratio": { "type": ["number", "null"], "minimum": 0, "maximum": 1 },
+        "unexamined_intervals": { "type": "array" },
+        "candidate_segments": { "type": "array" },
+        "calibrated_video_score": { "type": "null" },
+        "benign_confounders": { "type": "array", "items": { "type": "string" } },
+        "notes": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "warning_tiers": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "raw_observations",
+        "benign_explanations",
+        "conflicting_evidence",
+        "review_worthy_findings",
+        "verified_cryptographic_failures"
+      ],
+      "properties": {
+        "raw_observations": { "type": "array", "items": { "type": "string" } },
+        "benign_explanations": { "type": "array", "items": { "type": "string" } },
+        "conflicting_evidence": { "type": "array" },
+        "review_worthy_findings": { "type": "array", "items": { "type": "string" } },
+        "verified_cryptographic_failures": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "summary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["verdict_class", "primary_explanation", "requires_human_review", "epistemic_disclosures", "explicit_limitations"],
+      "properties": {
+        "verdict_class": {
+          "type": "string",
+          "enum": [
+            "cryptographic_provenance_verified",
+            "cryptographic_integrity_failure",
+            "no_cryptographic_provenance",
+            "untrusted_signer",
+            "review_recommended_heuristic",
+            "inconclusive_or_abstained",
+            "unsupported_or_resource_limited"
+          ]
+        },
+        "primary_explanation": { "type": "string", "minLength": 1 },
+        "requires_human_review": { "type": "boolean" },
+        "epistemic_disclosures": {
+          "type": "array",
+          "minItems": 3,
+          "items": { "type": "string" }
+        },
+        "explicit_limitations": {
+          "type": "array",
+          "items": { "type": "string" }
+        }
+      }
+    },
+    "raw_observations": {
+      "type": "array",
+      "items": { "type": "object" }
+    }
+  }
+}
