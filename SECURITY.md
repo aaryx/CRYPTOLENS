@@ -2,7 +2,7 @@
 
 ## Scope & Current Research Status
 
-CRYPTOLENS has completed **Missions 00–05 (SPECTRA)** as an open-source research framework and experimental reference engine (`cryptolens-ref` Python + five Rust workspace crates). **No stable production library, CLI release, or browser extension has been shipped yet.**
+CRYPTOLENS has completed **Missions 00–10 (`PRISM`, `v0.3.0-preview`)** as an open-source, research-preview media verification product spanning a shared `#![forbid(unsafe_code)]` Rust engine (`cryptolens-engine`), native offline CLI (`cryptolens`), Chromium Manifest V3 extension + Web Worker workspace (`web/`), and the Python reference engine (`cryptolens-ref`). **No commercial certification or Chrome Web Store approval is claimed.**
 
 ## Core Security Principles
 

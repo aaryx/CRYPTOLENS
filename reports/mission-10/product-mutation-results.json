@@ -1,0 +1,99 @@
+{
+  "schema_version": "cryptolens.mutation_campaign.v1",
+  "mission": "Mission 10 PRISM",
+  "executed_at_utc": "2026-12-14T16:14:57.753792+00:00",
+  "total_mutants": 11,
+  "killed": 11,
+  "survived": 0,
+  "kill_rate": 1.0,
+  "results": [
+    {
+      "mutant_id": "M10-MUT-01",
+      "surface": "rust_engine",
+      "file": "crates/cryptolens-engine/src/report.rs",
+      "description": "Disable shareable path redaction by returning raw path under ShareableDefault",
+      "status": "KILLED",
+      "test_returncode": 101
+    },
+    {
+      "mutant_id": "M10-MUT-02",
+      "surface": "rust_engine",
+      "file": "crates/cryptolens-engine/src/report.rs",
+      "description": "Disable HTML escaping for '<' and '>' allowing injected script tags",
+      "status": "KILLED",
+      "test_returncode": 101
+    },
+    {
+      "mutant_id": "M10-MUT-03",
+      "surface": "rust_engine",
+      "file": "crates/cryptolens-engine/src/report.rs",
+      "description": "Bypass artifact SHA-256 verification inside verify_evidence_bundle",
+      "status": "KILLED",
+      "test_returncode": 101
+    },
+    {
+      "mutant_id": "M10-MUT-04",
+      "surface": "rust_engine",
+      "file": "crates/cryptolens-engine/src/models.rs",
+      "description": "Accept mismatched local model SHA-256 during local model provisioning",
+      "status": "KILLED",
+      "test_returncode": 101
+    },
+    {
+      "mutant_id": "M10-MUT-05",
+      "surface": "rust_engine",
+      "file": "crates/cryptolens-engine/src/creator.rs",
+      "description": "Disable creator same-file overwrite guard (input == output)",
+      "status": "KILLED",
+      "test_returncode": 101
+    },
+    {
+      "mutant_id": "M10-MUT-06",
+      "surface": "rust_cli",
+      "file": "crates/cryptolens-cli/src/main.rs",
+      "description": "Suppress exit code 6 on --fail-on-integrity-violation inside verify",
+      "status": "KILLED",
+      "test_returncode": 101
+    },
+    {
+      "mutant_id": "M10-MUT-07",
+      "surface": "rust_cli",
+      "file": "crates/cryptolens-cli/src/main.rs",
+      "description": "Allow directory recursion in batch command without --recursive flag",
+      "status": "KILLED",
+      "test_returncode": 101
+    },
+    {
+      "mutant_id": "M10-MUT-08",
+      "surface": "rust_cli",
+      "file": "crates/cryptolens-cli/src/main.rs",
+      "description": "Bypass verify-bundle non-zero failure exit code 4",
+      "status": "KILLED",
+      "test_returncode": 101
+    },
+    {
+      "mutant_id": "M10-MUT-09",
+      "surface": "ts_extension",
+      "file": "web/src/extension_background.ts",
+      "description": "Permit unsafe javascript: URL inside MV3 right-click handoff filter",
+      "status": "KILLED",
+      "test_returncode": 1
+    },
+    {
+      "mutant_id": "M10-MUT-10",
+      "surface": "ts_extension",
+      "file": "web/src/audit_adapter.ts",
+      "description": "Inject uncalibrated numeric calibrated_video_score instead of strict null",
+      "status": "KILLED",
+      "test_returncode": 1
+    },
+    {
+      "mutant_id": "M10-MUT-11",
+      "surface": "mv3_manifest_audit",
+      "file": "web/extension-dist/manifest.json",
+      "description": "Inject forbidden <all_urls> host_permissions into packaged MV3 manifest",
+      "status": "KILLED",
+      "test_returncode": 1
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "schema_version": "cryptolens.mission_verification_evidence.v1",
+  "mission": "Mission 10 (PRISM)",
+  "release_target": "v0.3.0-preview",
+  "verified_at_utc": "2026-12-14T16:21:00Z",
+  "local_checks": {
+    "cargo_fmt_check": "PASS",
+    "cargo_clippy_strict": "PASS (0 warnings)",
+    "cargo_deny_check": "PASS (bans ok, licenses ok, sources ok)",
+    "cargo_audit": "TRANSPARENT_ADVISORY_OPEN (RUSTSEC-2023-0071 rsa 0.9.10, RUSTSEC-2026-0543 chrono 0.4.45, RUSTSEC-2024-0370 proc-macro-error 1.0.4 — unsuppressed)",
+    "rust_workspace_tests_passed": 239,
+    "rust_workspace_tests_failed": 0,
+    "python_pytest_passed": 604,
+    "python_pytest_skipped": 0,
+    "python_pytest_failed": 0,
+    "python_branch_coverage_pct": 89,
+    "skills_validated": "71/71 passed (1 legacy upstream relative-link warning on writing-skills)",
+    "skill_routing_scenarios": "12/12 passed",
+    "ts_typecheck": "PASS",
+    "mv3_extension_audit": "PASS (37 files scanned, zero CDNs/innerHTML/keys)",
+    "ts_security_tests": "5/5 PASS",
+    "playwright_mv3_chromium_e2e": "PASS (0 external requests, 4 screenshots visually inspected)",
+    "wasm_browser_standard_bench": "PASS (0 external requests, native parity verified)",
+    "m10_product_security_mutants": "11/11 KILLED (100%)",
+    "secret_and_key_boundary_scan": "PASS (0 new PEM key headers outside pre-existing signing_sidecar_wasm_parity_tests.rs)"
+  },
+  "explicit_limitations": [
+    "Discrete hardware WebGPU execution in browser remains BLOCKED / NOT_VERIFIED on host Chromium.",
+    "macOS binary compilation/notarization was NOT executed on this Windows/GitHub-Ubuntu-Windows matrix.",
+    "Chrome Web Store publication was NOT requested or performed (loaded strictly as unpacked local MV3 bundle).",
+    "Compact <50 MB permissive neural localization model remains ABSENT (documented in M09-T15 negative audit)."
+  ]
+}

@@ -17,20 +17,23 @@
 
 ## 3. Research Status
 
-| Track | Current Status (`Mission 00` – `Mission 09: CHRONOS`) | Public Distribution Note |
+| Track | Current Status (`Mission 00` – `Mission 10: PRISM (v0.3.0-preview)`) | Public Distribution Note |
 |---|---|---|
+| Shared Product Engine & Schemas (`cryptolens-engine`) | **Implemented & Parity-Tested (`M10`)** | Draft 2020-12 `cryptolens.audit_report.v1` + `cryptolens.evidence_bundle.v1` (`#forbid(unsafe_code)`, `publish = false`) |
+| Standalone Offline Native CLI (`cryptolens`) | **Verified Standalone (`M10`)** (`16.93 MB`, `14.49–17.08 ms`) | `inspect`, `verify`, `batch`, `capabilities`, `models`, `creator`, `report`, `doctor`; `cryptolens-fixtures` kept internal |
+| Packaged Chromium MV3 Extension & Workspace | **Verified Unpacked in Chromium (`M10`)** (`web/extension-dist/`) | Minimal `["activeTab", "contextMenus", "storage"]`, zero `host_permissions` / CDNs, CSP `'self' 'wasm-unsafe-eval'`, `0` net requests |
+| Non-Custodial Creator Signing & Soft Binding | **Verified End-to-End (`M10`)** (`TrustMark Q` + ES256 + Spatial) | Encrypted PKCS#8 PEM via `--passphrase-env` / stdin; atomic non-overwriting write + spatial/watermark receipt bundle |
 | C2PA Provenance & Offline PKI Trust | **Implemented & Externally Checked** (`cryptolens-provenance`, `cryptolens-policy`) | Bounded JPEG/PNG/MP4 ingestion + `c2pa-rs 0.92.5` (`c2pa.hash.bmff.v3` + hard bindings) & explicit trust anchors |
 | Authenticated Spatial & Temporal Integrity | **Implemented & Benchmarked** (`cryptolens-spatial`, `cryptolens-video`) | SHA-256 tile Merkle proofs (`0.037 ms`) + experimental `cryptolens.temporal.merkle.v1` uncompressed sequence proof |
 | Short-Video BMFF, Adaptive Sampling & Forensics | **Confirmatory Benchmarked (`M09`)** (`cryptolens-video`, `src/cryptolens_ref/video/`) | Pure-Rust `#![forbid(unsafe_code)]` BMFF + WebCodecs demux, no-GPL streaming decode, `UNKNOWN_UNSAMPLED` gaps, `VCF-01`–`VCF-05` fusion |
 | Robust Watermark Recovery & Offline Registry | **Implemented & Tuned** (`cryptolens_ref.watermark`, `web/src/worker.ts`) | BCH(100,61,5) locator + offline registry + `TrustMark Q` ONNX (`101.3 ms` Chrome ORT WASM; `0.0000` H.264 CRF 18–35 video BER) |
 | Passive Forensic Localization | **Session-Tuned & Tiled** (`cryptolens_ref.forensics`) | Classical ELA/Haar default + arena-free `SAFIRE` / `TruFor` (`[RESEARCH-ONLY]`); honest negative `M09-T15` audit (`<50 MB` permissive gap) |
 | Paraconsistent Hybrid Evidence Fusion (`NEXUS v2`) | **Confirmatory Benchmarked (`M07` & `M09`)** (`fusion_v2`, `fusion_video`) | Image `N=170` (`H1/H2` confirmed, `H3` null preserved) + Video `N=16` (`0.0000` MVR, $p=0.000252$ Holm; `calibrated_video_score: null`) |
-| Runtime Capability Scheduler & Browser WASM Core | **Implemented & CI-Gated (`M08`–`M09`)** (`cryptolens-types`, `cryptolens-policy`, `wasm-c2pa-probe`, `web/`) | `FAST` / `BALANCED` / `DEEP_RESEARCH` scheduler + **12-endpoint** WASM core + Chrome `158` WebCodecs timeline (`0` external requests) |
+| Runtime Capability Scheduler & Browser WASM Core | **Implemented & CI-Gated (`M08`–`M10`)** (`cryptolens-types`, `cryptolens-policy`, `wasm-c2pa-probe`, `web/`) | `FAST` / `BALANCED` / `DEEP_RESEARCH` scheduler + **12-endpoint** WASM core + Chrome WebCodecs timeline (`0` external requests) |
 | Hardware WebGPU Browser Inference | **Implemented Wrapper; Host Gate `BLOCKED / NOT_VERIFIED`** | Adapter probing + `WARP` / `SwiftShader` anti-spoofing + `device.lost` fallback verified; host Chrome exposed `null` / `WARP` |
-| Packaged Chrome MV3 Extension | **Planned (`Mission 10+`)** | MV3 store/sidepanel packaging scheduled beyond M09 |
 
 > [!IMPORTANT]
-> CRYPTOLENS is a **research-first engine**. It does **not** ship a stable production CLI release, hosted verification API, or packaged Chrome extension yet, never claims hardware WebGPU speedup on software adapters (`WARP`/`SwiftShader`), and never treats cryptographic validity as proof of real-world event truthfulness (`Rule 6`) or courtroom admissibility (`Rule 19`).
+> CRYPTOLENS (`v0.3.0-preview`) is an **open-source, research-preview verification product**. It is **not** Chrome Web Store listed, never claims hardware WebGPU speedup on software adapters (`WARP`/`SwiftShader`), excludes binary model weights and GPL codecs from distribution, keeps `calibrated_video_score: null`, and never treats cryptographic validity as proof of real-world event truthfulness (`Rule 6`) or courtroom admissibility (`Rule 19`).
 
 ---
 
@@ -53,6 +56,10 @@ Modern media verification splits across disconnected approaches that fail indepe
 
 | Capability | Classification | Implementation Module |
 |---|---|---|
+| Shared Application API & Draft 2020-12 Schemas | **Implemented (`M10`)** | [`crates/cryptolens-engine`](./crates/cryptolens-engine), [`audit-report.v1.schema.json`](./schemas/audit-report.v1.schema.json), [`evidence-bundle.v1.schema.json`](./schemas/evidence-bundle.v1.schema.json) |
+| Dedicated Offline Native CLI (`cryptolens`) | **Implemented (`M10`)** | [`crates/cryptolens-cli`](./crates/cryptolens-cli) (`inspect`, `verify`, `batch`, `capabilities`, `models`, `creator`, `report`, `doctor`) |
+| Minimal-Permission Chrome MV3 Extension & Workspace | **Implemented (`M10`)** | [`web/extension/`](./web/extension), [`web/src/audit_adapter.ts`](./web/src/audit_adapter.ts), [`web/src/extension_background.ts`](./web/src/extension_background.ts) |
+| Non-Custodial TrustMark Q + C2PA Creator Pipeline | **Implemented (`M10`)** | [`src/cryptolens_ref/product/`](./src/cryptolens_ref/product), [`crates/cryptolens-engine/src/creator.rs`](./crates/cryptolens-engine/src/creator.rs) |
 | Bounded JPEG, PNG & Short-Video MP4 Ingestion + Magic/Box Bounds | **Implemented (`M02`, `M09`)** | [`crates/cryptolens-provenance`](./crates/cryptolens-provenance), [`crates/cryptolens-video`](./crates/cryptolens-video) |
 | Native `c2pa-rs` Image & Video BMFF Verification + Offline PKI | **Implemented (`M02`, `M09`)** | [`video_c2pa.rs`](./crates/cryptolens-provenance/src/video_c2pa.rs), [`crates/cryptolens-policy`](./crates/cryptolens-policy) |
 | Authenticated Spatial Tile & Experimental Temporal Merkle Commitments | **Implemented (`M03`, `M09`)** | [`crates/cryptolens-spatial`](./crates/cryptolens-spatial), [`temporal_commit.rs`](./crates/cryptolens-video/src/temporal_commit.rs) |
@@ -64,7 +71,7 @@ Modern media verification splits across disconnected approaches that fail indepe
 | Arena-Free Tiled Forensics & Zero-Pickle ONNX Backend (`SAFIRE` / `TruFor`) | **Implemented (external weights)** | [`backend.py`](./src/cryptolens_ref/forensics/backend.py), [`src/cryptolens_ref/forensics/classical/`](./src/cryptolens_ref/forensics/classical) |
 | Paraconsistent Belnap v2 Fusion & Four-Signal Orchestrator | **Implemented** | [`fusion_v2.py`](./src/cryptolens_ref/fusion_v2.py), [`orchestrator.py`](./src/cryptolens_ref/orchestrator.py) |
 | Hardware WebGPU Acceleration | **Probed; Host Gate `BLOCKED / NOT_VERIFIED`** | [`web/src/capabilities.ts`](./web/src/capabilities.ts) |
-| Chrome MV3 Extension & Video BMFF Pipeline | **Planned (`Mission 09+`)** | See [`mission-09-brief.md`](./reports/mission-08/mission-09-brief.md) |
+| Release Reproducible Packager & License Audit | **Implemented (`M10`)** | [`scripts/package_m10_release.py`](./scripts/package_m10_release.py), [`THIRD_PARTY_NOTICES.md`](./THIRD_PARTY_NOTICES.md) |
 
 ---
 
@@ -313,6 +320,63 @@ flowchart TB
 
 ---
 
+## 11c. Mission 10 (`PRISM`) Product Integration, MV3 Architecture & UI Previews
+
+### 11c.1 Product Screenshots (Playwright Chromium MV3 E2E Capture)
+
+| MV3 Extension Popup | Audit Workspace — Image Evidence Cards | Audit Workspace — Video Timeline & `score=null` | Non-Custodial Creator Guidance |
+|---|---|---|---|
+| ![MV3 Popup](./reports/mission-10/screenshots/prism-extension-popup.png) | ![Workspace Image](./reports/mission-10/screenshots/prism-workspace-image.png) | ![Workspace Video](./reports/mission-10/screenshots/prism-workspace-video.png) | ![Workspace Creator](./reports/mission-10/screenshots/prism-workspace-creator.png) |
+
+### 11c.2 PRISM Diagram 1 — Shared Engine API (`cryptolens-engine`) & Product Surfaces
+```mermaid
+flowchart LR
+    CORE["Core Crates (types, spatial, policy, video, provenance)"] --> ENG["cryptolens-engine (#forbid(unsafe_code), CancellationToken, ProgressSink)"]
+    ENG --> CLI["cryptolens CLI (inspect, verify, batch, creator, report, models, doctor)"]
+    CORE --> WASM["12-Endpoint wasm-c2pa-probe (-Oz)"]
+    WASM --> WORK["web/src/worker.ts + audit_adapter.ts"]
+    WORK --> MV3["Chromium MV3 Extension (popup.html + workspace.html)"]
+    CLI & MV3 & PY["src/cryptolens_ref/product/"] --> SCH["Unified cryptolens.audit_report.v1 (calibrated_video_score = null)"]
+```
+
+### 11c.3 PRISM Diagram 2 — Minimal-Permission MV3 Context-Menu Safe Handoff
+```mermaid
+sequenceDiagram
+    participant USER as User Right-Click on Page Image
+    participant BG as MV3 Service Worker (extension_background.ts)
+    participant STORE as chrome.storage.session
+    participant WS as Local Workspace Tab (workspace.html)
+    USER->>BG: Trigger contextMenus (activeTab, contextMenus, storage ONLY)
+    BG->>BG: sanitizeHandoffMessage() (Reject file:, javascript:, chrome:)
+    BG->>STORE: Write HandoffRecord (sourceVerifiedOffline=false, authorizedNetworkFetch=false)
+    BG->>WS: Open extension workspace tab (ZERO automatic remote download)
+    USER->>WS: Drop local image/MP4 bytes -> Verify offline in dedicated Web Worker
+```
+
+### 11c.4 PRISM Diagram 3 — Ordered Creator Signing & TrustMark Q Workflow
+```mermaid
+flowchart LR
+    INP["Original Capture (Untouched)"] --> WM["1. Embed BCH(100,61,5) TrustMark Q ONNX"]
+    WM --> PRE["2. Pre-Sign Decode & PSNR/SSIM Gate"]
+    PRE --> SIGN["3. cryptolens creator sign (--passphrase-env Zeroizing PKCS#8)"]
+    SIGN --> SPAT["4. Optional Spatial Tile Merkle + watermark_declaration Assertion"]
+    SPAT --> SELF["5. In-Memory Post-Sign Self-Verify Before Atomic Write"]
+    SELF --> OUT["Signed NEW Asset + creator_receipt.json + evidence_bundle.v1"]
+```
+
+### 11c.5 PRISM Diagram 4 — Self-Verifiable Redacted Evidence Bundle Export
+```mermaid
+flowchart TD
+    REP["UnifiedAuditReport (Redacted Basename by Default)"] --> CAN["canonical_json_string() -> SHA-256 Digest"]
+    HTML["render_html_report() (Zero Script/CDN, escaped)"] --> ART["Bundle Artifact Hashes (media_retained = false)"]
+    CAN --> MAN["bundle_manifest.json (cryptolens.evidence_bundle.v1)"]
+    ART --> MAN
+    OPT["Optional --bundle-key P-256"] -->|"ES256 REPORT_INTEGRITY_ONLY"| MAN
+    MAN --> VER["cryptolens report verify-bundle (Fails Closed Exit 4 on 1-Byte Tamper)"]
+```
+
+---
+
 ## 12. Technology Stack
 
 - **Core Systems, Cryptography & WASM (`Rust 1.100.1+`, `wasm-pack 0.15.1`):** `c2pa = 0.92.5` (`rust_native_crypto`), `sha2`, `hex`, `image = 0.25.10`, `serde`, `thiserror`, `wasm-bindgen`, `-Oz` + `wasm-opt`, `#![forbid(unsafe_code)]`, `clippy::{unwrap_used,expect_used,panic} = "deny"`.
@@ -332,7 +396,9 @@ CRYPTOLENS/
 │   ├── cryptolens-spatial/     # Canonical image profile & domain-separated tile Merkle engine
 │   ├── cryptolens-video/       # Pure-Rust BMFF parser, WebCodecs index extractor & temporal Merkle commit
 │   ├── cryptolens-provenance/  # Bounded JPEG/PNG/MP4 ingestion, c2pa-rs adapter, research signing
-│   └── cryptolens-fixtures/    # CLI oracle (verify*, inspect-video, temporal-*, reconcile-*, schedule-plan)
+│   ├── cryptolens-engine/      # Shared product application API, capabilities, model lock, bundles & creator
+│   ├── cryptolens-cli/         # Dedicated user-facing `cryptolens` CLI binary (clap 4.6.10)
+│   └── cryptolens-fixtures/    # Internal research CLI oracle (differential, fuzz, experiment harnesses)
 ├── experiments/
 │   ├── wasm-c2pa-probe/        # 12-endpoint -Oz Rust-to-WASM verification crate (image + video)
 │   ├── video-fixtures/         # Minimal synthetic/signed/2-hop MP4 test fixtures + public test CA cert
@@ -361,7 +427,7 @@ cd CRYPTOLENS
 cargo fmt --all --check
 cargo clippy --workspace --all-targets -- -D warnings
 cargo test --workspace
-cargo build --release -p cryptolens-fixtures
+cargo build --release -p cryptolens-fixtures -p cryptolens-cli
 
 # 2. Provision isolated Python environment
 python -m venv .venv
@@ -376,8 +442,11 @@ wasm-pack build --target nodejs --release --out-dir pkg-node
 Pop-Location
 Push-Location web
 npm ci --no-audit --no-fund
-npm run typecheck; npm run build; npm run prepare:assets
+npm run typecheck; npm run build:extension; npm run audit:extension
 Pop-Location
+# Load unpacked Chrome MV3 extension via chrome://extensions -> Load unpacked -> web/extension-dist
+# Or stage reproducible preview archive (dist/prism-v0.3.0-preview/)
+.\.venv\Scripts\python.exe .\scripts\package_m10_release.py
 ```
 
 ## 15. Model Acquisition Instructions
@@ -406,54 +475,67 @@ Pop-Location
 $env:PYTHONPATH='src'; .\.venv\Scripts\python.exe .\scripts\run_m08_browser_and_wasm_bench.py standard
 ```
 
-## 17. CLI Examples (`cryptolens-fixtures`)
+## 17. Product CLI Examples (`cryptolens`) & Research Oracle
 
 ```powershell
-# Verify C2PA provenance offline with explicit research CA anchor
-.\target\release\cryptolens-fixtures verify `
-  --input .\experiments\c2pa-adversarial\fixtures\03_signed_trusted_research.jpg `
-  --anchors .\experiments\c2pa-adversarial\anchors\research_ca_public.crt `
-  --research-profile
+# Inspect environment capabilities, models, and external codecs
+.\target\release\cryptolens capabilities --json
+.\target\release\cryptolens doctor --lockfile .\models\model-lock.json --workspace-root . --json
 
-# Compute deterministic bounded execution schedule JSON
-.\target\release\cryptolens-fixtures schedule-plan --input .\scheduler_request.json
+# Verify JPEG/PNG or MP4 with unified redacted audit report, HTML, and bundle export
+.\target\release\cryptolens verify .\datasets\pilot\assets\src_00_c2pa_signed.jpg --profile balanced --research-profile --bundle-dir .\out_bundle --json
+.\target\release\cryptolens verify .\tampered.jpg --fail-on-integrity-violation --json   # exits 6 on verified crypto/spatial failure
+.\target\release\cryptolens report verify-bundle .\out_bundle --json                    # exits 4 on any byte mismatch
 
-# Verify candidate against C2PA + Spatial Merkle proof bundle
-.\target\release\cryptolens-fixtures spatial-verify-c2pa `
-  --candidate .\cand.png --reference .\ref.png --proof .\proof.json --research-profile
+# Verify short H.264 MP4 video with explicit CA anchor
+.\target\release\cryptolens verify .\experiments\video-fixtures\sample_signed_research_160x120.mp4 --profile balanced --research-profile --anchors .\experiments\video-fixtures\sample_signed_video_public_ca.crt --json
 
-# Verify C2PA BMFF video provenance offline
-.\target\release\cryptolens-fixtures verify-video `
-  --input .\experiments\video-fixtures\sample_signed_research_160x120.mp4 `
-  --anchors .\experiments\video-fixtures\sample_signed_video_public_ca.crt `
-  --research-profile
+# Explicit directory batching without copying source media
+.\target\release\cryptolens batch .\inbox --recursive --max-files 64 --out-dir .\batch_reports --csv .\batch.csv --json
 
-# Inspect pure-Rust BMFF contract metadata
-.\target\release\cryptolens-fixtures inspect-video `
-  --input .\experiments\video-fixtures\sample_synthetic_160x120.mp4
+# Local non-custodial creator signing into a NEW file (supports encrypted PKCS#8 via --passphrase-env)
+.\target\release\cryptolens creator prepare --input .\capture.png --json
+.\target\release\cryptolens creator sign --input .\wm.png --output .\signed_out.png --cert .\chain.pem --key .\enc.pem --passphrase-env CRYPTOLENS_PASS --anchors .\ca.pem --embed-spatial --receipt-dir .\receipt
 ```
+
+Research fixture harnesses remain isolated under `.\target\release\cryptolens-fixtures` (e.g., `reconcile-v2-json`, `schedule-plan`, `verify-video`).
 
 ## 18. Testing Instructions
 
 ```powershell
-# Full Rust checks & workspace tests (all workspace crates incl. cryptolens-video)
+# Full Rust checks & workspace tests (all 8 workspace crates, 239 tests)
 cargo fmt --all --check
 cargo clippy --workspace --all-targets -- -D warnings
 cargo test --workspace
-cargo build --release -p cryptolens-fixtures
+cargo build --release -p cryptolens-fixtures -p cryptolens-cli
 
-# Full Python + differential + video + stats + WASM parity + disjointness suite
+# Full Python, schema, parity, creator & clean-install suite (604 tests, 89% branch coverage)
 .\.venv\Scripts\python.exe -m pytest tests -rs -v --cov=cryptolens_ref --cov-branch
 
-# Skill lockfile, routing, TS security & targeted mutation gates
+# MV3 extension build, minimal-permission/CSP audit, TS security, Chromium E2E & mutation gates
+Push-Location web
+npm run typecheck; npm run build:extension; npm run audit:extension
+node scripts/run_ts_security_tests.mjs
+node scripts/run_mv3_extension_e2e.mjs
+Pop-Location
+
 .\.venv\Scripts\python.exe .\scripts\validate_skills.py --check
 .\.venv\Scripts\python.exe .\scripts\test_skill_activation.py
-.\.venv\Scripts\python.exe .\scripts\run_m09_mutation_campaign.py
+.\.venv\Scripts\python.exe .\scripts\run_m10_mutation_campaign.py
 ```
 
 ---
 
-## 19. Verified Experimental Results (`Mission 00` – `Mission 09: CHRONOS`)
+## 19. Verified Experimental Results (`Mission 00` – `Mission 10: PRISM`)
+
+### 19.a Mission 10 (`PRISM v0.3.0-preview`) Product Performance, Creator Pipeline & Security Summary
+
+| Subsystem / Metric | Measured Result (`Win32 Release`) | Bound / Companion Check | Verification Verdict |
+|---|---|---|---|
+| **Native CLI (`cryptolens.exe`, `16.93 MB`)** | `--help`: `18.67 ms` (`5.18 MB` Peak WS); Signed JPG (`balanced`): `14.49 ms` (`9.36 MB`); Signed MP4 (`balanced`): `17.08 ms` (`9.72 MB`) | `5`-image batch: `36.44 ms` (`9.34 MB` RSS); `cryptolens doctor`: offline models + zero bundled GPL | **Verified (`M10-T33`, `M10-T35` 8-step isolated prefix)** |
+| **MV3 Extension Package (`web/extension-dist/`)** | `37` files audited (`96.72 MB` unpacked w/ vendored ORT+WASM; **`26,160,201 B` zipped**, `6,008.9 KB` `.wasm`) | Permissions strict `["activeTab","contextMenus","storage"]`; `0` CDNs, `0` `innerHTML`, `0` external Chrome requests | **Verified (`audit:extension`, Chromium E2E)** |
+| **Ordered Creator Workflow (`TrustMark Q` + C2PA + Spatial)** | `1,241.52 ms` total (`135.0 ms` encode); **`44.643 dB` PSNR**, **`0.991789` SSIM**, `0.0` pre/post-sign BER | Survives `jpeg_q75`, `jpeg_q50`, `resize_75pct`, `png_to_jpeg_reencode`, `metadata_strip_png` (`0.0` BER); **`crop_center_50pct`: not recovered**; CF-07 conflict demonstrated | **Verified (`M10-T28`, `creator_watermark_validation.json`)** |
+| **PRISM Automated, Cross-Surface & Security Gates** | **`843` automated tests (`239` Rust + `604` Python, `89%` branch cov)** + `5` TS checks + `11/11` (`100%`) M10 mutants KILLED | All `15` Draft 2020-12 schemas valid; `cryptolens.evidence_bundle.v1` catches 1-byte same-length tamper | **Verified (`M10-T37`; HW WebGPU remains `BLOCKED`)** |
 
 ### 19.0 Mission 09 (`CHRONOS`) Confirmatory Video Benchmark & Resource Matrix ($N = 16$ Disjoint Source Clusters, `192` Clips)
 
@@ -513,8 +595,8 @@ cargo build --release -p cryptolens-fixtures
 
 ## 22. Development Roadmap
 
-- **Missions 00–09 (`[VERIFIED]` except HW WebGPU `[BLOCKED]` & compact `<50 MB` permissive localizer `[NEGATIVE]`):** Foundation, C2PA + PKI, spatial Merkle proofs, TrustMark watermarking, passive forensics, GitHub CI/Security publication, formal Belnap v2 fusion, `N=190` image confirmatory study, capability scheduler, `-Oz` 12-endpoint WASM core, WebCodecs video timeline lab, pure-Rust BMFF & `N=16` video confirmatory study complete.
-- **Mission 10+ (`[PROPOSAL]`):** Verified discrete hardware WebGPU execution, packaged Chrome MV3 extension, audio-visual synchronization, and upstream `c2pa-rs` / `rsa` RustSec remediation ([`ADR-005`](./docs/architecture/ADR-005-chronos-video-temporal-engine.md)).
+- **Missions 00–10 (`[VERIFIED]` except HW WebGPU `[BLOCKED]` & compact `<50 MB` permissive localizer `[NEGATIVE]`):** Research foundation, C2PA + PKI, spatial Merkle proofs, TrustMark Q watermarking, passive forensics, GitHub CI/Security publication, Belnap v2 fusion, `N=190` image benchmark, capability scheduler, `-Oz` 12-endpoint WASM core, WebCodecs video timeline lab, pure-Rust BMFF & `N=16` video benchmark, shared `cryptolens-engine` + standalone `cryptolens` CLI + unpackaged Chromium MV3 extension (`v0.3.0-preview`) + non-custodial creator workflow complete.
+- **Mission 11+ (`[PROPOSAL]`):** macOS release build validation, verified discrete hardware WebGPU execution, compact permissive neural video/image localization, Chrome Web Store submission only after full security/advisory triage, and upstream `c2pa-rs` / `rsa` RustSec remediation ([`ADR-006`](./docs/architecture/ADR-006-prism-product-integration.md)).
 
 ## 23. Citation Instructions
 

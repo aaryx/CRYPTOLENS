@@ -21,9 +21,12 @@ cargo fmt --all --check
 cargo clippy --workspace --all-targets -- -D warnings
 cargo test --workspace
 
-# Python reference engine, schemas & differential checks (after release CLI build)
-cargo build --release -p cryptolens-fixtures
+# Python reference engine, schemas & differential checks (after release CLI builds)
+cargo build --release -p cryptolens-fixtures -p cryptolens-cli
 python -m pytest tests -v --cov=cryptolens_ref --cov-branch
+
+# Chromium MV3 extension build & security audit (no CDNs, minimal permissions)
+cd web && npm run typecheck && npm run build:extension && npm run audit:extension && node scripts/run_ts_security_tests.mjs && cd ..
 
 # Skill governance check
 python scripts/validate_skills.py --check
