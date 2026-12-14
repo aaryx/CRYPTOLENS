@@ -1,0 +1,73 @@
+{
+  "schema_version": "cryptolens.product_performance_benchmark.v1",
+  "generated_at_utc": "2026-12-14T15:59:33.729429+00:00",
+  "platform": "win32",
+  "cli_binary_size_mb": 16.93,
+  "extension_unpacked_size_mb": 96.72,
+  "wasm_probe_size_kb": 6008.9,
+  "local_model_sizes_mb": {
+    "encoder:encoder": 16.51,
+    "decoder:decoder": 45.21
+  },
+  "cli_measurements": {
+    "cold_help": {
+      "returncode": 0,
+      "elapsed_ms": 18.67,
+      "peak_rss_mb": 5.18,
+      "stdout_bytes": 1282,
+      "stderr": ""
+    },
+    "capabilities": {
+      "returncode": 0,
+      "elapsed_ms": 10.4,
+      "peak_rss_mb": 5.25,
+      "stdout_bytes": 2152,
+      "stderr": ""
+    },
+    "inspect_png": {
+      "returncode": 0,
+      "elapsed_ms": 12.41,
+      "peak_rss_mb": 5.48,
+      "stdout_bytes": 328,
+      "stderr": ""
+    },
+    "verify_clean_png_fast": {
+      "returncode": 0,
+      "elapsed_ms": 12.79,
+      "peak_rss_mb": 6.71,
+      "stdout_bytes": 7556,
+      "stderr": ""
+    },
+    "verify_signed_jpg_balanced": {
+      "returncode": 0,
+      "elapsed_ms": 14.49,
+      "peak_rss_mb": 9.36,
+      "stdout_bytes": 11788,
+      "stderr": ""
+    },
+    "verify_signed_mp4_balanced": {
+      "returncode": 0,
+      "elapsed_ms": 17.08,
+      "peak_rss_mb": 9.72,
+      "stdout_bytes": 13813,
+      "stderr": ""
+    },
+    "batch_5_images": {
+      "returncode": 0,
+      "elapsed_ms": 36.44,
+      "peak_rss_mb": 9.34,
+      "stdout_bytes": 1656,
+      "stderr": ""
+    }
+  },
+  "creator_summary": {
+    "backend": "com.adobe.trustmark.Q",
+    "total_ms": 1241.52,
+    "psnr_db": 44.643,
+    "ssim": 0.991789
+  },
+  "limitations": [
+    "Single-machine Windows benchmark measurement; Linux CI timings vary cleanly by runner specs.",
+    "Discrete hardware WebGPU execution remains BLOCKED / NOT_VERIFIED."
+  ]
+}

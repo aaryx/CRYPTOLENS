@@ -1,0 +1,68 @@
+{
+  "schema_version": "cryptolens.creator_watermark_validation.v1",
+  "generated_at_utc": "2026-12-14T15:59:33.728904+00:00",
+  "watermark_backend": "com.adobe.trustmark.Q",
+  "locator_hex": "a1b2c3d4e5f6",
+  "psnr_db": 44.643,
+  "ssim": 0.991789,
+  "pre_sign_ber": 0.0,
+  "post_sign_ber": 0.0,
+  "disagreement_conflict_observed": true,
+  "creator_total_pipeline_ms": 1241.52,
+  "post_transform_matrix": [
+    {
+      "transform": "jpeg_q75",
+      "encode_ms": 111.49,
+      "c2pa_status": "missing",
+      "watermark_detected": true,
+      "recovered_locator": "a1b2c3d4e5f6",
+      "ber": 0.0,
+      "bitflips_corrected": 0
+    },
+    {
+      "transform": "jpeg_q50",
+      "encode_ms": 111.49,
+      "c2pa_status": "missing",
+      "watermark_detected": true,
+      "recovered_locator": "a1b2c3d4e5f6",
+      "ber": 0.0,
+      "bitflips_corrected": 0
+    },
+    {
+      "transform": "resize_75pct",
+      "encode_ms": 111.49,
+      "c2pa_status": "missing",
+      "watermark_detected": true,
+      "recovered_locator": "a1b2c3d4e5f6",
+      "ber": 0.0,
+      "bitflips_corrected": 0
+    },
+    {
+      "transform": "crop_center_50pct",
+      "encode_ms": 111.49,
+      "c2pa_status": "missing",
+      "watermark_detected": false,
+      "recovered_locator": null,
+      "ber": null,
+      "bitflips_corrected": -1
+    },
+    {
+      "transform": "png_to_jpeg_reencode",
+      "encode_ms": 111.49,
+      "c2pa_status": "missing",
+      "watermark_detected": true,
+      "recovered_locator": "a1b2c3d4e5f6",
+      "ber": 0.0,
+      "bitflips_corrected": 0
+    },
+    {
+      "transform": "metadata_strip_png",
+      "encode_ms": 111.49,
+      "c2pa_status": "missing",
+      "watermark_detected": true,
+      "recovered_locator": "a1b2c3d4e5f6",
+      "ber": 0.0,
+      "bitflips_corrected": 0
+    }
+  ]
+}
