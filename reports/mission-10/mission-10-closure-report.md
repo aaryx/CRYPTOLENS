@@ -17,7 +17,7 @@
 - **Rust Workspace:** `239` tests passed (`0` failed), `cargo fmt --all --check` PASS, `cargo clippy --workspace --all-targets -- -D warnings` PASS, `cargo deny check licenses bans sources` PASS.
 - **Python Reference, Schemas, Parity & Clean Install:** `604` tests passed (`0` failed, `0` skipped), `89%` combined branch coverage (`5,007` stmts, `1,768` branches), `15/15` Draft 2020-12 schemas valid.
 - **Total Automated Suite:** **`843` Rust + Python tests passed**, plus `5/5` TypeScript security checks, `37`-file MV3 extension audit, Chromium MV3 E2E (`4` visually inspected screenshots), `71/71` skills lock checks, `12/12` activation tests, and **`11/11` (`100%`) M10 security mutants KILLED**.
-- **Staged Reproducible Release (`dist/prism-v0.3.0-preview/`):** `cryptolens-win32-v0.3.0-preview.exe` (`17,749,504 B`) & `cryptolens-mv3-extension-v0.3.0-preview.zip` (`26,160,201 B`, `37` entries, zero weights/keys/GPL) with SHA-256 checksums documented in `packaging-and-license-report.md`.
+- **Staged Reproducible Release (`dist/prism-v0.3.0-preview/`):** `cryptolens-win32-v0.3.0-preview.exe` (`17,744,896 B`) & `cryptolens-mv3-extension-v0.3.0-preview.zip` (`26,160,195 B`, `37` entries, zero weights/keys/GPL) with SHA-256 checksums documented in `packaging-and-license-report.md`.
 
 ## 3. Disclosed Non-Blockers / Open Limitations
 
