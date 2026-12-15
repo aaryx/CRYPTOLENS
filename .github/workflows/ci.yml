@@ -35,7 +35,7 @@ jobs:
           components: rustfmt, clippy
 
       - name: Cache Cargo artifacts
-        uses: Swatinem/rust-cache@82a92a6e8fbeee089604da2575dc567ae9ddeaab
+        uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0
 
       - name: Check formatting
         run: cargo fmt --all --check
@@ -100,7 +100,7 @@ jobs:
           components: llvm-tools-preview
 
       - name: Cache Cargo artifacts
-        uses: Swatinem/rust-cache@82a92a6e8fbeee089604da2575dc567ae9ddeaab
+        uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0
 
       - name: Install cargo-llvm-cov
         run: cargo install --locked cargo-llvm-cov
@@ -131,7 +131,7 @@ jobs:
           targets: wasm32-unknown-unknown
 
       - name: Cache Cargo artifacts
-        uses: Swatinem/rust-cache@82a92a6e8fbeee089604da2575dc567ae9ddeaab
+        uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0
 
       - name: Install pinned wasm-pack and build release CLIs (cryptolens-fixtures & cryptolens)
         run: |
@@ -196,7 +196,7 @@ jobs:
           components: clippy
 
       - name: Cache Cargo artifacts
-        uses: Swatinem/rust-cache@82a92a6e8fbeee089604da2575dc567ae9ddeaab
+        uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0
 
       - name: Compile workspace and run BASTION P0 & CLI security smoke tests on macOS
         run: |
