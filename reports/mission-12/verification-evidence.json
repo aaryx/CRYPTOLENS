@@ -1,0 +1,66 @@
+{
+  "schema_version": "cryptolens.mission12_verification_evidence.v1",
+  "mission": "Mission 12: ATLAS",
+  "product_version": "v0.3.0-preview",
+  "release_classification": "RESEARCH_PREVIEW_READY_WITH_DISCLOSED_LIMITATIONS",
+  "github_identity": "aaryx",
+  "repository": "https://github.com/aaryx/CRYPTOLENS.git",
+  "base_commit_m11": "eaa31d73ffd9b9169bbb19086377bed08c63f3c7",
+  "verified_code_and_artifact_tip": "8aaba2e24291b8f5e1e454b6bab2b3ca9a0a287c",
+  "local_gates": {
+    "cargo_fmt_check_exit": 0,
+    "cargo_clippy_strict_exit": 0,
+    "cargo_test_workspace": {"suites": 38, "passed": 250, "failed": 0},
+    "cargo_deny_exit": 0,
+    "cargo_audit_unsuppressed_vulnerabilities": ["RUSTSEC-2023-0071"],
+    "cargo_audit_unmaintained_disclosed": ["RUSTSEC-2026-0543", "RUSTSEC-2024-0370"],
+    "pytest_tests_suite": {"passed": 609, "failed": 0, "branch_and_stmt_combined_pct": 89, "statements": 5063, "branches": 1802},
+    "pytest_root_collection_count": 613,
+    "skills_validation": {"total": 71, "passed": 71, "failed": 0, "warnings": 1},
+    "skills_activation_routing": {"scenarios": 12, "all_passed": true},
+    "web_mv3_audit": {"passed": true, "scanned_files": 22},
+    "web_ts_security_tests": {"passed": true, "checks": 5},
+    "chromium_mv3_e2e": {"passed": true, "external_requests_count": 0},
+    "clean_temp_repro_full": {"status": "PASS", "schemas_verified": 16, "m07_sealed_lock_verified": true, "m09_protocol_sha_verified": true, "reanalysis_reproduced": true},
+    "clean_temp_repro_smoke": {"status": "PASS"},
+    "artifact_sha256_entries": 76,
+    "tectonic_pdfs": {
+      "version": "0.17.0",
+      "main_pdf_bytes_kib": 356.77,
+      "main_pdf_pages": 9,
+      "supplementary_pdf_bytes_kib": 71.52,
+      "supplementary_pdf_pages": 2
+    }
+  },
+  "remote_workflows_on_8aaba2e24291b8f5e1e454b6bab2b3ca9a0a287c": {
+    "ci": {
+      "run_id": 49483719050,
+      "conclusion": "success",
+      "url": "https://github.com/aaryx/CRYPTOLENS/actions/runs/49483719050",
+      "jobs": ["WASM Build, Parity & Browser Security (Ubuntu)", "Linux Rust Coverage (llvm-cov)", "Build & Test (windows-latest)", "macOS Build & Security Smoke (macos-latest)", "Build & Test (ubuntu-latest)"]
+    },
+    "reproducibility": {
+      "run_id": 49483719068,
+      "conclusion": "success",
+      "url": "https://github.com/aaryx/CRYPTOLENS/actions/runs/49483719068"
+    },
+    "fuzz": {
+      "run_id": 49483717470,
+      "conclusion": "success",
+      "url": "https://github.com/aaryx/CRYPTOLENS/actions/runs/49483717470"
+    },
+    "security": {
+      "run_id": 49483719104,
+      "conclusion": "failure",
+      "url": "https://github.com/aaryx/CRYPTOLENS/actions/runs/49483719104",
+      "passed_jobs": ["Generate SPDX SBOM", "Cargo Deny (Licenses, Bans, Sources)", "Repository Secret & Boundary Audit"],
+      "expected_unsuppressed_failure_job": "Cargo Audit (Unsuppressed Advisories)"
+    }
+  },
+  "explicit_non_claims": {
+    "hardware_webgpu": "BLOCKED / NOT_VERIFIED (navigator.gpu.requestAdapter() returned null; WARP/SwiftShader spoofers rejected)",
+    "external_third_party_audit": "NOT_PERFORMED",
+    "commercial_certification": "NONE (Research-Preview Prototype)",
+    "compact_permissive_neural_localizer_lt_50mb": "NONE_AVAILABLE_OFF_THE_SHELF"
+  }
+}
