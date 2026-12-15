@@ -15,6 +15,7 @@ cryptolens-spatial = { path = "../crates/cryptolens-spatial" }
 cryptolens-policy = { path = "../crates/cryptolens-policy" }
 cryptolens-provenance = { path = "../crates/cryptolens-provenance" }
 cryptolens-video = { path = "../crates/cryptolens-video" }
+cryptolens-engine = { path = "../crates/cryptolens-engine" }
 
 [[bin]]
 name = "fuzz_ingestion"
@@ -44,4 +45,19 @@ doc = false
 [[bin]]
 name = "fuzz_bmff_parser"
 path = "fuzz_targets/fuzz_bmff_parser.rs"
+doc = false
+
+[[bin]]
+name = "fuzz_evidence_bundle"
+path = "fuzz_targets/fuzz_evidence_bundle.rs"
+doc = false
+
+[[bin]]
+name = "fuzz_temporal_proof"
+path = "fuzz_targets/fuzz_temporal_proof.rs"
+doc = false
+
+[[bin]]
+name = "fuzz_model_lock"
+path = "fuzz_targets/fuzz_model_lock.rs"
 doc = false

@@ -134,7 +134,7 @@ def test_all_draft_2020_12_schemas_valid() -> None:
 
 def test_cross_surface_parity_and_schema_validation(tmp_path: Path) -> None:
     cli = _product_cli()
-    audit_schema = json.loads((ROOT / "schemas" / "audit-report.v1.schema.json").read_text(encoding="utf-8"))
+    audit_schema = json.loads((ROOT / "schemas" / "audit-report.v1.1.schema.json").read_text(encoding="utf-8"))
     bundle_schema = json.loads((ROOT / "schemas" / "evidence-bundle.v1.schema.json").read_text(encoding="utf-8"))
 
     clean_png = ROOT / "datasets" / "pilot" / "assets" / "src_00_clean.png"
@@ -297,7 +297,7 @@ def test_creator_pipeline_ordered_watermark_encrypted_key_and_transforms(tmp_pat
     assert res.disagreement_conflict_observed is True
     assert res.receipt_json["receipt"]["is_test_signature"] is True
     assert res.receipt_json["receipt"]["verification_report"]["cryptographic_provenance"]["status"] == "valid"
-    assert res.receipt_json["receipt"]["verification_report"]["spatial_forensics"]["status"] == "valid"
+    assert res.receipt_json["receipt"]["verification_report"]["spatial_forensics"]["status"] == "executed_no_detection"
 
     # Also verify receipt evidence bundle passes `report verify-bundle`
     vb = subprocess.run(

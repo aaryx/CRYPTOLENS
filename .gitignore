@@ -14,6 +14,8 @@ __pycache__/
 
 # Rust build artifacts
 target/
+fuzz/target/
+fuzz/Cargo.lock
 experiments/wasm-c2pa-probe/pkg/
 experiments/wasm-c2pa-probe/pkg-node/
 experiments/wasm-c2pa-probe/target/
