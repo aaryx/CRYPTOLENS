@@ -1,0 +1,107 @@
+{
+  "schema_version": "cryptolens.mutation_campaign.v1",
+  "mission": "Mission 11 BASTION",
+  "executed_at_utc": "2026-12-15T05:06:13.413775+00:00",
+  "total_mutants": 12,
+  "killed": 12,
+  "survived": 0,
+  "kill_rate": 1.0,
+  "results": [
+    {
+      "mutant_id": "M11-MUT-01",
+      "surface": "rust_bundle_report_digest",
+      "file": "crates/cryptolens-engine/src/report.rs",
+      "description": "Force report_digest_valid = true bypassing canonical audit_report_digest verification",
+      "status": "KILLED",
+      "test_returncode": 101
+    },
+    {
+      "mutant_id": "M11-MUT-02",
+      "surface": "cli_verify_bundle_policy_exit",
+      "file": "crates/cryptolens-cli/src/main.rs",
+      "description": "Omit !out.policy_satisfied from verify-bundle CLI non-zero exit gate",
+      "status": "KILLED",
+      "test_returncode": 101
+    },
+    {
+      "mutant_id": "M11-MUT-03",
+      "surface": "rust_bundle_confinement",
+      "file": "crates/cryptolens-engine/src/report.rs",
+      "description": "Disable Windows reserved device name and ADS colon path rejection",
+      "status": "KILLED",
+      "test_returncode": 101
+    },
+    {
+      "mutant_id": "M11-MUT-04",
+      "surface": "rust_bundle_mode_consistency",
+      "file": "crates/cryptolens-engine/src/report.rs",
+      "description": "Silently ignore signed_es256_report_attestation missing bundle_signature",
+      "status": "KILLED",
+      "test_returncode": 101
+    },
+    {
+      "mutant_id": "M11-MUT-05",
+      "surface": "rust_detector_semantics",
+      "file": "crates/cryptolens-engine/src/verify.rs",
+      "description": "Revert unexecuted native TrustMark card status back to ambiguous 'missing'",
+      "status": "KILLED",
+      "test_returncode": 101
+    },
+    {
+      "mutant_id": "M11-MUT-06",
+      "surface": "rust_creator_noclobber",
+      "file": "crates/cryptolens-engine/src/creator.rs",
+      "description": "Disable pre-existing destination & hard-link alias refusal before creator signing",
+      "status": "KILLED",
+      "test_returncode": 101
+    },
+    {
+      "mutant_id": "M11-MUT-07",
+      "surface": "rust_creator_key_cert_spki",
+      "file": "crates/cryptolens-engine/src/creator.rs",
+      "description": "Bypass P-256 signing private key vs leaf certificate SPKI correspondence check",
+      "status": "KILLED",
+      "test_returncode": 101
+    },
+    {
+      "mutant_id": "M11-MUT-08",
+      "surface": "rust_temporal_commitment",
+      "file": "crates/cryptolens-video/src/temporal_commit.rs",
+      "description": "Bypass sequential frame_index validation on untrusted TemporalSequenceBundle",
+      "status": "KILLED",
+      "test_returncode": 101
+    },
+    {
+      "mutant_id": "M11-MUT-09",
+      "surface": "ts_mv3_svg_xss_handoff",
+      "file": "web/src/extension_background.ts",
+      "description": "Allow data:image/svg+xml active-content URIs inside MV3 handoff filter",
+      "status": "KILLED",
+      "test_returncode": 1
+    },
+    {
+      "mutant_id": "M11-MUT-10",
+      "surface": "py_model_path_traversal",
+      "file": "src/cryptolens_ref/forensics/backend.py",
+      "description": "Bypass relative model path traversal check in OfflineForensicOnnxBackend",
+      "status": "KILLED",
+      "test_returncode": 1
+    },
+    {
+      "mutant_id": "M11-MUT-11",
+      "surface": "py_decoder_uri_guard",
+      "file": "src/cryptolens_ref/video/decoder.py",
+      "description": "Allow forbidden network/concat URI inputs in video decoder validation",
+      "status": "KILLED",
+      "test_returncode": 1
+    },
+    {
+      "mutant_id": "M11-MUT-12",
+      "surface": "mv3_manifest_permissions",
+      "file": "web/extension-dist/manifest.json",
+      "description": "Inject over-privileged <all_urls> host_permissions into packaged MV3 manifest",
+      "status": "KILLED",
+      "test_returncode": 1
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+# Mission 11 BASTION — Supply-Chain Security Assessment (`M11-T31`, `M11-T32`, `M11-T33`)
+
+- **Rust Lockfile & Licenses (`Cargo.lock`, `deny.toml`):** `377` Cargo packages locked; `cargo deny check licenses bans sources` passes cleanly (`bans ok, licenses ok, sources ok`). Transitive duplicate warnings (`block-buffer`, `thiserror-impl`) originate inside `c2pa 0.92.5` dependencies.
+- **Unsuppressed RustSec Disclosures:** `RUSTSEC-2023-0071` (`rsa 0.9.10`), `RUSTSEC-2026-0543` (`chrono 0.4.45`, unmaintained warning), `RUSTSEC-2024-0370` (`proc-macro-error 1.0.4`, compile-time unmaintained warning). Zero suppression overrides used in `deny.toml` or `.github/workflows/security.yml`.
+- **Browser / Node Dependencies (`web/package-lock.json`):** `41` locked npm packages (`onnxruntime-web 1.31.1`, `playwright-core 1.66.0` dev-only, `typescript 7.0.2` dev-only). `npm audit --prefix web`: **`0` vulnerabilities** across all severity tiers.
+- **Python Environment (`requirements-ci.txt`):** `16` pinned runtime/CI packages (`c2pa-python==0.39.1`, `cryptography==51.0.1`, `onnxruntime==1.32.0`, etc.); `pip check` reported `No broken requirements found`.
+- **Repository & History Secret Boundary (`.github/workflows/security.yml`):** Full git object scan excludes `.venv/`, `target/`, `node_modules/`, `.onnx`, `.safetensors`, `.pth`, `.key`, `.p12`, and private key PEM literals across repository history.

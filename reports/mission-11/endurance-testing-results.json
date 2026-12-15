@@ -1,0 +1,21 @@
+{
+  "schema_version": "cryptolens.endurance_benchmark.v1",
+  "mission": "Mission 11 BASTION",
+  "executed_at_utc": "2026-12-15T05:06:52.867407+00:00",
+  "os_platform": "win32",
+  "rss_measurement_method": "Win32 GetProcessMemoryInfo WorkingSetSize",
+  "baseline_rss_bytes": 83656704,
+  "peak_rss_bytes": 84537344,
+  "final_rss_bytes": 84537344,
+  "net_rss_delta_mb": 0.84,
+  "image_cycles": 40,
+  "image_median_ms": 30.19,
+  "image_max_ms": 60.34,
+  "video_cycles": 10,
+  "video_median_ms": 175.67,
+  "video_max_ms": 234.47,
+  "bundle_cycles": 15,
+  "bundle_median_ms": 49.36,
+  "leftover_staging_temp_files": [],
+  "passed": true
+}

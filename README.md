@@ -17,19 +17,19 @@
 
 ## 3. Research Status
 
-| Track | Current Status (`Mission 00` – `Mission 10: PRISM (v0.3.0-preview)`) | Public Distribution Note |
+| Track | Current Status (`Mission 00` – `Mission 11: BASTION (v0.3.0-preview)`) | Public Distribution Note |
 |---|---|---|
-| Shared Product Engine & Schemas (`cryptolens-engine`) | **Implemented & Parity-Tested (`M10`)** | Draft 2020-12 `cryptolens.audit_report.v1` + `cryptolens.evidence_bundle.v1` (`#forbid(unsafe_code)`, `publish = false`) |
-| Standalone Offline Native CLI (`cryptolens`) | **Verified Standalone (`M10`)** (`16.93 MB`, `14.49–17.08 ms`) | `inspect`, `verify`, `batch`, `capabilities`, `models`, `creator`, `report`, `doctor`; `cryptolens-fixtures` kept internal |
-| Packaged Chromium MV3 Extension & Workspace | **Verified Unpacked in Chromium (`M10`)** (`web/extension-dist/`) | Minimal `["activeTab", "contextMenus", "storage"]`, zero `host_permissions` / CDNs, CSP `'self' 'wasm-unsafe-eval'`, `0` net requests |
-| Non-Custodial Creator Signing & Soft Binding | **Verified End-to-End (`M10`)** (`TrustMark Q` + ES256 + Spatial) | Encrypted PKCS#8 PEM via `--passphrase-env` / stdin; atomic non-overwriting write + spatial/watermark receipt bundle |
+| Shared Product Engine & Schemas (`cryptolens-engine`) | **Hardened & Audited (`M11`)** | Draft 2020-12 `cryptolens.audit_report.v1.1` (`10`-state detector enum + `executed` bool) + fail-closed `cryptolens.evidence_bundle.v1` |
+| Standalone Offline Native CLI (`cryptolens`) | **Hardened Standalone (`M11`)** (`17.01 MiB`, `14.49–17.08 ms`) | `inspect`, `verify`, `batch`, `capabilities`, `models`, `creator`, `report verify-bundle --require-signature --expected-signer`, `doctor` |
+| Packaged Chromium MV3 Extension & Workspace | **Hardened & Pruned (`-49.90%`, `M11`)** | `48.46 MiB` unpacked (`22` files) / `12.82 MiB` `.zip`; `data:image/svg+xml` blocked; strict `["activeTab","contextMenus","storage"]`; `0` net requests |
+| Non-Custodial Creator Signing & Soft Binding | **Hardened (`M11`)** (`SPKI` + noclobber) | Encrypted PKCS#8 PEM + leaf-cert SPKI match; `symlink_metadata` + `hard_link` noclobber; receipt-first commit |
 | C2PA Provenance & Offline PKI Trust | **Implemented & Externally Checked** (`cryptolens-provenance`, `cryptolens-policy`) | Bounded JPEG/PNG/MP4 ingestion + `c2pa-rs 0.92.5` (`c2pa.hash.bmff.v3` + hard bindings) & explicit trust anchors |
-| Authenticated Spatial & Temporal Integrity | **Implemented & Benchmarked** (`cryptolens-spatial`, `cryptolens-video`) | SHA-256 tile Merkle proofs (`0.037 ms`) + experimental `cryptolens.temporal.merkle.v1` uncompressed sequence proof |
-| Short-Video BMFF, Adaptive Sampling & Forensics | **Confirmatory Benchmarked (`M09`)** (`cryptolens-video`, `src/cryptolens_ref/video/`) | Pure-Rust `#![forbid(unsafe_code)]` BMFF + WebCodecs demux, no-GPL streaming decode, `UNKNOWN_UNSAMPLED` gaps, `VCF-01`–`VCF-05` fusion |
+| Authenticated Spatial & Temporal Integrity | **Hardened (`M11`)** (`cryptolens-spatial`, `cryptolens-video`) | SHA-256 tile Merkle proofs + bounded `temporal.merkle.v1` (`1..=18000` sequential `frame_index` check) |
+| Short-Video BMFF, Adaptive Sampling & Forensics | **Hardened & Benchmarked (`M09`, `M11`)** | Pure-Rust `#![forbid(unsafe_code)]` BMFF (`stsz`/`stsc` bounds) + no-GPL `ffprobe` (`LC_ALL=C`, URI/symlink checks) + `VCF-01`–`VCF-05` |
 | Robust Watermark Recovery & Offline Registry | **Implemented & Tuned** (`cryptolens_ref.watermark`, `web/src/worker.ts`) | BCH(100,61,5) locator + offline registry + `TrustMark Q` ONNX (`101.3 ms` Chrome ORT WASM; `0.0000` H.264 CRF 18–35 video BER) |
-| Passive Forensic Localization | **Session-Tuned & Tiled** (`cryptolens_ref.forensics`) | Classical ELA/Haar default + arena-free `SAFIRE` / `TruFor` (`[RESEARCH-ONLY]`); honest negative `M09-T15` audit (`<50 MB` permissive gap) |
+| Passive Forensic Localization | **Session-Tuned & Hardened (`M08`, `M11`)** | Classical ELA/Haar default + arena-free `SAFIRE` / `TruFor` (`[RESEARCH-ONLY]`) with symlink, `.data` sidecar & SHA-256 checks |
 | Paraconsistent Hybrid Evidence Fusion (`NEXUS v2`) | **Confirmatory Benchmarked (`M07` & `M09`)** (`fusion_v2`, `fusion_video`) | Image `N=170` (`H1/H2` confirmed, `H3` null preserved) + Video `N=16` (`0.0000` MVR, $p=0.000252$ Holm; `calibrated_video_score: null`) |
-| Runtime Capability Scheduler & Browser WASM Core | **Implemented & CI-Gated (`M08`–`M10`)** (`cryptolens-types`, `cryptolens-policy`, `wasm-c2pa-probe`, `web/`) | `FAST` / `BALANCED` / `DEEP_RESEARCH` scheduler + **12-endpoint** WASM core + Chrome WebCodecs timeline (`0` external requests) |
+| Runtime Capability Scheduler & Browser WASM Core | **Implemented & CI-Gated (`M08`–`M11`)** (`cryptolens-types`, `cryptolens-policy`, `wasm-c2pa-probe`, `web/`) | `FAST` / `BALANCED` / `DEEP_RESEARCH` scheduler + **12-endpoint** WASM core + `macos-build-smoke` CI + **9** libFuzzer harnesses |
 | Hardware WebGPU Browser Inference | **Implemented Wrapper; Host Gate `BLOCKED / NOT_VERIFIED`** | Adapter probing + `WARP` / `SwiftShader` anti-spoofing + `device.lost` fallback verified; host Chrome exposed `null` / `WARP` |
 
 > [!IMPORTANT]
@@ -258,6 +258,78 @@ flowchart LR
 ```
 
 ### 11b.4 Video Diagram 4 — Temporal Forensics, Benign Confounders & Segment IoU
+
+## 11c. Mission 11 (`BASTION`) Security Architecture Diagrams
+
+### 11c.1 Security Diagram 1 — Fail-Closed Evidence Bundle Verification & Policy Signer Gate
+```mermaid
+flowchart TD
+    BND["Evidence Bundle Directory"] --> PARSE["Bounded manifest <= 2 MiB + schema v1 check"]
+    PARSE --> MODES{"integrity_mode <-> bundle_signature consistent?"}
+    MODES -- "Mismatch / Empty artifacts" --> FAIL["FAIL CLOSED (exit 4)"]
+    MODES -- "Consistent" --> CONF["Filesystem Confinement (No symlinks, ADS :, CON/NUL, .., case dupe)"]
+    CONF --> MAND{"Both audit_report.json & HTML verified?"}
+    MAND -- "Missing / digest mismatch" --> FAIL
+    MAND -- "Valid hashes + canonical report_digest" --> POL{"--require-signature / --expected-signer?"}
+    POL -- "Unsigned or wrong SPKI" --> FAILPOL["FAILED_POLICY / EXPECTED_SIGNER_MISMATCH (exit 4)"]
+    POL -- "Satisfied" --> PASS["Verified Offline Receipt (TrustScope = REPORT_INTEGRITY_ONLY)"]
+```
+
+### 11c.2 Security Diagram 2 — Canonical `cryptolens.audit_report.v1.1` 10-State Detector Contract
+```mermaid
+flowchart LR
+    DET["Detector Stage (Watermark / Spatial / Temporal)"] --> RAN{"Actually Executed?"}
+    RAN -- "No (Not requested / Skipped natively)" --> UNEX["executed=false -> not_requested / not_executed / unsupported / resource_limited / model_unavailable / execution_failed"]
+    RAN -- "Yes (Pixels or Frames Processed)" --> EX["executed=true -> executed_no_detection / executed_detected / authenticated_mismatch / inconclusive"]
+    UNEX --> ZERO["NEVER emit ambiguous 'missing' or 0.0 false coverage"]
+```
+
+### 11c.3 Security Diagram 3 — Crash-Safe Non-Clobbering Creator Workflow & Key/Cert Match
+```mermaid
+flowchart TD
+    IN["Input Media + PEM Cert/Key"] --> CHK["Check regular non-symlink source & output path unused (incl. hard-links)"]
+    CHK --> PEM["Parse Leaf Cert DER + PKCS#8 Key DER + Match P-256 SPKI"]
+    PEM -- "Mismatch / Symlink / Exists" --> ABORT["Abort BEFORE Signing (No temp leftovers)"]
+    PEM -- "Valid" --> SIGN["Sign Memory Buffer + Self-Verify"]
+    SIGN --> TMP["CSPRNG+PID create_new Staging (TempFileGuard RAII)"]
+    TMP --> RCP["Commit Receipt Bundle First -> hard_link Noclobber Finalize"]
+```
+
+### 11c.4 Security Diagram 4 — Bounded Container & Media Stream Parser Defense
+```mermaid
+flowchart LR
+    UNT["Untrusted File Bytes"] --> MAGIC{"JPEG / PNG / MP4 Magic + Size Cap"}
+    MAGIC --> BOX["ISO-BMFF Box Walk + stsz Total <= max_file_bytes + Monotonic stsc"]
+    MAGIC --> URI["Python Decoder: Block HTTP/RTSP/FILE/CONCAT + Symlinks + LC_ALL=C ffprobe"]
+    BOX & URI --> LIM["Reject Bombs / Truncation / Overflows Before Pixel Allocation"]
+```
+
+### 11c.5 Security Diagram 5 — Chrome MV3 Service Worker & Worker Boundary Isolation
+```mermaid
+flowchart LR
+    TAB["Active Webpage Context Menu"] --> SW["Service Worker sanitizeHandoffMessage (Reject svg+xml, >4096 URL, neg tabId)"]
+    SW --> ST["storage.session Handoff (Cleared Immediately on Read)"]
+    ST --> WRK["Dedicated Web Worker (Asset<=64MiB, PEM<=512KiB, Model<=128MiB)"]
+    WRK --> UI["DOM Render purely via textContent + Escaped Export (CSP default-src 'self')"]
+```
+
+### 11c.6 Security Diagram 6 — Zero-Pickle SHA-256 Model Governance & Staging
+```mermaid
+flowchart LR
+    LOCK["Pinned models/model-lock.json + 1024-MiB Native Ceiling"] --> SYM{"Symlink / Reparse / Traversal?"}
+    SYM -- "Detected" --> REJ["Reject Offline (MODEL_SYMLINK / MODEL_PATH_TRAVERSAL)"]
+    SYM -- "Clean" --> HASH["Exact File Size + SHA-256 Digest + No .data Sidecar"]
+    HASH -- "Match" --> LOAD["Load ONNX Session (or CSPRNG create_new Local Provisioning)"]
+```
+
+### 11c.7 Security Diagram 7 — Supply Chain, Unsuppressed Advisories & Release Provenance
+```mermaid
+flowchart TD
+    DEPS["Cargo.lock (377) + npm (41) + PyPI (16)"] --> SBOM["SPDX 2.3 SBOM (434 pkgs) + SHA256SUMS.txt"]
+    DEPS --> AUDIT["cargo deny (OK) + npm audit (0 vuln) + Unsuppressed RustSec"]
+    AUDIT --> DISC["Disclose RUSTSEC-2023-0071 (rsa), 2026-0543 (chrono), 2024-0370"]
+    SBOM --> REL["dist/bastion-v0.3.0-preview (Zero weights, Zero GPL codecs, Self-audit disclosed)"]
+```
 ```mermaid
 flowchart TD
     DF["Sampled Oriented DecodedFrames"] --> DUP["Exact SHA-256 & dHash64 Duplicate Check"]
@@ -526,9 +598,20 @@ Pop-Location
 
 ---
 
-## 19. Verified Experimental Results (`Mission 00` – `Mission 10: PRISM`)
+## 19. Verified Experimental Results (`Mission 00` – `Mission 11: BASTION`)
 
-### 19.a Mission 10 (`PRISM v0.3.0-preview`) Product Performance, Creator Pipeline & Security Summary
+### 19.a Mission 11 (`BASTION v0.3.0-preview`) Security Hardening, Assurance & Verification Summary
+
+| Assurance Axis | Measured Outcome | Verification Suite / Evidence | Status |
+|---|---|---|---|
+| **Automated Test Baseline (`859` tests)** | **`250` Rust tests + `609` Python tests** (`89%` combined branch coverage across `5,063` stmts / `1,802` branches) + `5` TS checks + `71/71` skills | `cargo test --workspace`, `pytest tests --cov --cov-branch`, `run_ts_security_tests.mjs` | **Verified** |
+| **Security Mutation Campaign (`M11-T28`)** | **`12 / 12` (`100.0%`) M11 security mutants KILLED** | `scripts/run_m11_mutation_campaign.py` (`reports/mission-11/bastion-mutation-results.json`) | **Verified** |
+| **MV3 Extension Package & Footprint (`M11-T25`)** | Unpacked pruned **`101,417,516 B -> 50,810,238 B` (`-49.90%`)** across `22` audited files; ZIP **`13,438,808 B` (`-48.63%`)** | `npm --prefix web run audit:extension`, Chromium `158` MV3 E2E (`0` net requests) | **Verified** |
+| **Fuzzing, Properties & Differential (`M11-T26`–`T29`)** | **`9`** libFuzzer targets checked (`+3` new: bundle, temporal, model lock); `5` Rust proptests + `4` Python Hypothesis tests; **`6/6`** differential CLI/Py matches | `cargo check --manifest-path fuzz/Cargo.toml`, `bastion_properties`, `differential-verification-results.json` | **Verified** |
+| **OS Memory Endurance (`M11-T30`)** | `40` images (`30.19 ms` med) + `10` videos (`175.67 ms` med) + `15` CLI bundles: **`+0.84 MiB`** Win32 `WorkingSetSize` delta; `0` leftover temp files | `Win32 kernel32.K32GetProcessMemoryInfo` (`endurance-testing-results.json`) | **Verified** |
+| **SPDX SBOM & Release Provenance (`M11-T33`–`T34`)** | **`434`-package SPDX 2.3 SBOM** (`377` Cargo + `41` npm + `16` PyPI); `npm audit` `0` vulns; Cargo `3` unsuppressed advisories | `scripts/package_m11_release.py` (`reports/mission-11/sbom-spdx-2.3.json`) | **Verified** |
+
+### 19.b Mission 10 (`PRISM v0.3.0-preview`) Product Performance & Creator Pipeline Summary
 
 | Subsystem / Metric | Measured Result (`Win32 Release`) | Bound / Companion Check | Verification Verdict |
 |---|---|---|---|
@@ -595,8 +678,8 @@ Pop-Location
 
 ## 22. Development Roadmap
 
-- **Missions 00–10 (`[VERIFIED]` except HW WebGPU `[BLOCKED]` & compact `<50 MB` permissive localizer `[NEGATIVE]`):** Research foundation, C2PA + PKI, spatial Merkle proofs, TrustMark Q watermarking, passive forensics, GitHub CI/Security publication, Belnap v2 fusion, `N=190` image benchmark, capability scheduler, `-Oz` 12-endpoint WASM core, WebCodecs video timeline lab, pure-Rust BMFF & `N=16` video benchmark, shared `cryptolens-engine` + standalone `cryptolens` CLI + unpackaged Chromium MV3 extension (`v0.3.0-preview`) + non-custodial creator workflow complete.
-- **Mission 11+ (`[PROPOSAL]`):** macOS release build validation, verified discrete hardware WebGPU execution, compact permissive neural video/image localization, Chrome Web Store submission only after full security/advisory triage, and upstream `c2pa-rs` / `rsa` RustSec remediation ([`ADR-006`](./docs/architecture/ADR-006-prism-product-integration.md)).
+- **Missions 00–11 (`[VERIFIED]` except HW WebGPU `[BLOCKED]`, upstream RustSec, & external audit):** Research foundation, C2PA + PKI, spatial Merkle proofs, TrustMark Q watermarking, passive forensics, GitHub CI/Security publication, Belnap v2 fusion, `N=190` image & `N=16` video benchmarks, capability scheduler, `-Oz` 12-endpoint WASM core, `macos-build-smoke` CI, `v1.1` honest detector schema, fail-closed bundle/creator/parser/extension security hardening (`BASTION`, `859` automated tests + `12/12` M11 mutants killed + `-49.90%` MV3 footprint), and SPDX 2.3 SBOM complete.
+- **Mission 12+ (`[PROPOSAL]`):** Upstream `c2pa-rs` / `rsa` `RUSTSEC-2023-0071` migration, OS keychain / hidden stdin creator passphrase support, discrete hardware WebGPU shader validation, compact `<50 MB` permissive neural localization, and external independent third-party audit ([`mission-12-brief.md`](./reports/mission-11/mission-12-brief.md)).
 
 ## 23. Citation Instructions
 

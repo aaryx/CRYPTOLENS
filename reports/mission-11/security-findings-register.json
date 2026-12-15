@@ -1,0 +1,124 @@
+{
+  "schema_version": "cryptolens.security_findings_register.v1",
+  "mission": "Mission 11 (BASTION)",
+  "baseline_commit": "4ef8b26e32e42c89cf9c969d5aa87ba5ba5216bc",
+  "findings": [
+    {
+      "finding_id": "BASTION-F01",
+      "severity": "P0_CRITICAL",
+      "component": "crates/cryptolens-engine/src/report.rs & crates/cryptolens-cli/src/main.rs",
+      "title": "Evidence bundle verification accepts empty artifact arrays and ignores report_digest_valid at CLI exit",
+      "status": "CONFIRMED_VIA_CODE_INSPECTION",
+      "task_id": "M11-T04",
+      "residual_risk": "Target P0 fix in Phase B"
+    },
+    {
+      "finding_id": "BASTION-F02",
+      "severity": "P0_CRITICAL",
+      "component": "crates/cryptolens-engine/src/report.rs",
+      "title": "Missing mandatory artifact enforcement (audit_report.json, audit_report.html), duplicate/case-colliding paths, and integrity_mode consistency checks",
+      "status": "CONFIRMED_VIA_CODE_INSPECTION",
+      "task_id": "M11-T04",
+      "residual_risk": "Target P0 fix in Phase B"
+    },
+    {
+      "finding_id": "BASTION-F03",
+      "severity": "P0_HIGH",
+      "component": "crates/cryptolens-engine/src/report.rs",
+      "title": "Evidence bundle paths lack Windows ADS/UNC/drive-prefix/reserved-name/symlink/reparse confinement and pre-read byte bounds",
+      "status": "CONFIRMED_VIA_CODE_INSPECTION",
+      "task_id": "M11-T05",
+      "residual_risk": "Target P0 fix in Phase B"
+    },
+    {
+      "finding_id": "BASTION-F04",
+      "severity": "P0_HIGH",
+      "component": "crates/cryptolens-engine/src/verify.rs & schemas/audit-report.v1.schema.json",
+      "title": "Native Rust verification emits proactive_watermarks.status='missing' and spatial_forensics.status='missing' when detectors were never executed",
+      "status": "CONFIRMED_VIA_CODE_INSPECTION",
+      "task_id": "M11-T06",
+      "residual_risk": "Target P0 fix via versioned schema migration in Phase B"
+    },
+    {
+      "finding_id": "BASTION-F05",
+      "severity": "P0_HIGH",
+      "component": "crates/cryptolens-engine/src/verify.rs",
+      "title": "Native video verification reports frame_coverage_ratio=0.0 with sampling_strategy='rust_native_container_only' and inconclusive temporal card rather than explicit container-only execution semantics",
+      "status": "CONFIRMED_VIA_CODE_INSPECTION",
+      "task_id": "M11-T07",
+      "residual_risk": "Target P0 fix in Phase B"
+    },
+    {
+      "finding_id": "BASTION-F06",
+      "severity": "P0_HIGH",
+      "component": "crates/cryptolens-engine/src/creator.rs",
+      "title": "Creator signing uses predictable .cryptolens.tmp filename, lacks destination symlink/hard-link/overwrite guards, and finalizes output before receipt bundle commits",
+      "status": "CONFIRMED_VIA_CODE_INSPECTION",
+      "task_id": "M11-T08",
+      "residual_risk": "Target P0 fix in Phase B"
+    },
+    {
+      "finding_id": "BASTION-F07",
+      "severity": "P1_MEDIUM",
+      "component": "crates/cryptolens-engine/src/report.rs",
+      "title": "Bundle ES256 signature verification lacks explicit policy enforcement option (require_signature / expected_signer_spki)",
+      "status": "CONFIRMED_VIA_CODE_INSPECTION",
+      "task_id": "M11-T13",
+      "residual_risk": "Target fix in Phase C"
+    },
+    {
+      "finding_id": "BASTION-F08",
+      "severity": "P1_MEDIUM",
+      "component": "Cargo.lock (c2pa -> c2pa_raw_crypto -> rsa 0.9.10, chrono 0.4.45, proc-macro-error 1.0.4)",
+      "title": "Unsuppressed transitive RustSec advisories RUSTSEC-2023-0071, RUSTSEC-2026-0543, RUSTSEC-2024-0370",
+      "status": "CONFIRMED_DYNAMICALLY",
+      "task_id": "M11-T10",
+      "residual_risk": "Requires upstream c2pa-rs dependency migration assessment"
+    },
+    {
+      "finding_id": "BASTION-F09",
+      "severity": "P1_MEDIUM",
+      "component": "crates/cryptolens-engine/src/creator.rs",
+      "title": "Credential PEM/key sizes lack pre-read byte caps and pre-signing certificate-to-key SPKI match validation",
+      "status": "CONFIRMED_VIA_CODE_INSPECTION",
+      "task_id": "M11-T14",
+      "residual_risk": "Target fix in Phase C"
+    },
+    {
+      "finding_id": "BASTION-F10",
+      "severity": "P1_MEDIUM",
+      "component": "crates/cryptolens-video/src/ & src/cryptolens_ref/video/decoder.py",
+      "title": "Audit BMFF huge table allocation bounds and FFmpeg/FFprobe option-injection ('-...') path protections",
+      "status": "SUSPECTED_AUDIT_PENDING",
+      "task_id": "M11-T16, M11-T17",
+      "residual_risk": "Audit and harden in Phase D"
+    },
+    {
+      "finding_id": "BASTION-F11",
+      "severity": "P1_MEDIUM",
+      "component": "web/src/extension_background.ts & web/src/extension_popup.ts & web/src/main.ts",
+      "title": "MV3 handoff permits arbitrary-size data: (including SVG) URLs, lacks message payload bounds & immediate session cleanup",
+      "status": "CONFIRMED_VIA_CODE_INSPECTION",
+      "task_id": "M11-T19, M11-T20, M11-T22",
+      "residual_risk": "Target fix in Phase E"
+    },
+    {
+      "finding_id": "BASTION-F12",
+      "severity": "P1_MEDIUM",
+      "component": "crates/cryptolens-engine/src/models.rs",
+      "title": "Model governance allows symlinks, lacks pre-read size ceiling, and stages with predictable .onnx.tmp path",
+      "status": "CONFIRMED_VIA_CODE_INSPECTION",
+      "task_id": "M11-T23",
+      "residual_risk": "Target fix in Phase F"
+    },
+    {
+      "finding_id": "BASTION-F13",
+      "severity": "P2_LOW",
+      "component": "web/scripts/prepare_assets.mjs",
+      "title": "Unpacked extension bundles all 20 ORT WASM/JS variants (~96.72 MB); can trim unused asyncify/jspi/unminified builds >=20%",
+      "status": "CONFIRMED_DYNAMICALLY",
+      "task_id": "M11-T25",
+      "residual_risk": "Target optimization in Phase F"
+    }
+  ]
+}

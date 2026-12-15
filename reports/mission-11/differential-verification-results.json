@@ -1,0 +1,68 @@
+{
+  "schema_version": "cryptolens.differential_verification.v1",
+  "mission": "Mission 11 BASTION",
+  "executed_at_utc": "2026-12-15T05:06:52.867372+00:00",
+  "all_passed": true,
+  "cases": [
+    {
+      "case_id": "diff_clean_png",
+      "exit_code": 0,
+      "exit_match": true,
+      "schema_v1_1_rust": true,
+      "schema_v1_1_py": true,
+      "provenance_status_match": true,
+      "calibrated_video_score_null": true,
+      "passed": true
+    },
+    {
+      "case_id": "diff_signed_jpg_strict_untrusted",
+      "exit_code": 0,
+      "exit_match": true,
+      "schema_v1_1_rust": true,
+      "schema_v1_1_py": true,
+      "provenance_status_match": true,
+      "calibrated_video_score_null": true,
+      "passed": true
+    },
+    {
+      "case_id": "diff_signed_jpg_research",
+      "exit_code": 0,
+      "exit_match": true,
+      "schema_v1_1_rust": true,
+      "schema_v1_1_py": true,
+      "provenance_status_match": true,
+      "calibrated_video_score_null": true,
+      "passed": true
+    },
+    {
+      "case_id": "diff_tampered_jpg",
+      "exit_code": 0,
+      "exit_match": true,
+      "schema_v1_1_rust": true,
+      "schema_v1_1_py": true,
+      "provenance_status_match": true,
+      "calibrated_video_score_null": true,
+      "passed": true
+    },
+    {
+      "case_id": "diff_signed_mp4_with_ca",
+      "exit_code": 0,
+      "exit_match": true,
+      "schema_v1_1_rust": true,
+      "schema_v1_1_py": true,
+      "provenance_status_match": true,
+      "calibrated_video_score_null": true,
+      "passed": true
+    },
+    {
+      "case_id": "diff_truncated_mp4",
+      "exit_code": 3,
+      "exit_match": true,
+      "schema_v1_1_rust": true,
+      "schema_v1_1_py": true,
+      "provenance_status_match": true,
+      "calibrated_video_score_null": true,
+      "passed": true
+    }
+  ]
+}

@@ -1,0 +1,6526 @@
+{
+  "spdxVersion": "SPDX-2.3",
+  "dataLicense": "CC0-1.0",
+  "SPDXID": "SPDXRef-DOCUMENT",
+  "name": "cryptolens-bastion-v0.3.0-preview",
+  "documentNamespace": "https://github.com/aaryx/CRYPTOLENS/spdx/v0.3.0-preview",
+  "creationInfo": {
+    "created": "2026-12-15T05:06:56.079872+00:00",
+    "creators": [
+      "Organization: CRYPTOLENS Research Initiative (Aaryan Singh)",
+      "Tool: cryptolens-package-m11-release"
+    ]
+  },
+  "packages": [
+    {
+      "SPDXID": "SPDXRef-cargo-1",
+      "name": "abnf",
+      "versionInfo": "0.13.0",
+      "licenseDeclared": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:cargo/abnf@0.13.0"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-cargo-2",
+      "name": "abnf-core",
+      "versionInfo": "0.5.0",
+      "licenseDeclared": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:cargo/abnf-core@0.5.0"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-cargo-3",
+      "name": "adler2",
+      "versionInfo": "2.0.1",
+      "licenseDeclared": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:cargo/adler2@2.0.1"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-cargo-4",
+      "name": "aes",
+      "versionInfo": "0.8.4",
+      "licenseDeclared": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:cargo/aes@0.8.4"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-cargo-5",
+      "name": "aho-corasick",
+      "versionInfo": "1.1.5",
+      "licenseDeclared": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:cargo/aho-corasick@1.1.5"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-cargo-6",
+      "name": "alloc-no-stdlib",
+      "versionInfo": "2.0.4",
+      "licenseDeclared": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:cargo/alloc-no-stdlib@2.0.4"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-cargo-7",
+      "name": "alloc-stdlib",
+      "versionInfo": "0.2.4",
+      "licenseDeclared": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:cargo/alloc-stdlib@0.2.4"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-cargo-8",
+      "name": "android_system_properties",
+      "versionInfo": "0.1.7",
+      "licenseDeclared": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:cargo/android_system_properties@0.1.7"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-cargo-9",
+      "name": "anstream",
+      "versionInfo": "1.0.1",
+      "licenseDeclared": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:cargo/anstream@1.0.1"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-cargo-10",
+      "name": "anstyle",
+      "versionInfo": "1.0.15",
+      "licenseDeclared": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:cargo/anstyle@1.0.15"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-cargo-11",
+      "name": "anstyle-parse",
+      "versionInfo": "1.0.1",
+      "licenseDeclared": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:cargo/anstyle-parse@1.0.1"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-cargo-12",
+      "name": "anstyle-query",
+      "versionInfo": "1.1.6",
+      "licenseDeclared": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:cargo/anstyle-query@1.1.6"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-cargo-13",
+      "name": "anstyle-wincon",
+      "versionInfo": "3.0.12",
+      "licenseDeclared": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:cargo/anstyle-wincon@3.0.12"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-cargo-14",
+      "name": "asn1-rs",
+      "versionInfo": "0.7.2",
+      "licenseDeclared": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:cargo/asn1-rs@0.7.2"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-cargo-15",
+      "name": "asn1-rs-derive",
+      "versionInfo": "0.6.0",
+      "licenseDeclared": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:cargo/asn1-rs-derive@0.6.0"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-cargo-16",
+      "name": "asn1-rs-impl",
+      "versionInfo": "0.2.0",
+      "licenseDeclared": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:cargo/asn1-rs-impl@0.2.0"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-cargo-17",
+      "name": "async-generic",
+      "versionInfo": "1.1.2",
+      "licenseDeclared": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:cargo/async-generic@1.1.2"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-cargo-18",
+      "name": "async-trait",
+      "versionInfo": "0.1.92",
+      "licenseDeclared": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:cargo/async-trait@0.1.92"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-cargo-19",
+      "name": "atree",
+      "versionInfo": "0.5.4",
+      "licenseDeclared": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:cargo/atree@0.5.4"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-cargo-20",
+      "name": "autocfg",
+      "versionInfo": "1.5.1",
+      "licenseDeclared": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:cargo/autocfg@1.5.1"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-cargo-21",
+      "name": "base16ct",
+      "versionInfo": "1.0.0",
+      "licenseDeclared": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:cargo/base16ct@1.0.0"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-cargo-22",
+      "name": "base64",
+      "versionInfo": "0.23.1",
+      "licenseDeclared": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:cargo/base64@0.23.1"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-cargo-23",
+      "name": "base64ct",
+      "versionInfo": "1.8.3",
+      "licenseDeclared": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:cargo/base64ct@1.8.3"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-cargo-24",
+      "name": "bcder",
+      "versionInfo": "0.7.7",
+      "licenseDeclared": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:cargo/bcder@0.7.7"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-cargo-25",
+      "name": "bit-set",
+      "versionInfo": "0.11.1",
+      "licenseDeclared": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:cargo/bit-set@0.11.1"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-cargo-26",
+      "name": "bit-vec",
+      "versionInfo": "0.10.2",
+      "licenseDeclared": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:cargo/bit-vec@0.10.2"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-cargo-27",
+      "name": "bitflags",
+      "versionInfo": "2.13.2",
+      "licenseDeclared": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:cargo/bitflags@2.13.2"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-cargo-28",
+      "name": "bitvec",
+      "versionInfo": "1.1.1",
+      "licenseDeclared": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:cargo/bitvec@1.1.1"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-cargo-29",
+      "name": "block-buffer",
+      "versionInfo": "0.10.4",
+      "licenseDeclared": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:cargo/block-buffer@0.10.4"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-cargo-30",
+      "name": "block-buffer",
+      "versionInfo": "0.12.2",
+      "licenseDeclared": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:cargo/block-buffer@0.12.2"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-cargo-31",
+      "name": "block-padding",
+      "versionInfo": "0.3.3",
+      "licenseDeclared": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:cargo/block-padding@0.3.3"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-cargo-32",
+      "name": "borsh",
+      "versionInfo": "1.9.0",
+      "licenseDeclared": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:cargo/borsh@1.9.0"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-cargo-33",
+      "name": "borsh-derive",
+      "versionInfo": "1.9.0",
+      "licenseDeclared": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:cargo/borsh-derive@1.9.0"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-cargo-34",
+      "name": "brotli",
+      "versionInfo": "7.0.0",
+      "licenseDeclared": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:cargo/brotli@7.0.0"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-cargo-35",
+      "name": "brotli-decompressor",
+      "versionInfo": "4.0.3",
+      "licenseDeclared": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:cargo/brotli-decompressor@4.0.3"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-cargo-36",
+      "name": "bs58",
+      "versionInfo": "0.5.1",
+      "licenseDeclared": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:cargo/bs58@0.5.1"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-cargo-37",
+      "name": "btree-range-map",
+      "versionInfo": "0.7.2",
+      "licenseDeclared": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:cargo/btree-range-map@0.7.2"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-cargo-38",
+      "name": "btree-slab",
+      "versionInfo": "0.6.1",
+      "licenseDeclared": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:cargo/btree-slab@0.6.1"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-cargo-39",
+      "name": "bumpalo",
+      "versionInfo": "3.20.4",
+      "licenseDeclared": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:cargo/bumpalo@3.20.4"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-cargo-40",
+      "name": "bytemuck",
+      "versionInfo": "1.25.2",
+      "licenseDeclared": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:cargo/bytemuck@1.25.2"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-cargo-41",
+      "name": "byteorder",
+      "versionInfo": "1.5.1",
+      "licenseDeclared": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:cargo/byteorder@1.5.1"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-cargo-42",
+      "name": "byteorder-lite",
+      "versionInfo": "0.1.0",
+      "licenseDeclared": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:cargo/byteorder-lite@0.1.0"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-cargo-43",
+      "name": "byteordered",
+      "versionInfo": "0.6.0",
+      "licenseDeclared": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:cargo/byteordered@0.6.0"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-cargo-44",
+      "name": "bytes",
+      "versionInfo": "1.12.2",
+      "licenseDeclared": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:cargo/bytes@1.12.2"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-cargo-45",
+      "name": "c2pa",
+      "versionInfo": "0.92.5",
+      "licenseDeclared": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:cargo/c2pa@0.92.5"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-cargo-46",
+      "name": "c2pa_cbor",
+      "versionInfo": "0.78.2",
+      "licenseDeclared": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:cargo/c2pa_cbor@0.78.2"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-cargo-47",
+      "name": "c2pa_raw_crypto",
+      "versionInfo": "0.3.0",
+      "licenseDeclared": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:cargo/c2pa_raw_crypto@0.3.0"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-cargo-48",
+      "name": "cbc",
+      "versionInfo": "0.1.2",
+      "licenseDeclared": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:cargo/cbc@0.1.2"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-cargo-49",
+      "name": "cc",
+      "versionInfo": "1.13.0",
+      "licenseDeclared": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:cargo/cc@1.13.0"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-cargo-50",
+      "name": "cc-traits",
+      "versionInfo": "2.0.0",
+      "licenseDeclared": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:cargo/cc-traits@2.0.0"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-cargo-51",
+      "name": "cfg-if",
+      "versionInfo": "1.0.5",
+      "licenseDeclared": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:cargo/cfg-if@1.0.5"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-cargo-52",
+      "name": "cfg_aliases",
+      "versionInfo": "0.2.2",
+      "licenseDeclared": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:cargo/cfg_aliases@0.2.2"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-cargo-53",
+      "name": "chacha20",
+      "versionInfo": "0.10.2",
+      "licenseDeclared": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:cargo/chacha20@0.10.2"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-cargo-54",
+      "name": "chrono",
+      "versionInfo": "0.4.45",
+      "licenseDeclared": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:cargo/chrono@0.4.45"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-cargo-55",
+      "name": "ciborium",
+      "versionInfo": "0.2.2",
+      "licenseDeclared": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:cargo/ciborium@0.2.2"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-cargo-56",
+      "name": "ciborium-io",
+      "versionInfo": "0.2.2",
+      "licenseDeclared": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:cargo/ciborium-io@0.2.2"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-cargo-57",
+      "name": "ciborium-ll",
+      "versionInfo": "0.2.2",
+      "licenseDeclared": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:cargo/ciborium-ll@0.2.2"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-cargo-58",
+      "name": "cipher",
+      "versionInfo": "0.4.4",
+      "licenseDeclared": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:cargo/cipher@0.4.4"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-cargo-59",
+      "name": "clap",
+      "versionInfo": "4.6.10",
+      "licenseDeclared": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:cargo/clap@4.6.10"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-cargo-60",
+      "name": "clap_builder",
+      "versionInfo": "4.6.10",
+      "licenseDeclared": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:cargo/clap_builder@4.6.10"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-cargo-61",
+      "name": "clap_derive",
+      "versionInfo": "4.6.9",
+      "licenseDeclared": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:cargo/clap_derive@4.6.9"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-cargo-62",
+      "name": "clap_lex",
+      "versionInfo": "1.1.2",
+      "licenseDeclared": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:cargo/clap_lex@1.1.2"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-cargo-63",
+      "name": "cmov",
+      "versionInfo": "0.5.4",
+      "licenseDeclared": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:cargo/cmov@0.5.4"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-cargo-64",
+      "name": "colorchoice",
+      "versionInfo": "1.0.6",
+      "licenseDeclared": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:cargo/colorchoice@1.0.6"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-cargo-65",
+      "name": "console_log",
+      "versionInfo": "1.1.0",
+      "licenseDeclared": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:cargo/console_log@1.1.0"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-cargo-66",
+      "name": "const-hex",
+      "versionInfo": "1.20.0",
+      "licenseDeclared": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:cargo/const-hex@1.20.0"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-cargo-67",
+      "name": "const-oid",
+      "versionInfo": "0.9.6",
+      "licenseDeclared": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:cargo/const-oid@0.9.6"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-cargo-68",
+      "name": "const-oid",
+      "versionInfo": "0.10.3",
+      "licenseDeclared": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:cargo/const-oid@0.10.3"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-cargo-69",
+      "name": "constant_time_eq",
+      "versionInfo": "0.6.2",
+      "licenseDeclared": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:cargo/constant_time_eq@0.6.2"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-cargo-70",
+      "name": "core-foundation-sys",
+      "versionInfo": "0.8.7",
+      "licenseDeclared": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:cargo/core-foundation-sys@0.8.7"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-cargo-71",
+      "name": "core_detect",
+      "versionInfo": "1.0.0",
+      "licenseDeclared": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:cargo/core_detect@1.0.0"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-cargo-72",
+      "name": "coset",
+      "versionInfo": "0.4.2",
+      "licenseDeclared": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:cargo/coset@0.4.2"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-cargo-73",
+      "name": "cpubits",
+      "versionInfo": "0.1.1",
+      "licenseDeclared": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:cargo/cpubits@0.1.1"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-cargo-74",
+      "name": "cpufeatures",
+      "versionInfo": "0.2.17",
+      "licenseDeclared": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:cargo/cpufeatures@0.2.17"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-cargo-75",
+      "name": "cpufeatures",
+      "versionInfo": "0.3.1",
+      "licenseDeclared": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:cargo/cpufeatures@0.3.1"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-cargo-76",
+      "name": "crc32fast",
+      "versionInfo": "1.5.6",
+      "licenseDeclared": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:cargo/crc32fast@1.5.6"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-cargo-77",
+      "name": "crunchy",
+      "versionInfo": "0.2.4",
+      "licenseDeclared": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:cargo/crunchy@0.2.4"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-cargo-78",
+      "name": "crypto-bigint",
+      "versionInfo": "0.7.12",
+      "licenseDeclared": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:cargo/crypto-bigint@0.7.12"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-cargo-79",
+      "name": "crypto-common",
+      "versionInfo": "0.1.7",
+      "licenseDeclared": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:cargo/crypto-common@0.1.7"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-cargo-80",
+      "name": "crypto-common",
+      "versionInfo": "0.2.2",
+      "licenseDeclared": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:cargo/crypto-common@0.2.2"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-cargo-81",
+      "name": "cryptolens-cli",
+      "versionInfo": "0.2.0",
+      "licenseDeclared": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:cargo/cryptolens-cli@0.2.0"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-cargo-82",
+      "name": "cryptolens-engine",
+      "versionInfo": "0.2.0",
+      "licenseDeclared": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:cargo/cryptolens-engine@0.2.0"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-cargo-83",
+      "name": "cryptolens-fixtures",
+      "versionInfo": "0.2.0",
+      "licenseDeclared": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:cargo/cryptolens-fixtures@0.2.0"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-cargo-84",
+      "name": "cryptolens-policy",
+      "versionInfo": "0.2.0",
+      "licenseDeclared": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:cargo/cryptolens-policy@0.2.0"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-cargo-85",
+      "name": "cryptolens-provenance",
+      "versionInfo": "0.2.0",
+      "licenseDeclared": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:cargo/cryptolens-provenance@0.2.0"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-cargo-86",
+      "name": "cryptolens-spatial",
+      "versionInfo": "0.2.0",
+      "licenseDeclared": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:cargo/cryptolens-spatial@0.2.0"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-cargo-87",
+      "name": "cryptolens-types",
+      "versionInfo": "0.2.0",
+      "licenseDeclared": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:cargo/cryptolens-types@0.2.0"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-cargo-88",
+      "name": "cryptolens-video",
+      "versionInfo": "0.2.0",
+      "licenseDeclared": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:cargo/cryptolens-video@0.2.0"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-cargo-89",
+      "name": "ctutils",
+      "versionInfo": "0.4.9",
+      "licenseDeclared": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:cargo/ctutils@0.4.9"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-cargo-90",
+      "name": "curve25519-dalek",
+      "versionInfo": "5.1.0",
+      "licenseDeclared": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:cargo/curve25519-dalek@5.1.0"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-cargo-91",
+      "name": "curve25519-dalek-derive",
+      "versionInfo": "0.1.1",
+      "licenseDeclared": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:cargo/curve25519-dalek-derive@0.1.1"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-cargo-92",
+      "name": "darling",
+      "versionInfo": "0.24.1",
+      "licenseDeclared": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:cargo/darling@0.24.1"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-cargo-93",
+      "name": "darling_core",
+      "versionInfo": "0.24.1",
+      "licenseDeclared": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:cargo/darling_core@0.24.1"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-cargo-94",
+      "name": "darling_macro",
+      "versionInfo": "0.24.1",
+      "licenseDeclared": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:cargo/darling_macro@0.24.1"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-cargo-95",
+      "name": "data-encoding",
+      "versionInfo": "2.11.1",
+      "licenseDeclared": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:cargo/data-encoding@2.11.1"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-cargo-96",
+      "name": "delegate",
+      "versionInfo": "0.8.0",
+      "licenseDeclared": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:cargo/delegate@0.8.0"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-cargo-97",
+      "name": "der",
+      "versionInfo": "0.7.10",
+      "licenseDeclared": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:cargo/der@0.7.10"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-cargo-98",
+      "name": "der",
+      "versionInfo": "0.8.3",
+      "licenseDeclared": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:cargo/der@0.8.3"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-cargo-99",
+      "name": "der-parser",
+      "versionInfo": "10.0.0",
+      "licenseDeclared": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:cargo/der-parser@10.0.0"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-cargo-100",
+      "name": "deranged",
+      "versionInfo": "0.5.9",
+      "licenseDeclared": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:cargo/deranged@0.5.9"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-cargo-101",
+      "name": "digest",
+      "versionInfo": "0.10.7",
+      "licenseDeclared": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:cargo/digest@0.10.7"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-cargo-102",
+      "name": "digest",
+      "versionInfo": "0.11.3",
+      "licenseDeclared": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:cargo/digest@0.11.3"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-cargo-103",
+      "name": "displaydoc",
+      "versionInfo": "0.2.7",
+      "licenseDeclared": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:cargo/displaydoc@0.2.7"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-cargo-104",
+      "name": "dyn-clone",
+      "versionInfo": "1.0.20",
+      "licenseDeclared": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:cargo/dyn-clone@1.0.20"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-cargo-105",
+      "name": "ecdsa",
+      "versionInfo": "0.17.1",
+      "licenseDeclared": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:cargo/ecdsa@0.17.1"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-cargo-106",
+      "name": "ed25519",
+      "versionInfo": "3.0.0",
+      "licenseDeclared": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:cargo/ed25519@3.0.0"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-cargo-107",
+      "name": "ed25519-dalek",
+      "versionInfo": "3.0.0",
+      "licenseDeclared": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:cargo/ed25519-dalek@3.0.0"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-cargo-108",
+      "name": "either",
+      "versionInfo": "1.19.0",
+      "licenseDeclared": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:cargo/either@1.19.0"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-cargo-109",
+      "name": "elliptic-curve",
+      "versionInfo": "0.14.3",
+      "licenseDeclared": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:cargo/elliptic-curve@0.14.3"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-cargo-110",
+      "name": "equivalent",
+      "versionInfo": "1.0.3",
+      "licenseDeclared": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:cargo/equivalent@1.0.3"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-cargo-111",
+      "name": "errno",
+      "versionInfo": "0.3.15",
+      "licenseDeclared": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:cargo/errno@0.3.15"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-cargo-112",
+      "name": "extfmt",
+      "versionInfo": "0.2.0",
+      "licenseDeclared": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:cargo/extfmt@0.2.0"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-cargo-113",
+      "name": "fastrand",
+      "versionInfo": "2.5.0",
+      "licenseDeclared": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:cargo/fastrand@2.5.0"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-cargo-114",
+      "name": "fdeflate",
+      "versionInfo": "0.3.7",
+      "licenseDeclared": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:cargo/fdeflate@0.3.7"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-cargo-115",
+      "name": "ff",
+      "versionInfo": "0.14.0",
+      "licenseDeclared": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:cargo/ff@0.14.0"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-cargo-116",
+      "name": "fiat-crypto",
+      "versionInfo": "0.3.0",
+      "licenseDeclared": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:cargo/fiat-crypto@0.3.0"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-cargo-117",
+      "name": "find-msvc-tools",
+      "versionInfo": "0.1.17",
+      "licenseDeclared": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:cargo/find-msvc-tools@0.1.17"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-cargo-118",
+      "name": "flate2",
+      "versionInfo": "1.1.11",
+      "licenseDeclared": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:cargo/flate2@1.1.11"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-cargo-119",
+      "name": "fnv",
+      "versionInfo": "1.0.7",
+      "licenseDeclared": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:cargo/fnv@1.0.7"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-cargo-120",
+      "name": "foldhash",
+      "versionInfo": "0.2.0",
+      "licenseDeclared": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:cargo/foldhash@0.2.0"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-cargo-121",
+      "name": "form_urlencoded",
+      "versionInfo": "1.2.3",
+      "licenseDeclared": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:cargo/form_urlencoded@1.2.3"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-cargo-122",
+      "name": "funty",
+      "versionInfo": "2.0.0",
+      "licenseDeclared": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:cargo/funty@2.0.0"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-cargo-123",
+      "name": "futures-core",
+      "versionInfo": "0.3.34",
+      "licenseDeclared": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:cargo/futures-core@0.3.34"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-cargo-124",
+      "name": "futures-task",
+      "versionInfo": "0.3.34",
+      "licenseDeclared": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:cargo/futures-task@0.3.34"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-cargo-125",
+      "name": "futures-util",
+      "versionInfo": "0.3.34",
+      "licenseDeclared": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:cargo/futures-util@0.3.34"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-cargo-126",
+      "name": "generic-array",
+      "versionInfo": "0.14.7",
+      "licenseDeclared": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:cargo/generic-array@0.14.7"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-cargo-127",
+      "name": "getrandom",
+      "versionInfo": "0.2.17",
+      "licenseDeclared": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:cargo/getrandom@0.2.17"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-cargo-128",
+      "name": "getrandom",
+      "versionInfo": "0.3.4",
+      "licenseDeclared": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:cargo/getrandom@0.3.4"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-cargo-129",
+      "name": "getrandom",
+      "versionInfo": "0.4.4",
+      "licenseDeclared": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:cargo/getrandom@0.4.4"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-cargo-130",
+      "name": "glob",
+      "versionInfo": "0.3.4",
+      "licenseDeclared": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:cargo/glob@0.3.4"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-cargo-131",
+      "name": "group",
+      "versionInfo": "0.14.0",
+      "licenseDeclared": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:cargo/group@0.14.0"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-cargo-132",
+      "name": "half",
+      "versionInfo": "2.7.1",
+      "licenseDeclared": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:cargo/half@2.7.1"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-cargo-133",
+      "name": "hashbrown",
+      "versionInfo": "0.12.3",
+      "licenseDeclared": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:cargo/hashbrown@0.12.3"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-cargo-134",
+      "name": "hashbrown",
+      "versionInfo": "0.17.2",
+      "licenseDeclared": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:cargo/hashbrown@0.17.2"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-cargo-135",
+      "name": "heck",
+      "versionInfo": "0.5.0",
+      "licenseDeclared": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:cargo/heck@0.5.0"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-cargo-136",
+      "name": "hex",
+      "versionInfo": "0.4.3",
+      "licenseDeclared": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:cargo/hex@0.4.3"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-cargo-137",
+      "name": "hex_fmt",
+      "versionInfo": "0.3.0",
+      "licenseDeclared": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:cargo/hex_fmt@0.3.0"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-cargo-138",
+      "name": "hmac",
+      "versionInfo": "0.12.1",
+      "licenseDeclared": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:cargo/hmac@0.12.1"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-cargo-139",
+      "name": "hmac",
+      "versionInfo": "0.13.0",
+      "licenseDeclared": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:cargo/hmac@0.13.0"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-cargo-140",
+      "name": "http",
+      "versionInfo": "1.6.0",
+      "licenseDeclared": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:cargo/http@1.6.0"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-cargo-141",
+      "name": "hybrid-array",
+      "versionInfo": "0.4.15",
+      "licenseDeclared": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:cargo/hybrid-array@0.4.15"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-cargo-142",
+      "name": "iana-time-zone",
+      "versionInfo": "0.1.65",
+      "licenseDeclared": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:cargo/iana-time-zone@0.1.65"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-cargo-143",
+      "name": "iana-time-zone-haiku",
+      "versionInfo": "0.1.2",
+      "licenseDeclared": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:cargo/iana-time-zone-haiku@0.1.2"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-cargo-144",
+      "name": "icu_collections",
+      "versionInfo": "2.4.0",
+      "licenseDeclared": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:cargo/icu_collections@2.4.0"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-cargo-145",
+      "name": "icu_locale_core",
+      "versionInfo": "2.4.0",
+      "licenseDeclared": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:cargo/icu_locale_core@2.4.0"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-cargo-146",
+      "name": "icu_normalizer",
+      "versionInfo": "2.4.0",
+      "licenseDeclared": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:cargo/icu_normalizer@2.4.0"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-cargo-147",
+      "name": "icu_normalizer_data",
+      "versionInfo": "2.4.0",
+      "licenseDeclared": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:cargo/icu_normalizer_data@2.4.0"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-cargo-148",
+      "name": "icu_properties",
+      "versionInfo": "2.4.0",
+      "licenseDeclared": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:cargo/icu_properties@2.4.0"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-cargo-149",
+      "name": "icu_properties_data",
+      "versionInfo": "2.4.0",
+      "licenseDeclared": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:cargo/icu_properties_data@2.4.0"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-cargo-150",
+      "name": "icu_provider",
+      "versionInfo": "2.4.0",
+      "licenseDeclared": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:cargo/icu_provider@2.4.0"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-cargo-151",
+      "name": "id3",
+      "versionInfo": "1.17.6",
+      "licenseDeclared": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:cargo/id3@1.17.6"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-cargo-152",
+      "name": "ident_case",
+      "versionInfo": "1.0.1",
+      "licenseDeclared": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:cargo/ident_case@1.0.1"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-cargo-153",
+      "name": "idna",
+      "versionInfo": "1.1.0",
+      "licenseDeclared": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:cargo/idna@1.1.0"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-cargo-154",
+      "name": "idna_adapter",
+      "versionInfo": "1.2.2",
+      "licenseDeclared": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:cargo/idna_adapter@1.2.2"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-cargo-155",
+      "name": "image",
+      "versionInfo": "0.25.10",
+      "licenseDeclared": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:cargo/image@0.25.10"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-cargo-156",
+      "name": "img-parts",
+      "versionInfo": "0.4.2",
+      "licenseDeclared": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:cargo/img-parts@0.4.2"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-cargo-157",
+      "name": "indexmap",
+      "versionInfo": "1.9.3",
+      "licenseDeclared": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:cargo/indexmap@1.9.3"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-cargo-158",
+      "name": "indexmap",
+      "versionInfo": "2.14.2",
+      "licenseDeclared": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:cargo/indexmap@2.14.2"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-cargo-159",
+      "name": "indoc",
+      "versionInfo": "2.0.8",
+      "licenseDeclared": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:cargo/indoc@2.0.8"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-cargo-160",
+      "name": "inout",
+      "versionInfo": "0.1.4",
+      "licenseDeclared": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:cargo/inout@0.1.4"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-cargo-161",
+      "name": "iref",
+      "versionInfo": "3.2.2",
+      "licenseDeclared": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:cargo/iref@3.2.2"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-cargo-162",
+      "name": "iref-core",
+      "versionInfo": "3.2.2",
+      "licenseDeclared": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:cargo/iref-core@3.2.2"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-cargo-163",
+      "name": "is_terminal_polyfill",
+      "versionInfo": "1.70.2",
+      "licenseDeclared": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:cargo/is_terminal_polyfill@1.70.2"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-cargo-164",
+      "name": "itertools",
+      "versionInfo": "0.13.0",
+      "licenseDeclared": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:cargo/itertools@0.13.0"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-cargo-165",
+      "name": "itoa",
+      "versionInfo": "1.0.19",
+      "licenseDeclared": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:cargo/itoa@1.0.19"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-cargo-166",
+      "name": "jfifdump",
+      "versionInfo": "0.6.0",
+      "licenseDeclared": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:cargo/jfifdump@0.6.0"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-cargo-167",
+      "name": "jiff",
+      "versionInfo": "0.2.46",
+      "licenseDeclared": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:cargo/jiff@0.2.46"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-cargo-168",
+      "name": "jiff",
+      "versionInfo": "1.1.0",
+      "licenseDeclared": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:cargo/jiff@1.1.0"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-cargo-169",
+      "name": "jiff-core",
+      "versionInfo": "0.1.8",
+      "licenseDeclared": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:cargo/jiff-core@0.1.8"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-cargo-170",
+      "name": "jiff-core",
+      "versionInfo": "1.1.0",
+      "licenseDeclared": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:cargo/jiff-core@1.1.0"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-cargo-171",
+      "name": "jiff-static",
+      "versionInfo": "0.2.46",
+      "licenseDeclared": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:cargo/jiff-static@0.2.46"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-cargo-172",
+      "name": "jiff-static",
+      "versionInfo": "1.1.0",
+      "licenseDeclared": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:cargo/jiff-static@1.1.0"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-cargo-173",
+      "name": "jiff-tzdb",
+      "versionInfo": "0.1.10",
+      "licenseDeclared": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:cargo/jiff-tzdb@0.1.10"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-cargo-174",
+      "name": "jiff-tzdb",
+      "versionInfo": "1.0.0",
+      "licenseDeclared": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:cargo/jiff-tzdb@1.0.0"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-cargo-175",
+      "name": "jiff-tzdb-platform",
+      "versionInfo": "0.1.3",
+      "licenseDeclared": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:cargo/jiff-tzdb-platform@0.1.3"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-cargo-176",
+      "name": "jiff-tzdb-platform",
+      "versionInfo": "1.0.0",
+      "licenseDeclared": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:cargo/jiff-tzdb-platform@1.0.0"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-cargo-177",
+      "name": "js-sys",
+      "versionInfo": "0.3.107",
+      "licenseDeclared": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:cargo/js-sys@0.3.107"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-cargo-178",
+      "name": "lazy_static",
+      "versionInfo": "1.5.1",
+      "licenseDeclared": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:cargo/lazy_static@1.5.1"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-cargo-179",
+      "name": "libc",
+      "versionInfo": "0.2.191",
+      "licenseDeclared": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:cargo/libc@0.2.191"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-cargo-180",
+      "name": "libm",
+      "versionInfo": "0.2.16",
+      "licenseDeclared": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:cargo/libm@0.2.16"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-cargo-181",
+      "name": "linux-raw-sys",
+      "versionInfo": "0.12.1",
+      "licenseDeclared": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:cargo/linux-raw-sys@0.12.1"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-cargo-182",
+      "name": "litemap",
+      "versionInfo": "0.8.3",
+      "licenseDeclared": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:cargo/litemap@0.8.3"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-cargo-183",
+      "name": "log",
+      "versionInfo": "0.4.35",
+      "licenseDeclared": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:cargo/log@0.4.35"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-cargo-184",
+      "name": "memchr",
+      "versionInfo": "2.8.4",
+      "licenseDeclared": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:cargo/memchr@2.8.4"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-cargo-185",
+      "name": "minimal-lexical",
+      "versionInfo": "0.2.1",
+      "licenseDeclared": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:cargo/minimal-lexical@0.2.1"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-cargo-186",
+      "name": "miniz_oxide",
+      "versionInfo": "0.8.9",
+      "licenseDeclared": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:cargo/miniz_oxide@0.8.9"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-cargo-187",
+      "name": "miniz_oxide",
+      "versionInfo": "0.9.1",
+      "licenseDeclared": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:cargo/miniz_oxide@0.9.1"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-cargo-188",
+      "name": "moxcms",
+      "versionInfo": "0.8.1",
+      "licenseDeclared": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:cargo/moxcms@0.8.1"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-cargo-189",
+      "name": "nix",
+      "versionInfo": "0.32.0",
+      "licenseDeclared": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:cargo/nix@0.32.0"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-cargo-190",
+      "name": "nom",
+      "versionInfo": "7.1.3",
+      "licenseDeclared": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:cargo/nom@7.1.3"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-cargo-191",
+      "name": "non-empty-string",
+      "versionInfo": "0.2.6",
+      "licenseDeclared": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:cargo/non-empty-string@0.2.6"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-cargo-192",
+      "name": "nonempty-collections",
+      "versionInfo": "1.5.0",
+      "licenseDeclared": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:cargo/nonempty-collections@1.5.0"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-cargo-193",
+      "name": "num-bigint",
+      "versionInfo": "0.4.8",
+      "licenseDeclared": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:cargo/num-bigint@0.4.8"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-cargo-194",
+      "name": "num-bigint-dig",
+      "versionInfo": "0.8.6",
+      "licenseDeclared": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:cargo/num-bigint-dig@0.8.6"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-cargo-195",
+      "name": "num-conv",
+      "versionInfo": "0.2.2",
+      "licenseDeclared": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:cargo/num-conv@0.2.2"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-cargo-196",
+      "name": "num-integer",
+      "versionInfo": "0.1.47",
+      "licenseDeclared": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:cargo/num-integer@0.1.47"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-cargo-197",
+      "name": "num-iter",
+      "versionInfo": "0.1.46",
+      "licenseDeclared": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:cargo/num-iter@0.1.46"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-cargo-198",
+      "name": "num-traits",
+      "versionInfo": "0.2.19",
+      "licenseDeclared": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:cargo/num-traits@0.2.19"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-cargo-199",
+      "name": "oid-registry",
+      "versionInfo": "0.8.1",
+      "licenseDeclared": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:cargo/oid-registry@0.8.1"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-cargo-200",
+      "name": "once_cell",
+      "versionInfo": "1.21.4",
+      "licenseDeclared": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:cargo/once_cell@1.21.4"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-cargo-201",
+      "name": "once_cell_polyfill",
+      "versionInfo": "1.70.2",
+      "licenseDeclared": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:cargo/once_cell_polyfill@1.70.2"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-cargo-202",
+      "name": "p256",
+      "versionInfo": "0.14.0",
+      "licenseDeclared": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:cargo/p256@0.14.0"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-cargo-203",
+      "name": "p384",
+      "versionInfo": "0.14.0",
+      "licenseDeclared": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:cargo/p384@0.14.0"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-cargo-204",
+      "name": "p521",
+      "versionInfo": "0.14.1",
+      "licenseDeclared": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:cargo/p521@0.14.1"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-cargo-205",
+      "name": "parsenic",
+      "versionInfo": "0.2.1",
+      "licenseDeclared": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:cargo/parsenic@0.2.1"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-cargo-206",
+      "name": "pbkdf2",
+      "versionInfo": "0.12.2",
+      "licenseDeclared": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:cargo/pbkdf2@0.12.2"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-cargo-207",
+      "name": "pct-str",
+      "versionInfo": "2.0.0",
+      "licenseDeclared": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:cargo/pct-str@2.0.0"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-cargo-208",
+      "name": "pem",
+      "versionInfo": "4.0.0",
+      "licenseDeclared": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:cargo/pem@4.0.0"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-cargo-209",
+      "name": "pem-rfc7468",
+      "versionInfo": "0.7.0",
+      "licenseDeclared": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:cargo/pem-rfc7468@0.7.0"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-cargo-210",
+      "name": "pem-rfc7468",
+      "versionInfo": "1.0.0",
+      "licenseDeclared": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:cargo/pem-rfc7468@1.0.0"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-cargo-211",
+      "name": "percent-encoding",
+      "versionInfo": "2.3.2",
+      "licenseDeclared": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:cargo/percent-encoding@2.3.2"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-cargo-212",
+      "name": "pin-project-lite",
+      "versionInfo": "0.2.19",
+      "licenseDeclared": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:cargo/pin-project-lite@0.2.19"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-cargo-213",
+      "name": "pix",
+      "versionInfo": "0.14.0",
+      "licenseDeclared": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:cargo/pix@0.14.0"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-cargo-214",
+      "name": "pkcs1",
+      "versionInfo": "0.7.5",
+      "licenseDeclared": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:cargo/pkcs1@0.7.5"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-cargo-215",
+      "name": "pkcs5",
+      "versionInfo": "0.7.1",
+      "licenseDeclared": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:cargo/pkcs5@0.7.1"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-cargo-216",
+      "name": "pkcs8",
+      "versionInfo": "0.10.2",
+      "licenseDeclared": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:cargo/pkcs8@0.10.2"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-cargo-217",
+      "name": "pkcs8",
+      "versionInfo": "0.11.0",
+      "licenseDeclared": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:cargo/pkcs8@0.11.0"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-cargo-218",
+      "name": "png",
+      "versionInfo": "0.18.1",
+      "licenseDeclared": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:cargo/png@0.18.1"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-cargo-219",
+      "name": "png_pong",
+      "versionInfo": "0.10.0",
+      "licenseDeclared": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:cargo/png_pong@0.10.0"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-cargo-220",
+      "name": "portable-atomic",
+      "versionInfo": "1.15.0",
+      "licenseDeclared": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:cargo/portable-atomic@1.15.0"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-cargo-221",
+      "name": "portable-atomic-util",
+      "versionInfo": "0.2.8",
+      "licenseDeclared": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:cargo/portable-atomic-util@0.2.8"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-cargo-222",
+      "name": "potential_utf",
+      "versionInfo": "0.1.6",
+      "licenseDeclared": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:cargo/potential_utf@0.1.6"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-cargo-223",
+      "name": "powerfmt",
+      "versionInfo": "0.2.1",
+      "licenseDeclared": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:cargo/powerfmt@0.2.1"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-cargo-224",
+      "name": "ppv-lite86",
+      "versionInfo": "0.2.21",
+      "licenseDeclared": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:cargo/ppv-lite86@0.2.21"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-cargo-225",
+      "name": "primefield",
+      "versionInfo": "0.14.0",
+      "licenseDeclared": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:cargo/primefield@0.14.0"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-cargo-226",
+      "name": "primeorder",
+      "versionInfo": "0.14.0",
+      "licenseDeclared": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:cargo/primeorder@0.14.0"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-cargo-227",
+      "name": "proc-macro-crate",
+      "versionInfo": "3.5.0",
+      "licenseDeclared": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:cargo/proc-macro-crate@3.5.0"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-cargo-228",
+      "name": "proc-macro-error",
+      "versionInfo": "1.0.4",
+      "licenseDeclared": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:cargo/proc-macro-error@1.0.4"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-cargo-229",
+      "name": "proc-macro-error-attr",
+      "versionInfo": "1.0.4",
+      "licenseDeclared": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:cargo/proc-macro-error-attr@1.0.4"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-cargo-230",
+      "name": "proc-macro2",
+      "versionInfo": "1.0.107",
+      "licenseDeclared": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:cargo/proc-macro2@1.0.107"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-cargo-231",
+      "name": "proptest",
+      "versionInfo": "1.12.0",
+      "licenseDeclared": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:cargo/proptest@1.12.0"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-cargo-232",
+      "name": "pxfm",
+      "versionInfo": "0.1.30",
+      "licenseDeclared": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:cargo/pxfm@0.1.30"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-cargo-233",
+      "name": "quick-error",
+      "versionInfo": "1.2.3",
+      "licenseDeclared": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:cargo/quick-error@1.2.3"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-cargo-234",
+      "name": "quick-xml",
+      "versionInfo": "0.41.0",
+      "licenseDeclared": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:cargo/quick-xml@0.41.0"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-cargo-235",
+      "name": "quote",
+      "versionInfo": "1.0.47",
+      "licenseDeclared": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:cargo/quote@1.0.47"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-cargo-236",
+      "name": "r-efi",
+      "versionInfo": "5.3.0",
+      "licenseDeclared": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:cargo/r-efi@5.3.0"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-cargo-237",
+      "name": "r-efi",
+      "versionInfo": "7.2.0",
+      "licenseDeclared": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:cargo/r-efi@7.2.0"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-cargo-238",
+      "name": "radium",
+      "versionInfo": "0.7.0",
+      "licenseDeclared": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:cargo/radium@0.7.0"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-cargo-239",
+      "name": "rand",
+      "versionInfo": "0.8.8",
+      "licenseDeclared": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:cargo/rand@0.8.8"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-cargo-240",
+      "name": "rand",
+      "versionInfo": "0.10.4",
+      "licenseDeclared": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:cargo/rand@0.10.4"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-cargo-241",
+      "name": "rand_chacha",
+      "versionInfo": "0.3.1",
+      "licenseDeclared": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:cargo/rand_chacha@0.3.1"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-cargo-242",
+      "name": "rand_chacha",
+      "versionInfo": "0.9.0",
+      "licenseDeclared": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:cargo/rand_chacha@0.9.0"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-cargo-243",
+      "name": "rand_core",
+      "versionInfo": "0.6.4",
+      "licenseDeclared": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:cargo/rand_core@0.6.4"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-cargo-244",
+      "name": "rand_core",
+      "versionInfo": "0.9.5",
+      "licenseDeclared": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:cargo/rand_core@0.9.5"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-cargo-245",
+      "name": "rand_core",
+      "versionInfo": "0.10.1",
+      "licenseDeclared": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:cargo/rand_core@0.10.1"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-cargo-246",
+      "name": "rand_xorshift",
+      "versionInfo": "0.5.0",
+      "licenseDeclared": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:cargo/rand_xorshift@0.5.0"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-cargo-247",
+      "name": "range-set",
+      "versionInfo": "0.1.1",
+      "licenseDeclared": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:cargo/range-set@0.1.1"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-cargo-248",
+      "name": "range-traits",
+      "versionInfo": "0.3.2",
+      "licenseDeclared": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:cargo/range-traits@0.3.2"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-cargo-249",
+      "name": "rasn",
+      "versionInfo": "0.28.15",
+      "licenseDeclared": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:cargo/rasn@0.28.15"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-cargo-250",
+      "name": "rasn-cms",
+      "versionInfo": "0.28.15",
+      "licenseDeclared": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:cargo/rasn-cms@0.28.15"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-cargo-251",
+      "name": "rasn-derive",
+      "versionInfo": "0.28.15",
+      "licenseDeclared": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:cargo/rasn-derive@0.28.15"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-cargo-252",
+      "name": "rasn-derive-impl",
+      "versionInfo": "0.28.15",
+      "licenseDeclared": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:cargo/rasn-derive-impl@0.28.15"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-cargo-253",
+      "name": "rasn-ocsp",
+      "versionInfo": "0.28.15",
+      "licenseDeclared": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:cargo/rasn-ocsp@0.28.15"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-cargo-254",
+      "name": "rasn-pkix",
+      "versionInfo": "0.28.15",
+      "licenseDeclared": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:cargo/rasn-pkix@0.28.15"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-cargo-255",
+      "name": "ref-cast",
+      "versionInfo": "1.0.27",
+      "licenseDeclared": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:cargo/ref-cast@1.0.27"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-cargo-256",
+      "name": "ref-cast-impl",
+      "versionInfo": "1.0.27",
+      "licenseDeclared": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:cargo/ref-cast-impl@1.0.27"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-cargo-257",
+      "name": "regex",
+      "versionInfo": "1.13.2",
+      "licenseDeclared": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:cargo/regex@1.13.2"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-cargo-258",
+      "name": "regex-automata",
+      "versionInfo": "0.4.19",
+      "licenseDeclared": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:cargo/regex-automata@0.4.19"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-cargo-259",
+      "name": "regex-syntax",
+      "versionInfo": "0.8.12",
+      "licenseDeclared": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:cargo/regex-syntax@0.8.12"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-cargo-260",
+      "name": "rfc6979",
+      "versionInfo": "0.6.0",
+      "licenseDeclared": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:cargo/rfc6979@0.6.0"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-cargo-261",
+      "name": "riff",
+      "versionInfo": "2.0.0",
+      "licenseDeclared": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:cargo/riff@2.0.0"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-cargo-262",
+      "name": "rsa",
+      "versionInfo": "0.9.10",
+      "licenseDeclared": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:cargo/rsa@0.9.10"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-cargo-263",
+      "name": "rustc_version",
+      "versionInfo": "0.4.1",
+      "licenseDeclared": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:cargo/rustc_version@0.4.1"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-cargo-264",
+      "name": "rusticata-macros",
+      "versionInfo": "4.1.0",
+      "licenseDeclared": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:cargo/rusticata-macros@4.1.0"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-cargo-265",
+      "name": "rustix",
+      "versionInfo": "1.1.6",
+      "licenseDeclared": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:cargo/rustix@1.1.6"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-cargo-266",
+      "name": "rustversion",
+      "versionInfo": "1.0.23",
+      "licenseDeclared": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:cargo/rustversion@1.0.23"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-cargo-267",
+      "name": "rusty-fork",
+      "versionInfo": "0.3.1",
+      "licenseDeclared": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:cargo/rusty-fork@0.3.1"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-cargo-268",
+      "name": "salsa20",
+      "versionInfo": "0.10.2",
+      "licenseDeclared": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:cargo/salsa20@0.10.2"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-cargo-269",
+      "name": "schemars",
+      "versionInfo": "0.9.0",
+      "licenseDeclared": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:cargo/schemars@0.9.0"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-cargo-270",
+      "name": "schemars",
+      "versionInfo": "1.2.3",
+      "licenseDeclared": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:cargo/schemars@1.2.3"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-cargo-271",
+      "name": "scrypt",
+      "versionInfo": "0.11.0",
+      "licenseDeclared": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:cargo/scrypt@0.11.0"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-cargo-272",
+      "name": "sec1",
+      "versionInfo": "0.8.1",
+      "licenseDeclared": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:cargo/sec1@0.8.1"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-cargo-273",
+      "name": "semver",
+      "versionInfo": "1.0.28",
+      "licenseDeclared": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:cargo/semver@1.0.28"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-cargo-274",
+      "name": "serde",
+      "versionInfo": "1.0.230",
+      "licenseDeclared": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:cargo/serde@1.0.230"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-cargo-275",
+      "name": "serde-transcode",
+      "versionInfo": "1.2.0",
+      "licenseDeclared": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:cargo/serde-transcode@1.2.0"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-cargo-276",
+      "name": "serde-wasm-bindgen",
+      "versionInfo": "0.6.5",
+      "licenseDeclared": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:cargo/serde-wasm-bindgen@0.6.5"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-cargo-277",
+      "name": "serde_bytes",
+      "versionInfo": "0.11.19",
+      "licenseDeclared": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:cargo/serde_bytes@0.11.19"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-cargo-278",
+      "name": "serde_core",
+      "versionInfo": "1.0.230",
+      "licenseDeclared": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:cargo/serde_core@1.0.230"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-cargo-279",
+      "name": "serde_derive",
+      "versionInfo": "1.0.230",
+      "licenseDeclared": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:cargo/serde_derive@1.0.230"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-cargo-280",
+      "name": "serde_json",
+      "versionInfo": "1.0.157",
+      "licenseDeclared": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:cargo/serde_json@1.0.157"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-cargo-281",
+      "name": "serde_spanned",
+      "versionInfo": "1.1.3",
+      "licenseDeclared": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:cargo/serde_spanned@1.1.3"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-cargo-282",
+      "name": "serde_with",
+      "versionInfo": "3.25.0",
+      "licenseDeclared": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:cargo/serde_with@3.25.0"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-cargo-283",
+      "name": "serde_with_macros",
+      "versionInfo": "3.25.0",
+      "licenseDeclared": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:cargo/serde_with_macros@3.25.0"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-cargo-284",
+      "name": "serdect",
+      "versionInfo": "0.4.3",
+      "licenseDeclared": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:cargo/serdect@0.4.3"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-cargo-285",
+      "name": "sha1",
+      "versionInfo": "0.11.0",
+      "licenseDeclared": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:cargo/sha1@0.11.0"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-cargo-286",
+      "name": "sha2",
+      "versionInfo": "0.10.9",
+      "licenseDeclared": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:cargo/sha2@0.10.9"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-cargo-287",
+      "name": "sha2",
+      "versionInfo": "0.11.3",
+      "licenseDeclared": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:cargo/sha2@0.11.3"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-cargo-288",
+      "name": "shlex",
+      "versionInfo": "2.0.1",
+      "licenseDeclared": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:cargo/shlex@2.0.1"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-cargo-289",
+      "name": "signature",
+      "versionInfo": "2.2.0",
+      "licenseDeclared": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:cargo/signature@2.2.0"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-cargo-290",
+      "name": "signature",
+      "versionInfo": "3.0.0",
+      "licenseDeclared": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:cargo/signature@3.0.0"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-cargo-291",
+      "name": "simd-adler32",
+      "versionInfo": "0.3.10",
+      "licenseDeclared": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:cargo/simd-adler32@0.3.10"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-cargo-292",
+      "name": "slab",
+      "versionInfo": "0.4.12",
+      "licenseDeclared": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:cargo/slab@0.4.12"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-cargo-293",
+      "name": "smallvec",
+      "versionInfo": "1.16.6",
+      "licenseDeclared": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:cargo/smallvec@1.16.6"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-cargo-294",
+      "name": "snafu",
+      "versionInfo": "0.8.9",
+      "licenseDeclared": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:cargo/snafu@0.8.9"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-cargo-295",
+      "name": "snafu-derive",
+      "versionInfo": "0.8.9",
+      "licenseDeclared": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:cargo/snafu-derive@0.8.9"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-cargo-296",
+      "name": "spin",
+      "versionInfo": "0.9.9",
+      "licenseDeclared": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:cargo/spin@0.9.9"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-cargo-297",
+      "name": "spki",
+      "versionInfo": "0.7.3",
+      "licenseDeclared": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:cargo/spki@0.7.3"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-cargo-298",
+      "name": "spki",
+      "versionInfo": "0.8.1",
+      "licenseDeclared": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:cargo/spki@0.8.1"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-cargo-299",
+      "name": "stable_deref_trait",
+      "versionInfo": "1.2.1",
+      "licenseDeclared": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:cargo/stable_deref_trait@1.2.1"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-cargo-300",
+      "name": "static-iref",
+      "versionInfo": "3.0.0",
+      "licenseDeclared": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:cargo/static-iref@3.0.0"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-cargo-301",
+      "name": "static-regular-grammar",
+      "versionInfo": "2.0.2",
+      "licenseDeclared": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:cargo/static-regular-grammar@2.0.2"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-cargo-302",
+      "name": "strsim",
+      "versionInfo": "0.11.1",
+      "licenseDeclared": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:cargo/strsim@0.11.1"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-cargo-303",
+      "name": "subtle",
+      "versionInfo": "2.6.1",
+      "licenseDeclared": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:cargo/subtle@2.6.1"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-cargo-304",
+      "name": "syn",
+      "versionInfo": "1.0.109",
+      "licenseDeclared": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:cargo/syn@1.0.109"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-cargo-305",
+      "name": "syn",
+      "versionInfo": "2.0.119",
+      "licenseDeclared": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:cargo/syn@2.0.119"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-cargo-306",
+      "name": "syn",
+      "versionInfo": "3.0.10",
+      "licenseDeclared": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:cargo/syn@3.0.10"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-cargo-307",
+      "name": "synstructure",
+      "versionInfo": "0.13.2",
+      "licenseDeclared": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:cargo/synstructure@0.13.2"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-cargo-308",
+      "name": "synstructure",
+      "versionInfo": "0.14.0",
+      "licenseDeclared": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:cargo/synstructure@0.14.0"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-cargo-309",
+      "name": "tap",
+      "versionInfo": "1.0.1",
+      "licenseDeclared": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:cargo/tap@1.0.1"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-cargo-310",
+      "name": "tempfile",
+      "versionInfo": "3.27.0",
+      "licenseDeclared": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:cargo/tempfile@3.27.0"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-cargo-311",
+      "name": "thiserror",
+      "versionInfo": "1.0.69",
+      "licenseDeclared": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:cargo/thiserror@1.0.69"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-cargo-312",
+      "name": "thiserror",
+      "versionInfo": "2.0.21",
+      "licenseDeclared": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:cargo/thiserror@2.0.21"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-cargo-313",
+      "name": "thiserror-impl",
+      "versionInfo": "1.0.69",
+      "licenseDeclared": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:cargo/thiserror-impl@1.0.69"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-cargo-314",
+      "name": "thiserror-impl",
+      "versionInfo": "2.0.21",
+      "licenseDeclared": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:cargo/thiserror-impl@2.0.21"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-cargo-315",
+      "name": "time",
+      "versionInfo": "0.3.55",
+      "licenseDeclared": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:cargo/time@0.3.55"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-cargo-316",
+      "name": "time-core",
+      "versionInfo": "0.1.9",
+      "licenseDeclared": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:cargo/time-core@0.1.9"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-cargo-317",
+      "name": "time-macros",
+      "versionInfo": "0.2.32",
+      "licenseDeclared": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:cargo/time-macros@0.2.32"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-cargo-318",
+      "name": "tinystr",
+      "versionInfo": "0.8.5",
+      "licenseDeclared": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:cargo/tinystr@0.8.5"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-cargo-319",
+      "name": "tinyvec",
+      "versionInfo": "1.13.3",
+      "licenseDeclared": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:cargo/tinyvec@1.13.3"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-cargo-320",
+      "name": "tokio",
+      "versionInfo": "1.54.1",
+      "licenseDeclared": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:cargo/tokio@1.54.1"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-cargo-321",
+      "name": "toml",
+      "versionInfo": "1.2.3+spec-1.1.0",
+      "licenseDeclared": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:cargo/toml@1.2.3+spec-1.1.0"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-cargo-322",
+      "name": "toml_datetime",
+      "versionInfo": "1.1.3+spec-1.1.0",
+      "licenseDeclared": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:cargo/toml_datetime@1.1.3+spec-1.1.0"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-cargo-323",
+      "name": "toml_edit",
+      "versionInfo": "0.25.21+spec-1.1.0",
+      "licenseDeclared": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:cargo/toml_edit@0.25.21+spec-1.1.0"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-cargo-324",
+      "name": "toml_parser",
+      "versionInfo": "1.1.7+spec-1.1.0",
+      "licenseDeclared": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:cargo/toml_parser@1.1.7+spec-1.1.0"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-cargo-325",
+      "name": "toml_writer",
+      "versionInfo": "1.2.0+spec-1.1.0",
+      "licenseDeclared": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:cargo/toml_writer@1.2.0+spec-1.1.0"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-cargo-326",
+      "name": "traitful",
+      "versionInfo": "0.3.0",
+      "licenseDeclared": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:cargo/traitful@0.3.0"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-cargo-327",
+      "name": "typed-path",
+      "versionInfo": "0.13.0",
+      "licenseDeclared": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:cargo/typed-path@0.13.0"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-cargo-328",
+      "name": "typenum",
+      "versionInfo": "1.20.1",
+      "licenseDeclared": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:cargo/typenum@1.20.1"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-cargo-329",
+      "name": "unarray",
+      "versionInfo": "0.1.4",
+      "licenseDeclared": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:cargo/unarray@0.1.4"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-cargo-330",
+      "name": "unicode-ident",
+      "versionInfo": "1.0.27",
+      "licenseDeclared": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:cargo/unicode-ident@1.0.27"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-cargo-331",
+      "name": "url",
+      "versionInfo": "2.5.9",
+      "licenseDeclared": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:cargo/url@2.5.9"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-cargo-332",
+      "name": "utf8-decode",
+      "versionInfo": "1.0.1",
+      "licenseDeclared": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:cargo/utf8-decode@1.0.1"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-cargo-333",
+      "name": "utf8_iter",
+      "versionInfo": "1.1.0",
+      "licenseDeclared": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:cargo/utf8_iter@1.1.0"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-cargo-334",
+      "name": "utf8parse",
+      "versionInfo": "0.2.2",
+      "licenseDeclared": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:cargo/utf8parse@0.2.2"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-cargo-335",
+      "name": "utf_types",
+      "versionInfo": "1.0.0",
+      "licenseDeclared": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:cargo/utf_types@1.0.0"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-cargo-336",
+      "name": "uuid",
+      "versionInfo": "1.29.3",
+      "licenseDeclared": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:cargo/uuid@1.29.3"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-cargo-337",
+      "name": "version_check",
+      "versionInfo": "0.9.5",
+      "licenseDeclared": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:cargo/version_check@0.9.5"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-cargo-338",
+      "name": "wait-timeout",
+      "versionInfo": "0.2.1",
+      "licenseDeclared": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:cargo/wait-timeout@0.2.1"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-cargo-339",
+      "name": "wasi",
+      "versionInfo": "0.11.1+wasi-snapshot-preview1",
+      "licenseDeclared": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:cargo/wasi@0.11.1+wasi-snapshot-preview1"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-cargo-340",
+      "name": "wasip2",
+      "versionInfo": "1.0.4+wasi-0.2.12",
+      "licenseDeclared": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:cargo/wasip2@1.0.4+wasi-0.2.12"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-cargo-341",
+      "name": "wasm-bindgen",
+      "versionInfo": "0.2.130",
+      "licenseDeclared": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:cargo/wasm-bindgen@0.2.130"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-cargo-342",
+      "name": "wasm-bindgen-futures",
+      "versionInfo": "0.4.80",
+      "licenseDeclared": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:cargo/wasm-bindgen-futures@0.4.80"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-cargo-343",
+      "name": "wasm-bindgen-macro",
+      "versionInfo": "0.2.130",
+      "licenseDeclared": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:cargo/wasm-bindgen-macro@0.2.130"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-cargo-344",
+      "name": "wasm-bindgen-macro-support",
+      "versionInfo": "0.2.130",
+      "licenseDeclared": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:cargo/wasm-bindgen-macro-support@0.2.130"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-cargo-345",
+      "name": "wasm-bindgen-shared",
+      "versionInfo": "0.2.130",
+      "licenseDeclared": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:cargo/wasm-bindgen-shared@0.2.130"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-cargo-346",
+      "name": "web-sys",
+      "versionInfo": "0.3.107",
+      "licenseDeclared": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:cargo/web-sys@0.3.107"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-cargo-347",
+      "name": "web-time",
+      "versionInfo": "1.1.0",
+      "licenseDeclared": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:cargo/web-time@1.1.0"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-cargo-348",
+      "name": "windows-core",
+      "versionInfo": "0.62.2",
+      "licenseDeclared": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:cargo/windows-core@0.62.2"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-cargo-349",
+      "name": "windows-implement",
+      "versionInfo": "0.60.2",
+      "licenseDeclared": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:cargo/windows-implement@0.60.2"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-cargo-350",
+      "name": "windows-interface",
+      "versionInfo": "0.59.3",
+      "licenseDeclared": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:cargo/windows-interface@0.59.3"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-cargo-351",
+      "name": "windows-link",
+      "versionInfo": "0.2.1",
+      "licenseDeclared": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:cargo/windows-link@0.2.1"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-cargo-352",
+      "name": "windows-result",
+      "versionInfo": "0.4.1",
+      "licenseDeclared": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:cargo/windows-result@0.4.1"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-cargo-353",
+      "name": "windows-strings",
+      "versionInfo": "0.5.1",
+      "licenseDeclared": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:cargo/windows-strings@0.5.1"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-cargo-354",
+      "name": "windows-sys",
+      "versionInfo": "0.61.2",
+      "licenseDeclared": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:cargo/windows-sys@0.61.2"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-cargo-355",
+      "name": "winnow",
+      "versionInfo": "1.0.5",
+      "licenseDeclared": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:cargo/winnow@1.0.5"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-cargo-356",
+      "name": "wit-bindgen",
+      "versionInfo": "0.57.1",
+      "licenseDeclared": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:cargo/wit-bindgen@0.57.1"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-cargo-357",
+      "name": "wnaf",
+      "versionInfo": "0.14.1",
+      "licenseDeclared": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:cargo/wnaf@0.14.1"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-cargo-358",
+      "name": "writeable",
+      "versionInfo": "0.6.4",
+      "licenseDeclared": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:cargo/writeable@0.6.4"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-cargo-359",
+      "name": "wyz",
+      "versionInfo": "0.5.1",
+      "licenseDeclared": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:cargo/wyz@0.5.1"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-cargo-360",
+      "name": "x509-parser",
+      "versionInfo": "0.18.1",
+      "licenseDeclared": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:cargo/x509-parser@0.18.1"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-cargo-361",
+      "name": "xml-no-std",
+      "versionInfo": "0.8.26",
+      "licenseDeclared": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:cargo/xml-no-std@0.8.26"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-cargo-362",
+      "name": "yoke",
+      "versionInfo": "0.8.4",
+      "licenseDeclared": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:cargo/yoke@0.8.4"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-cargo-363",
+      "name": "yoke-derive",
+      "versionInfo": "0.8.4",
+      "licenseDeclared": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:cargo/yoke-derive@0.8.4"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-cargo-364",
+      "name": "zerocopy",
+      "versionInfo": "0.8.66",
+      "licenseDeclared": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:cargo/zerocopy@0.8.66"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-cargo-365",
+      "name": "zerocopy-derive",
+      "versionInfo": "0.8.66",
+      "licenseDeclared": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:cargo/zerocopy-derive@0.8.66"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-cargo-366",
+      "name": "zerofrom",
+      "versionInfo": "0.1.8",
+      "licenseDeclared": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:cargo/zerofrom@0.1.8"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-cargo-367",
+      "name": "zerofrom-derive",
+      "versionInfo": "0.1.8",
+      "licenseDeclared": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:cargo/zerofrom-derive@0.1.8"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-cargo-368",
+      "name": "zeroize",
+      "versionInfo": "1.9.2",
+      "licenseDeclared": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:cargo/zeroize@1.9.2"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-cargo-369",
+      "name": "zeroize_derive",
+      "versionInfo": "1.5.0",
+      "licenseDeclared": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:cargo/zeroize_derive@1.5.0"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-cargo-370",
+      "name": "zerotrie",
+      "versionInfo": "0.2.5",
+      "licenseDeclared": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:cargo/zerotrie@0.2.5"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-cargo-371",
+      "name": "zerovec",
+      "versionInfo": "0.11.9",
+      "licenseDeclared": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:cargo/zerovec@0.11.9"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-cargo-372",
+      "name": "zerovec-derive",
+      "versionInfo": "0.11.7",
+      "licenseDeclared": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:cargo/zerovec-derive@0.11.7"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-cargo-373",
+      "name": "zip",
+      "versionInfo": "9.9.0",
+      "licenseDeclared": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:cargo/zip@9.9.0"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-cargo-374",
+      "name": "zlib-rs",
+      "versionInfo": "0.6.9",
+      "licenseDeclared": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:cargo/zlib-rs@0.6.9"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-cargo-375",
+      "name": "zmij",
+      "versionInfo": "1.0.23",
+      "licenseDeclared": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:cargo/zmij@1.0.23"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-cargo-376",
+      "name": "zune-core",
+      "versionInfo": "0.5.4",
+      "licenseDeclared": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:cargo/zune-core@0.5.4"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-cargo-377",
+      "name": "zune-jpeg",
+      "versionInfo": "0.5.15",
+      "licenseDeclared": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:cargo/zune-jpeg@0.5.15"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-npm-378",
+      "name": "cryptolens-browser-lab",
+      "versionInfo": "0.2.0",
+      "licenseDeclared": "MIT",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:npm/cryptolens-browser-lab@0.2.0"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-npm-379",
+      "name": "@protobufjs/aspromise",
+      "versionInfo": "1.1.2",
+      "licenseDeclared": "BSD-3-Clause",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:npm/@protobufjs/aspromise@1.1.2"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-npm-380",
+      "name": "@protobufjs/base64",
+      "versionInfo": "1.1.2",
+      "licenseDeclared": "BSD-3-Clause",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:npm/@protobufjs/base64@1.1.2"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-npm-381",
+      "name": "@protobufjs/codegen",
+      "versionInfo": "2.0.5",
+      "licenseDeclared": "BSD-3-Clause",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:npm/@protobufjs/codegen@2.0.5"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-npm-382",
+      "name": "@protobufjs/eventemitter",
+      "versionInfo": "1.1.1",
+      "licenseDeclared": "BSD-3-Clause",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:npm/@protobufjs/eventemitter@1.1.1"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-npm-383",
+      "name": "@protobufjs/fetch",
+      "versionInfo": "1.1.1",
+      "licenseDeclared": "BSD-3-Clause",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:npm/@protobufjs/fetch@1.1.1"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-npm-384",
+      "name": "@protobufjs/float",
+      "versionInfo": "1.0.2",
+      "licenseDeclared": "BSD-3-Clause",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:npm/@protobufjs/float@1.0.2"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-npm-385",
+      "name": "@protobufjs/path",
+      "versionInfo": "1.1.2",
+      "licenseDeclared": "BSD-3-Clause",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:npm/@protobufjs/path@1.1.2"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-npm-386",
+      "name": "@protobufjs/pool",
+      "versionInfo": "1.1.0",
+      "licenseDeclared": "BSD-3-Clause",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:npm/@protobufjs/pool@1.1.0"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-npm-387",
+      "name": "@protobufjs/utf8",
+      "versionInfo": "1.1.2",
+      "licenseDeclared": "BSD-3-Clause",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:npm/@protobufjs/utf8@1.1.2"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-npm-388",
+      "name": "@types/node",
+      "versionInfo": "26.6.12",
+      "licenseDeclared": "MIT",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:npm/@types/node@26.6.12"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-npm-389",
+      "name": "@typescript/typescript-aix-ppc64",
+      "versionInfo": "7.0.2",
+      "licenseDeclared": "Apache-2.0",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:npm/@typescript/typescript-aix-ppc64@7.0.2"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-npm-390",
+      "name": "@typescript/typescript-darwin-arm64",
+      "versionInfo": "7.0.2",
+      "licenseDeclared": "Apache-2.0",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:npm/@typescript/typescript-darwin-arm64@7.0.2"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-npm-391",
+      "name": "@typescript/typescript-darwin-x64",
+      "versionInfo": "7.0.2",
+      "licenseDeclared": "Apache-2.0",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:npm/@typescript/typescript-darwin-x64@7.0.2"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-npm-392",
+      "name": "@typescript/typescript-freebsd-arm64",
+      "versionInfo": "7.0.2",
+      "licenseDeclared": "Apache-2.0",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:npm/@typescript/typescript-freebsd-arm64@7.0.2"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-npm-393",
+      "name": "@typescript/typescript-freebsd-x64",
+      "versionInfo": "7.0.2",
+      "licenseDeclared": "Apache-2.0",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:npm/@typescript/typescript-freebsd-x64@7.0.2"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-npm-394",
+      "name": "@typescript/typescript-linux-arm",
+      "versionInfo": "7.0.2",
+      "licenseDeclared": "Apache-2.0",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:npm/@typescript/typescript-linux-arm@7.0.2"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-npm-395",
+      "name": "@typescript/typescript-linux-arm64",
+      "versionInfo": "7.0.2",
+      "licenseDeclared": "Apache-2.0",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:npm/@typescript/typescript-linux-arm64@7.0.2"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-npm-396",
+      "name": "@typescript/typescript-linux-loong64",
+      "versionInfo": "7.0.2",
+      "licenseDeclared": "Apache-2.0",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:npm/@typescript/typescript-linux-loong64@7.0.2"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-npm-397",
+      "name": "@typescript/typescript-linux-mips64el",
+      "versionInfo": "7.0.2",
+      "licenseDeclared": "Apache-2.0",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:npm/@typescript/typescript-linux-mips64el@7.0.2"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-npm-398",
+      "name": "@typescript/typescript-linux-ppc64",
+      "versionInfo": "7.0.2",
+      "licenseDeclared": "Apache-2.0",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:npm/@typescript/typescript-linux-ppc64@7.0.2"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-npm-399",
+      "name": "@typescript/typescript-linux-riscv64",
+      "versionInfo": "7.0.2",
+      "licenseDeclared": "Apache-2.0",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:npm/@typescript/typescript-linux-riscv64@7.0.2"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-npm-400",
+      "name": "@typescript/typescript-linux-s390x",
+      "versionInfo": "7.0.2",
+      "licenseDeclared": "Apache-2.0",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:npm/@typescript/typescript-linux-s390x@7.0.2"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-npm-401",
+      "name": "@typescript/typescript-linux-x64",
+      "versionInfo": "7.0.2",
+      "licenseDeclared": "Apache-2.0",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:npm/@typescript/typescript-linux-x64@7.0.2"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-npm-402",
+      "name": "@typescript/typescript-netbsd-arm64",
+      "versionInfo": "7.0.2",
+      "licenseDeclared": "Apache-2.0",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:npm/@typescript/typescript-netbsd-arm64@7.0.2"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-npm-403",
+      "name": "@typescript/typescript-netbsd-x64",
+      "versionInfo": "7.0.2",
+      "licenseDeclared": "Apache-2.0",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:npm/@typescript/typescript-netbsd-x64@7.0.2"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-npm-404",
+      "name": "@typescript/typescript-openbsd-arm64",
+      "versionInfo": "7.0.2",
+      "licenseDeclared": "Apache-2.0",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:npm/@typescript/typescript-openbsd-arm64@7.0.2"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-npm-405",
+      "name": "@typescript/typescript-openbsd-x64",
+      "versionInfo": "7.0.2",
+      "licenseDeclared": "Apache-2.0",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:npm/@typescript/typescript-openbsd-x64@7.0.2"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-npm-406",
+      "name": "@typescript/typescript-sunos-x64",
+      "versionInfo": "7.0.2",
+      "licenseDeclared": "Apache-2.0",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:npm/@typescript/typescript-sunos-x64@7.0.2"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-npm-407",
+      "name": "@typescript/typescript-win32-arm64",
+      "versionInfo": "7.0.2",
+      "licenseDeclared": "Apache-2.0",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:npm/@typescript/typescript-win32-arm64@7.0.2"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-npm-408",
+      "name": "@typescript/typescript-win32-x64",
+      "versionInfo": "7.0.2",
+      "licenseDeclared": "Apache-2.0",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:npm/@typescript/typescript-win32-x64@7.0.2"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-npm-409",
+      "name": "flatbuffers",
+      "versionInfo": "25.9.23",
+      "licenseDeclared": "Apache-2.0",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:npm/flatbuffers@25.9.23"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-npm-410",
+      "name": "guid-typescript",
+      "versionInfo": "1.0.9",
+      "licenseDeclared": "ISC",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:npm/guid-typescript@1.0.9"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-npm-411",
+      "name": "long",
+      "versionInfo": "5.3.2",
+      "licenseDeclared": "Apache-2.0",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:npm/long@5.3.2"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-npm-412",
+      "name": "onnxruntime-common",
+      "versionInfo": "1.31.1",
+      "licenseDeclared": "MIT",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:npm/onnxruntime-common@1.31.1"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-npm-413",
+      "name": "onnxruntime-web",
+      "versionInfo": "1.31.1",
+      "licenseDeclared": "MIT",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:npm/onnxruntime-web@1.31.1"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-npm-414",
+      "name": "platform",
+      "versionInfo": "1.3.6",
+      "licenseDeclared": "MIT",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:npm/platform@1.3.6"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-npm-415",
+      "name": "playwright-core",
+      "versionInfo": "1.66.0",
+      "licenseDeclared": "Apache-2.0",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:npm/playwright-core@1.66.0"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-npm-416",
+      "name": "protobufjs",
+      "versionInfo": "7.6.6",
+      "licenseDeclared": "BSD-3-Clause",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:npm/protobufjs@7.6.6"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-npm-417",
+      "name": "typescript",
+      "versionInfo": "7.0.2",
+      "licenseDeclared": "Apache-2.0",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:npm/typescript@7.0.2"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-npm-418",
+      "name": "undici-types",
+      "versionInfo": "8.9.0",
+      "licenseDeclared": "MIT",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:npm/undici-types@8.9.0"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-pypi-419",
+      "name": "attrs",
+      "versionInfo": "26.1.0",
+      "licenseDeclared": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:pypi/attrs@26.1.0"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-pypi-420",
+      "name": "c2pa-python",
+      "versionInfo": "0.39.1",
+      "licenseDeclared": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:pypi/c2pa-python@0.39.1"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-pypi-421",
+      "name": "cryptography",
+      "versionInfo": "51.0.1",
+      "licenseDeclared": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:pypi/cryptography@51.0.1"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-pypi-422",
+      "name": "hypothesis",
+      "versionInfo": "6.170.32",
+      "licenseDeclared": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:pypi/hypothesis@6.170.32"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-pypi-423",
+      "name": "jsonschema",
+      "versionInfo": "4.26.0",
+      "licenseDeclared": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:pypi/jsonschema@4.26.0"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-pypi-424",
+      "name": "numpy",
+      "versionInfo": "2.5.5",
+      "licenseDeclared": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:pypi/numpy@2.5.5"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-pypi-425",
+      "name": "onnx",
+      "versionInfo": "1.23.2",
+      "licenseDeclared": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:pypi/onnx@1.23.2"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-pypi-426",
+      "name": "onnxruntime",
+      "versionInfo": "1.32.0",
+      "licenseDeclared": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:pypi/onnxruntime@1.32.0"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-pypi-427",
+      "name": "opencv-python-headless",
+      "versionInfo": "5.1.0.95",
+      "licenseDeclared": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:pypi/opencv-python-headless@5.1.0.95"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-pypi-428",
+      "name": "pillow",
+      "versionInfo": "13.0.0",
+      "licenseDeclared": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:pypi/pillow@13.0.0"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-pypi-429",
+      "name": "pytest",
+      "versionInfo": "9.2.0",
+      "licenseDeclared": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:pypi/pytest@9.2.0"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-pypi-430",
+      "name": "pytest-cov",
+      "versionInfo": "7.1.0",
+      "licenseDeclared": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:pypi/pytest-cov@7.1.0"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-pypi-431",
+      "name": "PyYAML",
+      "versionInfo": "6.0.4",
+      "licenseDeclared": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:pypi/PyYAML@6.0.4"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-pypi-432",
+      "name": "requests",
+      "versionInfo": "2.34.2",
+      "licenseDeclared": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:pypi/requests@2.34.2"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-pypi-433",
+      "name": "scikit-learn",
+      "versionInfo": "1.9.1",
+      "licenseDeclared": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:pypi/scikit-learn@1.9.1"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-pypi-434",
+      "name": "scipy",
+      "versionInfo": "1.18.1",
+      "licenseDeclared": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:pypi/scipy@1.18.1"
+        }
+      ]
+    }
+  ]
+}

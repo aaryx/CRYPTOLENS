@@ -1,0 +1,45 @@
+{
+  "schema_version": "cryptolens.mission_verification_evidence.v1",
+  "mission": "Mission 11 — BASTION",
+  "product_version": "v0.3.0-preview",
+  "verified_at_utc": "2026-12-15T05:16:32Z",
+  "base_commit_before_m11": "4ef8b26e32e42c89cf9c969d5aa87ba5ba5216bc",
+  "gates": {
+    "cargo_fmt_check": "PASS",
+    "cargo_clippy_strict": "PASS (-D warnings)",
+    "rust_workspace_tests": { "passed": 250, "failed": 0 },
+    "python_pytest_suite": {
+      "passed": 609,
+      "failed": 0,
+      "skipped": 0,
+      "statements": 5063,
+      "branches": 1802,
+      "branch_coverage_pct": 89
+    },
+    "skill_integrity_validation": { "total": 71, "passed": 71, "failed": 0, "warnings": 1 },
+    "skill_activation_routing": { "scenarios": 12, "all_passed": true },
+    "security_mutation_campaign": { "killed": 12, "survived": 0, "kill_rate": 1.0 },
+    "mv3_extension_audit": { "passed": true, "scanned_files": 22 },
+    "ts_security_tests": { "passed": true, "checks": 5 },
+    "chromium_mv3_e2e": { "passed": true, "external_requests_count": 0 },
+    "mv3_footprint_reduction": {
+      "m10_unpacked_bytes": 101417516,
+      "m11_unpacked_bytes": 50810238,
+      "reduction_pct": 49.9,
+      "m10_zip_bytes": 26160195,
+      "m11_zip_bytes": 13438808
+    },
+    "fuzz_targets_compiled": 9,
+    "differential_parity": { "cases_passed": 6, "all_passed": true },
+    "endurance_win32_rss": { "net_rss_delta_mb": 0.84, "leftover_temp_files": 0 },
+    "sbom_spdx_packages": 434,
+    "npm_audit_vulnerabilities": 0,
+    "unsuppressed_rustsec": [
+      "RUSTSEC-2023-0071 (rsa 0.9.10 vulnerability via c2pa)",
+      "RUSTSEC-2026-0543 (chrono 0.4.45 unmaintained)",
+      "RUSTSEC-2024-0370 (proc-macro-error 1.0.4 compile-time unmaintained)"
+    ],
+    "hw_webgpu": "BLOCKED_NOT_VERIFIED",
+    "external_third_party_audit": "NOT_PERFORMED_SELF_REVIEW_ONLY"
+  }
+}

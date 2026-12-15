@@ -181,3 +181,25 @@ jobs:
                   assert cap["hardware_accelerated_verified"] is False
           print("Headless CI Chrome WASM, Video BMFF/C2PA & Zero-Hardware-GPU-Spoofing audit PASSED.")
           PY
+
+  macos-build-smoke:
+    name: macOS Build & Security Smoke (macos-latest)
+    runs-on: macos-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+
+      - name: Install Rust stable toolchain
+        uses: dtolnay/rust-toolchain@d915a31d3cb64096b97269d1c7dd6373c82e7d31
+        with:
+          toolchain: stable
+          components: clippy
+
+      - name: Cache Cargo artifacts
+        uses: Swatinem/rust-cache@82a92a6e8fbeee089604da2575dc567ae9ddeaab
+
+      - name: Compile workspace and run BASTION P0 & CLI security smoke tests on macOS
+        run: |
+          cargo clippy --workspace --all-targets -- -D warnings
+          cargo test -p cryptolens-engine --test bastion_p0_tdd --test bastion_properties
+          cargo test -p cryptolens-cli --test cli_acceptance_tdd

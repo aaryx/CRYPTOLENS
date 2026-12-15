@@ -1,0 +1,61 @@
+{
+  "schema_version": "cryptolens.build_provenance.v1",
+  "mission": "Mission 11 BASTION",
+  "product_version": "v0.3.0-preview",
+  "git_head_sha": "4ef8b26e32e42c89cf9c969d5aa87ba5ba5216bc",
+  "built_at_utc": "2026-12-15T05:06:56.079872+00:00",
+  "host_os": "Windows-11-10.0.26300-SP0",
+  "rustc_version": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+  "python_version": "3.14.3",
+  "extension_unpacked_bytes": 50810238,
+  "extension_file_count": 22,
+  "bit_for_bit_reproducibility_claimed": false,
+  "sbom_package_counts": {
+    "cargo_lock": 377,
+    "npm_lock": 41,
+    "pypi_ci_pins": 16,
+    "total": 434
+  },
+  "artifacts": [
+    {
+      "name": "cryptolens-mv3-extension-v0.3.0-preview.zip",
+      "size_bytes": 13438808,
+      "sha256": "f9720a6ca4e0079726e6d58fd987eab37fa0ebcab5f599f27777826d8034573a"
+    },
+    {
+      "name": "cryptolens-win32-v0.3.0-preview.exe",
+      "size_bytes": 17832960,
+      "sha256": "47a18dbd9a0483770203eb2badcc0c7a541a9db8e6cf59306137579ea17a5d5f"
+    },
+    {
+      "name": "LICENSE",
+      "size_bytes": 11558,
+      "sha256": "1eb85fc97224598dad1852b5d6483bbcf0aa8608790dcc657a5a2a761ae9c8c6"
+    },
+    {
+      "name": "NOTICE",
+      "size_bytes": 2658,
+      "sha256": "351558ac4275c4c632a95292b706ff712ca101df17b4b0de373c908230769243"
+    },
+    {
+      "name": "sbom-spdx-2.3.json",
+      "size_bytes": 188059,
+      "sha256": "ef6d6846aa3e997e5864d5ab8181eb958a455873b27622d650b582ef91c714f9"
+    },
+    {
+      "name": "SECURITY.md",
+      "size_bytes": 2675,
+      "sha256": "1f83173767d13b1250e9a04c89965c74dbb67be0f6a3d98a065cf44caa93ef4a"
+    },
+    {
+      "name": "SHA256SUMS.txt",
+      "size_bytes": 618,
+      "sha256": "ec10f430f392619b72185d0c5962d514fc84463270091eb2dacd5025975b0924"
+    },
+    {
+      "name": "THIRD_PARTY_NOTICES.md",
+      "size_bytes": 2926,
+      "sha256": "fa9466efa669f6252ca52b511f20d662823974d3b78f7bcc281cc0b720065bbf"
+    }
+  ]
+}
