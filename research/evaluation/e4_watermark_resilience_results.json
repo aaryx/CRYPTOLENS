@@ -1,0 +1,129 @@
+{
+  "schema_version": "cryptolens.m12_e4_watermark_resilience.v1",
+  "n_embedded_sources": 30,
+  "n_negative_controls": 30,
+  "frozen_logit_threshold": 5.794,
+  "negative_control_fp": 0,
+  "negative_control_fpr": 0.0,
+  "negative_control_fpr_cp95": [
+    0.0,
+    0.1157
+  ],
+  "negative_control_mean_margin": 0.2998,
+  "imperceptibility": {
+    "mean_psnr_db": 43.633,
+    "min_psnr_db": 38.729,
+    "mean_global_ssim_proxy": 0.99956
+  },
+  "latency_ms": {
+    "encode_median": 153.95,
+    "decode_median": 29.97
+  },
+  "summary_by_regime": {
+    "clean": {
+      "n": 30,
+      "detection_rate": 1.0,
+      "exact_locator_recovery_rate": 1.0,
+      "exact_recovery_boot_95_ci": [
+        1.0,
+        1.0
+      ],
+      "exact_recovery_clopper_95_ci": [
+        0.8843,
+        1.0
+      ],
+      "mean_margin": 10.4179,
+      "mean_ber": 0.0
+    },
+    "jpeg_q75": {
+      "n": 30,
+      "detection_rate": 0.9333,
+      "exact_locator_recovery_rate": 0.9333,
+      "exact_recovery_boot_95_ci": [
+        0.8333,
+        1.0
+      ],
+      "exact_recovery_clopper_95_ci": [
+        0.7793,
+        0.9918
+      ],
+      "mean_margin": 9.3512,
+      "mean_ber": 0.0
+    },
+    "jpeg_q50": {
+      "n": 30,
+      "detection_rate": 0.8333,
+      "exact_locator_recovery_rate": 0.8333,
+      "exact_recovery_boot_95_ci": [
+        0.7,
+        0.9667
+      ],
+      "exact_recovery_clopper_95_ci": [
+        0.6528,
+        0.9436
+      ],
+      "mean_margin": 8.1359,
+      "mean_ber": 0.0
+    },
+    "resize_75pct": {
+      "n": 30,
+      "detection_rate": 1.0,
+      "exact_locator_recovery_rate": 1.0,
+      "exact_recovery_boot_95_ci": [
+        1.0,
+        1.0
+      ],
+      "exact_recovery_clopper_95_ci": [
+        0.8843,
+        1.0
+      ],
+      "mean_margin": 10.4192,
+      "mean_ber": 0.0
+    },
+    "resize_1024px": {
+      "n": 30,
+      "detection_rate": 1.0,
+      "exact_locator_recovery_rate": 1.0,
+      "exact_recovery_boot_95_ci": [
+        1.0,
+        1.0
+      ],
+      "exact_recovery_clopper_95_ci": [
+        0.8843,
+        1.0
+      ],
+      "mean_margin": 10.3886,
+      "mean_ber": 0.0
+    },
+    "crop_center_50pct": {
+      "n": 30,
+      "detection_rate": 0.0,
+      "exact_locator_recovery_rate": 0.0,
+      "exact_recovery_boot_95_ci": [
+        0.0,
+        0.0
+      ],
+      "exact_recovery_clopper_95_ci": [
+        0.0,
+        0.1157
+      ],
+      "mean_margin": 0.4005,
+      "mean_ber": 0.39344
+    },
+    "gaussian_blur_1.5": {
+      "n": 30,
+      "detection_rate": 1.0,
+      "exact_locator_recovery_rate": 1.0,
+      "exact_recovery_boot_95_ci": [
+        1.0,
+        1.0
+      ],
+      "exact_recovery_clopper_95_ci": [
+        0.8843,
+        1.0
+      ],
+      "mean_margin": 10.4561,
+      "mean_ber": 0.0
+    }
+  }
+}

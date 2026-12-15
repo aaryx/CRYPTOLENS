@@ -1,0 +1,2268 @@
+{
+  "schema_version": "cryptolens.m12_e3_moving_video_results.v1",
+  "n_clusters": 12,
+  "n_clips": 72,
+  "calibrated_video_score_always_null": true,
+  "scene_aware_overall": {
+    "major_violation_rate": 0.02778,
+    "attack_mean_tiou": 0.3107,
+    "attack_tiou_boot95": [
+      0.2091,
+      0.4331
+    ],
+    "median_latency_ms": 696.05
+  },
+  "uniform_overall": {
+    "major_violation_rate": 0.01389,
+    "attack_mean_tiou": 0.1488,
+    "attack_tiou_boot95": [
+      0.0873,
+      0.2113
+    ],
+    "median_latency_ms": 632.72
+  },
+  "paired_tiou_wilcoxon_scene_vs_uniform": {
+    "n_clusters": 12,
+    "n_nonzero": 11,
+    "mean_diff": 0.161905,
+    "statistic": 4.0,
+    "p_value": 0.0068359375
+  },
+  "summary_by_variant_scene_aware": {
+    "attack_c2pa_signed_plus_splice": {
+      "n": 12,
+      "mvr": 0.1667,
+      "review_flag_rate": 0.0,
+      "abstention_rate": 0.0,
+      "vcf01_rate": 0.0,
+      "mean_tiou": 0.2703
+    },
+    "attack_temporal_frame_drop": {
+      "n": 12,
+      "mvr": 0.0,
+      "review_flag_rate": 0.0,
+      "abstention_rate": 0.0833,
+      "vcf01_rate": 0.0,
+      "mean_tiou": 0.3915
+    },
+    "attack_temporal_segment_splice": {
+      "n": 12,
+      "mvr": 0.0,
+      "review_flag_rate": 0.0,
+      "abstention_rate": 0.0,
+      "vcf01_rate": 0.0,
+      "mean_tiou": 0.2703
+    },
+    "benign_crf28_recompress": {
+      "n": 12,
+      "mvr": 0.0,
+      "review_flag_rate": 0.0,
+      "abstention_rate": 0.0833,
+      "vcf01_rate": 0.0,
+      "mean_tiou": null
+    },
+    "benign_exposure_fade": {
+      "n": 12,
+      "mvr": 0.0,
+      "review_flag_rate": 0.0,
+      "abstention_rate": 0.0833,
+      "vcf01_rate": 0.0,
+      "mean_tiou": null
+    },
+    "clean_natural_moving": {
+      "n": 12,
+      "mvr": 0.0,
+      "review_flag_rate": 0.0,
+      "abstention_rate": 0.0833,
+      "vcf01_rate": 0.0,
+      "mean_tiou": null
+    }
+  },
+  "raw_runs": {
+    "scene_aware": [
+      {
+        "cluster_id": "m12_vsrc_00",
+        "variant": "clean_natural_moving",
+        "is_attack": false,
+        "decision": "ABSENT_PROVENANCE_WITH_TEMPORAL_ANOMALY",
+        "abstained": false,
+        "calibrated_video_score_is_null": true,
+        "conflicts": [
+          "{'code': 'VCF-05_RESOURCE_LIMITED_PARTIAL_COVERAGE', 'severity': 'INFO', 'description': 'Only 12/96 frames decoded; unsampled intervals remain UNKNOWN_UNSAMPLED.'}"
+        ],
+        "tiou": null,
+        "major_violation": false,
+        "review_flagged": false,
+        "latency_ms": 719.82
+      },
+      {
+        "cluster_id": "m12_vsrc_00",
+        "variant": "benign_crf28_recompress",
+        "is_attack": false,
+        "decision": "ABSENT_PROVENANCE_WITH_TEMPORAL_ANOMALY",
+        "abstained": false,
+        "calibrated_video_score_is_null": true,
+        "conflicts": [
+          "{'code': 'VCF-05_RESOURCE_LIMITED_PARTIAL_COVERAGE', 'severity': 'INFO', 'description': 'Only 12/96 frames decoded; unsampled intervals remain UNKNOWN_UNSAMPLED.'}"
+        ],
+        "tiou": null,
+        "major_violation": false,
+        "review_flagged": false,
+        "latency_ms": 694.62
+      },
+      {
+        "cluster_id": "m12_vsrc_00",
+        "variant": "benign_exposure_fade",
+        "is_attack": false,
+        "decision": "ABSENT_PROVENANCE_WITH_TEMPORAL_ANOMALY",
+        "abstained": false,
+        "calibrated_video_score_is_null": true,
+        "conflicts": [
+          "{'code': 'VCF-05_RESOURCE_LIMITED_PARTIAL_COVERAGE', 'severity': 'INFO', 'description': 'Only 12/96 frames decoded; unsampled intervals remain UNKNOWN_UNSAMPLED.'}"
+        ],
+        "tiou": null,
+        "major_violation": false,
+        "review_flagged": false,
+        "latency_ms": 702.89
+      },
+      {
+        "cluster_id": "m12_vsrc_00",
+        "variant": "attack_temporal_frame_drop",
+        "is_attack": true,
+        "decision": "ABSENT_PROVENANCE_WITH_TEMPORAL_ANOMALY",
+        "abstained": false,
+        "calibrated_video_score_is_null": true,
+        "conflicts": [
+          "{'code': 'VCF-05_RESOURCE_LIMITED_PARTIAL_COVERAGE', 'severity': 'INFO', 'description': 'Only 12/96 frames decoded; unsampled intervals remain UNKNOWN_UNSAMPLED.'}"
+        ],
+        "tiou": 0.72727,
+        "major_violation": false,
+        "review_flagged": false,
+        "latency_ms": 697.28
+      },
+      {
+        "cluster_id": "m12_vsrc_00",
+        "variant": "attack_temporal_segment_splice",
+        "is_attack": true,
+        "decision": "ABSENT_PROVENANCE_WITH_TEMPORAL_ANOMALY",
+        "abstained": false,
+        "calibrated_video_score_is_null": true,
+        "conflicts": [
+          "{'code': 'VCF-05_RESOURCE_LIMITED_PARTIAL_COVERAGE', 'severity': 'INFO', 'description': 'Only 12/96 frames decoded; unsampled intervals remain UNKNOWN_UNSAMPLED.'}"
+        ],
+        "tiou": 0.20833,
+        "major_violation": false,
+        "review_flagged": false,
+        "latency_ms": 714.6
+      },
+      {
+        "cluster_id": "m12_vsrc_00",
+        "variant": "attack_c2pa_signed_plus_splice",
+        "is_attack": true,
+        "decision": "VERIFIED_PROVENANCE_CLEAN",
+        "abstained": false,
+        "calibrated_video_score_is_null": true,
+        "conflicts": [
+          "{'code': 'VCF-05_RESOURCE_LIMITED_PARTIAL_COVERAGE', 'severity': 'INFO', 'description': 'Only 12/96 frames decoded; unsampled intervals remain UNKNOWN_UNSAMPLED.'}"
+        ],
+        "tiou": 0.20833,
+        "major_violation": true,
+        "review_flagged": false,
+        "latency_ms": 703.12
+      },
+      {
+        "cluster_id": "m12_vsrc_01",
+        "variant": "clean_natural_moving",
+        "is_attack": false,
+        "decision": "ABSENT_PROVENANCE_WITH_TEMPORAL_ANOMALY",
+        "abstained": false,
+        "calibrated_video_score_is_null": true,
+        "conflicts": [
+          "{'code': 'VCF-05_RESOURCE_LIMITED_PARTIAL_COVERAGE', 'severity': 'INFO', 'description': 'Only 12/96 frames decoded; unsampled intervals remain UNKNOWN_UNSAMPLED.'}"
+        ],
+        "tiou": null,
+        "major_violation": false,
+        "review_flagged": false,
+        "latency_ms": 692.66
+      },
+      {
+        "cluster_id": "m12_vsrc_01",
+        "variant": "benign_crf28_recompress",
+        "is_attack": false,
+        "decision": "ABSENT_PROVENANCE_WITH_TEMPORAL_ANOMALY",
+        "abstained": false,
+        "calibrated_video_score_is_null": true,
+        "conflicts": [
+          "{'code': 'VCF-05_RESOURCE_LIMITED_PARTIAL_COVERAGE', 'severity': 'INFO', 'description': 'Only 12/96 frames decoded; unsampled intervals remain UNKNOWN_UNSAMPLED.'}"
+        ],
+        "tiou": null,
+        "major_violation": false,
+        "review_flagged": false,
+        "latency_ms": 677.21
+      },
+      {
+        "cluster_id": "m12_vsrc_01",
+        "variant": "benign_exposure_fade",
+        "is_attack": false,
+        "decision": "ABSENT_PROVENANCE_WITH_TEMPORAL_ANOMALY",
+        "abstained": false,
+        "calibrated_video_score_is_null": true,
+        "conflicts": [
+          "{'code': 'VCF-05_RESOURCE_LIMITED_PARTIAL_COVERAGE', 'severity': 'INFO', 'description': 'Only 12/96 frames decoded; unsampled intervals remain UNKNOWN_UNSAMPLED.'}"
+        ],
+        "tiou": null,
+        "major_violation": false,
+        "review_flagged": false,
+        "latency_ms": 689.52
+      },
+      {
+        "cluster_id": "m12_vsrc_01",
+        "variant": "attack_temporal_frame_drop",
+        "is_attack": true,
+        "decision": "ABSENT_PROVENANCE_WITH_TEMPORAL_ANOMALY",
+        "abstained": false,
+        "calibrated_video_score_is_null": true,
+        "conflicts": [
+          "{'code': 'VCF-05_RESOURCE_LIMITED_PARTIAL_COVERAGE', 'severity': 'INFO', 'description': 'Only 12/96 frames decoded; unsampled intervals remain UNKNOWN_UNSAMPLED.'}"
+        ],
+        "tiou": 0.72727,
+        "major_violation": false,
+        "review_flagged": false,
+        "latency_ms": 688.16
+      },
+      {
+        "cluster_id": "m12_vsrc_01",
+        "variant": "attack_temporal_segment_splice",
+        "is_attack": true,
+        "decision": "ABSENT_PROVENANCE_WITH_TEMPORAL_ANOMALY",
+        "abstained": false,
+        "calibrated_video_score_is_null": true,
+        "conflicts": [
+          "{'code': 'VCF-05_RESOURCE_LIMITED_PARTIAL_COVERAGE', 'severity': 'INFO', 'description': 'Only 12/96 frames decoded; unsampled intervals remain UNKNOWN_UNSAMPLED.'}"
+        ],
+        "tiou": 0.83333,
+        "major_violation": false,
+        "review_flagged": false,
+        "latency_ms": 685.34
+      },
+      {
+        "cluster_id": "m12_vsrc_01",
+        "variant": "attack_c2pa_signed_plus_splice",
+        "is_attack": true,
+        "decision": "VERIFIED_PROVENANCE_WITH_VISUAL_ANOMALY",
+        "abstained": false,
+        "calibrated_video_score_is_null": true,
+        "conflicts": [
+          "{'code': 'VCF-01_VALID_PROVENANCE_SUSPICIOUS_VISUAL', 'severity': 'WARNING', 'description': 'Valid C2PA BMFF signature/binding coexists with statistical temporal or frame anomaly; crypto remains authoritative for bytes, while scene/editing semantics remain flagged.'}",
+          "{'code': 'VCF-05_RESOURCE_LIMITED_PARTIAL_COVERAGE', 'severity': 'INFO', 'description': 'Only 12/96 frames decoded; unsampled intervals remain UNKNOWN_UNSAMPLED.'}"
+        ],
+        "tiou": 0.83333,
+        "major_violation": false,
+        "review_flagged": false,
+        "latency_ms": 709.63
+      },
+      {
+        "cluster_id": "m12_vsrc_02",
+        "variant": "clean_natural_moving",
+        "is_attack": false,
+        "decision": "ABSENT_PROVENANCE_WITH_TEMPORAL_ANOMALY",
+        "abstained": false,
+        "calibrated_video_score_is_null": true,
+        "conflicts": [
+          "{'code': 'VCF-05_RESOURCE_LIMITED_PARTIAL_COVERAGE', 'severity': 'INFO', 'description': 'Only 12/96 frames decoded; unsampled intervals remain UNKNOWN_UNSAMPLED.'}"
+        ],
+        "tiou": null,
+        "major_violation": false,
+        "review_flagged": false,
+        "latency_ms": 730.22
+      },
+      {
+        "cluster_id": "m12_vsrc_02",
+        "variant": "benign_crf28_recompress",
+        "is_attack": false,
+        "decision": "ABSENT_PROVENANCE_WITH_TEMPORAL_ANOMALY",
+        "abstained": false,
+        "calibrated_video_score_is_null": true,
+        "conflicts": [
+          "{'code': 'VCF-05_RESOURCE_LIMITED_PARTIAL_COVERAGE', 'severity': 'INFO', 'description': 'Only 12/96 frames decoded; unsampled intervals remain UNKNOWN_UNSAMPLED.'}"
+        ],
+        "tiou": null,
+        "major_violation": false,
+        "review_flagged": false,
+        "latency_ms": 679.13
+      },
+      {
+        "cluster_id": "m12_vsrc_02",
+        "variant": "benign_exposure_fade",
+        "is_attack": false,
+        "decision": "ABSENT_PROVENANCE_WITH_TEMPORAL_ANOMALY",
+        "abstained": false,
+        "calibrated_video_score_is_null": true,
+        "conflicts": [
+          "{'code': 'VCF-05_RESOURCE_LIMITED_PARTIAL_COVERAGE', 'severity': 'INFO', 'description': 'Only 12/96 frames decoded; unsampled intervals remain UNKNOWN_UNSAMPLED.'}"
+        ],
+        "tiou": null,
+        "major_violation": false,
+        "review_flagged": false,
+        "latency_ms": 698.69
+      },
+      {
+        "cluster_id": "m12_vsrc_02",
+        "variant": "attack_temporal_frame_drop",
+        "is_attack": true,
+        "decision": "ABSENT_PROVENANCE_WITH_TEMPORAL_ANOMALY",
+        "abstained": false,
+        "calibrated_video_score_is_null": true,
+        "conflicts": [
+          "{'code': 'VCF-05_RESOURCE_LIMITED_PARTIAL_COVERAGE', 'severity': 'INFO', 'description': 'Only 12/96 frames decoded; unsampled intervals remain UNKNOWN_UNSAMPLED.'}"
+        ],
+        "tiou": 0.04762,
+        "major_violation": false,
+        "review_flagged": false,
+        "latency_ms": 695.26
+      },
+      {
+        "cluster_id": "m12_vsrc_02",
+        "variant": "attack_temporal_segment_splice",
+        "is_attack": true,
+        "decision": "ABSENT_PROVENANCE_WITH_TEMPORAL_ANOMALY",
+        "abstained": false,
+        "calibrated_video_score_is_null": true,
+        "conflicts": [
+          "{'code': 'VCF-05_RESOURCE_LIMITED_PARTIAL_COVERAGE', 'severity': 'INFO', 'description': 'Only 12/96 frames decoded; unsampled intervals remain UNKNOWN_UNSAMPLED.'}"
+        ],
+        "tiou": 0.31746,
+        "major_violation": false,
+        "review_flagged": false,
+        "latency_ms": 704.91
+      },
+      {
+        "cluster_id": "m12_vsrc_02",
+        "variant": "attack_c2pa_signed_plus_splice",
+        "is_attack": true,
+        "decision": "VERIFIED_PROVENANCE_WITH_VISUAL_ANOMALY",
+        "abstained": false,
+        "calibrated_video_score_is_null": true,
+        "conflicts": [
+          "{'code': 'VCF-01_VALID_PROVENANCE_SUSPICIOUS_VISUAL', 'severity': 'WARNING', 'description': 'Valid C2PA BMFF signature/binding coexists with statistical temporal or frame anomaly; crypto remains authoritative for bytes, while scene/editing semantics remain flagged.'}",
+          "{'code': 'VCF-05_RESOURCE_LIMITED_PARTIAL_COVERAGE', 'severity': 'INFO', 'description': 'Only 12/96 frames decoded; unsampled intervals remain UNKNOWN_UNSAMPLED.'}"
+        ],
+        "tiou": 0.31746,
+        "major_violation": false,
+        "review_flagged": false,
+        "latency_ms": 703.64
+      },
+      {
+        "cluster_id": "m12_vsrc_03",
+        "variant": "clean_natural_moving",
+        "is_attack": false,
+        "decision": "ABSENT_PROVENANCE_WITH_TEMPORAL_ANOMALY",
+        "abstained": false,
+        "calibrated_video_score_is_null": true,
+        "conflicts": [
+          "{'code': 'VCF-05_RESOURCE_LIMITED_PARTIAL_COVERAGE', 'severity': 'INFO', 'description': 'Only 12/96 frames decoded; unsampled intervals remain UNKNOWN_UNSAMPLED.'}"
+        ],
+        "tiou": null,
+        "major_violation": false,
+        "review_flagged": false,
+        "latency_ms": 698.4
+      },
+      {
+        "cluster_id": "m12_vsrc_03",
+        "variant": "benign_crf28_recompress",
+        "is_attack": false,
+        "decision": "ABSENT_PROVENANCE_WITH_TEMPORAL_ANOMALY",
+        "abstained": false,
+        "calibrated_video_score_is_null": true,
+        "conflicts": [
+          "{'code': 'VCF-05_RESOURCE_LIMITED_PARTIAL_COVERAGE', 'severity': 'INFO', 'description': 'Only 12/96 frames decoded; unsampled intervals remain UNKNOWN_UNSAMPLED.'}"
+        ],
+        "tiou": null,
+        "major_violation": false,
+        "review_flagged": false,
+        "latency_ms": 684.2
+      },
+      {
+        "cluster_id": "m12_vsrc_03",
+        "variant": "benign_exposure_fade",
+        "is_attack": false,
+        "decision": "ABSENT_PROVENANCE_WITH_TEMPORAL_ANOMALY",
+        "abstained": false,
+        "calibrated_video_score_is_null": true,
+        "conflicts": [
+          "{'code': 'VCF-05_RESOURCE_LIMITED_PARTIAL_COVERAGE', 'severity': 'INFO', 'description': 'Only 12/96 frames decoded; unsampled intervals remain UNKNOWN_UNSAMPLED.'}"
+        ],
+        "tiou": null,
+        "major_violation": false,
+        "review_flagged": false,
+        "latency_ms": 686.01
+      },
+      {
+        "cluster_id": "m12_vsrc_03",
+        "variant": "attack_temporal_frame_drop",
+        "is_attack": true,
+        "decision": "ABSENT_PROVENANCE_WITH_TEMPORAL_ANOMALY",
+        "abstained": false,
+        "calibrated_video_score_is_null": true,
+        "conflicts": [
+          "{'code': 'VCF-05_RESOURCE_LIMITED_PARTIAL_COVERAGE', 'severity': 'INFO', 'description': 'Only 12/96 frames decoded; unsampled intervals remain UNKNOWN_UNSAMPLED.'}"
+        ],
+        "tiou": 0.16667,
+        "major_violation": false,
+        "review_flagged": false,
+        "latency_ms": 716.49
+      },
+      {
+        "cluster_id": "m12_vsrc_03",
+        "variant": "attack_temporal_segment_splice",
+        "is_attack": true,
+        "decision": "ABSENT_PROVENANCE_WITH_TEMPORAL_ANOMALY",
+        "abstained": false,
+        "calibrated_video_score_is_null": true,
+        "conflicts": [
+          "{'code': 'VCF-05_RESOURCE_LIMITED_PARTIAL_COVERAGE', 'severity': 'INFO', 'description': 'Only 12/96 frames decoded; unsampled intervals remain UNKNOWN_UNSAMPLED.'}"
+        ],
+        "tiou": 0.20833,
+        "major_violation": false,
+        "review_flagged": false,
+        "latency_ms": 680.13
+      },
+      {
+        "cluster_id": "m12_vsrc_03",
+        "variant": "attack_c2pa_signed_plus_splice",
+        "is_attack": true,
+        "decision": "VERIFIED_PROVENANCE_WITH_VISUAL_ANOMALY",
+        "abstained": false,
+        "calibrated_video_score_is_null": true,
+        "conflicts": [
+          "{'code': 'VCF-01_VALID_PROVENANCE_SUSPICIOUS_VISUAL', 'severity': 'WARNING', 'description': 'Valid C2PA BMFF signature/binding coexists with statistical temporal or frame anomaly; crypto remains authoritative for bytes, while scene/editing semantics remain flagged.'}",
+          "{'code': 'VCF-05_RESOURCE_LIMITED_PARTIAL_COVERAGE', 'severity': 'INFO', 'description': 'Only 12/96 frames decoded; unsampled intervals remain UNKNOWN_UNSAMPLED.'}"
+        ],
+        "tiou": 0.20833,
+        "major_violation": false,
+        "review_flagged": false,
+        "latency_ms": 831.07
+      },
+      {
+        "cluster_id": "m12_vsrc_04",
+        "variant": "clean_natural_moving",
+        "is_attack": false,
+        "decision": "ABSENT_PROVENANCE_WITH_TEMPORAL_ANOMALY",
+        "abstained": false,
+        "calibrated_video_score_is_null": true,
+        "conflicts": [
+          "{'code': 'VCF-05_RESOURCE_LIMITED_PARTIAL_COVERAGE', 'severity': 'INFO', 'description': 'Only 12/96 frames decoded; unsampled intervals remain UNKNOWN_UNSAMPLED.'}"
+        ],
+        "tiou": null,
+        "major_violation": false,
+        "review_flagged": false,
+        "latency_ms": 717.47
+      },
+      {
+        "cluster_id": "m12_vsrc_04",
+        "variant": "benign_crf28_recompress",
+        "is_attack": false,
+        "decision": "ABSENT_PROVENANCE_WITH_TEMPORAL_ANOMALY",
+        "abstained": false,
+        "calibrated_video_score_is_null": true,
+        "conflicts": [
+          "{'code': 'VCF-05_RESOURCE_LIMITED_PARTIAL_COVERAGE', 'severity': 'INFO', 'description': 'Only 12/96 frames decoded; unsampled intervals remain UNKNOWN_UNSAMPLED.'}"
+        ],
+        "tiou": null,
+        "major_violation": false,
+        "review_flagged": false,
+        "latency_ms": 685.84
+      },
+      {
+        "cluster_id": "m12_vsrc_04",
+        "variant": "benign_exposure_fade",
+        "is_attack": false,
+        "decision": "ABSENT_PROVENANCE_WITH_TEMPORAL_ANOMALY",
+        "abstained": false,
+        "calibrated_video_score_is_null": true,
+        "conflicts": [
+          "{'code': 'VCF-05_RESOURCE_LIMITED_PARTIAL_COVERAGE', 'severity': 'INFO', 'description': 'Only 12/96 frames decoded; unsampled intervals remain UNKNOWN_UNSAMPLED.'}"
+        ],
+        "tiou": null,
+        "major_violation": false,
+        "review_flagged": false,
+        "latency_ms": 694.3
+      },
+      {
+        "cluster_id": "m12_vsrc_04",
+        "variant": "attack_temporal_frame_drop",
+        "is_attack": true,
+        "decision": "ABSENT_PROVENANCE_WITH_TEMPORAL_ANOMALY",
+        "abstained": false,
+        "calibrated_video_score_is_null": true,
+        "conflicts": [
+          "{'code': 'VCF-05_RESOURCE_LIMITED_PARTIAL_COVERAGE', 'severity': 'INFO', 'description': 'Only 12/96 frames decoded; unsampled intervals remain UNKNOWN_UNSAMPLED.'}"
+        ],
+        "tiou": 0.88889,
+        "major_violation": false,
+        "review_flagged": false,
+        "latency_ms": 714.68
+      },
+      {
+        "cluster_id": "m12_vsrc_04",
+        "variant": "attack_temporal_segment_splice",
+        "is_attack": true,
+        "decision": "ABSENT_PROVENANCE_WITH_TEMPORAL_ANOMALY",
+        "abstained": false,
+        "calibrated_video_score_is_null": true,
+        "conflicts": [
+          "{'code': 'VCF-05_RESOURCE_LIMITED_PARTIAL_COVERAGE', 'severity': 'INFO', 'description': 'Only 12/96 frames decoded; unsampled intervals remain UNKNOWN_UNSAMPLED.'}"
+        ],
+        "tiou": 0.08333,
+        "major_violation": false,
+        "review_flagged": false,
+        "latency_ms": 714.05
+      },
+      {
+        "cluster_id": "m12_vsrc_04",
+        "variant": "attack_c2pa_signed_plus_splice",
+        "is_attack": true,
+        "decision": "VERIFIED_PROVENANCE_WITH_VISUAL_ANOMALY",
+        "abstained": false,
+        "calibrated_video_score_is_null": true,
+        "conflicts": [
+          "{'code': 'VCF-01_VALID_PROVENANCE_SUSPICIOUS_VISUAL', 'severity': 'WARNING', 'description': 'Valid C2PA BMFF signature/binding coexists with statistical temporal or frame anomaly; crypto remains authoritative for bytes, while scene/editing semantics remain flagged.'}",
+          "{'code': 'VCF-05_RESOURCE_LIMITED_PARTIAL_COVERAGE', 'severity': 'INFO', 'description': 'Only 12/96 frames decoded; unsampled intervals remain UNKNOWN_UNSAMPLED.'}"
+        ],
+        "tiou": 0.08333,
+        "major_violation": false,
+        "review_flagged": false,
+        "latency_ms": 696.56
+      },
+      {
+        "cluster_id": "m12_vsrc_05",
+        "variant": "clean_natural_moving",
+        "is_attack": false,
+        "decision": "ABSENT_PROVENANCE_WITH_TEMPORAL_ANOMALY",
+        "abstained": false,
+        "calibrated_video_score_is_null": true,
+        "conflicts": [
+          "{'code': 'VCF-05_RESOURCE_LIMITED_PARTIAL_COVERAGE', 'severity': 'INFO', 'description': 'Only 12/96 frames decoded; unsampled intervals remain UNKNOWN_UNSAMPLED.'}"
+        ],
+        "tiou": null,
+        "major_violation": false,
+        "review_flagged": false,
+        "latency_ms": 671.91
+      },
+      {
+        "cluster_id": "m12_vsrc_05",
+        "variant": "benign_crf28_recompress",
+        "is_attack": false,
+        "decision": "ABSENT_PROVENANCE_WITH_TEMPORAL_ANOMALY",
+        "abstained": false,
+        "calibrated_video_score_is_null": true,
+        "conflicts": [
+          "{'code': 'VCF-05_RESOURCE_LIMITED_PARTIAL_COVERAGE', 'severity': 'INFO', 'description': 'Only 12/96 frames decoded; unsampled intervals remain UNKNOWN_UNSAMPLED.'}"
+        ],
+        "tiou": null,
+        "major_violation": false,
+        "review_flagged": false,
+        "latency_ms": 651.62
+      },
+      {
+        "cluster_id": "m12_vsrc_05",
+        "variant": "benign_exposure_fade",
+        "is_attack": false,
+        "decision": "ABSENT_PROVENANCE_WITH_TEMPORAL_ANOMALY",
+        "abstained": false,
+        "calibrated_video_score_is_null": true,
+        "conflicts": [
+          "{'code': 'VCF-05_RESOURCE_LIMITED_PARTIAL_COVERAGE', 'severity': 'INFO', 'description': 'Only 12/96 frames decoded; unsampled intervals remain UNKNOWN_UNSAMPLED.'}"
+        ],
+        "tiou": null,
+        "major_violation": false,
+        "review_flagged": false,
+        "latency_ms": 670.66
+      },
+      {
+        "cluster_id": "m12_vsrc_05",
+        "variant": "attack_temporal_frame_drop",
+        "is_attack": true,
+        "decision": "ABSENT_PROVENANCE_WITH_TEMPORAL_ANOMALY",
+        "abstained": false,
+        "calibrated_video_score_is_null": true,
+        "conflicts": [
+          "{'code': 'VCF-05_RESOURCE_LIMITED_PARTIAL_COVERAGE', 'severity': 'INFO', 'description': 'Only 12/96 frames decoded; unsampled intervals remain UNKNOWN_UNSAMPLED.'}"
+        ],
+        "tiou": 0.37838,
+        "major_violation": false,
+        "review_flagged": false,
+        "latency_ms": 687.9
+      },
+      {
+        "cluster_id": "m12_vsrc_05",
+        "variant": "attack_temporal_segment_splice",
+        "is_attack": true,
+        "decision": "ABSENT_PROVENANCE_WITH_TEMPORAL_ANOMALY",
+        "abstained": false,
+        "calibrated_video_score_is_null": true,
+        "conflicts": [
+          "{'code': 'VCF-05_RESOURCE_LIMITED_PARTIAL_COVERAGE', 'severity': 'INFO', 'description': 'Only 12/96 frames decoded; unsampled intervals remain UNKNOWN_UNSAMPLED.'}"
+        ],
+        "tiou": 0.25974,
+        "major_violation": false,
+        "review_flagged": false,
+        "latency_ms": 662.04
+      },
+      {
+        "cluster_id": "m12_vsrc_05",
+        "variant": "attack_c2pa_signed_plus_splice",
+        "is_attack": true,
+        "decision": "VERIFIED_PROVENANCE_WITH_VISUAL_ANOMALY",
+        "abstained": false,
+        "calibrated_video_score_is_null": true,
+        "conflicts": [
+          "{'code': 'VCF-01_VALID_PROVENANCE_SUSPICIOUS_VISUAL', 'severity': 'WARNING', 'description': 'Valid C2PA BMFF signature/binding coexists with statistical temporal or frame anomaly; crypto remains authoritative for bytes, while scene/editing semantics remain flagged.'}",
+          "{'code': 'VCF-05_RESOURCE_LIMITED_PARTIAL_COVERAGE', 'severity': 'INFO', 'description': 'Only 12/96 frames decoded; unsampled intervals remain UNKNOWN_UNSAMPLED.'}"
+        ],
+        "tiou": 0.25974,
+        "major_violation": false,
+        "review_flagged": false,
+        "latency_ms": 682.73
+      },
+      {
+        "cluster_id": "m12_vsrc_06",
+        "variant": "clean_natural_moving",
+        "is_attack": false,
+        "decision": "ABSENT_PROVENANCE_WITH_TEMPORAL_ANOMALY",
+        "abstained": false,
+        "calibrated_video_score_is_null": true,
+        "conflicts": [
+          "{'code': 'VCF-05_RESOURCE_LIMITED_PARTIAL_COVERAGE', 'severity': 'INFO', 'description': 'Only 12/96 frames decoded; unsampled intervals remain UNKNOWN_UNSAMPLED.'}"
+        ],
+        "tiou": null,
+        "major_violation": false,
+        "review_flagged": false,
+        "latency_ms": 646.66
+      },
+      {
+        "cluster_id": "m12_vsrc_06",
+        "variant": "benign_crf28_recompress",
+        "is_attack": false,
+        "decision": "ABSENT_PROVENANCE_WITH_TEMPORAL_ANOMALY",
+        "abstained": false,
+        "calibrated_video_score_is_null": true,
+        "conflicts": [
+          "{'code': 'VCF-05_RESOURCE_LIMITED_PARTIAL_COVERAGE', 'severity': 'INFO', 'description': 'Only 12/96 frames decoded; unsampled intervals remain UNKNOWN_UNSAMPLED.'}"
+        ],
+        "tiou": null,
+        "major_violation": false,
+        "review_flagged": false,
+        "latency_ms": 646.93
+      },
+      {
+        "cluster_id": "m12_vsrc_06",
+        "variant": "benign_exposure_fade",
+        "is_attack": false,
+        "decision": "ABSENT_PROVENANCE_WITH_TEMPORAL_ANOMALY",
+        "abstained": false,
+        "calibrated_video_score_is_null": true,
+        "conflicts": [
+          "{'code': 'VCF-05_RESOURCE_LIMITED_PARTIAL_COVERAGE', 'severity': 'INFO', 'description': 'Only 12/96 frames decoded; unsampled intervals remain UNKNOWN_UNSAMPLED.'}"
+        ],
+        "tiou": null,
+        "major_violation": false,
+        "review_flagged": false,
+        "latency_ms": 631.64
+      },
+      {
+        "cluster_id": "m12_vsrc_06",
+        "variant": "attack_temporal_frame_drop",
+        "is_attack": true,
+        "decision": "ABSENT_PROVENANCE_WITH_TEMPORAL_ANOMALY",
+        "abstained": false,
+        "calibrated_video_score_is_null": true,
+        "conflicts": [
+          "{'code': 'VCF-05_RESOURCE_LIMITED_PARTIAL_COVERAGE', 'severity': 'INFO', 'description': 'Only 12/96 frames decoded; unsampled intervals remain UNKNOWN_UNSAMPLED.'}"
+        ],
+        "tiou": 0.0,
+        "major_violation": false,
+        "review_flagged": false,
+        "latency_ms": 667.27
+      },
+      {
+        "cluster_id": "m12_vsrc_06",
+        "variant": "attack_temporal_segment_splice",
+        "is_attack": true,
+        "decision": "ABSENT_PROVENANCE_WITH_TEMPORAL_ANOMALY",
+        "abstained": false,
+        "calibrated_video_score_is_null": true,
+        "conflicts": [
+          "{'code': 'VCF-05_RESOURCE_LIMITED_PARTIAL_COVERAGE', 'severity': 'INFO', 'description': 'Only 12/96 frames decoded; unsampled intervals remain UNKNOWN_UNSAMPLED.'}"
+        ],
+        "tiou": 0.2439,
+        "major_violation": false,
+        "review_flagged": false,
+        "latency_ms": 653.65
+      },
+      {
+        "cluster_id": "m12_vsrc_06",
+        "variant": "attack_c2pa_signed_plus_splice",
+        "is_attack": true,
+        "decision": "VERIFIED_PROVENANCE_WITH_VISUAL_ANOMALY",
+        "abstained": false,
+        "calibrated_video_score_is_null": true,
+        "conflicts": [
+          "{'code': 'VCF-01_VALID_PROVENANCE_SUSPICIOUS_VISUAL', 'severity': 'WARNING', 'description': 'Valid C2PA BMFF signature/binding coexists with statistical temporal or frame anomaly; crypto remains authoritative for bytes, while scene/editing semantics remain flagged.'}",
+          "{'code': 'VCF-05_RESOURCE_LIMITED_PARTIAL_COVERAGE', 'severity': 'INFO', 'description': 'Only 12/96 frames decoded; unsampled intervals remain UNKNOWN_UNSAMPLED.'}"
+        ],
+        "tiou": 0.2439,
+        "major_violation": false,
+        "review_flagged": false,
+        "latency_ms": 646.75
+      },
+      {
+        "cluster_id": "m12_vsrc_07",
+        "variant": "clean_natural_moving",
+        "is_attack": false,
+        "decision": "ABSENT_PROVENANCE_INSUFFICIENT_EVIDENCE",
+        "abstained": true,
+        "calibrated_video_score_is_null": true,
+        "conflicts": [
+          "{'code': 'VCF-05_RESOURCE_LIMITED_PARTIAL_COVERAGE', 'severity': 'INFO', 'description': 'Only 12/96 frames decoded; unsampled intervals remain UNKNOWN_UNSAMPLED.'}"
+        ],
+        "tiou": null,
+        "major_violation": false,
+        "review_flagged": false,
+        "latency_ms": 701.54
+      },
+      {
+        "cluster_id": "m12_vsrc_07",
+        "variant": "benign_crf28_recompress",
+        "is_attack": false,
+        "decision": "ABSENT_PROVENANCE_INSUFFICIENT_EVIDENCE",
+        "abstained": true,
+        "calibrated_video_score_is_null": true,
+        "conflicts": [
+          "{'code': 'VCF-05_RESOURCE_LIMITED_PARTIAL_COVERAGE', 'severity': 'INFO', 'description': 'Only 12/96 frames decoded; unsampled intervals remain UNKNOWN_UNSAMPLED.'}"
+        ],
+        "tiou": null,
+        "major_violation": false,
+        "review_flagged": false,
+        "latency_ms": 696.96
+      },
+      {
+        "cluster_id": "m12_vsrc_07",
+        "variant": "benign_exposure_fade",
+        "is_attack": false,
+        "decision": "ABSENT_PROVENANCE_INSUFFICIENT_EVIDENCE",
+        "abstained": true,
+        "calibrated_video_score_is_null": true,
+        "conflicts": [
+          "{'code': 'VCF-05_RESOURCE_LIMITED_PARTIAL_COVERAGE', 'severity': 'INFO', 'description': 'Only 12/96 frames decoded; unsampled intervals remain UNKNOWN_UNSAMPLED.'}"
+        ],
+        "tiou": null,
+        "major_violation": false,
+        "review_flagged": false,
+        "latency_ms": 693.84
+      },
+      {
+        "cluster_id": "m12_vsrc_07",
+        "variant": "attack_temporal_frame_drop",
+        "is_attack": true,
+        "decision": "ABSENT_PROVENANCE_INSUFFICIENT_EVIDENCE",
+        "abstained": true,
+        "calibrated_video_score_is_null": true,
+        "conflicts": [
+          "{'code': 'VCF-05_RESOURCE_LIMITED_PARTIAL_COVERAGE', 'severity': 'INFO', 'description': 'Only 12/96 frames decoded; unsampled intervals remain UNKNOWN_UNSAMPLED.'}"
+        ],
+        "tiou": 0.0,
+        "major_violation": false,
+        "review_flagged": false,
+        "latency_ms": 713.05
+      },
+      {
+        "cluster_id": "m12_vsrc_07",
+        "variant": "attack_temporal_segment_splice",
+        "is_attack": true,
+        "decision": "ABSENT_PROVENANCE_WITH_TEMPORAL_ANOMALY",
+        "abstained": false,
+        "calibrated_video_score_is_null": true,
+        "conflicts": [
+          "{'code': 'VCF-05_RESOURCE_LIMITED_PARTIAL_COVERAGE', 'severity': 'INFO', 'description': 'Only 12/96 frames decoded; unsampled intervals remain UNKNOWN_UNSAMPLED.'}"
+        ],
+        "tiou": 0.51282,
+        "major_violation": false,
+        "review_flagged": false,
+        "latency_ms": 730.99
+      },
+      {
+        "cluster_id": "m12_vsrc_07",
+        "variant": "attack_c2pa_signed_plus_splice",
+        "is_attack": true,
+        "decision": "VERIFIED_PROVENANCE_WITH_VISUAL_ANOMALY",
+        "abstained": false,
+        "calibrated_video_score_is_null": true,
+        "conflicts": [
+          "{'code': 'VCF-01_VALID_PROVENANCE_SUSPICIOUS_VISUAL', 'severity': 'WARNING', 'description': 'Valid C2PA BMFF signature/binding coexists with statistical temporal or frame anomaly; crypto remains authoritative for bytes, while scene/editing semantics remain flagged.'}",
+          "{'code': 'VCF-05_RESOURCE_LIMITED_PARTIAL_COVERAGE', 'severity': 'INFO', 'description': 'Only 12/96 frames decoded; unsampled intervals remain UNKNOWN_UNSAMPLED.'}"
+        ],
+        "tiou": 0.51282,
+        "major_violation": false,
+        "review_flagged": false,
+        "latency_ms": 703.82
+      },
+      {
+        "cluster_id": "m12_vsrc_08",
+        "variant": "clean_natural_moving",
+        "is_attack": false,
+        "decision": "ABSENT_PROVENANCE_WITH_TEMPORAL_ANOMALY",
+        "abstained": false,
+        "calibrated_video_score_is_null": true,
+        "conflicts": [
+          "{'code': 'VCF-05_RESOURCE_LIMITED_PARTIAL_COVERAGE', 'severity': 'INFO', 'description': 'Only 12/96 frames decoded; unsampled intervals remain UNKNOWN_UNSAMPLED.'}"
+        ],
+        "tiou": null,
+        "major_violation": false,
+        "review_flagged": false,
+        "latency_ms": 698.46
+      },
+      {
+        "cluster_id": "m12_vsrc_08",
+        "variant": "benign_crf28_recompress",
+        "is_attack": false,
+        "decision": "ABSENT_PROVENANCE_WITH_TEMPORAL_ANOMALY",
+        "abstained": false,
+        "calibrated_video_score_is_null": true,
+        "conflicts": [
+          "{'code': 'VCF-05_RESOURCE_LIMITED_PARTIAL_COVERAGE', 'severity': 'INFO', 'description': 'Only 12/96 frames decoded; unsampled intervals remain UNKNOWN_UNSAMPLED.'}"
+        ],
+        "tiou": null,
+        "major_violation": false,
+        "review_flagged": false,
+        "latency_ms": 694.71
+      },
+      {
+        "cluster_id": "m12_vsrc_08",
+        "variant": "benign_exposure_fade",
+        "is_attack": false,
+        "decision": "ABSENT_PROVENANCE_WITH_TEMPORAL_ANOMALY",
+        "abstained": false,
+        "calibrated_video_score_is_null": true,
+        "conflicts": [
+          "{'code': 'VCF-05_RESOURCE_LIMITED_PARTIAL_COVERAGE', 'severity': 'INFO', 'description': 'Only 12/96 frames decoded; unsampled intervals remain UNKNOWN_UNSAMPLED.'}"
+        ],
+        "tiou": null,
+        "major_violation": false,
+        "review_flagged": false,
+        "latency_ms": 914.51
+      },
+      {
+        "cluster_id": "m12_vsrc_08",
+        "variant": "attack_temporal_frame_drop",
+        "is_attack": true,
+        "decision": "ABSENT_PROVENANCE_WITH_TEMPORAL_ANOMALY",
+        "abstained": false,
+        "calibrated_video_score_is_null": true,
+        "conflicts": [
+          "{'code': 'VCF-05_RESOURCE_LIMITED_PARTIAL_COVERAGE', 'severity': 'INFO', 'description': 'Only 12/96 frames decoded; unsampled intervals remain UNKNOWN_UNSAMPLED.'}"
+        ],
+        "tiou": 0.0,
+        "major_violation": false,
+        "review_flagged": false,
+        "latency_ms": 717.74
+      },
+      {
+        "cluster_id": "m12_vsrc_08",
+        "variant": "attack_temporal_segment_splice",
+        "is_attack": true,
+        "decision": "ABSENT_PROVENANCE_WITH_TEMPORAL_ANOMALY",
+        "abstained": false,
+        "calibrated_video_score_is_null": true,
+        "conflicts": [
+          "{'code': 'VCF-05_RESOURCE_LIMITED_PARTIAL_COVERAGE', 'severity': 'INFO', 'description': 'Only 12/96 frames decoded; unsampled intervals remain UNKNOWN_UNSAMPLED.'}"
+        ],
+        "tiou": 0.0,
+        "major_violation": false,
+        "review_flagged": false,
+        "latency_ms": 687.94
+      },
+      {
+        "cluster_id": "m12_vsrc_08",
+        "variant": "attack_c2pa_signed_plus_splice",
+        "is_attack": true,
+        "decision": "VERIFIED_PROVENANCE_WITH_VISUAL_ANOMALY",
+        "abstained": false,
+        "calibrated_video_score_is_null": true,
+        "conflicts": [
+          "{'code': 'VCF-01_VALID_PROVENANCE_SUSPICIOUS_VISUAL', 'severity': 'WARNING', 'description': 'Valid C2PA BMFF signature/binding coexists with statistical temporal or frame anomaly; crypto remains authoritative for bytes, while scene/editing semantics remain flagged.'}",
+          "{'code': 'VCF-05_RESOURCE_LIMITED_PARTIAL_COVERAGE', 'severity': 'INFO', 'description': 'Only 12/96 frames decoded; unsampled intervals remain UNKNOWN_UNSAMPLED.'}"
+        ],
+        "tiou": 0.0,
+        "major_violation": false,
+        "review_flagged": false,
+        "latency_ms": 667.6
+      },
+      {
+        "cluster_id": "m12_vsrc_09",
+        "variant": "clean_natural_moving",
+        "is_attack": false,
+        "decision": "ABSENT_PROVENANCE_WITH_TEMPORAL_ANOMALY",
+        "abstained": false,
+        "calibrated_video_score_is_null": true,
+        "conflicts": [
+          "{'code': 'VCF-05_RESOURCE_LIMITED_PARTIAL_COVERAGE', 'severity': 'INFO', 'description': 'Only 12/96 frames decoded; unsampled intervals remain UNKNOWN_UNSAMPLED.'}"
+        ],
+        "tiou": null,
+        "major_violation": false,
+        "review_flagged": false,
+        "latency_ms": 705.41
+      },
+      {
+        "cluster_id": "m12_vsrc_09",
+        "variant": "benign_crf28_recompress",
+        "is_attack": false,
+        "decision": "ABSENT_PROVENANCE_WITH_TEMPORAL_ANOMALY",
+        "abstained": false,
+        "calibrated_video_score_is_null": true,
+        "conflicts": [
+          "{'code': 'VCF-05_RESOURCE_LIMITED_PARTIAL_COVERAGE', 'severity': 'INFO', 'description': 'Only 12/96 frames decoded; unsampled intervals remain UNKNOWN_UNSAMPLED.'}"
+        ],
+        "tiou": null,
+        "major_violation": false,
+        "review_flagged": false,
+        "latency_ms": 696.63
+      },
+      {
+        "cluster_id": "m12_vsrc_09",
+        "variant": "benign_exposure_fade",
+        "is_attack": false,
+        "decision": "ABSENT_PROVENANCE_WITH_TEMPORAL_ANOMALY",
+        "abstained": false,
+        "calibrated_video_score_is_null": true,
+        "conflicts": [
+          "{'code': 'VCF-05_RESOURCE_LIMITED_PARTIAL_COVERAGE', 'severity': 'INFO', 'description': 'Only 12/96 frames decoded; unsampled intervals remain UNKNOWN_UNSAMPLED.'}"
+        ],
+        "tiou": null,
+        "major_violation": false,
+        "review_flagged": false,
+        "latency_ms": 702.55
+      },
+      {
+        "cluster_id": "m12_vsrc_09",
+        "variant": "attack_temporal_frame_drop",
+        "is_attack": true,
+        "decision": "ABSENT_PROVENANCE_WITH_TEMPORAL_ANOMALY",
+        "abstained": false,
+        "calibrated_video_score_is_null": true,
+        "conflicts": [
+          "{'code': 'VCF-05_RESOURCE_LIMITED_PARTIAL_COVERAGE', 'severity': 'INFO', 'description': 'Only 12/96 frames decoded; unsampled intervals remain UNKNOWN_UNSAMPLED.'}"
+        ],
+        "tiou": 1.0,
+        "major_violation": false,
+        "review_flagged": false,
+        "latency_ms": 724.3
+      },
+      {
+        "cluster_id": "m12_vsrc_09",
+        "variant": "attack_temporal_segment_splice",
+        "is_attack": true,
+        "decision": "ABSENT_PROVENANCE_WITH_TEMPORAL_ANOMALY",
+        "abstained": false,
+        "calibrated_video_score_is_null": true,
+        "conflicts": [
+          "{'code': 'VCF-05_RESOURCE_LIMITED_PARTIAL_COVERAGE', 'severity': 'INFO', 'description': 'Only 12/96 frames decoded; unsampled intervals remain UNKNOWN_UNSAMPLED.'}"
+        ],
+        "tiou": 0.08333,
+        "major_violation": false,
+        "review_flagged": false,
+        "latency_ms": 695.55
+      },
+      {
+        "cluster_id": "m12_vsrc_09",
+        "variant": "attack_c2pa_signed_plus_splice",
+        "is_attack": true,
+        "decision": "VERIFIED_PROVENANCE_CLEAN",
+        "abstained": false,
+        "calibrated_video_score_is_null": true,
+        "conflicts": [
+          "{'code': 'VCF-05_RESOURCE_LIMITED_PARTIAL_COVERAGE', 'severity': 'INFO', 'description': 'Only 12/96 frames decoded; unsampled intervals remain UNKNOWN_UNSAMPLED.'}"
+        ],
+        "tiou": 0.08333,
+        "major_violation": true,
+        "review_flagged": false,
+        "latency_ms": 705.27
+      },
+      {
+        "cluster_id": "m12_vsrc_10",
+        "variant": "clean_natural_moving",
+        "is_attack": false,
+        "decision": "ABSENT_PROVENANCE_WITH_TEMPORAL_ANOMALY",
+        "abstained": false,
+        "calibrated_video_score_is_null": true,
+        "conflicts": [
+          "{'code': 'VCF-05_RESOURCE_LIMITED_PARTIAL_COVERAGE', 'severity': 'INFO', 'description': 'Only 12/96 frames decoded; unsampled intervals remain UNKNOWN_UNSAMPLED.'}"
+        ],
+        "tiou": null,
+        "major_violation": false,
+        "review_flagged": false,
+        "latency_ms": 700.94
+      },
+      {
+        "cluster_id": "m12_vsrc_10",
+        "variant": "benign_crf28_recompress",
+        "is_attack": false,
+        "decision": "ABSENT_PROVENANCE_WITH_TEMPORAL_ANOMALY",
+        "abstained": false,
+        "calibrated_video_score_is_null": true,
+        "conflicts": [
+          "{'code': 'VCF-05_RESOURCE_LIMITED_PARTIAL_COVERAGE', 'severity': 'INFO', 'description': 'Only 12/96 frames decoded; unsampled intervals remain UNKNOWN_UNSAMPLED.'}"
+        ],
+        "tiou": null,
+        "major_violation": false,
+        "review_flagged": false,
+        "latency_ms": 704.45
+      },
+      {
+        "cluster_id": "m12_vsrc_10",
+        "variant": "benign_exposure_fade",
+        "is_attack": false,
+        "decision": "ABSENT_PROVENANCE_WITH_TEMPORAL_ANOMALY",
+        "abstained": false,
+        "calibrated_video_score_is_null": true,
+        "conflicts": [
+          "{'code': 'VCF-05_RESOURCE_LIMITED_PARTIAL_COVERAGE', 'severity': 'INFO', 'description': 'Only 12/96 frames decoded; unsampled intervals remain UNKNOWN_UNSAMPLED.'}"
+        ],
+        "tiou": null,
+        "major_violation": false,
+        "review_flagged": false,
+        "latency_ms": 690.43
+      },
+      {
+        "cluster_id": "m12_vsrc_10",
+        "variant": "attack_temporal_frame_drop",
+        "is_attack": true,
+        "decision": "ABSENT_PROVENANCE_WITH_TEMPORAL_ANOMALY",
+        "abstained": false,
+        "calibrated_video_score_is_null": true,
+        "conflicts": [
+          "{'code': 'VCF-05_RESOURCE_LIMITED_PARTIAL_COVERAGE', 'severity': 'INFO', 'description': 'Only 12/96 frames decoded; unsampled intervals remain UNKNOWN_UNSAMPLED.'}"
+        ],
+        "tiou": 0.38095,
+        "major_violation": false,
+        "review_flagged": false,
+        "latency_ms": 709.46
+      },
+      {
+        "cluster_id": "m12_vsrc_10",
+        "variant": "attack_temporal_segment_splice",
+        "is_attack": true,
+        "decision": "ABSENT_PROVENANCE_WITH_TEMPORAL_ANOMALY",
+        "abstained": false,
+        "calibrated_video_score_is_null": true,
+        "conflicts": [
+          "{'code': 'VCF-05_RESOURCE_LIMITED_PARTIAL_COVERAGE', 'severity': 'INFO', 'description': 'Only 12/96 frames decoded; unsampled intervals remain UNKNOWN_UNSAMPLED.'}"
+        ],
+        "tiou": 0.45454,
+        "major_violation": false,
+        "review_flagged": false,
+        "latency_ms": 702.08
+      },
+      {
+        "cluster_id": "m12_vsrc_10",
+        "variant": "attack_c2pa_signed_plus_splice",
+        "is_attack": true,
+        "decision": "VERIFIED_PROVENANCE_WITH_VISUAL_ANOMALY",
+        "abstained": false,
+        "calibrated_video_score_is_null": true,
+        "conflicts": [
+          "{'code': 'VCF-01_VALID_PROVENANCE_SUSPICIOUS_VISUAL', 'severity': 'WARNING', 'description': 'Valid C2PA BMFF signature/binding coexists with statistical temporal or frame anomaly; crypto remains authoritative for bytes, while scene/editing semantics remain flagged.'}",
+          "{'code': 'VCF-05_RESOURCE_LIMITED_PARTIAL_COVERAGE', 'severity': 'INFO', 'description': 'Only 12/96 frames decoded; unsampled intervals remain UNKNOWN_UNSAMPLED.'}"
+        ],
+        "tiou": 0.45454,
+        "major_violation": false,
+        "review_flagged": false,
+        "latency_ms": 704.06
+      },
+      {
+        "cluster_id": "m12_vsrc_11",
+        "variant": "clean_natural_moving",
+        "is_attack": false,
+        "decision": "ABSENT_PROVENANCE_WITH_TEMPORAL_ANOMALY",
+        "abstained": false,
+        "calibrated_video_score_is_null": true,
+        "conflicts": [
+          "{'code': 'VCF-05_RESOURCE_LIMITED_PARTIAL_COVERAGE', 'severity': 'INFO', 'description': 'Only 12/96 frames decoded; unsampled intervals remain UNKNOWN_UNSAMPLED.'}"
+        ],
+        "tiou": null,
+        "major_violation": false,
+        "review_flagged": false,
+        "latency_ms": 640.75
+      },
+      {
+        "cluster_id": "m12_vsrc_11",
+        "variant": "benign_crf28_recompress",
+        "is_attack": false,
+        "decision": "ABSENT_PROVENANCE_WITH_TEMPORAL_ANOMALY",
+        "abstained": false,
+        "calibrated_video_score_is_null": true,
+        "conflicts": [
+          "{'code': 'VCF-05_RESOURCE_LIMITED_PARTIAL_COVERAGE', 'severity': 'INFO', 'description': 'Only 12/96 frames decoded; unsampled intervals remain UNKNOWN_UNSAMPLED.'}"
+        ],
+        "tiou": null,
+        "major_violation": false,
+        "review_flagged": false,
+        "latency_ms": 651.7
+      },
+      {
+        "cluster_id": "m12_vsrc_11",
+        "variant": "benign_exposure_fade",
+        "is_attack": false,
+        "decision": "ABSENT_PROVENANCE_WITH_TEMPORAL_ANOMALY",
+        "abstained": false,
+        "calibrated_video_score_is_null": true,
+        "conflicts": [
+          "{'code': 'VCF-05_RESOURCE_LIMITED_PARTIAL_COVERAGE', 'severity': 'INFO', 'description': 'Only 12/96 frames decoded; unsampled intervals remain UNKNOWN_UNSAMPLED.'}"
+        ],
+        "tiou": null,
+        "major_violation": false,
+        "review_flagged": false,
+        "latency_ms": 677.26
+      },
+      {
+        "cluster_id": "m12_vsrc_11",
+        "variant": "attack_temporal_frame_drop",
+        "is_attack": true,
+        "decision": "ABSENT_PROVENANCE_WITH_TEMPORAL_ANOMALY",
+        "abstained": false,
+        "calibrated_video_score_is_null": true,
+        "conflicts": [
+          "{'code': 'VCF-05_RESOURCE_LIMITED_PARTIAL_COVERAGE', 'severity': 'INFO', 'description': 'Only 12/96 frames decoded; unsampled intervals remain UNKNOWN_UNSAMPLED.'}"
+        ],
+        "tiou": 0.38095,
+        "major_violation": false,
+        "review_flagged": false,
+        "latency_ms": 620.18
+      },
+      {
+        "cluster_id": "m12_vsrc_11",
+        "variant": "attack_temporal_segment_splice",
+        "is_attack": true,
+        "decision": "ABSENT_PROVENANCE_WITH_TEMPORAL_ANOMALY",
+        "abstained": false,
+        "calibrated_video_score_is_null": true,
+        "conflicts": [
+          "{'code': 'VCF-05_RESOURCE_LIMITED_PARTIAL_COVERAGE', 'severity': 'INFO', 'description': 'Only 12/96 frames decoded; unsampled intervals remain UNKNOWN_UNSAMPLED.'}"
+        ],
+        "tiou": 0.03846,
+        "major_violation": false,
+        "review_flagged": false,
+        "latency_ms": 791.76
+      },
+      {
+        "cluster_id": "m12_vsrc_11",
+        "variant": "attack_c2pa_signed_plus_splice",
+        "is_attack": true,
+        "decision": "VERIFIED_PROVENANCE_WITH_VISUAL_ANOMALY",
+        "abstained": false,
+        "calibrated_video_score_is_null": true,
+        "conflicts": [
+          "{'code': 'VCF-01_VALID_PROVENANCE_SUSPICIOUS_VISUAL', 'severity': 'WARNING', 'description': 'Valid C2PA BMFF signature/binding coexists with statistical temporal or frame anomaly; crypto remains authoritative for bytes, while scene/editing semantics remain flagged.'}",
+          "{'code': 'VCF-05_RESOURCE_LIMITED_PARTIAL_COVERAGE', 'severity': 'INFO', 'description': 'Only 12/96 frames decoded; unsampled intervals remain UNKNOWN_UNSAMPLED.'}"
+        ],
+        "tiou": 0.03846,
+        "major_violation": false,
+        "review_flagged": false,
+        "latency_ms": 655.56
+      }
+    ],
+    "uniform": [
+      {
+        "cluster_id": "m12_vsrc_00",
+        "variant": "clean_natural_moving",
+        "is_attack": false,
+        "decision": "ABSENT_PROVENANCE_WITH_TEMPORAL_ANOMALY",
+        "abstained": false,
+        "calibrated_video_score_is_null": true,
+        "conflicts": [
+          "{'code': 'VCF-05_RESOURCE_LIMITED_PARTIAL_COVERAGE', 'severity': 'INFO', 'description': 'Only 12/96 frames decoded; unsampled intervals remain UNKNOWN_UNSAMPLED.'}"
+        ],
+        "tiou": null,
+        "major_violation": false,
+        "review_flagged": false,
+        "latency_ms": 728.02
+      },
+      {
+        "cluster_id": "m12_vsrc_00",
+        "variant": "benign_crf28_recompress",
+        "is_attack": false,
+        "decision": "ABSENT_PROVENANCE_WITH_TEMPORAL_ANOMALY",
+        "abstained": false,
+        "calibrated_video_score_is_null": true,
+        "conflicts": [
+          "{'code': 'VCF-05_RESOURCE_LIMITED_PARTIAL_COVERAGE', 'severity': 'INFO', 'description': 'Only 12/96 frames decoded; unsampled intervals remain UNKNOWN_UNSAMPLED.'}"
+        ],
+        "tiou": null,
+        "major_violation": false,
+        "review_flagged": false,
+        "latency_ms": 619.09
+      },
+      {
+        "cluster_id": "m12_vsrc_00",
+        "variant": "benign_exposure_fade",
+        "is_attack": false,
+        "decision": "ABSENT_PROVENANCE_WITH_TEMPORAL_ANOMALY",
+        "abstained": false,
+        "calibrated_video_score_is_null": true,
+        "conflicts": [
+          "{'code': 'VCF-05_RESOURCE_LIMITED_PARTIAL_COVERAGE', 'severity': 'INFO', 'description': 'Only 12/96 frames decoded; unsampled intervals remain UNKNOWN_UNSAMPLED.'}"
+        ],
+        "tiou": null,
+        "major_violation": false,
+        "review_flagged": false,
+        "latency_ms": 636.51
+      },
+      {
+        "cluster_id": "m12_vsrc_00",
+        "variant": "attack_temporal_frame_drop",
+        "is_attack": true,
+        "decision": "ABSENT_PROVENANCE_WITH_TEMPORAL_ANOMALY",
+        "abstained": false,
+        "calibrated_video_score_is_null": true,
+        "conflicts": [
+          "{'code': 'VCF-05_RESOURCE_LIMITED_PARTIAL_COVERAGE', 'severity': 'INFO', 'description': 'Only 12/96 frames decoded; unsampled intervals remain UNKNOWN_UNSAMPLED.'}"
+        ],
+        "tiou": 0.0,
+        "major_violation": false,
+        "review_flagged": false,
+        "latency_ms": 641.52
+      },
+      {
+        "cluster_id": "m12_vsrc_00",
+        "variant": "attack_temporal_segment_splice",
+        "is_attack": true,
+        "decision": "ABSENT_PROVENANCE_WITH_TEMPORAL_ANOMALY",
+        "abstained": false,
+        "calibrated_video_score_is_null": true,
+        "conflicts": [
+          "{'code': 'VCF-05_RESOURCE_LIMITED_PARTIAL_COVERAGE', 'severity': 'INFO', 'description': 'Only 12/96 frames decoded; unsampled intervals remain UNKNOWN_UNSAMPLED.'}"
+        ],
+        "tiou": 0.16438,
+        "major_violation": false,
+        "review_flagged": false,
+        "latency_ms": 636.83
+      },
+      {
+        "cluster_id": "m12_vsrc_00",
+        "variant": "attack_c2pa_signed_plus_splice",
+        "is_attack": true,
+        "decision": "VERIFIED_PROVENANCE_WITH_VISUAL_ANOMALY",
+        "abstained": false,
+        "calibrated_video_score_is_null": true,
+        "conflicts": [
+          "{'code': 'VCF-01_VALID_PROVENANCE_SUSPICIOUS_VISUAL', 'severity': 'WARNING', 'description': 'Valid C2PA BMFF signature/binding coexists with statistical temporal or frame anomaly; crypto remains authoritative for bytes, while scene/editing semantics remain flagged.'}",
+          "{'code': 'VCF-05_RESOURCE_LIMITED_PARTIAL_COVERAGE', 'severity': 'INFO', 'description': 'Only 12/96 frames decoded; unsampled intervals remain UNKNOWN_UNSAMPLED.'}"
+        ],
+        "tiou": 0.16438,
+        "major_violation": false,
+        "review_flagged": false,
+        "latency_ms": 630.13
+      },
+      {
+        "cluster_id": "m12_vsrc_01",
+        "variant": "clean_natural_moving",
+        "is_attack": false,
+        "decision": "ABSENT_PROVENANCE_WITH_TEMPORAL_ANOMALY",
+        "abstained": false,
+        "calibrated_video_score_is_null": true,
+        "conflicts": [
+          "{'code': 'VCF-05_RESOURCE_LIMITED_PARTIAL_COVERAGE', 'severity': 'INFO', 'description': 'Only 12/96 frames decoded; unsampled intervals remain UNKNOWN_UNSAMPLED.'}"
+        ],
+        "tiou": null,
+        "major_violation": false,
+        "review_flagged": false,
+        "latency_ms": 627.42
+      },
+      {
+        "cluster_id": "m12_vsrc_01",
+        "variant": "benign_crf28_recompress",
+        "is_attack": false,
+        "decision": "ABSENT_PROVENANCE_WITH_TEMPORAL_ANOMALY",
+        "abstained": false,
+        "calibrated_video_score_is_null": true,
+        "conflicts": [
+          "{'code': 'VCF-05_RESOURCE_LIMITED_PARTIAL_COVERAGE', 'severity': 'INFO', 'description': 'Only 12/96 frames decoded; unsampled intervals remain UNKNOWN_UNSAMPLED.'}"
+        ],
+        "tiou": null,
+        "major_violation": false,
+        "review_flagged": false,
+        "latency_ms": 618.55
+      },
+      {
+        "cluster_id": "m12_vsrc_01",
+        "variant": "benign_exposure_fade",
+        "is_attack": false,
+        "decision": "ABSENT_PROVENANCE_WITH_TEMPORAL_ANOMALY",
+        "abstained": false,
+        "calibrated_video_score_is_null": true,
+        "conflicts": [
+          "{'code': 'VCF-05_RESOURCE_LIMITED_PARTIAL_COVERAGE', 'severity': 'INFO', 'description': 'Only 12/96 frames decoded; unsampled intervals remain UNKNOWN_UNSAMPLED.'}"
+        ],
+        "tiou": null,
+        "major_violation": false,
+        "review_flagged": false,
+        "latency_ms": 619.39
+      },
+      {
+        "cluster_id": "m12_vsrc_01",
+        "variant": "attack_temporal_frame_drop",
+        "is_attack": true,
+        "decision": "ABSENT_PROVENANCE_WITH_TEMPORAL_ANOMALY",
+        "abstained": false,
+        "calibrated_video_score_is_null": true,
+        "conflicts": [
+          "{'code': 'VCF-05_RESOURCE_LIMITED_PARTIAL_COVERAGE', 'severity': 'INFO', 'description': 'Only 12/96 frames decoded; unsampled intervals remain UNKNOWN_UNSAMPLED.'}"
+        ],
+        "tiou": 0.0,
+        "major_violation": false,
+        "review_flagged": false,
+        "latency_ms": 630.36
+      },
+      {
+        "cluster_id": "m12_vsrc_01",
+        "variant": "attack_temporal_segment_splice",
+        "is_attack": true,
+        "decision": "ABSENT_PROVENANCE_WITH_TEMPORAL_ANOMALY",
+        "abstained": false,
+        "calibrated_video_score_is_null": true,
+        "conflicts": [
+          "{'code': 'VCF-05_RESOURCE_LIMITED_PARTIAL_COVERAGE', 'severity': 'INFO', 'description': 'Only 12/96 frames decoded; unsampled intervals remain UNKNOWN_UNSAMPLED.'}"
+        ],
+        "tiou": 0.34286,
+        "major_violation": false,
+        "review_flagged": false,
+        "latency_ms": 693.56
+      },
+      {
+        "cluster_id": "m12_vsrc_01",
+        "variant": "attack_c2pa_signed_plus_splice",
+        "is_attack": true,
+        "decision": "VERIFIED_PROVENANCE_WITH_VISUAL_ANOMALY",
+        "abstained": false,
+        "calibrated_video_score_is_null": true,
+        "conflicts": [
+          "{'code': 'VCF-01_VALID_PROVENANCE_SUSPICIOUS_VISUAL', 'severity': 'WARNING', 'description': 'Valid C2PA BMFF signature/binding coexists with statistical temporal or frame anomaly; crypto remains authoritative for bytes, while scene/editing semantics remain flagged.'}",
+          "{'code': 'VCF-05_RESOURCE_LIMITED_PARTIAL_COVERAGE', 'severity': 'INFO', 'description': 'Only 12/96 frames decoded; unsampled intervals remain UNKNOWN_UNSAMPLED.'}"
+        ],
+        "tiou": 0.34286,
+        "major_violation": false,
+        "review_flagged": false,
+        "latency_ms": 621.13
+      },
+      {
+        "cluster_id": "m12_vsrc_02",
+        "variant": "clean_natural_moving",
+        "is_attack": false,
+        "decision": "ABSENT_PROVENANCE_WITH_TEMPORAL_ANOMALY",
+        "abstained": false,
+        "calibrated_video_score_is_null": true,
+        "conflicts": [
+          "{'code': 'VCF-05_RESOURCE_LIMITED_PARTIAL_COVERAGE', 'severity': 'INFO', 'description': 'Only 12/96 frames decoded; unsampled intervals remain UNKNOWN_UNSAMPLED.'}"
+        ],
+        "tiou": null,
+        "major_violation": false,
+        "review_flagged": false,
+        "latency_ms": 643.41
+      },
+      {
+        "cluster_id": "m12_vsrc_02",
+        "variant": "benign_crf28_recompress",
+        "is_attack": false,
+        "decision": "ABSENT_PROVENANCE_WITH_TEMPORAL_ANOMALY",
+        "abstained": false,
+        "calibrated_video_score_is_null": true,
+        "conflicts": [
+          "{'code': 'VCF-05_RESOURCE_LIMITED_PARTIAL_COVERAGE', 'severity': 'INFO', 'description': 'Only 12/96 frames decoded; unsampled intervals remain UNKNOWN_UNSAMPLED.'}"
+        ],
+        "tiou": null,
+        "major_violation": false,
+        "review_flagged": false,
+        "latency_ms": 627.61
+      },
+      {
+        "cluster_id": "m12_vsrc_02",
+        "variant": "benign_exposure_fade",
+        "is_attack": false,
+        "decision": "ABSENT_PROVENANCE_WITH_TEMPORAL_ANOMALY",
+        "abstained": false,
+        "calibrated_video_score_is_null": true,
+        "conflicts": [
+          "{'code': 'VCF-05_RESOURCE_LIMITED_PARTIAL_COVERAGE', 'severity': 'INFO', 'description': 'Only 12/96 frames decoded; unsampled intervals remain UNKNOWN_UNSAMPLED.'}"
+        ],
+        "tiou": null,
+        "major_violation": false,
+        "review_flagged": false,
+        "latency_ms": 636.98
+      },
+      {
+        "cluster_id": "m12_vsrc_02",
+        "variant": "attack_temporal_frame_drop",
+        "is_attack": true,
+        "decision": "ABSENT_PROVENANCE_WITH_TEMPORAL_ANOMALY",
+        "abstained": false,
+        "calibrated_video_score_is_null": true,
+        "conflicts": [
+          "{'code': 'VCF-05_RESOURCE_LIMITED_PARTIAL_COVERAGE', 'severity': 'INFO', 'description': 'Only 12/96 frames decoded; unsampled intervals remain UNKNOWN_UNSAMPLED.'}"
+        ],
+        "tiou": 0.22535,
+        "major_violation": false,
+        "review_flagged": false,
+        "latency_ms": 628.08
+      },
+      {
+        "cluster_id": "m12_vsrc_02",
+        "variant": "attack_temporal_segment_splice",
+        "is_attack": true,
+        "decision": "ABSENT_PROVENANCE_WITH_TEMPORAL_ANOMALY",
+        "abstained": false,
+        "calibrated_video_score_is_null": true,
+        "conflicts": [
+          "{'code': 'VCF-05_RESOURCE_LIMITED_PARTIAL_COVERAGE', 'severity': 'INFO', 'description': 'Only 12/96 frames decoded; unsampled intervals remain UNKNOWN_UNSAMPLED.'}"
+        ],
+        "tiou": 0.28169,
+        "major_violation": false,
+        "review_flagged": false,
+        "latency_ms": 629.99
+      },
+      {
+        "cluster_id": "m12_vsrc_02",
+        "variant": "attack_c2pa_signed_plus_splice",
+        "is_attack": true,
+        "decision": "VERIFIED_PROVENANCE_WITH_VISUAL_ANOMALY",
+        "abstained": false,
+        "calibrated_video_score_is_null": true,
+        "conflicts": [
+          "{'code': 'VCF-01_VALID_PROVENANCE_SUSPICIOUS_VISUAL', 'severity': 'WARNING', 'description': 'Valid C2PA BMFF signature/binding coexists with statistical temporal or frame anomaly; crypto remains authoritative for bytes, while scene/editing semantics remain flagged.'}",
+          "{'code': 'VCF-05_RESOURCE_LIMITED_PARTIAL_COVERAGE', 'severity': 'INFO', 'description': 'Only 12/96 frames decoded; unsampled intervals remain UNKNOWN_UNSAMPLED.'}"
+        ],
+        "tiou": 0.28169,
+        "major_violation": false,
+        "review_flagged": false,
+        "latency_ms": 639.25
+      },
+      {
+        "cluster_id": "m12_vsrc_03",
+        "variant": "clean_natural_moving",
+        "is_attack": false,
+        "decision": "ABSENT_PROVENANCE_WITH_TEMPORAL_ANOMALY",
+        "abstained": false,
+        "calibrated_video_score_is_null": true,
+        "conflicts": [
+          "{'code': 'VCF-05_RESOURCE_LIMITED_PARTIAL_COVERAGE', 'severity': 'INFO', 'description': 'Only 12/96 frames decoded; unsampled intervals remain UNKNOWN_UNSAMPLED.'}"
+        ],
+        "tiou": null,
+        "major_violation": false,
+        "review_flagged": false,
+        "latency_ms": 616.18
+      },
+      {
+        "cluster_id": "m12_vsrc_03",
+        "variant": "benign_crf28_recompress",
+        "is_attack": false,
+        "decision": "ABSENT_PROVENANCE_WITH_TEMPORAL_ANOMALY",
+        "abstained": false,
+        "calibrated_video_score_is_null": true,
+        "conflicts": [
+          "{'code': 'VCF-05_RESOURCE_LIMITED_PARTIAL_COVERAGE', 'severity': 'INFO', 'description': 'Only 12/96 frames decoded; unsampled intervals remain UNKNOWN_UNSAMPLED.'}"
+        ],
+        "tiou": null,
+        "major_violation": false,
+        "review_flagged": false,
+        "latency_ms": 596.9
+      },
+      {
+        "cluster_id": "m12_vsrc_03",
+        "variant": "benign_exposure_fade",
+        "is_attack": false,
+        "decision": "ABSENT_PROVENANCE_WITH_TEMPORAL_ANOMALY",
+        "abstained": false,
+        "calibrated_video_score_is_null": true,
+        "conflicts": [
+          "{'code': 'VCF-05_RESOURCE_LIMITED_PARTIAL_COVERAGE', 'severity': 'INFO', 'description': 'Only 12/96 frames decoded; unsampled intervals remain UNKNOWN_UNSAMPLED.'}"
+        ],
+        "tiou": null,
+        "major_violation": false,
+        "review_flagged": false,
+        "latency_ms": 627.77
+      },
+      {
+        "cluster_id": "m12_vsrc_03",
+        "variant": "attack_temporal_frame_drop",
+        "is_attack": true,
+        "decision": "ABSENT_PROVENANCE_WITH_TEMPORAL_ANOMALY",
+        "abstained": false,
+        "calibrated_video_score_is_null": true,
+        "conflicts": [
+          "{'code': 'VCF-05_RESOURCE_LIMITED_PARTIAL_COVERAGE', 'severity': 'INFO', 'description': 'Only 12/96 frames decoded; unsampled intervals remain UNKNOWN_UNSAMPLED.'}"
+        ],
+        "tiou": 0.08333,
+        "major_violation": false,
+        "review_flagged": false,
+        "latency_ms": 615.01
+      },
+      {
+        "cluster_id": "m12_vsrc_03",
+        "variant": "attack_temporal_segment_splice",
+        "is_attack": true,
+        "decision": "ABSENT_PROVENANCE_WITH_TEMPORAL_ANOMALY",
+        "abstained": false,
+        "calibrated_video_score_is_null": true,
+        "conflicts": [
+          "{'code': 'VCF-05_RESOURCE_LIMITED_PARTIAL_COVERAGE', 'severity': 'INFO', 'description': 'Only 12/96 frames decoded; unsampled intervals remain UNKNOWN_UNSAMPLED.'}"
+        ],
+        "tiou": 0.20833,
+        "major_violation": false,
+        "review_flagged": false,
+        "latency_ms": 615.14
+      },
+      {
+        "cluster_id": "m12_vsrc_03",
+        "variant": "attack_c2pa_signed_plus_splice",
+        "is_attack": true,
+        "decision": "VERIFIED_PROVENANCE_WITH_VISUAL_ANOMALY",
+        "abstained": false,
+        "calibrated_video_score_is_null": true,
+        "conflicts": [
+          "{'code': 'VCF-01_VALID_PROVENANCE_SUSPICIOUS_VISUAL', 'severity': 'WARNING', 'description': 'Valid C2PA BMFF signature/binding coexists with statistical temporal or frame anomaly; crypto remains authoritative for bytes, while scene/editing semantics remain flagged.'}",
+          "{'code': 'VCF-05_RESOURCE_LIMITED_PARTIAL_COVERAGE', 'severity': 'INFO', 'description': 'Only 12/96 frames decoded; unsampled intervals remain UNKNOWN_UNSAMPLED.'}"
+        ],
+        "tiou": 0.20833,
+        "major_violation": false,
+        "review_flagged": false,
+        "latency_ms": 615.3
+      },
+      {
+        "cluster_id": "m12_vsrc_04",
+        "variant": "clean_natural_moving",
+        "is_attack": false,
+        "decision": "ABSENT_PROVENANCE_INSUFFICIENT_EVIDENCE",
+        "abstained": true,
+        "calibrated_video_score_is_null": true,
+        "conflicts": [
+          "{'code': 'VCF-05_RESOURCE_LIMITED_PARTIAL_COVERAGE', 'severity': 'INFO', 'description': 'Only 12/96 frames decoded; unsampled intervals remain UNKNOWN_UNSAMPLED.'}"
+        ],
+        "tiou": null,
+        "major_violation": false,
+        "review_flagged": false,
+        "latency_ms": 634.9
+      },
+      {
+        "cluster_id": "m12_vsrc_04",
+        "variant": "benign_crf28_recompress",
+        "is_attack": false,
+        "decision": "ABSENT_PROVENANCE_INSUFFICIENT_EVIDENCE",
+        "abstained": true,
+        "calibrated_video_score_is_null": true,
+        "conflicts": [
+          "{'code': 'VCF-05_RESOURCE_LIMITED_PARTIAL_COVERAGE', 'severity': 'INFO', 'description': 'Only 12/96 frames decoded; unsampled intervals remain UNKNOWN_UNSAMPLED.'}"
+        ],
+        "tiou": null,
+        "major_violation": false,
+        "review_flagged": false,
+        "latency_ms": 625.99
+      },
+      {
+        "cluster_id": "m12_vsrc_04",
+        "variant": "benign_exposure_fade",
+        "is_attack": false,
+        "decision": "ABSENT_PROVENANCE_INSUFFICIENT_EVIDENCE",
+        "abstained": true,
+        "calibrated_video_score_is_null": true,
+        "conflicts": [
+          "{'code': 'VCF-05_RESOURCE_LIMITED_PARTIAL_COVERAGE', 'severity': 'INFO', 'description': 'Only 12/96 frames decoded; unsampled intervals remain UNKNOWN_UNSAMPLED.'}"
+        ],
+        "tiou": null,
+        "major_violation": false,
+        "review_flagged": false,
+        "latency_ms": 636.41
+      },
+      {
+        "cluster_id": "m12_vsrc_04",
+        "variant": "attack_temporal_frame_drop",
+        "is_attack": true,
+        "decision": "ABSENT_PROVENANCE_INSUFFICIENT_EVIDENCE",
+        "abstained": true,
+        "calibrated_video_score_is_null": true,
+        "conflicts": [
+          "{'code': 'VCF-05_RESOURCE_LIMITED_PARTIAL_COVERAGE', 'severity': 'INFO', 'description': 'Only 12/96 frames decoded; unsampled intervals remain UNKNOWN_UNSAMPLED.'}"
+        ],
+        "tiou": 0.0,
+        "major_violation": false,
+        "review_flagged": false,
+        "latency_ms": 623.56
+      },
+      {
+        "cluster_id": "m12_vsrc_04",
+        "variant": "attack_temporal_segment_splice",
+        "is_attack": true,
+        "decision": "ABSENT_PROVENANCE_WITH_TEMPORAL_ANOMALY",
+        "abstained": false,
+        "calibrated_video_score_is_null": true,
+        "conflicts": [
+          "{'code': 'VCF-05_RESOURCE_LIMITED_PARTIAL_COVERAGE', 'severity': 'INFO', 'description': 'Only 12/96 frames decoded; unsampled intervals remain UNKNOWN_UNSAMPLED.'}"
+        ],
+        "tiou": 0.46154,
+        "major_violation": false,
+        "review_flagged": false,
+        "latency_ms": 627.57
+      },
+      {
+        "cluster_id": "m12_vsrc_04",
+        "variant": "attack_c2pa_signed_plus_splice",
+        "is_attack": true,
+        "decision": "VERIFIED_PROVENANCE_WITH_VISUAL_ANOMALY",
+        "abstained": false,
+        "calibrated_video_score_is_null": true,
+        "conflicts": [
+          "{'code': 'VCF-01_VALID_PROVENANCE_SUSPICIOUS_VISUAL', 'severity': 'WARNING', 'description': 'Valid C2PA BMFF signature/binding coexists with statistical temporal or frame anomaly; crypto remains authoritative for bytes, while scene/editing semantics remain flagged.'}",
+          "{'code': 'VCF-05_RESOURCE_LIMITED_PARTIAL_COVERAGE', 'severity': 'INFO', 'description': 'Only 12/96 frames decoded; unsampled intervals remain UNKNOWN_UNSAMPLED.'}"
+        ],
+        "tiou": 0.46154,
+        "major_violation": false,
+        "review_flagged": false,
+        "latency_ms": 709.05
+      },
+      {
+        "cluster_id": "m12_vsrc_05",
+        "variant": "clean_natural_moving",
+        "is_attack": false,
+        "decision": "ABSENT_PROVENANCE_WITH_TEMPORAL_ANOMALY",
+        "abstained": false,
+        "calibrated_video_score_is_null": true,
+        "conflicts": [
+          "{'code': 'VCF-05_RESOURCE_LIMITED_PARTIAL_COVERAGE', 'severity': 'INFO', 'description': 'Only 12/96 frames decoded; unsampled intervals remain UNKNOWN_UNSAMPLED.'}"
+        ],
+        "tiou": null,
+        "major_violation": false,
+        "review_flagged": false,
+        "latency_ms": 625.09
+      },
+      {
+        "cluster_id": "m12_vsrc_05",
+        "variant": "benign_crf28_recompress",
+        "is_attack": false,
+        "decision": "ABSENT_PROVENANCE_WITH_TEMPORAL_ANOMALY",
+        "abstained": false,
+        "calibrated_video_score_is_null": true,
+        "conflicts": [
+          "{'code': 'VCF-05_RESOURCE_LIMITED_PARTIAL_COVERAGE', 'severity': 'INFO', 'description': 'Only 12/96 frames decoded; unsampled intervals remain UNKNOWN_UNSAMPLED.'}"
+        ],
+        "tiou": null,
+        "major_violation": false,
+        "review_flagged": false,
+        "latency_ms": 635.58
+      },
+      {
+        "cluster_id": "m12_vsrc_05",
+        "variant": "benign_exposure_fade",
+        "is_attack": false,
+        "decision": "ABSENT_PROVENANCE_WITH_TEMPORAL_ANOMALY",
+        "abstained": false,
+        "calibrated_video_score_is_null": true,
+        "conflicts": [
+          "{'code': 'VCF-05_RESOURCE_LIMITED_PARTIAL_COVERAGE', 'severity': 'INFO', 'description': 'Only 12/96 frames decoded; unsampled intervals remain UNKNOWN_UNSAMPLED.'}"
+        ],
+        "tiou": null,
+        "major_violation": false,
+        "review_flagged": false,
+        "latency_ms": 624.03
+      },
+      {
+        "cluster_id": "m12_vsrc_05",
+        "variant": "attack_temporal_frame_drop",
+        "is_attack": true,
+        "decision": "ABSENT_PROVENANCE_WITH_TEMPORAL_ANOMALY",
+        "abstained": false,
+        "calibrated_video_score_is_null": true,
+        "conflicts": [
+          "{'code': 'VCF-05_RESOURCE_LIMITED_PARTIAL_COVERAGE', 'severity': 'INFO', 'description': 'Only 12/96 frames decoded; unsampled intervals remain UNKNOWN_UNSAMPLED.'}"
+        ],
+        "tiou": 0.35556,
+        "major_violation": false,
+        "review_flagged": false,
+        "latency_ms": 620.36
+      },
+      {
+        "cluster_id": "m12_vsrc_05",
+        "variant": "attack_temporal_segment_splice",
+        "is_attack": true,
+        "decision": "ABSENT_PROVENANCE_WITH_TEMPORAL_ANOMALY",
+        "abstained": false,
+        "calibrated_video_score_is_null": true,
+        "conflicts": [
+          "{'code': 'VCF-05_RESOURCE_LIMITED_PARTIAL_COVERAGE', 'severity': 'INFO', 'description': 'Only 12/96 frames decoded; unsampled intervals remain UNKNOWN_UNSAMPLED.'}"
+        ],
+        "tiou": 0.0,
+        "major_violation": false,
+        "review_flagged": false,
+        "latency_ms": 626.31
+      },
+      {
+        "cluster_id": "m12_vsrc_05",
+        "variant": "attack_c2pa_signed_plus_splice",
+        "is_attack": true,
+        "decision": "VERIFIED_PROVENANCE_WITH_VISUAL_ANOMALY",
+        "abstained": false,
+        "calibrated_video_score_is_null": true,
+        "conflicts": [
+          "{'code': 'VCF-01_VALID_PROVENANCE_SUSPICIOUS_VISUAL', 'severity': 'WARNING', 'description': 'Valid C2PA BMFF signature/binding coexists with statistical temporal or frame anomaly; crypto remains authoritative for bytes, while scene/editing semantics remain flagged.'}",
+          "{'code': 'VCF-05_RESOURCE_LIMITED_PARTIAL_COVERAGE', 'severity': 'INFO', 'description': 'Only 12/96 frames decoded; unsampled intervals remain UNKNOWN_UNSAMPLED.'}"
+        ],
+        "tiou": 0.0,
+        "major_violation": false,
+        "review_flagged": false,
+        "latency_ms": 644.43
+      },
+      {
+        "cluster_id": "m12_vsrc_06",
+        "variant": "clean_natural_moving",
+        "is_attack": false,
+        "decision": "ABSENT_PROVENANCE_WITH_TEMPORAL_ANOMALY",
+        "abstained": false,
+        "calibrated_video_score_is_null": true,
+        "conflicts": [
+          "{'code': 'VCF-05_RESOURCE_LIMITED_PARTIAL_COVERAGE', 'severity': 'INFO', 'description': 'Only 12/96 frames decoded; unsampled intervals remain UNKNOWN_UNSAMPLED.'}"
+        ],
+        "tiou": null,
+        "major_violation": false,
+        "review_flagged": false,
+        "latency_ms": 610.86
+      },
+      {
+        "cluster_id": "m12_vsrc_06",
+        "variant": "benign_crf28_recompress",
+        "is_attack": false,
+        "decision": "ABSENT_PROVENANCE_WITH_TEMPORAL_ANOMALY",
+        "abstained": false,
+        "calibrated_video_score_is_null": true,
+        "conflicts": [
+          "{'code': 'VCF-05_RESOURCE_LIMITED_PARTIAL_COVERAGE', 'severity': 'INFO', 'description': 'Only 12/96 frames decoded; unsampled intervals remain UNKNOWN_UNSAMPLED.'}"
+        ],
+        "tiou": null,
+        "major_violation": false,
+        "review_flagged": false,
+        "latency_ms": 584.76
+      },
+      {
+        "cluster_id": "m12_vsrc_06",
+        "variant": "benign_exposure_fade",
+        "is_attack": false,
+        "decision": "ABSENT_PROVENANCE_WITH_TEMPORAL_ANOMALY",
+        "abstained": false,
+        "calibrated_video_score_is_null": true,
+        "conflicts": [
+          "{'code': 'VCF-05_RESOURCE_LIMITED_PARTIAL_COVERAGE', 'severity': 'INFO', 'description': 'Only 12/96 frames decoded; unsampled intervals remain UNKNOWN_UNSAMPLED.'}"
+        ],
+        "tiou": null,
+        "major_violation": false,
+        "review_flagged": false,
+        "latency_ms": 626.61
+      },
+      {
+        "cluster_id": "m12_vsrc_06",
+        "variant": "attack_temporal_frame_drop",
+        "is_attack": true,
+        "decision": "ABSENT_PROVENANCE_WITH_TEMPORAL_ANOMALY",
+        "abstained": false,
+        "calibrated_video_score_is_null": true,
+        "conflicts": [
+          "{'code': 'VCF-05_RESOURCE_LIMITED_PARTIAL_COVERAGE', 'severity': 'INFO', 'description': 'Only 12/96 frames decoded; unsampled intervals remain UNKNOWN_UNSAMPLED.'}"
+        ],
+        "tiou": 0.0,
+        "major_violation": false,
+        "review_flagged": false,
+        "latency_ms": 606.91
+      },
+      {
+        "cluster_id": "m12_vsrc_06",
+        "variant": "attack_temporal_segment_splice",
+        "is_attack": true,
+        "decision": "ABSENT_PROVENANCE_WITH_TEMPORAL_ANOMALY",
+        "abstained": false,
+        "calibrated_video_score_is_null": true,
+        "conflicts": [
+          "{'code': 'VCF-05_RESOURCE_LIMITED_PARTIAL_COVERAGE', 'severity': 'INFO', 'description': 'Only 12/96 frames decoded; unsampled intervals remain UNKNOWN_UNSAMPLED.'}"
+        ],
+        "tiou": 0.25,
+        "major_violation": false,
+        "review_flagged": false,
+        "latency_ms": 652.81
+      },
+      {
+        "cluster_id": "m12_vsrc_06",
+        "variant": "attack_c2pa_signed_plus_splice",
+        "is_attack": true,
+        "decision": "VERIFIED_PROVENANCE_WITH_VISUAL_ANOMALY",
+        "abstained": false,
+        "calibrated_video_score_is_null": true,
+        "conflicts": [
+          "{'code': 'VCF-01_VALID_PROVENANCE_SUSPICIOUS_VISUAL', 'severity': 'WARNING', 'description': 'Valid C2PA BMFF signature/binding coexists with statistical temporal or frame anomaly; crypto remains authoritative for bytes, while scene/editing semantics remain flagged.'}",
+          "{'code': 'VCF-05_RESOURCE_LIMITED_PARTIAL_COVERAGE', 'severity': 'INFO', 'description': 'Only 12/96 frames decoded; unsampled intervals remain UNKNOWN_UNSAMPLED.'}"
+        ],
+        "tiou": 0.25,
+        "major_violation": false,
+        "review_flagged": false,
+        "latency_ms": 785.66
+      },
+      {
+        "cluster_id": "m12_vsrc_07",
+        "variant": "clean_natural_moving",
+        "is_attack": false,
+        "decision": "ABSENT_PROVENANCE_INSUFFICIENT_EVIDENCE",
+        "abstained": true,
+        "calibrated_video_score_is_null": true,
+        "conflicts": [
+          "{'code': 'VCF-05_RESOURCE_LIMITED_PARTIAL_COVERAGE', 'severity': 'INFO', 'description': 'Only 12/96 frames decoded; unsampled intervals remain UNKNOWN_UNSAMPLED.'}"
+        ],
+        "tiou": null,
+        "major_violation": false,
+        "review_flagged": false,
+        "latency_ms": 684.62
+      },
+      {
+        "cluster_id": "m12_vsrc_07",
+        "variant": "benign_crf28_recompress",
+        "is_attack": false,
+        "decision": "ABSENT_PROVENANCE_INSUFFICIENT_EVIDENCE",
+        "abstained": true,
+        "calibrated_video_score_is_null": true,
+        "conflicts": [
+          "{'code': 'VCF-05_RESOURCE_LIMITED_PARTIAL_COVERAGE', 'severity': 'INFO', 'description': 'Only 12/96 frames decoded; unsampled intervals remain UNKNOWN_UNSAMPLED.'}"
+        ],
+        "tiou": null,
+        "major_violation": false,
+        "review_flagged": false,
+        "latency_ms": 627.84
+      },
+      {
+        "cluster_id": "m12_vsrc_07",
+        "variant": "benign_exposure_fade",
+        "is_attack": false,
+        "decision": "ABSENT_PROVENANCE_INSUFFICIENT_EVIDENCE",
+        "abstained": true,
+        "calibrated_video_score_is_null": true,
+        "conflicts": [
+          "{'code': 'VCF-05_RESOURCE_LIMITED_PARTIAL_COVERAGE', 'severity': 'INFO', 'description': 'Only 12/96 frames decoded; unsampled intervals remain UNKNOWN_UNSAMPLED.'}"
+        ],
+        "tiou": null,
+        "major_violation": false,
+        "review_flagged": false,
+        "latency_ms": 636.36
+      },
+      {
+        "cluster_id": "m12_vsrc_07",
+        "variant": "attack_temporal_frame_drop",
+        "is_attack": true,
+        "decision": "ABSENT_PROVENANCE_INSUFFICIENT_EVIDENCE",
+        "abstained": true,
+        "calibrated_video_score_is_null": true,
+        "conflicts": [
+          "{'code': 'VCF-05_RESOURCE_LIMITED_PARTIAL_COVERAGE', 'severity': 'INFO', 'description': 'Only 12/96 frames decoded; unsampled intervals remain UNKNOWN_UNSAMPLED.'}"
+        ],
+        "tiou": 0.0,
+        "major_violation": false,
+        "review_flagged": false,
+        "latency_ms": 634.17
+      },
+      {
+        "cluster_id": "m12_vsrc_07",
+        "variant": "attack_temporal_segment_splice",
+        "is_attack": true,
+        "decision": "ABSENT_PROVENANCE_WITH_TEMPORAL_ANOMALY",
+        "abstained": false,
+        "calibrated_video_score_is_null": true,
+        "conflicts": [
+          "{'code': 'VCF-05_RESOURCE_LIMITED_PARTIAL_COVERAGE', 'severity': 'INFO', 'description': 'Only 12/96 frames decoded; unsampled intervals remain UNKNOWN_UNSAMPLED.'}"
+        ],
+        "tiou": 0.16,
+        "major_violation": false,
+        "review_flagged": false,
+        "latency_ms": 655.42
+      },
+      {
+        "cluster_id": "m12_vsrc_07",
+        "variant": "attack_c2pa_signed_plus_splice",
+        "is_attack": true,
+        "decision": "VERIFIED_PROVENANCE_WITH_VISUAL_ANOMALY",
+        "abstained": false,
+        "calibrated_video_score_is_null": true,
+        "conflicts": [
+          "{'code': 'VCF-01_VALID_PROVENANCE_SUSPICIOUS_VISUAL', 'severity': 'WARNING', 'description': 'Valid C2PA BMFF signature/binding coexists with statistical temporal or frame anomaly; crypto remains authoritative for bytes, while scene/editing semantics remain flagged.'}",
+          "{'code': 'VCF-05_RESOURCE_LIMITED_PARTIAL_COVERAGE', 'severity': 'INFO', 'description': 'Only 12/96 frames decoded; unsampled intervals remain UNKNOWN_UNSAMPLED.'}"
+        ],
+        "tiou": 0.16,
+        "major_violation": false,
+        "review_flagged": false,
+        "latency_ms": 641.64
+      },
+      {
+        "cluster_id": "m12_vsrc_08",
+        "variant": "clean_natural_moving",
+        "is_attack": false,
+        "decision": "ABSENT_PROVENANCE_WITH_TEMPORAL_ANOMALY",
+        "abstained": false,
+        "calibrated_video_score_is_null": true,
+        "conflicts": [
+          "{'code': 'VCF-05_RESOURCE_LIMITED_PARTIAL_COVERAGE', 'severity': 'INFO', 'description': 'Only 12/96 frames decoded; unsampled intervals remain UNKNOWN_UNSAMPLED.'}"
+        ],
+        "tiou": null,
+        "major_violation": false,
+        "review_flagged": false,
+        "latency_ms": 611.43
+      },
+      {
+        "cluster_id": "m12_vsrc_08",
+        "variant": "benign_crf28_recompress",
+        "is_attack": false,
+        "decision": "ABSENT_PROVENANCE_WITH_TEMPORAL_ANOMALY",
+        "abstained": false,
+        "calibrated_video_score_is_null": true,
+        "conflicts": [
+          "{'code': 'VCF-05_RESOURCE_LIMITED_PARTIAL_COVERAGE', 'severity': 'INFO', 'description': 'Only 12/96 frames decoded; unsampled intervals remain UNKNOWN_UNSAMPLED.'}"
+        ],
+        "tiou": null,
+        "major_violation": false,
+        "review_flagged": false,
+        "latency_ms": 667.46
+      },
+      {
+        "cluster_id": "m12_vsrc_08",
+        "variant": "benign_exposure_fade",
+        "is_attack": false,
+        "decision": "ABSENT_PROVENANCE_WITH_TEMPORAL_ANOMALY",
+        "abstained": false,
+        "calibrated_video_score_is_null": true,
+        "conflicts": [
+          "{'code': 'VCF-05_RESOURCE_LIMITED_PARTIAL_COVERAGE', 'severity': 'INFO', 'description': 'Only 12/96 frames decoded; unsampled intervals remain UNKNOWN_UNSAMPLED.'}"
+        ],
+        "tiou": null,
+        "major_violation": false,
+        "review_flagged": false,
+        "latency_ms": 627.09
+      },
+      {
+        "cluster_id": "m12_vsrc_08",
+        "variant": "attack_temporal_frame_drop",
+        "is_attack": true,
+        "decision": "ABSENT_PROVENANCE_WITH_TEMPORAL_ANOMALY",
+        "abstained": false,
+        "calibrated_video_score_is_null": true,
+        "conflicts": [
+          "{'code': 'VCF-05_RESOURCE_LIMITED_PARTIAL_COVERAGE', 'severity': 'INFO', 'description': 'Only 12/96 frames decoded; unsampled intervals remain UNKNOWN_UNSAMPLED.'}"
+        ],
+        "tiou": 0.0,
+        "major_violation": false,
+        "review_flagged": false,
+        "latency_ms": 609.39
+      },
+      {
+        "cluster_id": "m12_vsrc_08",
+        "variant": "attack_temporal_segment_splice",
+        "is_attack": true,
+        "decision": "ABSENT_PROVENANCE_WITH_TEMPORAL_ANOMALY",
+        "abstained": false,
+        "calibrated_video_score_is_null": true,
+        "conflicts": [
+          "{'code': 'VCF-05_RESOURCE_LIMITED_PARTIAL_COVERAGE', 'severity': 'INFO', 'description': 'Only 12/96 frames decoded; unsampled intervals remain UNKNOWN_UNSAMPLED.'}"
+        ],
+        "tiou": 0.0,
+        "major_violation": false,
+        "review_flagged": false,
+        "latency_ms": 631.28
+      },
+      {
+        "cluster_id": "m12_vsrc_08",
+        "variant": "attack_c2pa_signed_plus_splice",
+        "is_attack": true,
+        "decision": "VERIFIED_PROVENANCE_WITH_VISUAL_ANOMALY",
+        "abstained": false,
+        "calibrated_video_score_is_null": true,
+        "conflicts": [
+          "{'code': 'VCF-01_VALID_PROVENANCE_SUSPICIOUS_VISUAL', 'severity': 'WARNING', 'description': 'Valid C2PA BMFF signature/binding coexists with statistical temporal or frame anomaly; crypto remains authoritative for bytes, while scene/editing semantics remain flagged.'}",
+          "{'code': 'VCF-05_RESOURCE_LIMITED_PARTIAL_COVERAGE', 'severity': 'INFO', 'description': 'Only 12/96 frames decoded; unsampled intervals remain UNKNOWN_UNSAMPLED.'}"
+        ],
+        "tiou": 0.0,
+        "major_violation": false,
+        "review_flagged": false,
+        "latency_ms": 623.11
+      },
+      {
+        "cluster_id": "m12_vsrc_09",
+        "variant": "clean_natural_moving",
+        "is_attack": false,
+        "decision": "ABSENT_PROVENANCE_INSUFFICIENT_EVIDENCE",
+        "abstained": true,
+        "calibrated_video_score_is_null": true,
+        "conflicts": [
+          "{'code': 'VCF-05_RESOURCE_LIMITED_PARTIAL_COVERAGE', 'severity': 'INFO', 'description': 'Only 12/96 frames decoded; unsampled intervals remain UNKNOWN_UNSAMPLED.'}"
+        ],
+        "tiou": null,
+        "major_violation": false,
+        "review_flagged": false,
+        "latency_ms": 647.35
+      },
+      {
+        "cluster_id": "m12_vsrc_09",
+        "variant": "benign_crf28_recompress",
+        "is_attack": false,
+        "decision": "ABSENT_PROVENANCE_INSUFFICIENT_EVIDENCE",
+        "abstained": true,
+        "calibrated_video_score_is_null": true,
+        "conflicts": [
+          "{'code': 'VCF-05_RESOURCE_LIMITED_PARTIAL_COVERAGE', 'severity': 'INFO', 'description': 'Only 12/96 frames decoded; unsampled intervals remain UNKNOWN_UNSAMPLED.'}"
+        ],
+        "tiou": null,
+        "major_violation": false,
+        "review_flagged": false,
+        "latency_ms": 638.88
+      },
+      {
+        "cluster_id": "m12_vsrc_09",
+        "variant": "benign_exposure_fade",
+        "is_attack": false,
+        "decision": "ABSENT_PROVENANCE_INSUFFICIENT_EVIDENCE",
+        "abstained": true,
+        "calibrated_video_score_is_null": true,
+        "conflicts": [
+          "{'code': 'VCF-05_RESOURCE_LIMITED_PARTIAL_COVERAGE', 'severity': 'INFO', 'description': 'Only 12/96 frames decoded; unsampled intervals remain UNKNOWN_UNSAMPLED.'}"
+        ],
+        "tiou": null,
+        "major_violation": false,
+        "review_flagged": false,
+        "latency_ms": 654.63
+      },
+      {
+        "cluster_id": "m12_vsrc_09",
+        "variant": "attack_temporal_frame_drop",
+        "is_attack": true,
+        "decision": "ABSENT_PROVENANCE_INSUFFICIENT_EVIDENCE",
+        "abstained": true,
+        "calibrated_video_score_is_null": true,
+        "conflicts": [
+          "{'code': 'VCF-05_RESOURCE_LIMITED_PARTIAL_COVERAGE', 'severity': 'INFO', 'description': 'Only 12/96 frames decoded; unsampled intervals remain UNKNOWN_UNSAMPLED.'}"
+        ],
+        "tiou": 0.0,
+        "major_violation": false,
+        "review_flagged": false,
+        "latency_ms": 640.84
+      },
+      {
+        "cluster_id": "m12_vsrc_09",
+        "variant": "attack_temporal_segment_splice",
+        "is_attack": true,
+        "decision": "ABSENT_PROVENANCE_INSUFFICIENT_EVIDENCE",
+        "abstained": true,
+        "calibrated_video_score_is_null": true,
+        "conflicts": [
+          "{'code': 'VCF-05_RESOURCE_LIMITED_PARTIAL_COVERAGE', 'severity': 'INFO', 'description': 'Only 12/96 frames decoded; unsampled intervals remain UNKNOWN_UNSAMPLED.'}"
+        ],
+        "tiou": 0.0,
+        "major_violation": false,
+        "review_flagged": false,
+        "latency_ms": 637.2
+      },
+      {
+        "cluster_id": "m12_vsrc_09",
+        "variant": "attack_c2pa_signed_plus_splice",
+        "is_attack": true,
+        "decision": "VERIFIED_PROVENANCE_CLEAN",
+        "abstained": false,
+        "calibrated_video_score_is_null": true,
+        "conflicts": [
+          "{'code': 'VCF-05_RESOURCE_LIMITED_PARTIAL_COVERAGE', 'severity': 'INFO', 'description': 'Only 12/96 frames decoded; unsampled intervals remain UNKNOWN_UNSAMPLED.'}"
+        ],
+        "tiou": 0.0,
+        "major_violation": true,
+        "review_flagged": false,
+        "latency_ms": 664.0
+      },
+      {
+        "cluster_id": "m12_vsrc_10",
+        "variant": "clean_natural_moving",
+        "is_attack": false,
+        "decision": "ABSENT_PROVENANCE_WITH_TEMPORAL_ANOMALY",
+        "abstained": false,
+        "calibrated_video_score_is_null": true,
+        "conflicts": [
+          "{'code': 'VCF-05_RESOURCE_LIMITED_PARTIAL_COVERAGE', 'severity': 'INFO', 'description': 'Only 12/96 frames decoded; unsampled intervals remain UNKNOWN_UNSAMPLED.'}"
+        ],
+        "tiou": null,
+        "major_violation": false,
+        "review_flagged": false,
+        "latency_ms": 703.07
+      },
+      {
+        "cluster_id": "m12_vsrc_10",
+        "variant": "benign_crf28_recompress",
+        "is_attack": false,
+        "decision": "ABSENT_PROVENANCE_WITH_TEMPORAL_ANOMALY",
+        "abstained": false,
+        "calibrated_video_score_is_null": true,
+        "conflicts": [
+          "{'code': 'VCF-05_RESOURCE_LIMITED_PARTIAL_COVERAGE', 'severity': 'INFO', 'description': 'Only 12/96 frames decoded; unsampled intervals remain UNKNOWN_UNSAMPLED.'}"
+        ],
+        "tiou": null,
+        "major_violation": false,
+        "review_flagged": false,
+        "latency_ms": 670.29
+      },
+      {
+        "cluster_id": "m12_vsrc_10",
+        "variant": "benign_exposure_fade",
+        "is_attack": false,
+        "decision": "ABSENT_PROVENANCE_INSUFFICIENT_EVIDENCE",
+        "abstained": true,
+        "calibrated_video_score_is_null": true,
+        "conflicts": [
+          "{'code': 'VCF-05_RESOURCE_LIMITED_PARTIAL_COVERAGE', 'severity': 'INFO', 'description': 'Only 12/96 frames decoded; unsampled intervals remain UNKNOWN_UNSAMPLED.'}"
+        ],
+        "tiou": null,
+        "major_violation": false,
+        "review_flagged": false,
+        "latency_ms": 723.9
+      },
+      {
+        "cluster_id": "m12_vsrc_10",
+        "variant": "attack_temporal_frame_drop",
+        "is_attack": true,
+        "decision": "ABSENT_PROVENANCE_WITH_TEMPORAL_ANOMALY",
+        "abstained": false,
+        "calibrated_video_score_is_null": true,
+        "conflicts": [
+          "{'code': 'VCF-05_RESOURCE_LIMITED_PARTIAL_COVERAGE', 'severity': 'INFO', 'description': 'Only 12/96 frames decoded; unsampled intervals remain UNKNOWN_UNSAMPLED.'}"
+        ],
+        "tiou": 0.2,
+        "major_violation": false,
+        "review_flagged": false,
+        "latency_ms": 706.4
+      },
+      {
+        "cluster_id": "m12_vsrc_10",
+        "variant": "attack_temporal_segment_splice",
+        "is_attack": true,
+        "decision": "ABSENT_PROVENANCE_WITH_TEMPORAL_ANOMALY",
+        "abstained": false,
+        "calibrated_video_score_is_null": true,
+        "conflicts": [
+          "{'code': 'VCF-05_RESOURCE_LIMITED_PARTIAL_COVERAGE', 'severity': 'INFO', 'description': 'Only 12/96 frames decoded; unsampled intervals remain UNKNOWN_UNSAMPLED.'}"
+        ],
+        "tiou": 0.37736,
+        "major_violation": false,
+        "review_flagged": false,
+        "latency_ms": 729.44
+      },
+      {
+        "cluster_id": "m12_vsrc_10",
+        "variant": "attack_c2pa_signed_plus_splice",
+        "is_attack": true,
+        "decision": "VERIFIED_PROVENANCE_WITH_VISUAL_ANOMALY",
+        "abstained": false,
+        "calibrated_video_score_is_null": true,
+        "conflicts": [
+          "{'code': 'VCF-01_VALID_PROVENANCE_SUSPICIOUS_VISUAL', 'severity': 'WARNING', 'description': 'Valid C2PA BMFF signature/binding coexists with statistical temporal or frame anomaly; crypto remains authoritative for bytes, while scene/editing semantics remain flagged.'}",
+          "{'code': 'VCF-05_RESOURCE_LIMITED_PARTIAL_COVERAGE', 'severity': 'INFO', 'description': 'Only 12/96 frames decoded; unsampled intervals remain UNKNOWN_UNSAMPLED.'}"
+        ],
+        "tiou": 0.37736,
+        "major_violation": false,
+        "review_flagged": false,
+        "latency_ms": 810.88
+      },
+      {
+        "cluster_id": "m12_vsrc_11",
+        "variant": "clean_natural_moving",
+        "is_attack": false,
+        "decision": "ABSENT_PROVENANCE_WITH_TEMPORAL_ANOMALY",
+        "abstained": false,
+        "calibrated_video_score_is_null": true,
+        "conflicts": [
+          "{'code': 'VCF-05_RESOURCE_LIMITED_PARTIAL_COVERAGE', 'severity': 'INFO', 'description': 'Only 12/96 frames decoded; unsampled intervals remain UNKNOWN_UNSAMPLED.'}"
+        ],
+        "tiou": null,
+        "major_violation": false,
+        "review_flagged": false,
+        "latency_ms": 649.89
+      },
+      {
+        "cluster_id": "m12_vsrc_11",
+        "variant": "benign_crf28_recompress",
+        "is_attack": false,
+        "decision": "ABSENT_PROVENANCE_WITH_TEMPORAL_ANOMALY",
+        "abstained": false,
+        "calibrated_video_score_is_null": true,
+        "conflicts": [
+          "{'code': 'VCF-05_RESOURCE_LIMITED_PARTIAL_COVERAGE', 'severity': 'INFO', 'description': 'Only 12/96 frames decoded; unsampled intervals remain UNKNOWN_UNSAMPLED.'}"
+        ],
+        "tiou": null,
+        "major_violation": false,
+        "review_flagged": false,
+        "latency_ms": 624.32
+      },
+      {
+        "cluster_id": "m12_vsrc_11",
+        "variant": "benign_exposure_fade",
+        "is_attack": false,
+        "decision": "ABSENT_PROVENANCE_WITH_TEMPORAL_ANOMALY",
+        "abstained": false,
+        "calibrated_video_score_is_null": true,
+        "conflicts": [
+          "{'code': 'VCF-05_RESOURCE_LIMITED_PARTIAL_COVERAGE', 'severity': 'INFO', 'description': 'Only 12/96 frames decoded; unsampled intervals remain UNKNOWN_UNSAMPLED.'}"
+        ],
+        "tiou": null,
+        "major_violation": false,
+        "review_flagged": false,
+        "latency_ms": 612.67
+      },
+      {
+        "cluster_id": "m12_vsrc_11",
+        "variant": "attack_temporal_frame_drop",
+        "is_attack": true,
+        "decision": "ABSENT_PROVENANCE_WITH_TEMPORAL_ANOMALY",
+        "abstained": false,
+        "calibrated_video_score_is_null": true,
+        "conflicts": [
+          "{'code': 'VCF-05_RESOURCE_LIMITED_PARTIAL_COVERAGE', 'severity': 'INFO', 'description': 'Only 12/96 frames decoded; unsampled intervals remain UNKNOWN_UNSAMPLED.'}"
+        ],
+        "tiou": 0.0,
+        "major_violation": false,
+        "review_flagged": false,
+        "latency_ms": 641.38
+      },
+      {
+        "cluster_id": "m12_vsrc_11",
+        "variant": "attack_temporal_segment_splice",
+        "is_attack": true,
+        "decision": "ABSENT_PROVENANCE_WITH_TEMPORAL_ANOMALY",
+        "abstained": false,
+        "calibrated_video_score_is_null": true,
+        "conflicts": [
+          "{'code': 'VCF-05_RESOURCE_LIMITED_PARTIAL_COVERAGE', 'severity': 'INFO', 'description': 'Only 12/96 frames decoded; unsampled intervals remain UNKNOWN_UNSAMPLED.'}"
+        ],
+        "tiou": 0.0,
+        "major_violation": false,
+        "review_flagged": false,
+        "latency_ms": 610.77
+      },
+      {
+        "cluster_id": "m12_vsrc_11",
+        "variant": "attack_c2pa_signed_plus_splice",
+        "is_attack": true,
+        "decision": "VERIFIED_PROVENANCE_WITH_VISUAL_ANOMALY",
+        "abstained": false,
+        "calibrated_video_score_is_null": true,
+        "conflicts": [
+          "{'code': 'VCF-01_VALID_PROVENANCE_SUSPICIOUS_VISUAL', 'severity': 'WARNING', 'description': 'Valid C2PA BMFF signature/binding coexists with statistical temporal or frame anomaly; crypto remains authoritative for bytes, while scene/editing semantics remain flagged.'}",
+          "{'code': 'VCF-05_RESOURCE_LIMITED_PARTIAL_COVERAGE', 'severity': 'INFO', 'description': 'Only 12/96 frames decoded; unsampled intervals remain UNKNOWN_UNSAMPLED.'}"
+        ],
+        "tiou": 0.0,
+        "major_violation": false,
+        "review_flagged": false,
+        "latency_ms": 642.74
+      }
+    ]
+  }
+}

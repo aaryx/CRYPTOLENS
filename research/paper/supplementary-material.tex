@@ -1,0 +1,58 @@
+\documentclass[10pt,twocolumn]{article}
+\usepackage[margin=0.8in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\usepackage{xurl}
+\usepackage[numbers,sort&compress]{natbib}
+
+\title{Supplementary Material: CRYPTOLENS Hybrid Provenance Verification and Tamper Localization (Mission 12: ATLAS)}
+\author{Aaryan Singh\footnote{Lead Researcher (\texttt{@aaryx}); institutional affiliation and ORCID: [AUTHOR CONFIRMATION REQUIRED].}}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\section{Formal Belnap Four-Valued and Conflict-Rule Specification}
+\label{app:belnap}
+Each verification plane outputs typed evidence atoms classified into seven categories: \texttt{CRYPTOGRAPHIC\_FACT}, \texttt{TRUST\_POLICY\_OBSERVATION}, \texttt{SIGNER\_ASSERTION}, \texttt{SPATIAL\_INTEGRITY\_PROOF}, \texttt{WATERMARK\_OUTPUT}, \texttt{PASSIVE\_FORENSIC\_PREDICTION}, and \texttt{OPERATIONAL\_STATE}. Before fusion, corroboration links traverse a cycle-bounded directed acyclic graph ($\le 64$ nodes and $\le 64$ edges) preventing shared-anchor double counting when a watermark soft-binding resolves to the same embedded C2PA manifest.
+
+Claim-level truth status takes values in Belnap's four-valued logic $\mathcal{B}_4 = \{\texttt{SUPPORTED}, \texttt{OPPOSED}, \texttt{BOTH}, \texttt{NEITHER}\}$~\cite{Belnap1977FourValued}:
+\begin{itemize}
+    \item \textbf{Cryptographic Dominance Invariant:} Any verified violation on \texttt{CRYPTOGRAPHIC\_FACT} or \texttt{SPATIAL\_INTEGRITY\_PROOF} forces preservation of the integrity failure regardless of passive benign predictions ($P(\texttt{ABSTAIN} \mid \text{hard violation}) = 0$ over detected cryptographic bindings).
+    \item \textbf{Conflict Taxonomy (\texttt{CF-01}--\texttt{CF-09} \& \texttt{VCF-01}--\texttt{VCF-05}):} \texttt{CF-01} flags valid cryptographic provenance contradicting AI/passive anomaly or watermark indicators (\emph{Integrity Clash}); \texttt{CF-05}/\texttt{CF-07} flags watermark locator mismatches against active asset or C2PA claims; \texttt{VCF-05} records bounded video frame coverage with \texttt{UNKNOWN\_UNSAMPLED} intervals and sets \texttt{calibrated\_video\_score = null}.
+\end{itemize}
+
+\section{Full External C2PA Interoperability Matrix (\texttt{M12-E1})}
+Table~\ref{tab:supp_c2pa} summarizes CRYPTOLENS CLI (\texttt{v0.3.0-preview}, strict offline mode without custom test anchors) across all 40 official fixtures from \texttt{contentauth/c2pa-rs/sdk/tests/fixtures}~\cite{C2PASpec22}.
+
+\begin{table*}[t]
+\centering
+\caption{External C2PA Interoperability Results Across All 40 Official \texttt{c2pa-rs} Fixtures (\texttt{offline\_strict}).}
+\label{tab:supp_c2pa}
+\scriptsize
+\begin{tabular}{@{}lrl@{}}
+\toprule
+\textbf{CLI Classification Outcome} & \textbf{Count} & \textbf{Representative Official Fixtures} \\
+\midrule
+\texttt{untrusted\_signer} & 14 & \texttt{C.jpg}, \texttt{CA.jpg}, \texttt{CA\_ct.jpg}, \texttt{boxhash.jpg}, \texttt{ocsp.jpg}, \texttt{update\_manifest.jpg} \\
+\texttt{no\_cryptographic\_provenance} & 10 & \texttt{no\_manifest.jpg}, \texttt{cloud.jpg}, \texttt{cloudx.jpg}, \texttt{libpng-test\_with\_url.png} \\
+\texttt{cryptographic\_integrity\_failure} & 4 & \texttt{E-sig-CA.jpg}, \texttt{XCA.jpg}, \texttt{no\_alg.jpg}, \texttt{prerelease.jpg} \\
+Unsupported / Polyglot (\texttt{exit=3}) & 10 & 5 \texttt{.webp}, \texttt{polyglot\_signed.jpg}, \texttt{dashinit.mp4}, 3 non-H264 \texttt{.mp4} \\
+Resource Limit Bomb Guard (\texttt{exit=5}) & 2 & \texttt{nested\_moov\_1000.mp4}, \texttt{BigBuckBunny\_320x180.mp4} \\
+\midrule
+\textbf{Total Official Fixtures Tested} & \textbf{40} & Zero unexpected panics or network leaks \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\section{M07 Residual Error Taxonomy (\texttt{N=1,020})}
+Across 1,020 natural-cohort assets (\texttt{N=170} source clusters), \texttt{cryptolens\_v2\_nexus\_abstain} emitted 75 abstentions (58 malformed/\texttt{S5}, 17 degraded unsigned/\texttt{S2}), 38 non-abstained selective errors (34 blurred/stripped \texttt{S3} low-anomaly misses, 2 \texttt{S5} fixed-offset \texttt{APP11} JUMBF header erasures, 2 \texttt{S4} textured TrustMark margin attenuations), and 0 benign false positives on covered authentic imagery (\texttt{FPR = 0.0000}).
+
+\section{Supply-Chain, Model Lock \& Reproducibility Governance}
+All neural artifacts verify SHA-256 digests against \texttt{models/model-lock.json} prior to execution; non-commercial \texttt{TruFor} weights remain strictly isolated from OSS bundles (\texttt{RESEARCH\_ONLY\_EXCLUDED\_FROM\_OSS\_CORE}). Unresolved transitive RustSec advisories (\texttt{RUSTSEC-2023-0071}, \texttt{RUSTSEC-2026-0543}, \texttt{RUSTSEC-2024-0370}) remain intentionally unsuppressed in \texttt{deny.toml} and CI. Clean-workspace reproduction executes end-to-end via \texttt{scripts/reproduce\_mission12\_clean.py}.
+
+\bibliographystyle{plainnat}
+\bibliography{references}
+\end{document}

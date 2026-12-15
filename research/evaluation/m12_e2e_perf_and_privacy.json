@@ -1,0 +1,111 @@
+{
+  "schema_version": "cryptolens.m12_e2e_perf_privacy.v1",
+  "generated_at_utc": "2026-12-15T06:48:31.157719+00:00",
+  "cli_benchmarks": {
+    "verify_signed_jpg_fast": {
+      "args": [
+        "verify",
+        "D:\\Project\\CRYPTOLENS\\data\\raw\\m12_c2pa_full\\C.jpg",
+        "--profile",
+        "fast",
+        "--json"
+      ],
+      "exit_code": 0,
+      "n": 10,
+      "cold_first_ms": 74.49,
+      "median_ms": 16.48,
+      "mean_ms": 22.32,
+      "p95_ms": 48.74
+    },
+    "verify_clean_png_fast": {
+      "args": [
+        "verify",
+        "D:\\Project\\CRYPTOLENS\\data\\raw\\m12_c2pa_full\\sample1.png",
+        "--profile",
+        "fast",
+        "--json"
+      ],
+      "exit_code": 0,
+      "n": 10,
+      "cold_first_ms": 14.15,
+      "median_ms": 11.14,
+      "mean_ms": 11.37,
+      "p95_ms": 13.32
+    },
+    "verify_signed_mp4_balanced": {
+      "args": [
+        "verify",
+        "D:\\Project\\CRYPTOLENS\\data\\raw\\m12_external_video\\clips\\m12_vsrc_00_attack_c2pa_signed_plus_splice.mp4",
+        "--profile",
+        "balanced",
+        "--json"
+      ],
+      "exit_code": 0,
+      "n": 10,
+      "cold_first_ms": 21.54,
+      "median_ms": 15.15,
+      "mean_ms": 15.72,
+      "p95_ms": 19.43
+    }
+  },
+  "python_pipeline_stages": {
+    "classical_ela_plus_noise_512px": {
+      "n": 10,
+      "cold_first_ms": 61.04,
+      "median_ms": 49.31,
+      "mean_ms": 50.24,
+      "p95_ms": 56.2
+    },
+    "trustmark_q_decode": {
+      "n": 10,
+      "cold_first_ms": 55.55,
+      "median_ms": 41.55,
+      "mean_ms": 43.6,
+      "p95_ms": 53.48
+    },
+    "trufor_512px_onnx_cpu_research_only": {
+      "n": 5,
+      "cold_first_ms": 4717.4,
+      "median_ms": 3414.92,
+      "mean_ms": 3716.34,
+      "p95_ms": 4506.59
+    },
+    "trufor_onnx_cpu_research_only": {
+      "n": 3,
+      "cold_first_ms": 99315.53,
+      "median_ms": 92802.92,
+      "mean_ms": 93539.64,
+      "p95_ms": 98664.27,
+      "input_dimensions": [
+        2048,
+        1365
+      ]
+    }
+  },
+  "win32_memory_profile_mb": {
+    "baseline": {
+      "working_set_mb": 69.684,
+      "peak_working_set_mb": 69.691,
+      "private_bytes_mb": 759.543
+    },
+    "after_trustmark_q": {
+      "working_set_mb": 120.445,
+      "peak_working_set_mb": 340.883,
+      "private_bytes_mb": 802.316
+    },
+    "during_trufor": {
+      "working_set_mb": 275.211,
+      "peak_working_set_mb": 3818.891,
+      "private_bytes_mb": 1110.742
+    },
+    "after_unload_all": {
+      "working_set_mb": 48.859,
+      "peak_working_set_mb": 3818.891,
+      "private_bytes_mb": 822.652
+    }
+  },
+  "privacy_zero_egress_verified": {
+    "attempted_outbound_socket_or_dns_calls": 0,
+    "zero_network_calls_confirmed": true
+  }
+}

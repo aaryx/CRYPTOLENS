@@ -1,0 +1,623 @@
+{
+  "schema_version": "cryptolens.m12_e1_c2pa_interop.v1",
+  "total_fixtures": 40,
+  "cli_binary": "target/release/cryptolens.exe",
+  "offline_strict": true,
+  "summary_distribution": {
+    "CLI_REJECT_EXIT_5": 2,
+    "untrusted_signer": 14,
+    "cryptographic_integrity_failure": 4,
+    "no_cryptographic_provenance": 10,
+    "CLI_REJECT_EXIT_3": 10
+  },
+  "fixtures": [
+    {
+      "filename": "BigBuckBunny_320x180.mp4",
+      "ext": "mp4",
+      "size_bytes": 64657027,
+      "exit_code": 5,
+      "latency_ms": 76.35,
+      "json_valid": false,
+      "summary": "CLI_REJECT_EXIT_5",
+      "error_code": "error: RESOURCE_LIMIT_EXCEEDED: FAILED_BMFF_SAMPLE_COUNT_LIMIT: stsz declared 27949 samples > limit 18000",
+      "provenance": {}
+    },
+    {
+      "filename": "C.jpg",
+      "ext": "jpg",
+      "size_bytes": 132518,
+      "exit_code": 0,
+      "latency_ms": 20.32,
+      "json_valid": true,
+      "summary": "untrusted_signer",
+      "error_code": null,
+      "provenance": {
+        "manifest_present": true,
+        "claim_signature_valid": true,
+        "trust_state": "untrusted_signer",
+        "content_binding_status": "intact",
+        "failed_ingredient_count": 0
+      }
+    },
+    {
+      "filename": "CA.jpg",
+      "ext": "jpg",
+      "size_bytes": 166864,
+      "exit_code": 0,
+      "latency_ms": 19.76,
+      "json_valid": true,
+      "summary": "untrusted_signer",
+      "error_code": null,
+      "provenance": {
+        "manifest_present": true,
+        "claim_signature_valid": true,
+        "trust_state": "untrusted_signer",
+        "content_binding_status": "intact",
+        "failed_ingredient_count": 0
+      }
+    },
+    {
+      "filename": "CACA.jpg",
+      "ext": "jpg",
+      "size_bytes": 279782,
+      "exit_code": 0,
+      "latency_ms": 27.0,
+      "json_valid": true,
+      "summary": "untrusted_signer",
+      "error_code": null,
+      "provenance": {
+        "manifest_present": true,
+        "claim_signature_valid": true,
+        "trust_state": "untrusted_signer",
+        "content_binding_status": "intact",
+        "failed_ingredient_count": 1
+      }
+    },
+    {
+      "filename": "CACAE-uri-CA.jpg",
+      "ext": "jpg",
+      "size_bytes": 388188,
+      "exit_code": 0,
+      "latency_ms": 26.12,
+      "json_valid": true,
+      "summary": "untrusted_signer",
+      "error_code": null,
+      "provenance": {
+        "manifest_present": true,
+        "claim_signature_valid": true,
+        "trust_state": "untrusted_signer",
+        "content_binding_status": "intact",
+        "failed_ingredient_count": 1
+      }
+    },
+    {
+      "filename": "CA_ct.jpg",
+      "ext": "jpg",
+      "size_bytes": 166864,
+      "exit_code": 0,
+      "latency_ms": 19.95,
+      "json_valid": true,
+      "summary": "untrusted_signer",
+      "error_code": null,
+      "provenance": {
+        "manifest_present": true,
+        "claim_signature_valid": true,
+        "trust_state": "untrusted_signer",
+        "content_binding_status": "intact",
+        "failed_ingredient_count": 0
+      }
+    },
+    {
+      "filename": "CIE-sig-CA.jpg",
+      "ext": "jpg",
+      "size_bytes": 354543,
+      "exit_code": 0,
+      "latency_ms": 23.64,
+      "json_valid": true,
+      "summary": "untrusted_signer",
+      "error_code": null,
+      "provenance": {
+        "manifest_present": true,
+        "claim_signature_valid": true,
+        "trust_state": "untrusted_signer",
+        "content_binding_status": "intact",
+        "failed_ingredient_count": 1
+      }
+    },
+    {
+      "filename": "C_with_CAWG_data.jpg",
+      "ext": "jpg",
+      "size_bytes": 139636,
+      "exit_code": 0,
+      "latency_ms": 24.79,
+      "json_valid": true,
+      "summary": "untrusted_signer",
+      "error_code": null,
+      "provenance": {
+        "manifest_present": true,
+        "claim_signature_valid": true,
+        "trust_state": "untrusted_signer",
+        "content_binding_status": "intact",
+        "failed_ingredient_count": 0
+      }
+    },
+    {
+      "filename": "E-sig-CA.jpg",
+      "ext": "jpg",
+      "size_bytes": 166864,
+      "exit_code": 0,
+      "latency_ms": 20.53,
+      "json_valid": true,
+      "summary": "cryptographic_integrity_failure",
+      "error_code": null,
+      "provenance": {
+        "manifest_present": true,
+        "claim_signature_valid": false,
+        "trust_state": "untrusted_signer",
+        "content_binding_status": "intact",
+        "failed_ingredient_count": 0
+      }
+    },
+    {
+      "filename": "IMG_0003.jpg",
+      "ext": "jpg",
+      "size_bytes": 61720,
+      "exit_code": 0,
+      "latency_ms": 12.73,
+      "json_valid": true,
+      "summary": "no_cryptographic_provenance",
+      "error_code": null,
+      "provenance": {
+        "manifest_present": false,
+        "claim_signature_valid": false,
+        "trust_state": "not_applicable",
+        "content_binding_status": "not_applicable",
+        "failed_ingredient_count": 0
+      }
+    },
+    {
+      "filename": "P1000827.jpg",
+      "ext": "jpg",
+      "size_bytes": 167548,
+      "exit_code": 0,
+      "latency_ms": 12.88,
+      "json_valid": true,
+      "summary": "no_cryptographic_provenance",
+      "error_code": null,
+      "provenance": {
+        "manifest_present": false,
+        "claim_signature_valid": false,
+        "trust_state": "not_applicable",
+        "content_binding_status": "not_applicable",
+        "failed_ingredient_count": 0
+      }
+    },
+    {
+      "filename": "XCA.jpg",
+      "ext": "jpg",
+      "size_bytes": 142765,
+      "exit_code": 0,
+      "latency_ms": 20.63,
+      "json_valid": true,
+      "summary": "cryptographic_integrity_failure",
+      "error_code": null,
+      "provenance": {
+        "manifest_present": true,
+        "claim_signature_valid": true,
+        "trust_state": "untrusted_signer",
+        "content_binding_status": "broken",
+        "failed_ingredient_count": 0
+      }
+    },
+    {
+      "filename": "adobe-20220124-E-clm-CAICAI.jpg",
+      "ext": "jpg",
+      "size_bytes": 656258,
+      "exit_code": 0,
+      "latency_ms": 25.28,
+      "json_valid": true,
+      "summary": "untrusted_signer",
+      "error_code": null,
+      "provenance": {
+        "manifest_present": true,
+        "claim_signature_valid": true,
+        "trust_state": "untrusted_signer",
+        "content_binding_status": "intact",
+        "failed_ingredient_count": 0
+      }
+    },
+    {
+      "filename": "boxhash.jpg",
+      "ext": "jpg",
+      "size_bytes": 174308,
+      "exit_code": 0,
+      "latency_ms": 18.08,
+      "json_valid": true,
+      "summary": "untrusted_signer",
+      "error_code": null,
+      "provenance": {
+        "manifest_present": true,
+        "claim_signature_valid": true,
+        "trust_state": "untrusted_signer",
+        "content_binding_status": "intact",
+        "failed_ingredient_count": 0
+      }
+    },
+    {
+      "filename": "cloud.jpg",
+      "ext": "jpg",
+      "size_bytes": 183901,
+      "exit_code": 0,
+      "latency_ms": 15.63,
+      "json_valid": true,
+      "summary": "no_cryptographic_provenance",
+      "error_code": null,
+      "provenance": {
+        "manifest_present": false,
+        "claim_signature_valid": false,
+        "trust_state": "not_applicable",
+        "content_binding_status": "not_applicable",
+        "failed_ingredient_count": 0
+      }
+    },
+    {
+      "filename": "cloudx.jpg",
+      "ext": "jpg",
+      "size_bytes": 183901,
+      "exit_code": 0,
+      "latency_ms": 15.06,
+      "json_valid": true,
+      "summary": "no_cryptographic_provenance",
+      "error_code": null,
+      "provenance": {
+        "manifest_present": false,
+        "claim_signature_valid": false,
+        "trust_state": "not_applicable",
+        "content_binding_status": "not_applicable",
+        "failed_ingredient_count": 0
+      }
+    },
+    {
+      "filename": "dashinit.mp4",
+      "ext": "mp4",
+      "size_bytes": 4765,
+      "exit_code": 3,
+      "latency_ms": 14.62,
+      "json_valid": false,
+      "summary": "CLI_REJECT_EXIT_3",
+      "error_code": "error: UNSUPPORTED_MEDIA: FAILED_MISSING_REQUIRED_BMFF_BOXES: ftyp=true moov=true mdat=false",
+      "provenance": {}
+    },
+    {
+      "filename": "earth_apollo17.jpg",
+      "ext": "jpg",
+      "size_bytes": 183712,
+      "exit_code": 0,
+      "latency_ms": 13.65,
+      "json_valid": true,
+      "summary": "no_cryptographic_provenance",
+      "error_code": null,
+      "provenance": {
+        "manifest_present": false,
+        "claim_signature_valid": false,
+        "trust_state": "not_applicable",
+        "content_binding_status": "not_applicable",
+        "failed_ingredient_count": 0
+      }
+    },
+    {
+      "filename": "exp-test1.png",
+      "ext": "png",
+      "size_bytes": 5884439,
+      "exit_code": 0,
+      "latency_ms": 72.43,
+      "json_valid": true,
+      "summary": "untrusted_signer",
+      "error_code": null,
+      "provenance": {
+        "manifest_present": true,
+        "claim_signature_valid": true,
+        "trust_state": "untrusted_signer",
+        "content_binding_status": "intact",
+        "failed_ingredient_count": 0
+      }
+    },
+    {
+      "filename": "legacy.mp4",
+      "ext": "mp4",
+      "size_bytes": 830662,
+      "exit_code": 3,
+      "latency_ms": 12.47,
+      "json_valid": false,
+      "summary": "CLI_REJECT_EXIT_3",
+      "error_code": "error: UNSUPPORTED_MEDIA: UNSUPPORTED_NO_VIDEO_TRACK",
+      "provenance": {}
+    },
+    {
+      "filename": "legacy_ingredient_hash.jpg",
+      "ext": "jpg",
+      "size_bytes": 378962,
+      "exit_code": 0,
+      "latency_ms": 25.4,
+      "json_valid": true,
+      "summary": "untrusted_signer",
+      "error_code": null,
+      "provenance": {
+        "manifest_present": true,
+        "claim_signature_valid": true,
+        "trust_state": "untrusted_signer",
+        "content_binding_status": "intact",
+        "failed_ingredient_count": 0
+      }
+    },
+    {
+      "filename": "libpng-test.png",
+      "ext": "png",
+      "size_bytes": 3700,
+      "exit_code": 0,
+      "latency_ms": 12.93,
+      "json_valid": true,
+      "summary": "no_cryptographic_provenance",
+      "error_code": null,
+      "provenance": {
+        "manifest_present": false,
+        "claim_signature_valid": false,
+        "trust_state": "not_applicable",
+        "content_binding_status": "not_applicable",
+        "failed_ingredient_count": 0
+      }
+    },
+    {
+      "filename": "libpng-test_with_url.png",
+      "ext": "png",
+      "size_bytes": 4104,
+      "exit_code": 0,
+      "latency_ms": 14.1,
+      "json_valid": true,
+      "summary": "no_cryptographic_provenance",
+      "error_code": null,
+      "provenance": {
+        "manifest_present": false,
+        "claim_signature_valid": false,
+        "trust_state": "not_applicable",
+        "content_binding_status": "not_applicable",
+        "failed_ingredient_count": 0
+      }
+    },
+    {
+      "filename": "mars.webp",
+      "ext": "webp",
+      "size_bytes": 174860,
+      "exit_code": 3,
+      "latency_ms": 11.27,
+      "json_valid": false,
+      "summary": "CLI_REJECT_EXIT_3",
+      "error_code": "error: UNSUPPORTED_MEDIA: webp",
+      "provenance": {}
+    },
+    {
+      "filename": "nested_moov_1000.mp4",
+      "ext": "mp4",
+      "size_bytes": 8041,
+      "exit_code": 5,
+      "latency_ms": 13.02,
+      "json_valid": false,
+      "summary": "CLI_REJECT_EXIT_5",
+      "error_code": "error: RESOURCE_LIMIT_EXCEEDED: FAILED_BMFF_NESTING_DEPTH: BMFF box nesting depth 17 exceeds limit 16",
+      "provenance": {}
+    },
+    {
+      "filename": "no_alg.jpg",
+      "ext": "jpg",
+      "size_bytes": 86499,
+      "exit_code": 0,
+      "latency_ms": 13.65,
+      "json_valid": true,
+      "summary": "cryptographic_integrity_failure",
+      "error_code": null,
+      "provenance": {
+        "manifest_present": true,
+        "claim_signature_valid": false,
+        "trust_state": "not_applicable",
+        "content_binding_status": "broken",
+        "failed_ingredient_count": 0
+      }
+    },
+    {
+      "filename": "no_manifest.jpg",
+      "ext": "jpg",
+      "size_bytes": 97591,
+      "exit_code": 0,
+      "latency_ms": 13.21,
+      "json_valid": true,
+      "summary": "no_cryptographic_provenance",
+      "error_code": null,
+      "provenance": {
+        "manifest_present": false,
+        "claim_signature_valid": false,
+        "trust_state": "not_applicable",
+        "content_binding_status": "not_applicable",
+        "failed_ingredient_count": 0
+      }
+    },
+    {
+      "filename": "ocsp.jpg",
+      "ext": "jpg",
+      "size_bytes": 285562,
+      "exit_code": 0,
+      "latency_ms": 26.86,
+      "json_valid": true,
+      "summary": "untrusted_signer",
+      "error_code": null,
+      "provenance": {
+        "manifest_present": true,
+        "claim_signature_valid": true,
+        "trust_state": "untrusted_signer",
+        "content_binding_status": "intact",
+        "failed_ingredient_count": 0
+      }
+    },
+    {
+      "filename": "ocsp_with_assertion.jpg",
+      "ext": "jpg",
+      "size_bytes": 599791,
+      "exit_code": 0,
+      "latency_ms": 31.36,
+      "json_valid": true,
+      "summary": "untrusted_signer",
+      "error_code": null,
+      "provenance": {
+        "manifest_present": true,
+        "claim_signature_valid": true,
+        "trust_state": "untrusted_signer",
+        "content_binding_status": "intact",
+        "failed_ingredient_count": 0
+      }
+    },
+    {
+      "filename": "polyglot_signed.jpg",
+      "ext": "jpg",
+      "size_bytes": 72263,
+      "exit_code": 3,
+      "latency_ms": 12.59,
+      "json_valid": false,
+      "summary": "CLI_REJECT_EXIT_3",
+      "error_code": "error: UNSUPPORTED_MEDIA: JPEG stream truncated or missing EOI marker",
+      "provenance": {}
+    },
+    {
+      "filename": "prerelease.jpg",
+      "ext": "jpg",
+      "size_bytes": 374959,
+      "exit_code": 0,
+      "latency_ms": 15.61,
+      "json_valid": true,
+      "summary": "cryptographic_integrity_failure",
+      "error_code": null,
+      "provenance": {
+        "manifest_present": true,
+        "claim_signature_valid": false,
+        "trust_state": "not_applicable",
+        "content_binding_status": "broken",
+        "failed_ingredient_count": 0
+      }
+    },
+    {
+      "filename": "sample1.png",
+      "ext": "png",
+      "size_bytes": 299257,
+      "exit_code": 0,
+      "latency_ms": 14.75,
+      "json_valid": true,
+      "summary": "no_cryptographic_provenance",
+      "error_code": null,
+      "provenance": {
+        "manifest_present": false,
+        "claim_signature_valid": false,
+        "trust_state": "not_applicable",
+        "content_binding_status": "not_applicable",
+        "failed_ingredient_count": 0
+      }
+    },
+    {
+      "filename": "sample1.webp",
+      "ext": "webp",
+      "size_bytes": 50408,
+      "exit_code": 3,
+      "latency_ms": 12.56,
+      "json_valid": false,
+      "summary": "CLI_REJECT_EXIT_3",
+      "error_code": "error: UNSUPPORTED_MEDIA: webp",
+      "provenance": {}
+    },
+    {
+      "filename": "test.webp",
+      "ext": "webp",
+      "size_bytes": 4928,
+      "exit_code": 3,
+      "latency_ms": 12.06,
+      "json_valid": false,
+      "summary": "CLI_REJECT_EXIT_3",
+      "error_code": "error: UNSUPPORTED_MEDIA: webp",
+      "provenance": {}
+    },
+    {
+      "filename": "test_lossless.webp",
+      "ext": "webp",
+      "size_bytes": 12822,
+      "exit_code": 3,
+      "latency_ms": 13.61,
+      "json_valid": false,
+      "summary": "CLI_REJECT_EXIT_3",
+      "error_code": "error: UNSUPPORTED_MEDIA: webp",
+      "provenance": {}
+    },
+    {
+      "filename": "test_xmp.webp",
+      "ext": "webp",
+      "size_bytes": 25020,
+      "exit_code": 3,
+      "latency_ms": 12.39,
+      "json_valid": false,
+      "summary": "CLI_REJECT_EXIT_3",
+      "error_code": "error: UNSUPPORTED_MEDIA: webp",
+      "provenance": {}
+    },
+    {
+      "filename": "thumbnail.jpg",
+      "ext": "jpg",
+      "size_bytes": 61720,
+      "exit_code": 0,
+      "latency_ms": 13.06,
+      "json_valid": true,
+      "summary": "no_cryptographic_provenance",
+      "error_code": null,
+      "provenance": {
+        "manifest_present": false,
+        "claim_signature_valid": false,
+        "trust_state": "not_applicable",
+        "content_binding_status": "not_applicable",
+        "failed_ingredient_count": 0
+      }
+    },
+    {
+      "filename": "update_manifest.jpg",
+      "ext": "jpg",
+      "size_bytes": 227319,
+      "exit_code": 0,
+      "latency_ms": 19.97,
+      "json_valid": true,
+      "summary": "untrusted_signer",
+      "error_code": null,
+      "provenance": {
+        "manifest_present": true,
+        "claim_signature_valid": true,
+        "trust_state": "untrusted_signer",
+        "content_binding_status": "intact",
+        "failed_ingredient_count": 0
+      }
+    },
+    {
+      "filename": "video1.mp4",
+      "ext": "mp4",
+      "size_bytes": 828571,
+      "exit_code": 3,
+      "latency_ms": 12.67,
+      "json_valid": false,
+      "summary": "CLI_REJECT_EXIT_3",
+      "error_code": "error: UNSUPPORTED_MEDIA: UNSUPPORTED_NO_VIDEO_TRACK",
+      "provenance": {}
+    },
+    {
+      "filename": "video1_no_manifest.mp4",
+      "ext": "mp4",
+      "size_bytes": 797909,
+      "exit_code": 3,
+      "latency_ms": 13.18,
+      "json_valid": false,
+      "summary": "CLI_REJECT_EXIT_3",
+      "error_code": "error: UNSUPPORTED_MEDIA: UNSUPPORTED_NO_VIDEO_TRACK",
+      "provenance": {}
+    }
+  ]
+}

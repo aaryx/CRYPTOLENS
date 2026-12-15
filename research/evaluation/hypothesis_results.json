@@ -1,0 +1,1909 @@
+{
+  "schema_version": "cryptolens.m07_hypothesis_results.v1",
+  "sealed_predictions_sha256": "sha256:ce1337100509bbdab836ef60a11aa59a9f445bd87eb494f2a6bc955e3c0f0d5c",
+  "elapsed_sec": 49.24,
+  "natural_public_primary_cohort": {
+    "n_clusters": 170,
+    "n_items": 1020,
+    "summaries": [
+      {
+        "method": "c2pa_only",
+        "n_items": 1020,
+        "n_clusters": 170,
+        "n_covered": 510,
+        "metrics": {
+          "mvr_major_full": 0.2775,
+          "coverage": 0.5,
+          "selective_risk_covered": 0.1098,
+          "abstention_rate": 0.5,
+          "conflict_detection_rate": 0.0,
+          "verified_fact_preservation": 1.0,
+          "fpr_benign_covered": 0.0,
+          "fnr_risk_full": 0.1236
+        },
+        "cluster_bootstrap_95_ci": {
+          "mvr_major_full": [
+            0.2451,
+            0.3088
+          ],
+          "selective_risk_covered": [
+            0.0862,
+            0.1345
+          ],
+          "fpr_benign_covered": [
+            0.0,
+            0.0
+          ],
+          "conflict_detection_rate": [
+            0.0,
+            0.0
+          ],
+          "coverage": [
+            0.4794,
+            0.5206
+          ]
+        },
+        "rare_event_cluster_bounds": {
+          "major_violation_any_in_cluster": {
+            "k": 113,
+            "n": 170,
+            "point_estimate": 0.664706,
+            "clopper_pearson_two_sided_low": 0.588389,
+            "clopper_pearson_two_sided_high": 0.735164,
+            "exact_one_sided_95_upper": 0.724682,
+            "rule_of_three_upper": null
+          },
+          "benign_fp_any_in_cluster": {
+            "k": 0,
+            "n": 170,
+            "point_estimate": 0.0,
+            "clopper_pearson_two_sided_low": 0.0,
+            "clopper_pearson_two_sided_high": 0.021466,
+            "exact_one_sided_95_upper": 0.017468,
+            "rule_of_three_upper": 0.017647
+          }
+        },
+        "exact_item_mvr_clopper_pearson_95": [
+          0.250158,
+          0.306034
+        ]
+      },
+      {
+        "method": "spatial_only",
+        "n_items": 1020,
+        "n_clusters": 170,
+        "n_covered": 482,
+        "metrics": {
+          "mvr_major_full": 0.1108,
+          "coverage": 0.4725,
+          "selective_risk_covered": 0.0,
+          "abstention_rate": 0.5275,
+          "conflict_detection_rate": 0.0,
+          "verified_fact_preservation": 1.0,
+          "fpr_benign_covered": 0.0,
+          "fnr_risk_full": 0.0
+        },
+        "cluster_bootstrap_95_ci": {
+          "mvr_major_full": [
+            0.099,
+            0.1225
+          ],
+          "selective_risk_covered": [
+            0.0,
+            0.0
+          ],
+          "fpr_benign_covered": [
+            0.0,
+            0.0
+          ],
+          "conflict_detection_rate": [
+            0.0,
+            0.0
+          ],
+          "coverage": [
+            0.4549,
+            0.4902
+          ]
+        },
+        "rare_event_cluster_bounds": {
+          "major_violation_any_in_cluster": {
+            "k": 113,
+            "n": 170,
+            "point_estimate": 0.664706,
+            "clopper_pearson_two_sided_low": 0.588389,
+            "clopper_pearson_two_sided_high": 0.735164,
+            "exact_one_sided_95_upper": 0.724682,
+            "rule_of_three_upper": null
+          },
+          "benign_fp_any_in_cluster": {
+            "k": 0,
+            "n": 170,
+            "point_estimate": 0.0,
+            "clopper_pearson_two_sided_low": 0.0,
+            "clopper_pearson_two_sided_high": 0.021466,
+            "exact_one_sided_95_upper": 0.017468,
+            "rule_of_three_upper": 0.017647
+          }
+        },
+        "exact_item_mvr_clopper_pearson_95": [
+          0.092178,
+          0.13167
+        ]
+      },
+      {
+        "method": "watermark_only",
+        "n_items": 1020,
+        "n_clusters": 170,
+        "n_covered": 735,
+        "metrics": {
+          "mvr_major_full": 0.1108,
+          "coverage": 0.7206,
+          "selective_risk_covered": 0.0735,
+          "abstention_rate": 0.2794,
+          "conflict_detection_rate": 0.0,
+          "verified_fact_preservation": 1.0,
+          "fpr_benign_covered": 0.0,
+          "fnr_risk_full": 0.1192
+        },
+        "cluster_bootstrap_95_ci": {
+          "mvr_major_full": [
+            0.0951,
+            0.1265
+          ],
+          "selective_risk_covered": [
+            0.0578,
+            0.0898
+          ],
+          "fpr_benign_covered": [
+            0.0,
+            0.0
+          ],
+          "conflict_detection_rate": [
+            0.0,
+            0.0
+          ],
+          "coverage": [
+            0.6853,
+            0.7529
+          ]
+        },
+        "rare_event_cluster_bounds": {
+          "major_violation_any_in_cluster": {
+            "k": 102,
+            "n": 170,
+            "point_estimate": 0.6,
+            "clopper_pearson_two_sided_low": 0.522201,
+            "clopper_pearson_two_sided_high": 0.674249,
+            "exact_one_sided_95_upper": 0.663056,
+            "rule_of_three_upper": null
+          },
+          "benign_fp_any_in_cluster": {
+            "k": 0,
+            "n": 170,
+            "point_estimate": 0.0,
+            "clopper_pearson_two_sided_low": 0.0,
+            "clopper_pearson_two_sided_high": 0.021466,
+            "exact_one_sided_95_upper": 0.017468,
+            "rule_of_three_upper": 0.017647
+          }
+        },
+        "exact_item_mvr_clopper_pearson_95": [
+          0.092178,
+          0.13167
+        ]
+      },
+      {
+        "method": "passive_forensic_only",
+        "n_items": 1020,
+        "n_clusters": 170,
+        "n_covered": 963,
+        "metrics": {
+          "mvr_major_full": 0.3833,
+          "coverage": 0.9441,
+          "selective_risk_covered": 0.5327,
+          "abstention_rate": 0.0559,
+          "conflict_detection_rate": 0.0,
+          "verified_fact_preservation": 1.0,
+          "fpr_benign_covered": 0.1294,
+          "fnr_risk_full": 0.9139
+        },
+        "cluster_bootstrap_95_ci": {
+          "mvr_major_full": [
+            0.3696,
+            0.3971
+          ],
+          "selective_risk_covered": [
+            0.5115,
+            0.556
+          ],
+          "fpr_benign_covered": [
+            0.0882,
+            0.1765
+          ],
+          "conflict_detection_rate": [
+            0.0,
+            0.0
+          ],
+          "coverage": [
+            0.9324,
+            0.9559
+          ]
+        },
+        "rare_event_cluster_bounds": {
+          "major_violation_any_in_cluster": {
+            "k": 170,
+            "n": 170,
+            "point_estimate": 1.0,
+            "clopper_pearson_two_sided_low": 0.978534,
+            "clopper_pearson_two_sided_high": 1.0,
+            "exact_one_sided_95_upper": NaN,
+            "rule_of_three_upper": null
+          },
+          "benign_fp_any_in_cluster": {
+            "k": 33,
+            "n": 170,
+            "point_estimate": 0.194118,
+            "clopper_pearson_two_sided_low": 0.13755,
+            "clopper_pearson_two_sided_high": 0.261668,
+            "exact_one_sided_95_upper": 0.250836,
+            "rule_of_three_upper": null
+          }
+        },
+        "exact_item_mvr_clopper_pearson_95": [
+          0.353379,
+          0.413963
+        ]
+      },
+      {
+        "method": "simple_rule_based_fusion",
+        "n_items": 1020,
+        "n_clusters": 170,
+        "n_covered": 665,
+        "metrics": {
+          "mvr_major_full": 0.1108,
+          "coverage": 0.652,
+          "selective_risk_covered": 0.1955,
+          "abstention_rate": 0.348,
+          "conflict_detection_rate": 0.0,
+          "verified_fact_preservation": 1.0,
+          "fpr_benign_covered": 0.1793,
+          "fnr_risk_full": 0.1214
+        },
+        "cluster_bootstrap_95_ci": {
+          "mvr_major_full": [
+            0.099,
+            0.1225
+          ],
+          "selective_risk_covered": [
+            0.16,
+            0.233
+          ],
+          "fpr_benign_covered": [
+            0.1247,
+            0.238
+          ],
+          "conflict_detection_rate": [
+            0.0,
+            0.0
+          ],
+          "coverage": [
+            0.6343,
+            0.6706
+          ]
+        },
+        "rare_event_cluster_bounds": {
+          "major_violation_any_in_cluster": {
+            "k": 113,
+            "n": 170,
+            "point_estimate": 0.664706,
+            "clopper_pearson_two_sided_low": 0.588389,
+            "clopper_pearson_two_sided_high": 0.735164,
+            "exact_one_sided_95_upper": 0.724682,
+            "rule_of_three_upper": null
+          },
+          "benign_fp_any_in_cluster": {
+            "k": 33,
+            "n": 170,
+            "point_estimate": 0.194118,
+            "clopper_pearson_two_sided_low": 0.13755,
+            "clopper_pearson_two_sided_high": 0.261668,
+            "exact_one_sided_95_upper": 0.250836,
+            "rule_of_three_upper": null
+          }
+        },
+        "exact_item_mvr_clopper_pearson_95": [
+          0.092178,
+          0.13167
+        ]
+      },
+      {
+        "method": "calibrated_statistical_fusion",
+        "n_items": 1020,
+        "n_clusters": 170,
+        "n_covered": 937,
+        "metrics": {
+          "mvr_major_full": 0.3333,
+          "coverage": 0.9186,
+          "selective_risk_covered": 0.4055,
+          "abstention_rate": 0.0814,
+          "conflict_detection_rate": 0.0,
+          "verified_fact_preservation": 1.0,
+          "fpr_benign_covered": 0.0,
+          "fnr_risk_full": 0.8389
+        },
+        "cluster_bootstrap_95_ci": {
+          "mvr_major_full": [
+            0.3127,
+            0.3539
+          ],
+          "selective_risk_covered": [
+            0.3842,
+            0.4256
+          ],
+          "fpr_benign_covered": [
+            0.0,
+            0.0
+          ],
+          "conflict_detection_rate": [
+            0.0,
+            0.0
+          ],
+          "coverage": [
+            0.898,
+            0.9373
+          ]
+        },
+        "rare_event_cluster_bounds": {
+          "major_violation_any_in_cluster": {
+            "k": 170,
+            "n": 170,
+            "point_estimate": 1.0,
+            "clopper_pearson_two_sided_low": 0.978534,
+            "clopper_pearson_two_sided_high": 1.0,
+            "exact_one_sided_95_upper": NaN,
+            "rule_of_three_upper": null
+          },
+          "benign_fp_any_in_cluster": {
+            "k": 0,
+            "n": 170,
+            "point_estimate": 0.0,
+            "clopper_pearson_two_sided_low": 0.0,
+            "clopper_pearson_two_sided_high": 0.021466,
+            "exact_one_sided_95_upper": 0.017468,
+            "rule_of_three_upper": 0.017647
+          }
+        },
+        "exact_item_mvr_clopper_pearson_95": [
+          0.30443,
+          0.363202
+        ]
+      },
+      {
+        "method": "cryptolens_v1_reconcile",
+        "n_items": 1020,
+        "n_clusters": 170,
+        "n_covered": 909,
+        "metrics": {
+          "mvr_major_full": 0.1824,
+          "coverage": 0.8912,
+          "selective_risk_covered": 0.176,
+          "abstention_rate": 0.1088,
+          "conflict_detection_rate": 0.489,
+          "verified_fact_preservation": 1.0,
+          "fpr_benign_covered": 0.0,
+          "fnr_risk_full": 0.0044
+        },
+        "cluster_bootstrap_95_ci": {
+          "mvr_major_full": [
+            0.1598,
+            0.2059
+          ],
+          "selective_risk_covered": [
+            0.1541,
+            0.1969
+          ],
+          "fpr_benign_covered": [
+            0.0,
+            0.0
+          ],
+          "conflict_detection_rate": [
+            0.4429,
+            0.5365
+          ],
+          "coverage": [
+            0.8676,
+            0.9127
+          ]
+        },
+        "rare_event_cluster_bounds": {
+          "major_violation_any_in_cluster": {
+            "k": 113,
+            "n": 170,
+            "point_estimate": 0.664706,
+            "clopper_pearson_two_sided_low": 0.588389,
+            "clopper_pearson_two_sided_high": 0.735164,
+            "exact_one_sided_95_upper": 0.724682,
+            "rule_of_three_upper": null
+          },
+          "benign_fp_any_in_cluster": {
+            "k": 0,
+            "n": 170,
+            "point_estimate": 0.0,
+            "clopper_pearson_two_sided_low": 0.0,
+            "clopper_pearson_two_sided_high": 0.021466,
+            "exact_one_sided_95_upper": 0.017468,
+            "rule_of_three_upper": 0.017647
+          }
+        },
+        "exact_item_mvr_clopper_pearson_95": [
+          0.15911,
+          0.207445
+        ]
+      },
+      {
+        "method": "cryptolens_v2_nexus_abstain",
+        "n_items": 1020,
+        "n_clusters": 170,
+        "n_covered": 945,
+        "metrics": {
+          "mvr_major_full": 0.0049,
+          "coverage": 0.9265,
+          "selective_risk_covered": 0.0402,
+          "abstention_rate": 0.0735,
+          "conflict_detection_rate": 0.7401,
+          "verified_fact_preservation": 1.0,
+          "fpr_benign_covered": 0.0,
+          "fnr_risk_full": 0.0839
+        },
+        "cluster_bootstrap_95_ci": {
+          "mvr_major_full": [
+            0.001,
+            0.0098
+          ],
+          "selective_risk_covered": [
+            0.0286,
+            0.0521
+          ],
+          "fpr_benign_covered": [
+            0.0,
+            0.0
+          ],
+          "conflict_detection_rate": [
+            0.6743,
+            0.8
+          ],
+          "coverage": [
+            0.9118,
+            0.9402
+          ]
+        },
+        "rare_event_cluster_bounds": {
+          "major_violation_any_in_cluster": {
+            "k": 5,
+            "n": 170,
+            "point_estimate": 0.029412,
+            "clopper_pearson_two_sided_low": 0.009617,
+            "clopper_pearson_two_sided_high": 0.0673,
+            "exact_one_sided_95_upper": 0.060843,
+            "rule_of_three_upper": null
+          },
+          "benign_fp_any_in_cluster": {
+            "k": 0,
+            "n": 170,
+            "point_estimate": 0.0,
+            "clopper_pearson_two_sided_low": 0.0,
+            "clopper_pearson_two_sided_high": 0.021466,
+            "exact_one_sided_95_upper": 0.017468,
+            "rule_of_three_upper": 0.017647
+          }
+        },
+        "exact_item_mvr_clopper_pearson_95": [
+          0.001594,
+          0.011402
+        ]
+      },
+      {
+        "method": "calibrated_crypto_gated_v2",
+        "n_items": 1020,
+        "n_clusters": 170,
+        "n_covered": 963,
+        "metrics": {
+          "mvr_major_full": 0.1108,
+          "coverage": 0.9441,
+          "selective_risk_covered": 0.1755,
+          "abstention_rate": 0.0559,
+          "conflict_detection_rate": 0.0,
+          "verified_fact_preservation": 1.0,
+          "fpr_benign_covered": 0.0,
+          "fnr_risk_full": 0.3731
+        },
+        "cluster_bootstrap_95_ci": {
+          "mvr_major_full": [
+            0.099,
+            0.1225
+          ],
+          "selective_risk_covered": [
+            0.1553,
+            0.1951
+          ],
+          "fpr_benign_covered": [
+            0.0,
+            0.0
+          ],
+          "conflict_detection_rate": [
+            0.0,
+            0.0
+          ],
+          "coverage": [
+            0.9324,
+            0.9559
+          ]
+        },
+        "rare_event_cluster_bounds": {
+          "major_violation_any_in_cluster": {
+            "k": 113,
+            "n": 170,
+            "point_estimate": 0.664706,
+            "clopper_pearson_two_sided_low": 0.588389,
+            "clopper_pearson_two_sided_high": 0.735164,
+            "exact_one_sided_95_upper": 0.724682,
+            "rule_of_three_upper": null
+          },
+          "benign_fp_any_in_cluster": {
+            "k": 0,
+            "n": 170,
+            "point_estimate": 0.0,
+            "clopper_pearson_two_sided_low": 0.0,
+            "clopper_pearson_two_sided_high": 0.021466,
+            "exact_one_sided_95_upper": 0.017468,
+            "rule_of_three_upper": 0.017647
+          }
+        },
+        "exact_item_mvr_clopper_pearson_95": [
+          0.092178,
+          0.13167
+        ]
+      }
+    ]
+  },
+  "procedural_isp_stratum": {
+    "n_clusters": 20,
+    "n_items": 120,
+    "summaries": [
+      {
+        "method": "c2pa_only",
+        "n_items": 120,
+        "n_clusters": 20,
+        "n_covered": 61,
+        "metrics": {
+          "mvr_major_full": 0.2667,
+          "coverage": 0.5083,
+          "selective_risk_covered": 0.1148,
+          "abstention_rate": 0.4917,
+          "conflict_detection_rate": 0.0,
+          "verified_fact_preservation": 1.0,
+          "fpr_benign_covered": 0.0,
+          "fnr_risk_full": 0.1321
+        },
+        "cluster_bootstrap_95_ci": {
+          "mvr_major_full": [
+            0.175,
+            0.3583
+          ],
+          "selective_risk_covered": [
+            0.0476,
+            0.1865
+          ],
+          "fpr_benign_covered": [
+            0.0,
+            0.0
+          ],
+          "conflict_detection_rate": [
+            0.0,
+            0.0
+          ],
+          "coverage": [
+            0.45,
+            0.5667
+          ]
+        },
+        "rare_event_cluster_bounds": {
+          "major_violation_any_in_cluster": {
+            "k": 13,
+            "n": 20,
+            "point_estimate": 0.65,
+            "clopper_pearson_two_sided_low": 0.407811,
+            "clopper_pearson_two_sided_high": 0.846091,
+            "exact_one_sided_95_upper": 0.822689,
+            "rule_of_three_upper": null
+          },
+          "benign_fp_any_in_cluster": {
+            "k": 0,
+            "n": 20,
+            "point_estimate": 0.0,
+            "clopper_pearson_two_sided_low": 0.0,
+            "clopper_pearson_two_sided_high": 0.168433,
+            "exact_one_sided_95_upper": 0.139108,
+            "rule_of_three_upper": 0.15
+          }
+        },
+        "exact_item_mvr_clopper_pearson_95": [
+          0.190089,
+          0.355114
+        ]
+      },
+      {
+        "method": "spatial_only",
+        "n_items": 120,
+        "n_clusters": 20,
+        "n_covered": 56,
+        "metrics": {
+          "mvr_major_full": 0.1083,
+          "coverage": 0.4667,
+          "selective_risk_covered": 0.0,
+          "abstention_rate": 0.5333,
+          "conflict_detection_rate": 0.0,
+          "verified_fact_preservation": 1.0,
+          "fpr_benign_covered": 0.0,
+          "fnr_risk_full": 0.0
+        },
+        "cluster_bootstrap_95_ci": {
+          "mvr_major_full": [
+            0.075,
+            0.1417
+          ],
+          "selective_risk_covered": [
+            0.0,
+            0.0
+          ],
+          "fpr_benign_covered": [
+            0.0,
+            0.0
+          ],
+          "conflict_detection_rate": [
+            0.0,
+            0.0
+          ],
+          "coverage": [
+            0.4167,
+            0.5167
+          ]
+        },
+        "rare_event_cluster_bounds": {
+          "major_violation_any_in_cluster": {
+            "k": 13,
+            "n": 20,
+            "point_estimate": 0.65,
+            "clopper_pearson_two_sided_low": 0.407811,
+            "clopper_pearson_two_sided_high": 0.846091,
+            "exact_one_sided_95_upper": 0.822689,
+            "rule_of_three_upper": null
+          },
+          "benign_fp_any_in_cluster": {
+            "k": 0,
+            "n": 20,
+            "point_estimate": 0.0,
+            "clopper_pearson_two_sided_low": 0.0,
+            "clopper_pearson_two_sided_high": 0.168433,
+            "exact_one_sided_95_upper": 0.139108,
+            "rule_of_three_upper": 0.15
+          }
+        },
+        "exact_item_mvr_clopper_pearson_95": [
+          0.058958,
+          0.178127
+        ]
+      },
+      {
+        "method": "watermark_only",
+        "n_items": 120,
+        "n_clusters": 20,
+        "n_covered": 100,
+        "metrics": {
+          "mvr_major_full": 0.075,
+          "coverage": 0.8333,
+          "selective_risk_covered": 0.07,
+          "abstention_rate": 0.1667,
+          "conflict_detection_rate": 0.0,
+          "verified_fact_preservation": 1.0,
+          "fpr_benign_covered": 0.0,
+          "fnr_risk_full": 0.1321
+        },
+        "cluster_bootstrap_95_ci": {
+          "mvr_major_full": [
+            0.0417,
+            0.1083
+          ],
+          "selective_risk_covered": [
+            0.0306,
+            0.11
+          ],
+          "fpr_benign_covered": [
+            0.0,
+            0.0
+          ],
+          "conflict_detection_rate": [
+            0.0,
+            0.0
+          ],
+          "coverage": [
+            0.7583,
+            0.9
+          ]
+        },
+        "rare_event_cluster_bounds": {
+          "major_violation_any_in_cluster": {
+            "k": 9,
+            "n": 20,
+            "point_estimate": 0.45,
+            "clopper_pearson_two_sided_low": 0.230578,
+            "clopper_pearson_two_sided_high": 0.684722,
+            "exact_one_sided_95_upper": 0.653069,
+            "rule_of_three_upper": null
+          },
+          "benign_fp_any_in_cluster": {
+            "k": 0,
+            "n": 20,
+            "point_estimate": 0.0,
+            "clopper_pearson_two_sided_low": 0.0,
+            "clopper_pearson_two_sided_high": 0.168433,
+            "exact_one_sided_95_upper": 0.139108,
+            "rule_of_three_upper": 0.15
+          }
+        },
+        "exact_item_mvr_clopper_pearson_95": [
+          0.034867,
+          0.137601
+        ]
+      },
+      {
+        "method": "passive_forensic_only",
+        "n_items": 120,
+        "n_clusters": 20,
+        "n_covered": 113,
+        "metrics": {
+          "mvr_major_full": 0.3833,
+          "coverage": 0.9417,
+          "selective_risk_covered": 0.469,
+          "abstention_rate": 0.0583,
+          "conflict_detection_rate": 0.0,
+          "verified_fact_preservation": 1.0,
+          "fpr_benign_covered": 0.0,
+          "fnr_risk_full": 1.0
+        },
+        "cluster_bootstrap_95_ci": {
+          "mvr_major_full": [
+            0.35,
+            0.4167
+          ],
+          "selective_risk_covered": [
+            0.4495,
+            0.4872
+          ],
+          "fpr_benign_covered": [
+            0.0,
+            0.0
+          ],
+          "conflict_detection_rate": [
+            0.0,
+            0.0
+          ],
+          "coverage": [
+            0.9083,
+            0.975
+          ]
+        },
+        "rare_event_cluster_bounds": {
+          "major_violation_any_in_cluster": {
+            "k": 20,
+            "n": 20,
+            "point_estimate": 1.0,
+            "clopper_pearson_two_sided_low": 0.831567,
+            "clopper_pearson_two_sided_high": 1.0,
+            "exact_one_sided_95_upper": NaN,
+            "rule_of_three_upper": null
+          },
+          "benign_fp_any_in_cluster": {
+            "k": 0,
+            "n": 20,
+            "point_estimate": 0.0,
+            "clopper_pearson_two_sided_low": 0.0,
+            "clopper_pearson_two_sided_high": 0.168433,
+            "exact_one_sided_95_upper": 0.139108,
+            "rule_of_three_upper": 0.15
+          }
+        },
+        "exact_item_mvr_clopper_pearson_95": [
+          0.296072,
+          0.476497
+        ]
+      },
+      {
+        "method": "simple_rule_based_fusion",
+        "n_items": 120,
+        "n_clusters": 20,
+        "n_covered": 73,
+        "metrics": {
+          "mvr_major_full": 0.1083,
+          "coverage": 0.6083,
+          "selective_risk_covered": 0.0959,
+          "abstention_rate": 0.3917,
+          "conflict_detection_rate": 0.0,
+          "verified_fact_preservation": 1.0,
+          "fpr_benign_covered": 0.0,
+          "fnr_risk_full": 0.1321
+        },
+        "cluster_bootstrap_95_ci": {
+          "mvr_major_full": [
+            0.075,
+            0.1417
+          ],
+          "selective_risk_covered": [
+            0.0422,
+            0.1486
+          ],
+          "fpr_benign_covered": [
+            0.0,
+            0.0
+          ],
+          "conflict_detection_rate": [
+            0.0,
+            0.0
+          ],
+          "coverage": [
+            0.575,
+            0.6417
+          ]
+        },
+        "rare_event_cluster_bounds": {
+          "major_violation_any_in_cluster": {
+            "k": 13,
+            "n": 20,
+            "point_estimate": 0.65,
+            "clopper_pearson_two_sided_low": 0.407811,
+            "clopper_pearson_two_sided_high": 0.846091,
+            "exact_one_sided_95_upper": 0.822689,
+            "rule_of_three_upper": null
+          },
+          "benign_fp_any_in_cluster": {
+            "k": 0,
+            "n": 20,
+            "point_estimate": 0.0,
+            "clopper_pearson_two_sided_low": 0.0,
+            "clopper_pearson_two_sided_high": 0.168433,
+            "exact_one_sided_95_upper": 0.139108,
+            "rule_of_three_upper": 0.15
+          }
+        },
+        "exact_item_mvr_clopper_pearson_95": [
+          0.058958,
+          0.178127
+        ]
+      },
+      {
+        "method": "calibrated_statistical_fusion",
+        "n_items": 120,
+        "n_clusters": 20,
+        "n_covered": 113,
+        "metrics": {
+          "mvr_major_full": 0.325,
+          "coverage": 0.9417,
+          "selective_risk_covered": 0.4071,
+          "abstention_rate": 0.0583,
+          "conflict_detection_rate": 0.0,
+          "verified_fact_preservation": 1.0,
+          "fpr_benign_covered": 0.0,
+          "fnr_risk_full": 0.8679
+        },
+        "cluster_bootstrap_95_ci": {
+          "mvr_major_full": [
+            0.2667,
+            0.3833
+          ],
+          "selective_risk_covered": [
+            0.3486,
+            0.4615
+          ],
+          "fpr_benign_covered": [
+            0.0,
+            0.0
+          ],
+          "conflict_detection_rate": [
+            0.0,
+            0.0
+          ],
+          "coverage": [
+            0.9083,
+            0.975
+          ]
+        },
+        "rare_event_cluster_bounds": {
+          "major_violation_any_in_cluster": {
+            "k": 20,
+            "n": 20,
+            "point_estimate": 1.0,
+            "clopper_pearson_two_sided_low": 0.831567,
+            "clopper_pearson_two_sided_high": 1.0,
+            "exact_one_sided_95_upper": NaN,
+            "rule_of_three_upper": null
+          },
+          "benign_fp_any_in_cluster": {
+            "k": 0,
+            "n": 20,
+            "point_estimate": 0.0,
+            "clopper_pearson_two_sided_low": 0.0,
+            "clopper_pearson_two_sided_high": 0.168433,
+            "exact_one_sided_95_upper": 0.139108,
+            "rule_of_three_upper": 0.15
+          }
+        },
+        "exact_item_mvr_clopper_pearson_95": [
+          0.242345,
+          0.416527
+        ]
+      },
+      {
+        "method": "cryptolens_v1_reconcile",
+        "n_items": 120,
+        "n_clusters": 20,
+        "n_covered": 113,
+        "metrics": {
+          "mvr_major_full": 0.1667,
+          "coverage": 0.9417,
+          "selective_risk_covered": 0.177,
+          "abstention_rate": 0.0583,
+          "conflict_detection_rate": 0.5185,
+          "verified_fact_preservation": 1.0,
+          "fpr_benign_covered": 0.0,
+          "fnr_risk_full": 0.0
+        },
+        "cluster_bootstrap_95_ci": {
+          "mvr_major_full": [
+            0.1083,
+            0.2333
+          ],
+          "selective_risk_covered": [
+            0.1182,
+            0.2353
+          ],
+          "fpr_benign_covered": [
+            0.0,
+            0.0
+          ],
+          "conflict_detection_rate": [
+            0.3846,
+            0.6538
+          ],
+          "coverage": [
+            0.9083,
+            0.975
+          ]
+        },
+        "rare_event_cluster_bounds": {
+          "major_violation_any_in_cluster": {
+            "k": 13,
+            "n": 20,
+            "point_estimate": 0.65,
+            "clopper_pearson_two_sided_low": 0.407811,
+            "clopper_pearson_two_sided_high": 0.846091,
+            "exact_one_sided_95_upper": 0.822689,
+            "rule_of_three_upper": null
+          },
+          "benign_fp_any_in_cluster": {
+            "k": 0,
+            "n": 20,
+            "point_estimate": 0.0,
+            "clopper_pearson_two_sided_low": 0.0,
+            "clopper_pearson_two_sided_high": 0.168433,
+            "exact_one_sided_95_upper": 0.139108,
+            "rule_of_three_upper": 0.15
+          }
+        },
+        "exact_item_mvr_clopper_pearson_95": [
+          0.104879,
+          0.2456
+        ]
+      },
+      {
+        "method": "cryptolens_v2_nexus_abstain",
+        "n_items": 120,
+        "n_clusters": 20,
+        "n_covered": 113,
+        "metrics": {
+          "mvr_major_full": 0.0,
+          "coverage": 0.9417,
+          "selective_risk_covered": 0.0,
+          "abstention_rate": 0.0583,
+          "conflict_detection_rate": 0.7778,
+          "verified_fact_preservation": 1.0,
+          "fpr_benign_covered": 0.0,
+          "fnr_risk_full": 0.0
+        },
+        "cluster_bootstrap_95_ci": {
+          "mvr_major_full": [
+            0.0,
+            0.0
+          ],
+          "selective_risk_covered": [
+            0.0,
+            0.0
+          ],
+          "fpr_benign_covered": [
+            0.0,
+            0.0
+          ],
+          "conflict_detection_rate": [
+            0.5833,
+            0.9333
+          ],
+          "coverage": [
+            0.9083,
+            0.975
+          ]
+        },
+        "rare_event_cluster_bounds": {
+          "major_violation_any_in_cluster": {
+            "k": 0,
+            "n": 20,
+            "point_estimate": 0.0,
+            "clopper_pearson_two_sided_low": 0.0,
+            "clopper_pearson_two_sided_high": 0.168433,
+            "exact_one_sided_95_upper": 0.139108,
+            "rule_of_three_upper": 0.15
+          },
+          "benign_fp_any_in_cluster": {
+            "k": 0,
+            "n": 20,
+            "point_estimate": 0.0,
+            "clopper_pearson_two_sided_low": 0.0,
+            "clopper_pearson_two_sided_high": 0.168433,
+            "exact_one_sided_95_upper": 0.139108,
+            "rule_of_three_upper": 0.15
+          }
+        },
+        "exact_item_mvr_clopper_pearson_95": [
+          0.0,
+          0.030273
+        ]
+      },
+      {
+        "method": "calibrated_crypto_gated_v2",
+        "n_items": 120,
+        "n_clusters": 20,
+        "n_covered": 113,
+        "metrics": {
+          "mvr_major_full": 0.1083,
+          "coverage": 0.9417,
+          "selective_risk_covered": 0.177,
+          "abstention_rate": 0.0583,
+          "conflict_detection_rate": 0.0,
+          "verified_fact_preservation": 1.0,
+          "fpr_benign_covered": 0.0,
+          "fnr_risk_full": 0.3774
+        },
+        "cluster_bootstrap_95_ci": {
+          "mvr_major_full": [
+            0.075,
+            0.1417
+          ],
+          "selective_risk_covered": [
+            0.1182,
+            0.2353
+          ],
+          "fpr_benign_covered": [
+            0.0,
+            0.0
+          ],
+          "conflict_detection_rate": [
+            0.0,
+            0.0
+          ],
+          "coverage": [
+            0.9083,
+            0.975
+          ]
+        },
+        "rare_event_cluster_bounds": {
+          "major_violation_any_in_cluster": {
+            "k": 13,
+            "n": 20,
+            "point_estimate": 0.65,
+            "clopper_pearson_two_sided_low": 0.407811,
+            "clopper_pearson_two_sided_high": 0.846091,
+            "exact_one_sided_95_upper": 0.822689,
+            "rule_of_three_upper": null
+          },
+          "benign_fp_any_in_cluster": {
+            "k": 0,
+            "n": 20,
+            "point_estimate": 0.0,
+            "clopper_pearson_two_sided_low": 0.0,
+            "clopper_pearson_two_sided_high": 0.168433,
+            "exact_one_sided_95_upper": 0.139108,
+            "rule_of_three_upper": 0.15
+          }
+        },
+        "exact_item_mvr_clopper_pearson_95": [
+          0.058958,
+          0.178127
+        ]
+      }
+    ]
+  },
+  "combined_corpus": {
+    "n_clusters": 190,
+    "n_items": 1140,
+    "summaries": [
+      {
+        "method": "c2pa_only",
+        "n_items": 1140,
+        "n_clusters": 190,
+        "n_covered": 571,
+        "metrics": {
+          "mvr_major_full": 0.2763,
+          "coverage": 0.5009,
+          "selective_risk_covered": 0.1103,
+          "abstention_rate": 0.4991,
+          "conflict_detection_rate": 0.0,
+          "verified_fact_preservation": 1.0,
+          "fpr_benign_covered": 0.0,
+          "fnr_risk_full": 0.1245
+        },
+        "cluster_bootstrap_95_ci": {
+          "mvr_major_full": [
+            0.2465,
+            0.3053
+          ],
+          "selective_risk_covered": [
+            0.0884,
+            0.1337
+          ],
+          "fpr_benign_covered": [
+            0.0,
+            0.0
+          ],
+          "conflict_detection_rate": [
+            0.0,
+            0.0
+          ],
+          "coverage": [
+            0.4816,
+            0.5202
+          ]
+        },
+        "rare_event_cluster_bounds": {
+          "major_violation_any_in_cluster": {
+            "k": 126,
+            "n": 190,
+            "point_estimate": 0.663158,
+            "clopper_pearson_two_sided_low": 0.59117,
+            "clopper_pearson_two_sided_high": 0.729963,
+            "exact_one_sided_95_upper": 0.719973,
+            "rule_of_three_upper": null
+          },
+          "benign_fp_any_in_cluster": {
+            "k": 0,
+            "n": 190,
+            "point_estimate": 0.0,
+            "clopper_pearson_two_sided_low": 0.0,
+            "clopper_pearson_two_sided_high": 0.019228,
+            "exact_one_sided_95_upper": 0.015643,
+            "rule_of_three_upper": 0.015789
+          }
+        },
+        "exact_item_mvr_clopper_pearson_95": [
+          0.250524,
+          0.303267
+        ]
+      },
+      {
+        "method": "spatial_only",
+        "n_items": 1140,
+        "n_clusters": 190,
+        "n_covered": 538,
+        "metrics": {
+          "mvr_major_full": 0.1105,
+          "coverage": 0.4719,
+          "selective_risk_covered": 0.0,
+          "abstention_rate": 0.5281,
+          "conflict_detection_rate": 0.0,
+          "verified_fact_preservation": 1.0,
+          "fpr_benign_covered": 0.0,
+          "fnr_risk_full": 0.0
+        },
+        "cluster_bootstrap_95_ci": {
+          "mvr_major_full": [
+            0.0991,
+            0.1211
+          ],
+          "selective_risk_covered": [
+            0.0,
+            0.0
+          ],
+          "fpr_benign_covered": [
+            0.0,
+            0.0
+          ],
+          "conflict_detection_rate": [
+            0.0,
+            0.0
+          ],
+          "coverage": [
+            0.4553,
+            0.4886
+          ]
+        },
+        "rare_event_cluster_bounds": {
+          "major_violation_any_in_cluster": {
+            "k": 126,
+            "n": 190,
+            "point_estimate": 0.663158,
+            "clopper_pearson_two_sided_low": 0.59117,
+            "clopper_pearson_two_sided_high": 0.729963,
+            "exact_one_sided_95_upper": 0.719973,
+            "rule_of_three_upper": null
+          },
+          "benign_fp_any_in_cluster": {
+            "k": 0,
+            "n": 190,
+            "point_estimate": 0.0,
+            "clopper_pearson_two_sided_low": 0.0,
+            "clopper_pearson_two_sided_high": 0.019228,
+            "exact_one_sided_95_upper": 0.015643,
+            "rule_of_three_upper": 0.015789
+          }
+        },
+        "exact_item_mvr_clopper_pearson_95": [
+          0.09291,
+          0.13018
+        ]
+      },
+      {
+        "method": "watermark_only",
+        "n_items": 1140,
+        "n_clusters": 190,
+        "n_covered": 835,
+        "metrics": {
+          "mvr_major_full": 0.107,
+          "coverage": 0.7325,
+          "selective_risk_covered": 0.0731,
+          "abstention_rate": 0.2675,
+          "conflict_detection_rate": 0.0,
+          "verified_fact_preservation": 1.0,
+          "fpr_benign_covered": 0.0,
+          "fnr_risk_full": 0.1206
+        },
+        "cluster_bootstrap_95_ci": {
+          "mvr_major_full": [
+            0.093,
+            0.1219
+          ],
+          "selective_risk_covered": [
+            0.0585,
+            0.0882
+          ],
+          "fpr_benign_covered": [
+            0.0,
+            0.0
+          ],
+          "conflict_detection_rate": [
+            0.0,
+            0.0
+          ],
+          "coverage": [
+            0.7,
+            0.764
+          ]
+        },
+        "rare_event_cluster_bounds": {
+          "major_violation_any_in_cluster": {
+            "k": 111,
+            "n": 190,
+            "point_estimate": 0.584211,
+            "clopper_pearson_two_sided_low": 0.510642,
+            "clopper_pearson_two_sided_high": 0.655109,
+            "exact_one_sided_95_upper": 0.64435,
+            "rule_of_three_upper": null
+          },
+          "benign_fp_any_in_cluster": {
+            "k": 0,
+            "n": 190,
+            "point_estimate": 0.0,
+            "clopper_pearson_two_sided_low": 0.0,
+            "clopper_pearson_two_sided_high": 0.019228,
+            "exact_one_sided_95_upper": 0.015643,
+            "rule_of_three_upper": 0.015789
+          }
+        },
+        "exact_item_mvr_clopper_pearson_95": [
+          0.089666,
+          0.126426
+        ]
+      },
+      {
+        "method": "passive_forensic_only",
+        "n_items": 1140,
+        "n_clusters": 190,
+        "n_covered": 1076,
+        "metrics": {
+          "mvr_major_full": 0.3833,
+          "coverage": 0.9439,
+          "selective_risk_covered": 0.526,
+          "abstention_rate": 0.0561,
+          "conflict_detection_rate": 0.0,
+          "verified_fact_preservation": 1.0,
+          "fpr_benign_covered": 0.1158,
+          "fnr_risk_full": 0.9229
+        },
+        "cluster_bootstrap_95_ci": {
+          "mvr_major_full": [
+            0.3711,
+            0.3965
+          ],
+          "selective_risk_covered": [
+            0.507,
+            0.5458
+          ],
+          "fpr_benign_covered": [
+            0.0789,
+            0.1544
+          ],
+          "conflict_detection_rate": [
+            0.0,
+            0.0
+          ],
+          "coverage": [
+            0.9325,
+            0.9544
+          ]
+        },
+        "rare_event_cluster_bounds": {
+          "major_violation_any_in_cluster": {
+            "k": 190,
+            "n": 190,
+            "point_estimate": 1.0,
+            "clopper_pearson_two_sided_low": 0.980772,
+            "clopper_pearson_two_sided_high": 1.0,
+            "exact_one_sided_95_upper": NaN,
+            "rule_of_three_upper": null
+          },
+          "benign_fp_any_in_cluster": {
+            "k": 33,
+            "n": 190,
+            "point_estimate": 0.173684,
+            "clopper_pearson_two_sided_low": 0.122675,
+            "clopper_pearson_two_sided_high": 0.235179,
+            "exact_one_sided_95_upper": 0.225276,
+            "rule_of_three_upper": null
+          }
+        },
+        "exact_item_mvr_clopper_pearson_95": [
+          0.355003,
+          0.412267
+        ]
+      },
+      {
+        "method": "simple_rule_based_fusion",
+        "n_items": 1140,
+        "n_clusters": 190,
+        "n_covered": 738,
+        "metrics": {
+          "mvr_major_full": 0.1105,
+          "coverage": 0.6474,
+          "selective_risk_covered": 0.1856,
+          "abstention_rate": 0.3526,
+          "conflict_detection_rate": 0.0,
+          "verified_fact_preservation": 1.0,
+          "fpr_benign_covered": 0.1618,
+          "fnr_risk_full": 0.1225
+        },
+        "cluster_bootstrap_95_ci": {
+          "mvr_major_full": [
+            0.0991,
+            0.1211
+          ],
+          "selective_risk_covered": [
+            0.1527,
+            0.2197
+          ],
+          "fpr_benign_covered": [
+            0.1128,
+            0.2124
+          ],
+          "conflict_detection_rate": [
+            0.0,
+            0.0
+          ],
+          "coverage": [
+            0.6316,
+            0.6649
+          ]
+        },
+        "rare_event_cluster_bounds": {
+          "major_violation_any_in_cluster": {
+            "k": 126,
+            "n": 190,
+            "point_estimate": 0.663158,
+            "clopper_pearson_two_sided_low": 0.59117,
+            "clopper_pearson_two_sided_high": 0.729963,
+            "exact_one_sided_95_upper": 0.719973,
+            "rule_of_three_upper": null
+          },
+          "benign_fp_any_in_cluster": {
+            "k": 33,
+            "n": 190,
+            "point_estimate": 0.173684,
+            "clopper_pearson_two_sided_low": 0.122675,
+            "clopper_pearson_two_sided_high": 0.235179,
+            "exact_one_sided_95_upper": 0.225276,
+            "rule_of_three_upper": null
+          }
+        },
+        "exact_item_mvr_clopper_pearson_95": [
+          0.09291,
+          0.13018
+        ]
+      },
+      {
+        "method": "calibrated_statistical_fusion",
+        "n_items": 1140,
+        "n_clusters": 190,
+        "n_covered": 1050,
+        "metrics": {
+          "mvr_major_full": 0.3325,
+          "coverage": 0.9211,
+          "selective_risk_covered": 0.4057,
+          "abstention_rate": 0.0789,
+          "conflict_detection_rate": 0.0,
+          "verified_fact_preservation": 1.0,
+          "fpr_benign_covered": 0.0,
+          "fnr_risk_full": 0.8419
+        },
+        "cluster_bootstrap_95_ci": {
+          "mvr_major_full": [
+            0.3132,
+            0.3518
+          ],
+          "selective_risk_covered": [
+            0.3859,
+            0.4243
+          ],
+          "fpr_benign_covered": [
+            0.0,
+            0.0
+          ],
+          "conflict_detection_rate": [
+            0.0,
+            0.0
+          ],
+          "coverage": [
+            0.9035,
+            0.9377
+          ]
+        },
+        "rare_event_cluster_bounds": {
+          "major_violation_any_in_cluster": {
+            "k": 190,
+            "n": 190,
+            "point_estimate": 1.0,
+            "clopper_pearson_two_sided_low": 0.980772,
+            "clopper_pearson_two_sided_high": 1.0,
+            "exact_one_sided_95_upper": NaN,
+            "rule_of_three_upper": null
+          },
+          "benign_fp_any_in_cluster": {
+            "k": 0,
+            "n": 190,
+            "point_estimate": 0.0,
+            "clopper_pearson_two_sided_low": 0.0,
+            "clopper_pearson_two_sided_high": 0.019228,
+            "exact_one_sided_95_upper": 0.015643,
+            "rule_of_three_upper": 0.015789
+          }
+        },
+        "exact_item_mvr_clopper_pearson_95": [
+          0.305133,
+          0.360647
+        ]
+      },
+      {
+        "method": "cryptolens_v1_reconcile",
+        "n_items": 1140,
+        "n_clusters": 190,
+        "n_covered": 1022,
+        "metrics": {
+          "mvr_major_full": 0.1807,
+          "coverage": 0.8965,
+          "selective_risk_covered": 0.1761,
+          "abstention_rate": 0.1035,
+          "conflict_detection_rate": 0.4921,
+          "verified_fact_preservation": 1.0,
+          "fpr_benign_covered": 0.0,
+          "fnr_risk_full": 0.004
+        },
+        "cluster_bootstrap_95_ci": {
+          "mvr_major_full": [
+            0.1588,
+            0.2026
+          ],
+          "selective_risk_covered": [
+            0.156,
+            0.1962
+          ],
+          "fpr_benign_covered": [
+            0.0,
+            0.0
+          ],
+          "conflict_detection_rate": [
+            0.448,
+            0.536
+          ],
+          "coverage": [
+            0.8763,
+            0.9167
+          ]
+        },
+        "rare_event_cluster_bounds": {
+          "major_violation_any_in_cluster": {
+            "k": 126,
+            "n": 190,
+            "point_estimate": 0.663158,
+            "clopper_pearson_two_sided_low": 0.59117,
+            "clopper_pearson_two_sided_high": 0.729963,
+            "exact_one_sided_95_upper": 0.719973,
+            "rule_of_three_upper": null
+          },
+          "benign_fp_any_in_cluster": {
+            "k": 0,
+            "n": 190,
+            "point_estimate": 0.0,
+            "clopper_pearson_two_sided_low": 0.0,
+            "clopper_pearson_two_sided_high": 0.019228,
+            "exact_one_sided_95_upper": 0.015643,
+            "rule_of_three_upper": 0.015789
+          }
+        },
+        "exact_item_mvr_clopper_pearson_95": [
+          0.158774,
+          0.20429
+        ]
+      },
+      {
+        "method": "cryptolens_v2_nexus_abstain",
+        "n_items": 1140,
+        "n_clusters": 190,
+        "n_covered": 1058,
+        "metrics": {
+          "mvr_major_full": 0.0044,
+          "coverage": 0.9281,
+          "selective_risk_covered": 0.0359,
+          "abstention_rate": 0.0719,
+          "conflict_detection_rate": 0.7441,
+          "verified_fact_preservation": 1.0,
+          "fpr_benign_covered": 0.0,
+          "fnr_risk_full": 0.0751
+        },
+        "cluster_bootstrap_95_ci": {
+          "mvr_major_full": [
+            0.0009,
+            0.0088
+          ],
+          "selective_risk_covered": [
+            0.0256,
+            0.0472
+          ],
+          "fpr_benign_covered": [
+            0.0,
+            0.0
+          ],
+          "conflict_detection_rate": [
+            0.6816,
+            0.7985
+          ],
+          "coverage": [
+            0.914,
+            0.9412
+          ]
+        },
+        "rare_event_cluster_bounds": {
+          "major_violation_any_in_cluster": {
+            "k": 5,
+            "n": 190,
+            "point_estimate": 0.026316,
+            "clopper_pearson_two_sided_low": 0.008599,
+            "clopper_pearson_two_sided_high": 0.060341,
+            "exact_one_sided_95_upper": 0.054532,
+            "rule_of_three_upper": null
+          },
+          "benign_fp_any_in_cluster": {
+            "k": 0,
+            "n": 190,
+            "point_estimate": 0.0,
+            "clopper_pearson_two_sided_low": 0.0,
+            "clopper_pearson_two_sided_high": 0.019228,
+            "exact_one_sided_95_upper": 0.015643,
+            "rule_of_three_upper": 0.015789
+          }
+        },
+        "exact_item_mvr_clopper_pearson_95": [
+          0.001426,
+          0.010205
+        ]
+      },
+      {
+        "method": "calibrated_crypto_gated_v2",
+        "n_items": 1140,
+        "n_clusters": 190,
+        "n_covered": 1076,
+        "metrics": {
+          "mvr_major_full": 0.1105,
+          "coverage": 0.9439,
+          "selective_risk_covered": 0.1757,
+          "abstention_rate": 0.0561,
+          "conflict_detection_rate": 0.0,
+          "verified_fact_preservation": 1.0,
+          "fpr_benign_covered": 0.0,
+          "fnr_risk_full": 0.3735
+        },
+        "cluster_bootstrap_95_ci": {
+          "mvr_major_full": [
+            0.0991,
+            0.1211
+          ],
+          "selective_risk_covered": [
+            0.1568,
+            0.1946
+          ],
+          "fpr_benign_covered": [
+            0.0,
+            0.0
+          ],
+          "conflict_detection_rate": [
+            0.0,
+            0.0
+          ],
+          "coverage": [
+            0.9325,
+            0.9544
+          ]
+        },
+        "rare_event_cluster_bounds": {
+          "major_violation_any_in_cluster": {
+            "k": 126,
+            "n": 190,
+            "point_estimate": 0.663158,
+            "clopper_pearson_two_sided_low": 0.59117,
+            "clopper_pearson_two_sided_high": 0.729963,
+            "exact_one_sided_95_upper": 0.719973,
+            "rule_of_three_upper": null
+          },
+          "benign_fp_any_in_cluster": {
+            "k": 0,
+            "n": 190,
+            "point_estimate": 0.0,
+            "clopper_pearson_two_sided_low": 0.0,
+            "clopper_pearson_two_sided_high": 0.019228,
+            "exact_one_sided_95_upper": 0.015643,
+            "rule_of_three_upper": 0.015789
+          }
+        },
+        "exact_item_mvr_clopper_pearson_95": [
+          0.09291,
+          0.13018
+        ]
+      }
+    ]
+  },
+  "confirmatory_holm_family_m5": [
+    {
+      "contrast_id": "H1a_mvr_vs_calibrated_stat_fusion",
+      "raw_p": 4.276423536147513e-50,
+      "holm_p": 0.0,
+      "significant_at_fwer_05": true,
+      "details": {
+        "n_clusters": 170,
+        "discordant_counts": {
+          "n11_both": 5,
+          "n10_comp_only": 165,
+          "n01_nexus_only": 0,
+          "n00_neither": 0
+        },
+        "mcnemar_exact": {
+          "discordant_total": 165,
+          "n10": 165,
+          "n01": 0,
+          "p_value_exact": 4.276423536147513e-50
+        },
+        "newcombe_paired_comp_minus_nexus_95_ci": {
+          "n": 170,
+          "p_a": 1.0,
+          "p_b": 0.029412,
+          "diff_a_minus_b": 0.970588,
+          "newcombe_95_low": 0.926991,
+          "newcombe_95_high": 0.987373
+        },
+        "cluster_mean_diff_wilcoxon": {
+          "n_clusters": 170,
+          "n_nonzero": 170,
+          "mean_diff": -0.328431,
+          "statistic": 0.0,
+          "p_value": 2.108171578611812e-30
+        }
+      }
+    },
+    {
+      "contrast_id": "H1b_mvr_vs_fair_crypto_gated_v2",
+      "raw_p": 6.162975822039155e-33,
+      "holm_p": 0.0,
+      "significant_at_fwer_05": true,
+      "details": {
+        "n_clusters": 170,
+        "discordant_counts": {
+          "n11_both": 5,
+          "n10_comp_only": 108,
+          "n01_nexus_only": 0,
+          "n00_neither": 57
+        },
+        "mcnemar_exact": {
+          "discordant_total": 108,
+          "n10": 108,
+          "n01": 0,
+          "p_value_exact": 6.162975822039155e-33
+        },
+        "newcombe_paired_comp_minus_nexus_95_ci": {
+          "n": 170,
+          "p_a": 0.664706,
+          "p_b": 0.029412,
+          "diff_a_minus_b": 0.635294,
+          "newcombe_95_low": 0.556627,
+          "newcombe_95_high": 0.701965
+        },
+        "cluster_mean_diff_wilcoxon": {
+          "n_clusters": 170,
+          "n_nonzero": 108,
+          "mean_diff": -0.105882,
+          "statistic": 0.0,
+          "p_value": 2.68778179464934e-25
+        }
+      }
+    },
+    {
+      "contrast_id": "H1c_mvr_vs_cryptolens_v1",
+      "raw_p": 6.162975822039155e-33,
+      "holm_p": 0.0,
+      "significant_at_fwer_05": true,
+      "details": {
+        "n_clusters": 170,
+        "discordant_counts": {
+          "n11_both": 5,
+          "n10_comp_only": 108,
+          "n01_nexus_only": 0,
+          "n00_neither": 57
+        },
+        "mcnemar_exact": {
+          "discordant_total": 108,
+          "n10": 108,
+          "n01": 0,
+          "p_value_exact": 6.162975822039155e-33
+        },
+        "newcombe_paired_comp_minus_nexus_95_ci": {
+          "n": 170,
+          "p_a": 0.664706,
+          "p_b": 0.029412,
+          "diff_a_minus_b": 0.635294,
+          "newcombe_95_low": 0.556627,
+          "newcombe_95_high": 0.701965
+        },
+        "cluster_mean_diff_wilcoxon": {
+          "n_clusters": 170,
+          "n_nonzero": 111,
+          "mean_diff": -0.177451,
+          "statistic": 0.0,
+          "p_value": 5.845640845806822e-21
+        }
+      }
+    },
+    {
+      "contrast_id": "H2_benign_fpr_vs_simple_rule_fusion",
+      "raw_p": 2.3283064365386963e-10,
+      "holm_p": 4.66e-10,
+      "significant_at_fwer_05": true,
+      "details": {
+        "n_clusters": 170,
+        "discordant_counts": {
+          "n11_both": 0,
+          "n10_comp_only": 33,
+          "n01_nexus_only": 0,
+          "n00_neither": 137
+        },
+        "mcnemar_exact": {
+          "discordant_total": 33,
+          "n10": 33,
+          "n01": 0,
+          "p_value_exact": 2.3283064365386963e-10
+        },
+        "newcombe_paired_comp_minus_nexus_95_ci": {
+          "n": 170,
+          "p_a": 0.194118,
+          "p_b": 0.0,
+          "diff_a_minus_b": 0.194118,
+          "newcombe_95_low": 0.137228,
+          "newcombe_95_high": 0.260059
+        },
+        "cluster_mean_diff_wilcoxon": {
+          "n_clusters": 170,
+          "n_nonzero": 33,
+          "mean_diff": -0.118137,
+          "statistic": 0.0,
+          "p_value": 4.801655585415467e-07
+        }
+      }
+    },
+    {
+      "contrast_id": "H3_selective_risk_vs_no_abstention",
+      "raw_p": 1.0,
+      "holm_p": 1.0,
+      "significant_at_fwer_05": false,
+      "details": {
+        "n_clusters": 170,
+        "discordant_counts": {
+          "n11_both": 36,
+          "n10_comp_only": 1,
+          "n01_nexus_only": 0,
+          "n00_neither": 133
+        },
+        "mcnemar_exact": {
+          "discordant_total": 1,
+          "n10": 1,
+          "n01": 0,
+          "p_value_exact": 1.0
+        },
+        "newcombe_paired_comp_minus_nexus_95_ci": {
+          "n": 170,
+          "p_a": 0.217647,
+          "p_b": 0.211765,
+          "diff_a_minus_b": 0.005882,
+          "newcombe_95_low": -0.010661,
+          "newcombe_95_high": 0.02328
+        },
+        "cluster_mean_diff_wilcoxon": {
+          "n_clusters": 170,
+          "n_nonzero": 3,
+          "mean_diff": -0.000588,
+          "statistic": 3.0,
+          "p_value": 1.0
+        }
+      }
+    }
+  ],
+  "secondary_conflict_detection_test": {
+    "n_clusters": 170,
+    "discordant_counts": {
+      "n11_both": 0,
+      "n10_comp_only": 0,
+      "n01_nexus_only": 111,
+      "n00_neither": 59
+    },
+    "mcnemar_exact": {
+      "discordant_total": 111,
+      "n10": 0,
+      "n01": 111,
+      "p_value_exact": 7.703719777548943e-34
+    },
+    "newcombe_paired_comp_minus_nexus_95_ci": {
+      "n": 170,
+      "p_a": 0.0,
+      "p_b": 0.652941,
+      "diff_a_minus_b": -0.652941,
+      "newcombe_95_low": -0.720406,
+      "newcombe_95_high": -0.575498
+    },
+    "cluster_mean_diff_wilcoxon": {
+      "n_clusters": 170,
+      "n_nonzero": 111,
+      "mean_diff": 0.652941,
+      "statistic": 0.0,
+      "p_value": 5.917069919921341e-26
+    }
+  }
+}

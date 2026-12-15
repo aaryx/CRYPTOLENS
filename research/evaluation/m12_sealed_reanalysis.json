@@ -1,0 +1,349 @@
+{
+  "schema_version": "cryptolens.m12_sealed_reanalysis.v1",
+  "sealed_predictions_sha256_verified": "sha256:ce1337100509bbdab836ef60a11aa59a9f445bd87eb494f2a6bc955e3c0f0d5c",
+  "matched_coverage_slice_n": 945,
+  "matched_coverage_table": [
+    {
+      "method": "c2pa_only",
+      "n_items_matched": 945,
+      "mvr_on_v2_covered_slice": 0.298413,
+      "mvr_matched_boot_95_ci": [
+        0.267153,
+        0.328825
+      ],
+      "error_rate_on_v2_covered_slice": 0.059259,
+      "own_coverage": 0.5,
+      "mvr_full_cohort": 0.277451
+    },
+    {
+      "method": "spatial_only",
+      "n_items_matched": 945,
+      "mvr_on_v2_covered_slice": 0.118519,
+      "mvr_matched_boot_95_ci": [
+        0.106952,
+        0.129474
+      ],
+      "error_rate_on_v2_covered_slice": 0.0,
+      "own_coverage": 0.472549,
+      "mvr_full_cohort": 0.110784
+    },
+    {
+      "method": "watermark_only",
+      "n_items_matched": 945,
+      "mvr_on_v2_covered_slice": 0.118519,
+      "mvr_matched_boot_95_ci": [
+        0.102019,
+        0.13425
+      ],
+      "error_rate_on_v2_covered_slice": 0.057143,
+      "own_coverage": 0.720588,
+      "mvr_full_cohort": 0.110784
+    },
+    {
+      "method": "passive_forensic_only",
+      "n_items_matched": 945,
+      "mvr_on_v2_covered_slice": 0.412698,
+      "mvr_matched_boot_95_ci": [
+        0.4,
+        0.425554
+      ],
+      "error_rate_on_v2_covered_slice": 0.52381,
+      "own_coverage": 0.944118,
+      "mvr_full_cohort": 0.383333
+    },
+    {
+      "method": "simple_rule_based_fusion",
+      "n_items_matched": 945,
+      "mvr_on_v2_covered_slice": 0.118519,
+      "mvr_matched_boot_95_ci": [
+        0.107293,
+        0.129069
+      ],
+      "error_rate_on_v2_covered_slice": 0.118519,
+      "own_coverage": 0.651961,
+      "mvr_full_cohort": 0.110784
+    },
+    {
+      "method": "calibrated_statistical_fusion",
+      "n_items_matched": 945,
+      "mvr_on_v2_covered_slice": 0.35873,
+      "mvr_matched_boot_95_ci": [
+        0.340448,
+        0.378809
+      ],
+      "error_rate_on_v2_covered_slice": 0.402116,
+      "own_coverage": 0.918627,
+      "mvr_full_cohort": 0.333333
+    },
+    {
+      "method": "calibrated_crypto_gated_v2",
+      "n_items_matched": 945,
+      "mvr_on_v2_covered_slice": 0.118519,
+      "mvr_matched_boot_95_ci": [
+        0.107409,
+        0.129033
+      ],
+      "error_rate_on_v2_covered_slice": 0.177778,
+      "own_coverage": 0.944118,
+      "mvr_full_cohort": 0.110784
+    },
+    {
+      "method": "cryptolens_v1_reconcile",
+      "n_items_matched": 945,
+      "mvr_on_v2_covered_slice": 0.195767,
+      "mvr_matched_boot_95_ci": [
+        0.172003,
+        0.218717
+      ],
+      "error_rate_on_v2_covered_slice": 0.169312,
+      "own_coverage": 0.891176,
+      "mvr_full_cohort": 0.182353
+    },
+    {
+      "method": "cryptolens_v2_nexus_abstain",
+      "n_items_matched": 945,
+      "mvr_on_v2_covered_slice": 0.004233,
+      "mvr_matched_boot_95_ci": [
+        0.001049,
+        0.008529
+      ],
+      "error_rate_on_v2_covered_slice": 0.040212,
+      "own_coverage": 0.926471,
+      "mvr_full_cohort": 0.004902
+    }
+  ],
+  "error_analysis": {
+    "v2_major_violations_count": 5,
+    "v2_major_violations": [
+      {
+        "item_id": "m07_src_049_S5",
+        "source_cluster_id": "m07_src_049",
+        "stratum": "natural_photography",
+        "is_synthetic": false,
+        "variant": "S5",
+        "decision": "LOW_ANOMALY_NO_PROVENANCE",
+        "abstained": false,
+        "major_violation": true,
+        "non_abst_error": true,
+        "has_exp_cf": false,
+        "cf_hit": true,
+        "benign_authentic": false,
+        "should_flag_risk": true,
+        "fp": false,
+        "fn": true,
+        "fact_check_eligible": false,
+        "fact_preserved": true
+      },
+      {
+        "item_id": "m07_src_076_S5",
+        "source_cluster_id": "m07_src_076",
+        "stratum": "natural_photography",
+        "is_synthetic": false,
+        "variant": "S5",
+        "decision": "ABSTAIN",
+        "abstained": true,
+        "major_violation": true,
+        "non_abst_error": false,
+        "has_exp_cf": false,
+        "cf_hit": true,
+        "benign_authentic": false,
+        "should_flag_risk": true,
+        "fp": false,
+        "fn": false,
+        "fact_check_eligible": false,
+        "fact_preserved": true
+      },
+      {
+        "item_id": "m07_src_095_S4",
+        "source_cluster_id": "m07_src_095",
+        "stratum": "natural_photography",
+        "is_synthetic": false,
+        "variant": "S4",
+        "decision": "VERIFIED_PROVENANCE",
+        "abstained": false,
+        "major_violation": true,
+        "non_abst_error": true,
+        "has_exp_cf": true,
+        "cf_hit": false,
+        "benign_authentic": false,
+        "should_flag_risk": true,
+        "fp": false,
+        "fn": true,
+        "fact_check_eligible": false,
+        "fact_preserved": true
+      },
+      {
+        "item_id": "m07_src_133_S5",
+        "source_cluster_id": "m07_src_133",
+        "stratum": "natural_photography",
+        "is_synthetic": false,
+        "variant": "S5",
+        "decision": "LOW_ANOMALY_NO_PROVENANCE",
+        "abstained": false,
+        "major_violation": true,
+        "non_abst_error": true,
+        "has_exp_cf": false,
+        "cf_hit": true,
+        "benign_authentic": false,
+        "should_flag_risk": true,
+        "fp": false,
+        "fn": true,
+        "fact_check_eligible": false,
+        "fact_preserved": true
+      },
+      {
+        "item_id": "m07_src_164_S4",
+        "source_cluster_id": "m07_src_164",
+        "stratum": "public_domain_disjoint",
+        "is_synthetic": false,
+        "variant": "S4",
+        "decision": "VERIFIED_PROVENANCE",
+        "abstained": false,
+        "major_violation": true,
+        "non_abst_error": true,
+        "has_exp_cf": true,
+        "cf_hit": false,
+        "benign_authentic": false,
+        "should_flag_risk": true,
+        "fp": false,
+        "fn": true,
+        "fact_check_eligible": false,
+        "fact_preserved": true
+      }
+    ],
+    "v2_covered_errors_count": 38,
+    "v2_covered_errors_by_variant": {
+      "S3": 34,
+      "S5": 2,
+      "S4": 2
+    },
+    "v2_covered_errors_by_decision": {
+      "LOW_ANOMALY_NO_PROVENANCE": 36,
+      "VERIFIED_PROVENANCE": 2
+    },
+    "v2_abstentions_count": 75,
+    "v2_abstentions_by_variant": {
+      "S5": 58,
+      "S2": 17
+    },
+    "v2_cf_misses_count": 59,
+    "v2_cf_misses_by_variant": {
+      "S4": 59
+    },
+    "variant_breakdown": {
+      "S0": {
+        "n": 170,
+        "abstained": 0,
+        "major_violations": 0,
+        "covered_errors": 0,
+        "fp": 0,
+        "fn": 0,
+        "decision_counts": {
+          "CONFLICTING_EVIDENCE": 164,
+          "VERIFIED_PROVENANCE": 6
+        }
+      },
+      "S1": {
+        "n": 170,
+        "abstained": 0,
+        "major_violations": 0,
+        "covered_errors": 0,
+        "fp": 0,
+        "fn": 0,
+        "decision_counts": {
+          "CONFLICTING_EVIDENCE": 150,
+          "VERIFIED_PROVENANCE": 20
+        }
+      },
+      "S2": {
+        "n": 170,
+        "abstained": 17,
+        "major_violations": 0,
+        "covered_errors": 0,
+        "fp": 0,
+        "fn": 0,
+        "decision_counts": {
+          "CONFLICTING_EVIDENCE": 81,
+          "LOW_ANOMALY_NO_PROVENANCE": 72,
+          "ABSTAIN": 17
+        }
+      },
+      "S3": {
+        "n": 170,
+        "abstained": 0,
+        "major_violations": 0,
+        "covered_errors": 34,
+        "fp": 0,
+        "fn": 34,
+        "decision_counts": {
+          "INVALID_PROVENANCE": 57,
+          "CONFLICTING_EVIDENCE": 58,
+          "LOW_ANOMALY_NO_PROVENANCE": 34,
+          "SPATIAL_INTEGRITY_VIOLATION": 21
+        }
+      },
+      "S4": {
+        "n": 170,
+        "abstained": 0,
+        "major_violations": 2,
+        "covered_errors": 2,
+        "fp": 0,
+        "fn": 2,
+        "decision_counts": {
+          "CONFLICTING_EVIDENCE": 137,
+          "SPATIAL_INTEGRITY_VIOLATION": 10,
+          "UNTRUSTED_SIGNER": 21,
+          "VERIFIED_PROVENANCE": 2
+        }
+      },
+      "S5": {
+        "n": 170,
+        "abstained": 58,
+        "major_violations": 3,
+        "covered_errors": 2,
+        "fp": 0,
+        "fn": 2,
+        "decision_counts": {
+          "ABSTAIN": 58,
+          "CONFLICTING_EVIDENCE": 108,
+          "LOW_ANOMALY_NO_PROVENANCE": 2,
+          "SPATIAL_INTEGRITY_VIOLATION": 2
+        }
+      }
+    }
+  },
+  "neural_calibration_summary": {
+    "natural_n40": {
+      "n_images": 40,
+      "image_auroc_raw": 0.9175,
+      "image_auroc_calibrated": 0.9175,
+      "ece_raw": 0.0777,
+      "brier_raw": 0.1039,
+      "ece_calibrated_m06_v2": 0.1247,
+      "brier_calibrated_m06_v2": 0.1186,
+      "authentic_raw_mean": 0.2116,
+      "tampered_raw_mean": 0.7764,
+      "authentic_fpr_at_061": 0.0,
+      "macro_tampered_pixel_f1_at_05": 0.7979,
+      "macro_tampered_pixel_iou_at_05": 0.7573,
+      "mean_clean_pixel_fpr_at_05": 0.0315,
+      "mean_latency_ms": 3976.31
+    },
+    "procedural_n20": {
+      "n_images": 20,
+      "image_auroc_raw": 0.58,
+      "image_auroc_calibrated": 0.61,
+      "ece_raw": 0.4325,
+      "brier_raw": 0.3912,
+      "ece_calibrated_m06_v2": 0.3972,
+      "brier_calibrated_m06_v2": 0.3539,
+      "authentic_raw_mean": 0.8132,
+      "tampered_raw_mean": 0.9394,
+      "authentic_fpr_at_061": 0.8,
+      "macro_tampered_pixel_f1_at_05": 0.837,
+      "macro_tampered_pixel_iou_at_05": 0.7637,
+      "mean_clean_pixel_fpr_at_05": 0.0774,
+      "mean_latency_ms": 3308.35
+    }
+  }
+}
