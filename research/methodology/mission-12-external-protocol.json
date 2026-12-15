@@ -1,0 +1,62 @@
+{
+  "schema_version": "cryptolens.m12_external_protocol.v1",
+  "mission": "Mission 12 (ATLAS)",
+  "frozen_at_utc": "2026-12-15T06:20:00Z",
+  "frozen_prior_to_m12_external_inference": true,
+  "seed": 20261215,
+  "inherited_frozen_locks": {
+    "m07_calibration_config": "experiments/forensics-benchmark/frozen_calibration_m06_v2.json",
+    "m07_calibration_config_sha256": "c1af751d5cc2d4705aa6f5c9ecc0740fe3b83ae65d2d3d29bb0839ba2190b20e",
+    "m07_passive_threshold": 0.61,
+    "m07_pixel_mask_threshold": 0.5,
+    "m07_trustmark_logit_threshold": 5.794,
+    "m09_video_protocol_sha256": "sha256:14c20ca299501f38118f12696dacb6f1fd20eb660510491dc6d1dbc5b3844e7e"
+  },
+  "tracks": {
+    "E1_c2pa_external_interop": {
+      "source": "contentauth/c2pa-rs/sdk/tests/fixtures",
+      "license": "Apache-2.0 OR MIT",
+      "target_count": 40,
+      "evaluators": ["cryptolens-cli verify", "cryptolens_ref.verify_c2pa_and_trust"],
+      "expected_behaviors": "Consistent error classification, offline_strict zero-egress, unsupported WebP rejection, large BigBuckBunny MP4 bound handling"
+    },
+    "E2_external_cocoglide_localization": {
+      "source": "huggingface:nebula/CocoGlide (split=glide)",
+      "origin_paper": "Guillaro et al., CVPR 2023 (TruFor evaluation test set)",
+      "selection_rule": "Deterministic offset sampling across full glide split (512 fake, 512 real), selecting 60 source-disjoint COCO-val ID pairs (60 real + 60 fake = 120 images)",
+      "evaluators": {
+        "trufor_onnx": {"n_images": 120, "license_tier": "RESEARCH_ONLY_NONCOMMERCIAL", "preprocess": "native_up_to_1024px_or_exact"},
+        "classical_ela_noise_v1": {"n_images": 120, "license_tier": "Apache-2.0 / MIT"},
+        "safire_onnx": {"n_images": 40, "subset": "first 20 pairs", "license_tier": "CC-BY-4.0 / Apache-2.0"}
+      },
+      "zero_tuning_confirmed": true
+    },
+    "E3_external_moving_cc0_videos": {
+      "source": "Wikimedia Commons Category:Videos from Pixabay (verified LicenseShortName=CC0)",
+      "n_source_clusters": 12,
+      "transcode_spec": "ffmpeg libx264 yuv420p, width<=640 height<=360, 24 fps, duration<=5s, stripped audio for clean track focus",
+      "variants_per_cluster": [
+        "clean_natural_moving",
+        "benign_crf28_recompress",
+        "benign_exposure_fade",
+        "attack_temporal_frame_drop",
+        "attack_temporal_segment_splice",
+        "attack_c2pa_signed_plus_splice"
+      ],
+      "total_clips": 72,
+      "budget_frames": 12,
+      "sampling_strategies": ["scene_aware", "uniform"]
+    },
+    "E4_watermark_multiimage_resilience": {
+      "source_disjoint_images": 30,
+      "negative_controls": 30,
+      "transforms": ["clean", "jpeg_q75", "jpeg_q50", "resize_75pct", "resize_1024px", "crop_center_50pct", "gaussian_blur_1.5"],
+      "threshold": 5.794
+    }
+  },
+  "statistical_rules": {
+    "cluster_bootstrap_resamples": 2000,
+    "fwer_control": "Holm-Bonferroni (alpha=0.05)",
+    "non_exclusion_rule": "Zero post-hoc deletion of degraded/failed items outside pre-registered container error classes."
+  }
+}

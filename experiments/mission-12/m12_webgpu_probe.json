@@ -1,0 +1,1352 @@
+{
+  "runs": [
+    {
+      "label": "headed_chrome_native_webgpu_rtx3050",
+      "coopCoep": true,
+      "externalRequestsCount": 0,
+      "externalRequests": [],
+      "consoleErrors": [],
+      "pageErrors": [],
+      "capProbe": {
+        "type": "capabilities",
+        "requestId": "probe-1797315266849-1",
+        "capabilities": [
+          {
+            "schema_version": "cryptolens.runtime_capability.v1",
+            "backend": "wasm_simd",
+            "requested_provider": "wasm-simd",
+            "actual_provider": "wasm-simd",
+            "outcome": "supported",
+            "browser_user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36",
+            "adapter_vendor": null,
+            "adapter_architecture": null,
+            "adapter_description": null,
+            "is_software_renderer": false,
+            "hardware_accelerated_verified": false,
+            "wasm_simd_supported": true,
+            "cross_origin_isolated": true,
+            "threading_supported": true,
+            "max_buffer_size_bytes": null,
+            "max_storage_buffer_binding_size_bytes": null,
+            "failure_reason": null,
+            "fallback_from": null
+          },
+          {
+            "schema_version": "cryptolens.runtime_capability.v1",
+            "backend": "webgpu",
+            "requested_provider": "webgpu",
+            "actual_provider": "none",
+            "outcome": "unsupported",
+            "browser_user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36",
+            "adapter_vendor": null,
+            "adapter_architecture": null,
+            "adapter_description": null,
+            "is_software_renderer": false,
+            "hardware_accelerated_verified": false,
+            "wasm_simd_supported": true,
+            "cross_origin_isolated": true,
+            "threading_supported": true,
+            "max_buffer_size_bytes": null,
+            "max_storage_buffer_binding_size_bytes": null,
+            "failure_reason": "navigator.gpu.requestAdapter() returned null (no WebGPU adapter exposed)",
+            "fallback_from": null
+          }
+        ],
+        "timingsMs": {
+          "wasmCompileInitMs": 50.894999999552965,
+          "gpuProbeMs": 2.860000000335276
+        }
+      },
+      "signedVerifyOut": {
+        "skipped": true
+      },
+      "videoVerifyOut": {
+        "skipped": false,
+        "uiStatus": "Seeked timeline segment 0 (0.00s).",
+        "chipCount": 1,
+        "uiVerdictParsed": {
+          "schema_version": "cryptolens.audit_report.v1.1",
+          "report_id": "report-551d55649948",
+          "generated_at": "2026-12-15T06:14:27.152Z",
+          "redacted": true,
+          "engine": {
+            "product_version": "0.3.0-preview",
+            "c2pa_sdk_version": "0.92.5",
+            "policy_version": "1.0.0",
+            "runtime_versions": {
+              "browser_wasm": "0.3.0-preview"
+            },
+            "model_versions": []
+          },
+          "media": {
+            "asset_id": "sha256:551d55649948f1b896447f0abb48ad7eddee091daa69026a32d3d909c2f814ab",
+            "media_type": "video",
+            "format": "mp4",
+            "file_size_bytes": 7252,
+            "dimensions": {
+              "width": 160,
+              "height": 120
+            },
+            "duration_secs": 0.4,
+            "source_label": "sample_signed_research_160x120.mp4",
+            "container_metadata": {
+              "asset_id": "sha256:551d55649948f1b896447f0abb48ad7eddee091daa69026a32d3d909c2f814ab",
+              "audio_track_count": 0,
+              "box_count": 26,
+              "box_types_seen": [
+                "ctts",
+                "dinf",
+                "dref",
+                "edts",
+                "elst",
+                "free",
+                "ftyp",
+                "hdlr",
+                "mdat",
+                "mdhd",
+                "mdia",
+                "minf",
+                "moov",
+                "mvhd",
+                "stbl",
+                "stco",
+                "stsc",
+                "stsd",
+                "stss",
+                "stsz",
+                "stts",
+                "tkhd",
+                "trak",
+                "udta",
+                "uuid",
+                "vmhd"
+              ],
+              "byte_len": 7252,
+              "codec": "H264_AVC",
+              "codec_fourcc": "avc1",
+              "compatible_brands": [
+                "isom",
+                "iso2",
+                "avc1",
+                "mp41"
+              ],
+              "container_brand": "isom",
+              "contract_version": "cryptolens.video.v1",
+              "duration_secs": 0.4,
+              "failure_reason": null,
+              "has_c2pa_uuid": true,
+              "has_encrypted_sinf": false,
+              "height": 120,
+              "is_fragmented_moof": false,
+              "is_vfr": false,
+              "keyframe_indices": [
+                0
+              ],
+              "limitations": [
+                "BMFF container parsing establishes structural metadata only, never cryptographic provenance or visual truthfulness."
+              ],
+              "nominal_fps": 15,
+              "provenance_parsed_successfully": false,
+              "rotation_deg": 0,
+              "sample_count": 6,
+              "support_status": "SUPPORTED",
+              "timescale": 15360,
+              "video_track_count": 1,
+              "video_track_id": 1,
+              "width": 160
+            }
+          },
+          "execution": {
+            "profile": "balanced",
+            "mode": "offline_strict",
+            "network_egress_allowed": false,
+            "actual_backend": "wasm-simd",
+            "cancelled": false,
+            "resource_limits": {
+              "max_file_bytes": 67108864,
+              "max_decoded_pixels": 24000000
+            },
+            "incomplete_or_unsupported": [],
+            "capability_records": [
+              {
+                "schema_version": "cryptolens.runtime_capability.v1",
+                "backend": "wasm_simd",
+                "requested_provider": "wasm-simd",
+                "actual_provider": "wasm-simd",
+                "outcome": "supported",
+                "browser_user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36",
+                "adapter_vendor": null,
+                "adapter_architecture": null,
+                "adapter_description": null,
+                "is_software_renderer": false,
+                "hardware_accelerated_verified": false,
+                "wasm_simd_supported": true,
+                "cross_origin_isolated": true,
+                "threading_supported": true,
+                "max_buffer_size_bytes": null,
+                "max_storage_buffer_binding_size_bytes": null,
+                "failure_reason": null,
+                "fallback_from": null
+              },
+              {
+                "schema_version": "cryptolens.runtime_capability.v1",
+                "backend": "webgpu",
+                "requested_provider": "webgpu",
+                "actual_provider": "none",
+                "outcome": "unsupported",
+                "browser_user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36",
+                "adapter_vendor": null,
+                "adapter_architecture": null,
+                "adapter_description": null,
+                "is_software_renderer": false,
+                "hardware_accelerated_verified": false,
+                "wasm_simd_supported": true,
+                "cross_origin_isolated": true,
+                "threading_supported": true,
+                "max_buffer_size_bytes": null,
+                "max_storage_buffer_binding_size_bytes": null,
+                "failure_reason": "navigator.gpu.requestAdapter() returned null (no WebGPU adapter exposed)",
+                "fallback_from": null
+              }
+            ]
+          },
+          "cryptographic_provenance": {
+            "status": "valid",
+            "is_cryptographic_proof": true,
+            "manifest_present": true,
+            "claim_signature_valid": true,
+            "trust_state": "trusted_offline_unchecked",
+            "content_binding_status": "intact",
+            "actions": [
+              "c2pa.created"
+            ],
+            "ingredient_count": 0,
+            "failed_ingredient_count": 0,
+            "validation_codes": [
+              "signingCredential.trusted",
+              "claimSignature.insideValidity",
+              "claimSignature.validated",
+              "assertion.hashedURI.match",
+              "assertion.hashedURI.match",
+              "assertion.bmffHash.match",
+              "signingCredential.ocsp.skipped"
+            ],
+            "trust_policy_id": "1.0.0"
+          },
+          "proactive_watermarks": {
+            "status": "not_executed",
+            "executed": false,
+            "advisory_only": true,
+            "recovered_locator": null,
+            "bound_to_signed_manifest": false,
+            "backend": null,
+            "bit_error_rate": null,
+            "notes": [
+              "No optional TrustMark decoder model executed in this run."
+            ]
+          },
+          "spatial_forensics": {
+            "status": "unsupported",
+            "executed": false,
+            "cryptographic_tile_status": "NOT_APPLICABLE_VIDEO_CONTAINER",
+            "localization_backend": null,
+            "mismatched_tile_count": null,
+            "total_tile_count": null,
+            "mismatched_coords": [],
+            "has_heatmap_overlay": false,
+            "overlay_calibrated_probabilities": false,
+            "notes": [
+              "No reference spatial proof supplied."
+            ]
+          },
+          "temporal_forensics": {
+            "status": "executed_no_detection",
+            "executed": true,
+            "temporal_commitment_status": null,
+            "sampling_strategy": "browser_webcodecs_keyframe_prefix",
+            "sampled_frames": 6,
+            "frame_coverage_ratio": 1,
+            "temporal_span_coverage_ratio": 1,
+            "unexamined_intervals": [],
+            "candidate_segments": [],
+            "calibrated_video_score": null,
+            "benign_confounders": [
+              "Static camera holds, exposure fades, and H.264 transcodes can trigger residual indicators."
+            ],
+            "notes": [
+              "WebCodecs VideoDecoder capability or decode success NEVER establishes hardware GPU acceleration verification or footage authenticity."
+            ]
+          },
+          "warning_tiers": {
+            "raw_observations": [
+              "signingCredential.trusted",
+              "claimSignature.insideValidity",
+              "claimSignature.validated",
+              "assertion.hashedURI.match",
+              "assertion.hashedURI.match",
+              "assertion.bmffHash.match",
+              "signingCredential.ocsp.skipped"
+            ],
+            "benign_explanations": [],
+            "conflicting_evidence": [],
+            "review_worthy_findings": [],
+            "verified_cryptographic_failures": []
+          },
+          "summary": {
+            "verdict_class": "cryptographic_provenance_verified",
+            "primary_explanation": "C2PA signature and content hash verified locally offline against supplied trust anchor.",
+            "requires_human_review": false,
+            "epistemic_disclosures": [
+              "Valid cryptographic provenance verifies key possession over signed bytes, never factual truthfulness (Rule 6).",
+              "Missing provenance or watermarks is NOT evidence of manipulation (Rule 7).",
+              "Forensic overlays and temporal residuals are heuristic cues with benign confounders, never cryptographic proof (Rule 8)."
+            ],
+            "explicit_limitations": [
+              "Browser execution runs strictly offline (zero remote OCSP/CRL or external manifest fetches)."
+            ]
+          },
+          "raw_observations": [
+            {
+              "algorithm_version": "0.92.5",
+              "asset_id": "sha256:551d55649948f1b896447f0abb48ad7eddee091daa69026a32d3d909c2f814ab",
+              "attributes": {
+                "raw_codes": [
+                  "signingCredential.trusted",
+                  "claimSignature.insideValidity",
+                  "claimSignature.validated",
+                  "assertion.hashedURI.match",
+                  "assertion.hashedURI.match",
+                  "assertion.bmffHash.match",
+                  "signingCredential.ocsp.skipped"
+                ],
+                "sdk_validation_state": "Trusted"
+              },
+              "calibration": {
+                "calibrated": false,
+                "calibration_method": null,
+                "ece": null,
+                "empirical_fpr": null,
+                "is_probabilistic": false,
+                "score": null,
+                "threshold_applied": null
+              },
+              "claim_type": "c2pa.hard_binding_and_signature",
+              "evidence_class": "CRYPTOGRAPHIC_FACT",
+              "evidence_id": "c2pa-crypto-binding",
+              "evidence_source": "c2pa-rs-0.92.5",
+              "execution_environment": {
+                "mode": "offline_strict",
+                "network_egress_allowed": false,
+                "runtime": "rust-c2pa-0.92.5"
+              },
+              "failure_reason": null,
+              "limitations": [
+                "Cryptographic binding verifies only byte integrity under the embedded key, not real-world scene truthfulness (Rule 6)."
+              ],
+              "model_version": null,
+              "observed_at": "2026-12-08T12:00:00Z",
+              "policy_version": "1.0.0",
+              "schema_version": "cryptolens.evidence.v1",
+              "subject_region": {
+                "scope": "WHOLE_ASSET"
+              },
+              "supporting_artifact_hashes": {
+                "analyzed_input": "sha256:551d55649948f1b896447f0abb48ad7eddee091daa69026a32d3d909c2f814ab"
+              },
+              "trust_status": "NOT_APPLICABLE",
+              "verification_status": "VALID"
+            },
+            {
+              "algorithm_version": "rfc5280-offline-v1",
+              "asset_id": "sha256:551d55649948f1b896447f0abb48ad7eddee091daa69026a32d3d909c2f814ab",
+              "attributes": {
+                "production_trusted": false,
+                "revocation_checked": false,
+                "trust_policy_digest_sha256": "sha256:7c54e49c90e608266710057e2b9743008b6eae40003ff148f2728990571b2015",
+                "trust_profile": "RESEARCH_ONLY_TEST"
+              },
+              "calibration": {
+                "calibrated": false,
+                "calibration_method": null,
+                "ece": null,
+                "empirical_fpr": null,
+                "is_probabilistic": false,
+                "score": null,
+                "threshold_applied": null
+              },
+              "claim_type": "pki.x509_offline_policy",
+              "evidence_class": "TRUST_POLICY_OBSERVATION",
+              "evidence_id": "c2pa-pki-trust",
+              "evidence_source": "cryptolens-trust-research-pki-1.0.0",
+              "execution_environment": {
+                "mode": "offline_strict",
+                "network_egress_allowed": false,
+                "runtime": "rust-c2pa-0.92.5"
+              },
+              "failure_reason": null,
+              "limitations": [
+                "Research-only test trust profile: credentials MUST NEVER be represented as production-trusted.",
+                "Certificate anchor validated without verified live/stapled revocation status (offline uncertainty preserved)."
+              ],
+              "model_version": null,
+              "observed_at": "2026-12-08T12:00:00Z",
+              "policy_version": "1.0.0",
+              "schema_version": "cryptolens.evidence.v1",
+              "subject_region": {
+                "detail": "c2pa.signature",
+                "scope": "METADATA_BOX"
+              },
+              "supporting_artifact_hashes": {
+                "analyzed_input": "sha256:551d55649948f1b896447f0abb48ad7eddee091daa69026a32d3d909c2f814ab"
+              },
+              "trust_status": "TRUSTED_OFFLINE_UNCHECKED",
+              "verification_status": "INDETERMINATE"
+            },
+            {
+              "algorithm_version": "0.92.5",
+              "asset_id": "sha256:551d55649948f1b896447f0abb48ad7eddee091daa69026a32d3d909c2f814ab",
+              "attributes": {
+                "digital_source_type": "digitalCapture",
+                "full_uri": "http://cv.iptc.org/newscodes/digitalsourcetype/digitalCapture"
+              },
+              "calibration": null,
+              "claim_type": "c2pa.actions.digital_source_type",
+              "evidence_class": "SIGNER_ASSERTION",
+              "evidence_id": "c2pa-signer-assertions",
+              "evidence_source": "c2pa-rs-0.92.5",
+              "execution_environment": {
+                "mode": "offline_strict",
+                "network_egress_allowed": false,
+                "runtime": "rust-c2pa-0.92.5"
+              },
+              "failure_reason": null,
+              "limitations": [
+                "Declared digitalSourceType is a self-asserted claim bound to the manifest, not independent capture proof."
+              ],
+              "model_version": null,
+              "observed_at": "2026-12-08T12:00:00Z",
+              "policy_version": "1.0.0",
+              "schema_version": "cryptolens.evidence.v1",
+              "subject_region": {
+                "detail": "c2pa.actions",
+                "scope": "METADATA_BOX"
+              },
+              "supporting_artifact_hashes": {
+                "analyzed_input": "sha256:551d55649948f1b896447f0abb48ad7eddee091daa69026a32d3d909c2f814ab"
+              },
+              "trust_status": "SELF_ASSERTED",
+              "verification_status": "VALID"
+            }
+          ]
+        },
+        "c2paValid": true,
+        "claimSignatureValid": true,
+        "reconciliationDecision": "VERIFIED_PROVENANCE",
+        "videoSummary": {
+          "metadata": {
+            "asset_id": "sha256:551d55649948f1b896447f0abb48ad7eddee091daa69026a32d3d909c2f814ab",
+            "audio_track_count": 0,
+            "box_count": 26,
+            "box_types_seen": [
+              "ctts",
+              "dinf",
+              "dref",
+              "edts",
+              "elst",
+              "free",
+              "ftyp",
+              "hdlr",
+              "mdat",
+              "mdhd",
+              "mdia",
+              "minf",
+              "moov",
+              "mvhd",
+              "stbl",
+              "stco",
+              "stsc",
+              "stsd",
+              "stss",
+              "stsz",
+              "stts",
+              "tkhd",
+              "trak",
+              "udta",
+              "uuid",
+              "vmhd"
+            ],
+            "byte_len": 7252,
+            "codec": "H264_AVC",
+            "codec_fourcc": "avc1",
+            "compatible_brands": [
+              "isom",
+              "iso2",
+              "avc1",
+              "mp41"
+            ],
+            "container_brand": "isom",
+            "contract_version": "cryptolens.video.v1",
+            "duration_secs": 0.4,
+            "failure_reason": null,
+            "has_c2pa_uuid": true,
+            "has_encrypted_sinf": false,
+            "height": 120,
+            "is_fragmented_moof": false,
+            "is_vfr": false,
+            "keyframe_indices": [
+              0
+            ],
+            "limitations": [
+              "BMFF container parsing establishes structural metadata only, never cryptographic provenance or visual truthfulness."
+            ],
+            "nominal_fps": 15,
+            "provenance_parsed_successfully": false,
+            "rotation_deg": 0,
+            "sample_count": 6,
+            "support_status": "SUPPORTED",
+            "timescale": 15360,
+            "video_track_count": 1,
+            "video_track_id": 1,
+            "width": 160
+          },
+          "demuxIndexSummary": {
+            "codec_string": "avc1.64000a",
+            "total_samples": 6,
+            "sampled_indices": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5
+            ]
+          },
+          "webCodecsSupported": true,
+          "webCodecsUsed": true,
+          "webCodecsFailureReason": null,
+          "decodedFramesCount": 6,
+          "sampledIntervals": [
+            {
+              "start_us": 0,
+              "end_us": 533332,
+              "sampled": true,
+              "frame_indices": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5
+              ],
+              "peak_residual": 0.002879
+            }
+          ],
+          "frameDiagnostics": [
+            {
+              "sample_index": 0,
+              "pts_us": 133333,
+              "mean_luma": 0.495948,
+              "luma_diff": 0,
+              "temporal_residual": 0
+            },
+            {
+              "sample_index": 2,
+              "pts_us": 200000,
+              "mean_luma": 0.496102,
+              "luma_diff": 0.000155,
+              "temporal_residual": 0.002856
+            },
+            {
+              "sample_index": 1,
+              "pts_us": 266666,
+              "mean_luma": 0.495933,
+              "luma_diff": 0.000169,
+              "temporal_residual": 0.002793
+            },
+            {
+              "sample_index": 3,
+              "pts_us": 333333,
+              "mean_luma": 0.49572,
+              "luma_diff": 0.000213,
+              "temporal_residual": 0.002879
+            },
+            {
+              "sample_index": 4,
+              "pts_us": 400000,
+              "mean_luma": 0.495772,
+              "luma_diff": 0.000051,
+              "temporal_residual": 0.002863
+            },
+            {
+              "sample_index": 5,
+              "pts_us": 466666,
+              "mean_luma": 0.495352,
+              "luma_diff": 0.00042,
+              "temporal_residual": 0.002391
+            }
+          ],
+          "candidates": [
+            {
+              "segment_index": 0,
+              "start_us": 0,
+              "end_us": 533332,
+              "kind": "INTACT_SAMPLED",
+              "label": "Sampled window 6/6 decoded without strong residual spikes",
+              "severity": "info"
+            }
+          ],
+          "telemetryNote": "WebCodecs VideoDecoder capability or decode success NEVER establishes hardware GPU acceleration verification or footage authenticity."
+        },
+        "stageTimingsMs": {
+          "wasm_init": 50.894999999552965,
+          "capability_probe": 0.3899999996647239,
+          "ingestion": 0.47500000055879354,
+          "c2pa": 9.205000000074506,
+          "video_decode": 4.235000000335276,
+          "reconcile": 0.5200000004842877
+        }
+      },
+      "malformedOut": {
+        "rejected": true,
+        "message": "WORKER_EXECUTION_ERROR: INGESTION_ERROR: malformed or truncated media container (FAILED_TRUNCATED_CONTAINER): PNG missing IEND terminator chunk",
+        "xssTriggered": false
+      },
+      "cancelTest": {
+        "cancelledCorrectly": true
+      },
+      "modelAudit": {
+        "skipped": false,
+        "deviceLossOut": {
+          "skipped": true
+        },
+        "tamperCheck": {
+          "rejectedTamperedModel": true,
+          "error": "Error: WORKER_EXECUTION_ERROR: MODEL_HASH_MISMATCH: expected=sha256:ee3268f057c9dabef680e169302f5973d0589feea86189ed229a896cc3aa88df actual=sha256:a24dc6ceb19f4258b0ffa32504acf6a2a29771addf9ed2a11f8b41650899362d"
+        },
+        "benchNoReuse": {
+          "capabilitiesBefore": [
+            {
+              "schema_version": "cryptolens.runtime_capability.v1",
+              "backend": "wasm_simd",
+              "requested_provider": "wasm-simd",
+              "actual_provider": "wasm-simd",
+              "outcome": "supported",
+              "browser_user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36",
+              "adapter_vendor": null,
+              "adapter_architecture": null,
+              "adapter_description": null,
+              "is_software_renderer": false,
+              "hardware_accelerated_verified": false,
+              "wasm_simd_supported": true,
+              "cross_origin_isolated": true,
+              "threading_supported": true,
+              "max_buffer_size_bytes": null,
+              "max_storage_buffer_binding_size_bytes": null,
+              "failure_reason": null,
+              "fallback_from": null
+            },
+            {
+              "schema_version": "cryptolens.runtime_capability.v1",
+              "backend": "webgpu",
+              "requested_provider": "webgpu",
+              "actual_provider": "none",
+              "outcome": "unsupported",
+              "browser_user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36",
+              "adapter_vendor": null,
+              "adapter_architecture": null,
+              "adapter_description": null,
+              "is_software_renderer": false,
+              "hardware_accelerated_verified": false,
+              "wasm_simd_supported": true,
+              "cross_origin_isolated": true,
+              "threading_supported": true,
+              "max_buffer_size_bytes": null,
+              "max_storage_buffer_binding_size_bytes": null,
+              "failure_reason": "navigator.gpu.requestAdapter() returned null (no WebGPU adapter exposed)",
+              "fallback_from": null
+            }
+          ],
+          "verifiedModelSha256": "sha256:ee3268f057c9dabef680e169302f5973d0589feea86189ed229a896cc3aa88df",
+          "canTryWebGpu": false,
+          "providers": {
+            "wasm": {
+              "status": "failed",
+              "error": "no available backend found. ERR: [wasm] TypeError: Failed to fetch dynamically imported module: http://127.0.0.1:51549/vendor/ort/ort-wasm-simd-threaded.asyncify.mjs"
+            }
+          }
+        },
+        "benchReuse": {
+          "capabilitiesBefore": [
+            {
+              "schema_version": "cryptolens.runtime_capability.v1",
+              "backend": "wasm_simd",
+              "requested_provider": "wasm-simd",
+              "actual_provider": "wasm-simd",
+              "outcome": "supported",
+              "browser_user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36",
+              "adapter_vendor": null,
+              "adapter_architecture": null,
+              "adapter_description": null,
+              "is_software_renderer": false,
+              "hardware_accelerated_verified": false,
+              "wasm_simd_supported": true,
+              "cross_origin_isolated": true,
+              "threading_supported": true,
+              "max_buffer_size_bytes": null,
+              "max_storage_buffer_binding_size_bytes": null,
+              "failure_reason": null,
+              "fallback_from": null
+            },
+            {
+              "schema_version": "cryptolens.runtime_capability.v1",
+              "backend": "webgpu",
+              "requested_provider": "webgpu",
+              "actual_provider": "none",
+              "outcome": "unsupported",
+              "browser_user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36",
+              "adapter_vendor": null,
+              "adapter_architecture": null,
+              "adapter_description": null,
+              "is_software_renderer": false,
+              "hardware_accelerated_verified": false,
+              "wasm_simd_supported": true,
+              "cross_origin_isolated": true,
+              "threading_supported": true,
+              "max_buffer_size_bytes": null,
+              "max_storage_buffer_binding_size_bytes": null,
+              "failure_reason": "navigator.gpu.requestAdapter() returned null (no WebGPU adapter exposed)",
+              "fallback_from": null
+            }
+          ],
+          "verifiedModelSha256": "sha256:ee3268f057c9dabef680e169302f5973d0589feea86189ed229a896cc3aa88df",
+          "canTryWebGpu": false,
+          "providers": {
+            "wasm": {
+              "status": "failed",
+              "error": "no available backend found. ERR: [wasm] TypeError: Failed to fetch dynamically imported module: http://127.0.0.1:51549/vendor/ort/ort-wasm-simd-threaded.asyncify.mjs"
+            }
+          }
+        }
+      }
+    },
+    {
+      "label": "headless_swiftshader_control",
+      "coopCoep": true,
+      "externalRequestsCount": 0,
+      "externalRequests": [],
+      "consoleErrors": [],
+      "pageErrors": [],
+      "capProbe": {
+        "type": "capabilities",
+        "requestId": "probe-1797315284348-1",
+        "capabilities": [
+          {
+            "schema_version": "cryptolens.runtime_capability.v1",
+            "backend": "wasm_simd",
+            "requested_provider": "wasm-simd",
+            "actual_provider": "wasm-simd",
+            "outcome": "supported",
+            "browser_user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+            "adapter_vendor": null,
+            "adapter_architecture": null,
+            "adapter_description": null,
+            "is_software_renderer": false,
+            "hardware_accelerated_verified": false,
+            "wasm_simd_supported": true,
+            "cross_origin_isolated": true,
+            "threading_supported": true,
+            "max_buffer_size_bytes": null,
+            "max_storage_buffer_binding_size_bytes": null,
+            "failure_reason": null,
+            "fallback_from": null
+          },
+          {
+            "schema_version": "cryptolens.runtime_capability.v1",
+            "backend": "webgpu",
+            "requested_provider": "webgpu",
+            "actual_provider": "none",
+            "outcome": "unsupported",
+            "browser_user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+            "adapter_vendor": null,
+            "adapter_architecture": null,
+            "adapter_description": null,
+            "is_software_renderer": false,
+            "hardware_accelerated_verified": false,
+            "wasm_simd_supported": true,
+            "cross_origin_isolated": true,
+            "threading_supported": true,
+            "max_buffer_size_bytes": null,
+            "max_storage_buffer_binding_size_bytes": null,
+            "failure_reason": "navigator.gpu.requestAdapter() returned null (no WebGPU adapter exposed)",
+            "fallback_from": null
+          }
+        ],
+        "timingsMs": {
+          "wasmCompileInitMs": 50.91000000014901,
+          "gpuProbeMs": 3.275000000372529
+        }
+      },
+      "signedVerifyOut": {
+        "skipped": true
+      },
+      "videoVerifyOut": {
+        "skipped": false,
+        "uiStatus": "Seeked timeline segment 0 (0.00s).",
+        "chipCount": 1,
+        "uiVerdictParsed": {
+          "schema_version": "cryptolens.audit_report.v1.1",
+          "report_id": "report-551d55649948",
+          "generated_at": "2026-12-15T06:14:44.701Z",
+          "redacted": true,
+          "engine": {
+            "product_version": "0.3.0-preview",
+            "c2pa_sdk_version": "0.92.5",
+            "policy_version": "1.0.0",
+            "runtime_versions": {
+              "browser_wasm": "0.3.0-preview"
+            },
+            "model_versions": []
+          },
+          "media": {
+            "asset_id": "sha256:551d55649948f1b896447f0abb48ad7eddee091daa69026a32d3d909c2f814ab",
+            "media_type": "video",
+            "format": "mp4",
+            "file_size_bytes": 7252,
+            "dimensions": {
+              "width": 160,
+              "height": 120
+            },
+            "duration_secs": 0.4,
+            "source_label": "sample_signed_research_160x120.mp4",
+            "container_metadata": {
+              "asset_id": "sha256:551d55649948f1b896447f0abb48ad7eddee091daa69026a32d3d909c2f814ab",
+              "audio_track_count": 0,
+              "box_count": 26,
+              "box_types_seen": [
+                "ctts",
+                "dinf",
+                "dref",
+                "edts",
+                "elst",
+                "free",
+                "ftyp",
+                "hdlr",
+                "mdat",
+                "mdhd",
+                "mdia",
+                "minf",
+                "moov",
+                "mvhd",
+                "stbl",
+                "stco",
+                "stsc",
+                "stsd",
+                "stss",
+                "stsz",
+                "stts",
+                "tkhd",
+                "trak",
+                "udta",
+                "uuid",
+                "vmhd"
+              ],
+              "byte_len": 7252,
+              "codec": "H264_AVC",
+              "codec_fourcc": "avc1",
+              "compatible_brands": [
+                "isom",
+                "iso2",
+                "avc1",
+                "mp41"
+              ],
+              "container_brand": "isom",
+              "contract_version": "cryptolens.video.v1",
+              "duration_secs": 0.4,
+              "failure_reason": null,
+              "has_c2pa_uuid": true,
+              "has_encrypted_sinf": false,
+              "height": 120,
+              "is_fragmented_moof": false,
+              "is_vfr": false,
+              "keyframe_indices": [
+                0
+              ],
+              "limitations": [
+                "BMFF container parsing establishes structural metadata only, never cryptographic provenance or visual truthfulness."
+              ],
+              "nominal_fps": 15,
+              "provenance_parsed_successfully": false,
+              "rotation_deg": 0,
+              "sample_count": 6,
+              "support_status": "SUPPORTED",
+              "timescale": 15360,
+              "video_track_count": 1,
+              "video_track_id": 1,
+              "width": 160
+            }
+          },
+          "execution": {
+            "profile": "balanced",
+            "mode": "offline_strict",
+            "network_egress_allowed": false,
+            "actual_backend": "wasm-simd",
+            "cancelled": false,
+            "resource_limits": {
+              "max_file_bytes": 67108864,
+              "max_decoded_pixels": 24000000
+            },
+            "incomplete_or_unsupported": [],
+            "capability_records": [
+              {
+                "schema_version": "cryptolens.runtime_capability.v1",
+                "backend": "wasm_simd",
+                "requested_provider": "wasm-simd",
+                "actual_provider": "wasm-simd",
+                "outcome": "supported",
+                "browser_user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+                "adapter_vendor": null,
+                "adapter_architecture": null,
+                "adapter_description": null,
+                "is_software_renderer": false,
+                "hardware_accelerated_verified": false,
+                "wasm_simd_supported": true,
+                "cross_origin_isolated": true,
+                "threading_supported": true,
+                "max_buffer_size_bytes": null,
+                "max_storage_buffer_binding_size_bytes": null,
+                "failure_reason": null,
+                "fallback_from": null
+              },
+              {
+                "schema_version": "cryptolens.runtime_capability.v1",
+                "backend": "webgpu",
+                "requested_provider": "webgpu",
+                "actual_provider": "none",
+                "outcome": "unsupported",
+                "browser_user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+                "adapter_vendor": null,
+                "adapter_architecture": null,
+                "adapter_description": null,
+                "is_software_renderer": false,
+                "hardware_accelerated_verified": false,
+                "wasm_simd_supported": true,
+                "cross_origin_isolated": true,
+                "threading_supported": true,
+                "max_buffer_size_bytes": null,
+                "max_storage_buffer_binding_size_bytes": null,
+                "failure_reason": "navigator.gpu.requestAdapter() returned null (no WebGPU adapter exposed)",
+                "fallback_from": null
+              }
+            ]
+          },
+          "cryptographic_provenance": {
+            "status": "valid",
+            "is_cryptographic_proof": true,
+            "manifest_present": true,
+            "claim_signature_valid": true,
+            "trust_state": "trusted_offline_unchecked",
+            "content_binding_status": "intact",
+            "actions": [
+              "c2pa.created"
+            ],
+            "ingredient_count": 0,
+            "failed_ingredient_count": 0,
+            "validation_codes": [
+              "signingCredential.trusted",
+              "claimSignature.insideValidity",
+              "claimSignature.validated",
+              "assertion.hashedURI.match",
+              "assertion.hashedURI.match",
+              "assertion.bmffHash.match",
+              "signingCredential.ocsp.skipped"
+            ],
+            "trust_policy_id": "1.0.0"
+          },
+          "proactive_watermarks": {
+            "status": "not_executed",
+            "executed": false,
+            "advisory_only": true,
+            "recovered_locator": null,
+            "bound_to_signed_manifest": false,
+            "backend": null,
+            "bit_error_rate": null,
+            "notes": [
+              "No optional TrustMark decoder model executed in this run."
+            ]
+          },
+          "spatial_forensics": {
+            "status": "unsupported",
+            "executed": false,
+            "cryptographic_tile_status": "NOT_APPLICABLE_VIDEO_CONTAINER",
+            "localization_backend": null,
+            "mismatched_tile_count": null,
+            "total_tile_count": null,
+            "mismatched_coords": [],
+            "has_heatmap_overlay": false,
+            "overlay_calibrated_probabilities": false,
+            "notes": [
+              "No reference spatial proof supplied."
+            ]
+          },
+          "temporal_forensics": {
+            "status": "executed_no_detection",
+            "executed": true,
+            "temporal_commitment_status": null,
+            "sampling_strategy": "browser_webcodecs_keyframe_prefix",
+            "sampled_frames": 6,
+            "frame_coverage_ratio": 1,
+            "temporal_span_coverage_ratio": 1,
+            "unexamined_intervals": [],
+            "candidate_segments": [],
+            "calibrated_video_score": null,
+            "benign_confounders": [
+              "Static camera holds, exposure fades, and H.264 transcodes can trigger residual indicators."
+            ],
+            "notes": [
+              "WebCodecs VideoDecoder capability or decode success NEVER establishes hardware GPU acceleration verification or footage authenticity."
+            ]
+          },
+          "warning_tiers": {
+            "raw_observations": [
+              "signingCredential.trusted",
+              "claimSignature.insideValidity",
+              "claimSignature.validated",
+              "assertion.hashedURI.match",
+              "assertion.hashedURI.match",
+              "assertion.bmffHash.match",
+              "signingCredential.ocsp.skipped"
+            ],
+            "benign_explanations": [],
+            "conflicting_evidence": [],
+            "review_worthy_findings": [],
+            "verified_cryptographic_failures": []
+          },
+          "summary": {
+            "verdict_class": "cryptographic_provenance_verified",
+            "primary_explanation": "C2PA signature and content hash verified locally offline against supplied trust anchor.",
+            "requires_human_review": false,
+            "epistemic_disclosures": [
+              "Valid cryptographic provenance verifies key possession over signed bytes, never factual truthfulness (Rule 6).",
+              "Missing provenance or watermarks is NOT evidence of manipulation (Rule 7).",
+              "Forensic overlays and temporal residuals are heuristic cues with benign confounders, never cryptographic proof (Rule 8)."
+            ],
+            "explicit_limitations": [
+              "Browser execution runs strictly offline (zero remote OCSP/CRL or external manifest fetches)."
+            ]
+          },
+          "raw_observations": [
+            {
+              "algorithm_version": "0.92.5",
+              "asset_id": "sha256:551d55649948f1b896447f0abb48ad7eddee091daa69026a32d3d909c2f814ab",
+              "attributes": {
+                "raw_codes": [
+                  "signingCredential.trusted",
+                  "claimSignature.insideValidity",
+                  "claimSignature.validated",
+                  "assertion.hashedURI.match",
+                  "assertion.hashedURI.match",
+                  "assertion.bmffHash.match",
+                  "signingCredential.ocsp.skipped"
+                ],
+                "sdk_validation_state": "Trusted"
+              },
+              "calibration": {
+                "calibrated": false,
+                "calibration_method": null,
+                "ece": null,
+                "empirical_fpr": null,
+                "is_probabilistic": false,
+                "score": null,
+                "threshold_applied": null
+              },
+              "claim_type": "c2pa.hard_binding_and_signature",
+              "evidence_class": "CRYPTOGRAPHIC_FACT",
+              "evidence_id": "c2pa-crypto-binding",
+              "evidence_source": "c2pa-rs-0.92.5",
+              "execution_environment": {
+                "mode": "offline_strict",
+                "network_egress_allowed": false,
+                "runtime": "rust-c2pa-0.92.5"
+              },
+              "failure_reason": null,
+              "limitations": [
+                "Cryptographic binding verifies only byte integrity under the embedded key, not real-world scene truthfulness (Rule 6)."
+              ],
+              "model_version": null,
+              "observed_at": "2026-12-08T12:00:00Z",
+              "policy_version": "1.0.0",
+              "schema_version": "cryptolens.evidence.v1",
+              "subject_region": {
+                "scope": "WHOLE_ASSET"
+              },
+              "supporting_artifact_hashes": {
+                "analyzed_input": "sha256:551d55649948f1b896447f0abb48ad7eddee091daa69026a32d3d909c2f814ab"
+              },
+              "trust_status": "NOT_APPLICABLE",
+              "verification_status": "VALID"
+            },
+            {
+              "algorithm_version": "rfc5280-offline-v1",
+              "asset_id": "sha256:551d55649948f1b896447f0abb48ad7eddee091daa69026a32d3d909c2f814ab",
+              "attributes": {
+                "production_trusted": false,
+                "revocation_checked": false,
+                "trust_policy_digest_sha256": "sha256:7c54e49c90e608266710057e2b9743008b6eae40003ff148f2728990571b2015",
+                "trust_profile": "RESEARCH_ONLY_TEST"
+              },
+              "calibration": {
+                "calibrated": false,
+                "calibration_method": null,
+                "ece": null,
+                "empirical_fpr": null,
+                "is_probabilistic": false,
+                "score": null,
+                "threshold_applied": null
+              },
+              "claim_type": "pki.x509_offline_policy",
+              "evidence_class": "TRUST_POLICY_OBSERVATION",
+              "evidence_id": "c2pa-pki-trust",
+              "evidence_source": "cryptolens-trust-research-pki-1.0.0",
+              "execution_environment": {
+                "mode": "offline_strict",
+                "network_egress_allowed": false,
+                "runtime": "rust-c2pa-0.92.5"
+              },
+              "failure_reason": null,
+              "limitations": [
+                "Research-only test trust profile: credentials MUST NEVER be represented as production-trusted.",
+                "Certificate anchor validated without verified live/stapled revocation status (offline uncertainty preserved)."
+              ],
+              "model_version": null,
+              "observed_at": "2026-12-08T12:00:00Z",
+              "policy_version": "1.0.0",
+              "schema_version": "cryptolens.evidence.v1",
+              "subject_region": {
+                "detail": "c2pa.signature",
+                "scope": "METADATA_BOX"
+              },
+              "supporting_artifact_hashes": {
+                "analyzed_input": "sha256:551d55649948f1b896447f0abb48ad7eddee091daa69026a32d3d909c2f814ab"
+              },
+              "trust_status": "TRUSTED_OFFLINE_UNCHECKED",
+              "verification_status": "INDETERMINATE"
+            },
+            {
+              "algorithm_version": "0.92.5",
+              "asset_id": "sha256:551d55649948f1b896447f0abb48ad7eddee091daa69026a32d3d909c2f814ab",
+              "attributes": {
+                "digital_source_type": "digitalCapture",
+                "full_uri": "http://cv.iptc.org/newscodes/digitalsourcetype/digitalCapture"
+              },
+              "calibration": null,
+              "claim_type": "c2pa.actions.digital_source_type",
+              "evidence_class": "SIGNER_ASSERTION",
+              "evidence_id": "c2pa-signer-assertions",
+              "evidence_source": "c2pa-rs-0.92.5",
+              "execution_environment": {
+                "mode": "offline_strict",
+                "network_egress_allowed": false,
+                "runtime": "rust-c2pa-0.92.5"
+              },
+              "failure_reason": null,
+              "limitations": [
+                "Declared digitalSourceType is a self-asserted claim bound to the manifest, not independent capture proof."
+              ],
+              "model_version": null,
+              "observed_at": "2026-12-08T12:00:00Z",
+              "policy_version": "1.0.0",
+              "schema_version": "cryptolens.evidence.v1",
+              "subject_region": {
+                "detail": "c2pa.actions",
+                "scope": "METADATA_BOX"
+              },
+              "supporting_artifact_hashes": {
+                "analyzed_input": "sha256:551d55649948f1b896447f0abb48ad7eddee091daa69026a32d3d909c2f814ab"
+              },
+              "trust_status": "SELF_ASSERTED",
+              "verification_status": "VALID"
+            }
+          ]
+        },
+        "c2paValid": true,
+        "claimSignatureValid": true,
+        "reconciliationDecision": "VERIFIED_PROVENANCE",
+        "videoSummary": {
+          "metadata": {
+            "asset_id": "sha256:551d55649948f1b896447f0abb48ad7eddee091daa69026a32d3d909c2f814ab",
+            "audio_track_count": 0,
+            "box_count": 26,
+            "box_types_seen": [
+              "ctts",
+              "dinf",
+              "dref",
+              "edts",
+              "elst",
+              "free",
+              "ftyp",
+              "hdlr",
+              "mdat",
+              "mdhd",
+              "mdia",
+              "minf",
+              "moov",
+              "mvhd",
+              "stbl",
+              "stco",
+              "stsc",
+              "stsd",
+              "stss",
+              "stsz",
+              "stts",
+              "tkhd",
+              "trak",
+              "udta",
+              "uuid",
+              "vmhd"
+            ],
+            "byte_len": 7252,
+            "codec": "H264_AVC",
+            "codec_fourcc": "avc1",
+            "compatible_brands": [
+              "isom",
+              "iso2",
+              "avc1",
+              "mp41"
+            ],
+            "container_brand": "isom",
+            "contract_version": "cryptolens.video.v1",
+            "duration_secs": 0.4,
+            "failure_reason": null,
+            "has_c2pa_uuid": true,
+            "has_encrypted_sinf": false,
+            "height": 120,
+            "is_fragmented_moof": false,
+            "is_vfr": false,
+            "keyframe_indices": [
+              0
+            ],
+            "limitations": [
+              "BMFF container parsing establishes structural metadata only, never cryptographic provenance or visual truthfulness."
+            ],
+            "nominal_fps": 15,
+            "provenance_parsed_successfully": false,
+            "rotation_deg": 0,
+            "sample_count": 6,
+            "support_status": "SUPPORTED",
+            "timescale": 15360,
+            "video_track_count": 1,
+            "video_track_id": 1,
+            "width": 160
+          },
+          "demuxIndexSummary": {
+            "codec_string": "avc1.64000a",
+            "total_samples": 6,
+            "sampled_indices": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5
+            ]
+          },
+          "webCodecsSupported": true,
+          "webCodecsUsed": true,
+          "webCodecsFailureReason": null,
+          "decodedFramesCount": 6,
+          "sampledIntervals": [
+            {
+              "start_us": 0,
+              "end_us": 533332,
+              "sampled": true,
+              "frame_indices": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5
+              ],
+              "peak_residual": 0.002879
+            }
+          ],
+          "frameDiagnostics": [
+            {
+              "sample_index": 0,
+              "pts_us": 133333,
+              "mean_luma": 0.495948,
+              "luma_diff": 0,
+              "temporal_residual": 0
+            },
+            {
+              "sample_index": 2,
+              "pts_us": 200000,
+              "mean_luma": 0.496102,
+              "luma_diff": 0.000155,
+              "temporal_residual": 0.002856
+            },
+            {
+              "sample_index": 1,
+              "pts_us": 266666,
+              "mean_luma": 0.495933,
+              "luma_diff": 0.000169,
+              "temporal_residual": 0.002793
+            },
+            {
+              "sample_index": 3,
+              "pts_us": 333333,
+              "mean_luma": 0.49572,
+              "luma_diff": 0.000213,
+              "temporal_residual": 0.002879
+            },
+            {
+              "sample_index": 4,
+              "pts_us": 400000,
+              "mean_luma": 0.495772,
+              "luma_diff": 0.000051,
+              "temporal_residual": 0.002863
+            },
+            {
+              "sample_index": 5,
+              "pts_us": 466666,
+              "mean_luma": 0.495352,
+              "luma_diff": 0.00042,
+              "temporal_residual": 0.002391
+            }
+          ],
+          "candidates": [
+            {
+              "segment_index": 0,
+              "start_us": 0,
+              "end_us": 533332,
+              "kind": "INTACT_SAMPLED",
+              "label": "Sampled window 6/6 decoded without strong residual spikes",
+              "severity": "info"
+            }
+          ],
+          "telemetryNote": "WebCodecs VideoDecoder capability or decode success NEVER establishes hardware GPU acceleration verification or footage authenticity."
+        },
+        "stageTimingsMs": {
+          "wasm_init": 50.91000000014901,
+          "capability_probe": 0.5350000001490116,
+          "ingestion": 0.5,
+          "c2pa": 12.160000000149012,
+          "video_decode": 10.71999999973923,
+          "reconcile": 0.5899999998509884
+        }
+      },
+      "malformedOut": {
+        "rejected": true,
+        "message": "WORKER_EXECUTION_ERROR: INGESTION_ERROR: malformed or truncated media container (FAILED_TRUNCATED_CONTAINER): PNG missing IEND terminator chunk",
+        "xssTriggered": false
+      },
+      "cancelTest": {
+        "cancelledCorrectly": true
+      },
+      "modelAudit": {
+        "skipped": true,
+        "reason": "models/trustmark/decoder_Q.onnx absent"
+      }
+    }
+  ]
+}
