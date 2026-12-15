@@ -476,16 +476,18 @@ CRYPTOLENS/
 │   ├── video-fixtures/         # Minimal synthetic/signed/2-hop MP4 test fixtures + public test CA cert
 │   ├── mission-07/             # Frozen confirmatory corpus protocols, power analysis & predictions
 │   ├── mission-08/             # Dev optimization tolerances, OS memory/latency runners, plots & raw JSONs
-│   └── mission-09/             # Confirmatory video N=16 runners, sealed results, resource matrix & plots
+│   ├── mission-09/             # Confirmatory video N=16 runners, sealed results, resource matrix & plots
+│   └── mission-12/             # ATLAS matched-coverage reanalysis, E1-E4 external evals & E2E perf/privacy
+├── research/                   # Final academic manuscript (main.pdf, supplementary-material.pdf), 6 vector/raster figs, CHECKSUMS.sha256
 ├── web/                  # Strictly same-origin browser verification lab, WebCodecs Worker & Playwright harness
 ├── src/cryptolens_ref/   # Python reference engine, runtime scheduler, video/, watermarking & tiled forensics
-├── schemas/              # Draft 2020-12 JSON Schemas (incl. video-verification-report.v1.schema.json)
+├── schemas/              # 16 Draft 2020-12 JSON Schemas (v1/v1.1 audit reports, video, bundles, evidence)
 ├── models/               # model-lock.json (ONNX/SafeTensors binaries excluded from Git via .gitignore)
-├── datasets/             # Pilot, forensics, M07, M08 & M09 disjoint video corpus manifests (240 clips)
-├── scripts/              # Video/image corpus builders, browser runner, mutation harnesses & skill validators
+├── datasets/             # Pilot, forensics, M07, M08, M09 & M12 disjoint external manifests (c2pa-rs, CocoGlide, CC0)
+├── scripts/              # Corpus builders, M12 external & perf runners, Tectonic figure/table generators & validators
 ├── tests/                # Python unit, video BMFF/C2PA/forensics, differential, stats & WASM parity suites
 ├── docs/                 # Architecture ADRs (ADR-004, ADR-005), specifications & methodology docs
-└── reports/              # Mission 00–09 audit, benchmark, mutation, peer review & publication reports
+└── reports/              # Mission 00–12 audit, benchmark, mutation, peer review & publication reports
 ```
 
 ---
@@ -507,7 +509,7 @@ python -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements-ci.txt
 .\.venv\Scripts\python.exe -m pip install --no-deps -e .
 
-# 3. Build 8-endpoint WebAssembly core & local browser lab (optional; requires wasm-pack + Node.js)
+# 3. Build 12-endpoint WebAssembly core & local browser lab (optional; requires wasm-pack + Node.js)
 Push-Location experiments/wasm-c2pa-probe
 wasm-pack build --target web --release
 wasm-pack build --target nodejs --release --out-dir pkg-node
@@ -575,13 +577,13 @@ Research fixture harnesses remain isolated under `.\target\release\cryptolens-fi
 ## 18. Testing Instructions
 
 ```powershell
-# Full Rust checks & workspace tests (all 8 workspace crates, 239 tests)
+# Full Rust checks & workspace tests (all 8 workspace crates, 250 tests)
 cargo fmt --all --check
 cargo clippy --workspace --all-targets -- -D warnings
 cargo test --workspace
 cargo build --release -p cryptolens-fixtures -p cryptolens-cli
 
-# Full Python, schema, parity, creator & clean-install suite (604 tests, 89% branch coverage)
+# Full Python, schema, parity, creator & clean-install suite (609 tests under tests/, 613 root-collected)
 .\.venv\Scripts\python.exe -m pytest tests -rs -v --cov=cryptolens_ref --cov-branch
 
 # MV3 extension build, minimal-permission/CSP audit, TS security, Chromium E2E & mutation gates
@@ -595,6 +597,17 @@ Pop-Location
 .\.venv\Scripts\python.exe .\scripts\test_skill_activation.py
 .\.venv\Scripts\python.exe .\scripts\run_m10_mutation_campaign.py
 ```
+
+## 18b. Mission 12 (`ATLAS`) Final Validation, External Benchmarks & Manuscript
+
+- **Matched-Coverage & Holm–Bonferroni Confirmatory Analysis:** On `n=945` identical covered assets across `N=170` natural source clusters (`1,020` full-cohort assets), `cryptolens_v2_nexus_abstain` reduces MVR from `0.3587` (`calibrated_statistical_fusion`) and `0.1185` (`calibrated_crypto_gated_v2`) to **`0.0042`** (`0.0049` full-cohort; `[0.0010, 0.0098]`; `p < 10^-12`), preserving **`0.0000`** benign covered FPR (`p = 4.66e-10`), while candidly reporting **`H3` null** (`0.0402` vs `0.0382`, `p = 1.0`).
+- **External Benchmarks (`E1`–`E4`, non-Git raw media):**
+  - **`E1` (`c2pa-rs`, `N=40`):** Clean separation (`14 untrusted_signer`, `10 no_cryptographic_provenance`, `4 cryptographic_integrity_failure`, `10` fail-closed `exit=3` WebP/polyglot/unsupported MP4, `2` fail-closed `exit=5` box/sample bombs), zero outbound network requests.
+  - **`E2` (`nebula/CocoGlide`, `N=120`):** Classical `ELA+Haar` runs in `18.51 ms` (`AUROC=0.5144`, `Pix-F1=0.0014`, `0.0000` clean FPR); non-commercial `TruFor` achieves `AUROC=0.7953` (`Pix-F1=0.2844`, calibrated `ECE=0.1229`, `CleanImgFPR=0.0667`, `1195.87 ms`); permissive `SAFIRE` (`N=30` subset) reaches `Pix-F1=0.3609` but `0.6667` clean-image FPR at `18.51 s/image`.
+  - **`E3` (`Wikimedia CC0` Moving Video, `72` clips / `12` sources):** `scene_aware` `B=12` sampling improves Temporal IoU **`0.3107`** vs `0.1488` (`p=0.00684`), catches `10/12` signed splices (`VCF-01`, `0.0278` MVR), preserves `VCF-05` & `calibrated_video_score=null` (`100%`), while natural motion flags advisory anomalies on `11/12` clean clips (`0%` false cryptographic violations).
+  - **`E4` (`TrustMark Q`, `N=30 + 30` neg controls):** `0/30` negative-control false positives (`mean PSNR=43.633 dB`), `1.0000` survival on clean/resize/blur, `0.9333` `jpeg_q75`, `0.8333` `jpeg_q50`, and **`0.0000` (`0/30`) on center `50%` cropping**.
+- **Research Paper & Reproducibility Staging:** [main.pdf](./research/paper/main.pdf) (`9` pages) & [supplementary-material.pdf](./research/paper/supplementary-material.pdf) (`2` pages), 6 colorblind-safe vector/raster figures under `research/figures/`, 76 SHA-256 artifact checksums (`research/artifact/CHECKSUMS.sha256`), and clean-temp runner `scripts/reproduce_mission12_clean.py --mode full`.
+- **Non-Claims & Explicit Limitations Preserved:** Hardware Chromium WebGPU acceleration remains **`BLOCKED / NOT_VERIFIED`**, `RUSTSEC-2023-0071`/`2026-0543`/`2024-0370` remain unsuppressed upstream `c2pa 0.92.5` transitive dependencies, no `<50 MB` permissive pixel localizer exists off-the-shelf (`M12-T18`), and no external third-party security audit has been performed (`Research-Preview Prototype`).
 
 ---
 

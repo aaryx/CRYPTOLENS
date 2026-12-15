@@ -2,6 +2,11 @@
 
 All notable research and engineering milestones of CRYPTOLENS are recorded chronologically here. Mission 11 (`BASTION`) hardens `v0.3.0-preview` security boundaries, schemas, confinement, and assurance without adding unauthorized scope; no commercial certification or external audit is claimed.
 
+## [Mission 12: ATLAS] - 2026-12-15
+- Executed full confirmatory matched-coverage reanalysis (`n=945` identical slice: `0.0042` vs `0.1185` MVR, `N=170` natural clusters) and preserved exact negative/null findings (`H3` null `p=1.0`, `80%` procedural-ISP passive FPR, `3/5` fixed-offset APP11 marker erasures, `2/5` textured TrustMark margin drops).
+- Validated external benchmarks (`E1` 40 official `c2pa-rs` fixtures with zero leaks, `E2` `nebula/CocoGlide` `N=120` TruFor/Classical & `N=30` SAFIRE diffusion localization, `E3` `72` genuine-motion Wikimedia CC0 H.264 clips showing `scene_aware` tIoU `0.3107` vs `0.1488` `p=0.00684`, `E4` `N=30+30` TrustMark Q perturbation survival and `0/30` crop resilience).
+- Profiled Win32 E2E latency & fixed 64-bit `GetProcessMemoryInfo` memory (`16.48 ms` JPG CLI, `15.15 ms` MP4 CLI, `41.55 ms` TrustMark Q, `3,818.89 MiB` -> `48.86 MiB` reclaimed TruFor peak) with `0` outbound socket/DNS calls, verified `Tectonic 0.17.0` compiled `research/paper/main.pdf` (9 pp) & `supplementary-material.pdf` (2 pp) + 6 vector figures + 76 SHA-256 checksums + clean-temp reproduction (`PASS`), while preserving `BLOCKED / NOT_VERIFIED` Chromium hardware WebGPU, unsuppressed `c2pa` transitive RustSec advisories, and `NOT_PERFORMED` external security audit.
+
 ## [Mission 11: BASTION (`v0.3.0-preview` Hardening)] - 2026-12-15
 
 ### P0 Security Remediation, Detector Semantics `v1.1`, Confinement, Fuzz Expansion & Footprint Reduction
