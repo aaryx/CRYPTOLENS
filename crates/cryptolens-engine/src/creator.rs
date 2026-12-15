@@ -1,5 +1,7 @@
 use crate::error::EngineError;
-use crate::report::{write_evidence_bundle, EvidenceBundleManifest, UnifiedAuditReport};
+use crate::report::{
+    validate_bundle_rel_path, write_evidence_bundle, EvidenceBundleManifest, UnifiedAuditReport,
+};
 use crate::verify::{verify_media_contract, CancellationToken, NullProgressSink, VerifyOptions};
 use cryptolens_provenance::{
     sign_research_asset, sign_research_asset_with_spatial_commitment, MediaFormat,
@@ -7,10 +9,101 @@ use cryptolens_provenance::{
 };
 use cryptolens_spatial::CanonicalBounds;
 use cryptolens_types::sha256_prefixed;
+use p256::ecdsa::SigningKey;
+use p256::pkcs8::{DecodePrivateKey, EncodePublicKey};
 use pkcs8::EncryptedPrivateKeyInfo;
 use serde::{Deserialize, Serialize};
-use std::path::Path;
+use sha2::{Digest, Sha256};
+use std::collections::hash_map::RandomState;
+use std::fs::OpenOptions;
+use std::hash::BuildHasher;
+use std::io::Write;
+use std::path::{Path, PathBuf};
+use std::sync::atomic::{AtomicU64, Ordering};
+use std::time::{SystemTime, UNIX_EPOCH};
 use zeroize::Zeroizing;
+
+pub const MAX_CREDENTIAL_CERT_BYTES: usize = 512 * 1024;
+pub const MAX_CREDENTIAL_KEY_BYTES: usize = 256 * 1024;
+static TEMP_SEQ: AtomicU64 = AtomicU64::new(0);
+
+fn is_reparse_or_symlink(meta: &std::fs::Metadata) -> bool {
+    if meta.file_type().is_symlink() {
+        return true;
+    }
+    #[cfg(windows)]
+    {
+        use std::os::windows::fs::MetadataExt;
+        const FILE_ATTRIBUTE_REPARSE_POINT: u32 = 0x0400;
+        if (meta.file_attributes() & FILE_ATTRIBUTE_REPARSE_POINT) != 0 {
+            return true;
+        }
+    }
+    false
+}
+
+struct TempFileGuard {
+    path: Option<PathBuf>,
+}
+
+impl TempFileGuard {
+    fn new(path: PathBuf) -> Self {
+        Self { path: Some(path) }
+    }
+}
+
+impl Drop for TempFileGuard {
+    fn drop(&mut self) {
+        if let Some(p) = self.path.take() {
+            let _ = std::fs::remove_file(p);
+        }
+    }
+}
+
+fn create_exclusive_temp_in_dir(parent: &Path, bytes: &[u8]) -> Result<TempFileGuard, EngineError> {
+    for _ in 0..8 {
+        let nanos = SystemTime::now()
+            .duration_since(UNIX_EPOCH)
+            .map_or(0_u128, |d| d.as_nanos());
+        let seq = TEMP_SEQ.fetch_add(1, Ordering::Relaxed);
+        let pid = std::process::id();
+        let r1 = RandomState::new().hash_one((pid, seq, nanos));
+        let r2 = RandomState::new().hash_one((r1, nanos ^ 0x9E37_79B9_7F4A_7C15));
+        let mut hasher = Sha256::new();
+        hasher.update(pid.to_le_bytes());
+        hasher.update(seq.to_le_bytes());
+        hasher.update(nanos.to_le_bytes());
+        hasher.update(r1.to_le_bytes());
+        hasher.update(r2.to_le_bytes());
+        let tok = hex::encode(&hasher.finalize()[..12]);
+        let candidate = parent.join(format!(".cryptolens-stage-{pid}-{tok}.tmp"));
+        match OpenOptions::new()
+            .write(true)
+            .create_new(true)
+            .open(&candidate)
+        {
+            Ok(mut f) => {
+                let guard = TempFileGuard::new(candidate);
+                f.write_all(bytes).map_err(|e| {
+                    EngineError::IoFailure(format!("Failed writing staged temp media: {e}"))
+                })?;
+                f.sync_all().map_err(|e| {
+                    EngineError::IoFailure(format!("Failed syncing staged temp media: {e}"))
+                })?;
+                return Ok(guard);
+            }
+            Err(e) if e.kind() == std::io::ErrorKind::AlreadyExists => continue,
+            Err(e) => {
+                return Err(EngineError::IoFailure(format!(
+                    "Failed creating exclusive staging temp file: {e}"
+                )));
+            }
+        }
+    }
+    Err(EngineError::IoFailure(
+        "Exhausted exclusive staging temp filename attempts".into(),
+    ))
+}
 
 /// Non-logging credential container keeping passphrases and PEM private keys in `Zeroizing` buffers (`M10-T22`).
 #[derive(Clone)]
@@ -42,14 +135,48 @@ impl LocalPemCredential {
         is_test_credential: bool,
         signer_label: String,
     ) -> Result<Self, EngineError> {
+        if cert_chain_pem.is_empty() || cert_chain_pem.len() > MAX_CREDENTIAL_CERT_BYTES {
+            return Err(EngineError::CreatorSigning(format!(
+                "Certificate chain PEM size ({}) outside 1..={} byte limit",
+                cert_chain_pem.len(),
+                MAX_CREDENTIAL_CERT_BYTES
+            )));
+        }
+        if raw_key_pem.is_empty() || raw_key_pem.len() > MAX_CREDENTIAL_KEY_BYTES {
+            return Err(EngineError::CreatorSigning(format!(
+                "Private key PEM size ({}) outside 1..={} byte limit",
+                raw_key_pem.len(),
+                MAX_CREDENTIAL_KEY_BYTES
+            )));
+        }
+        if let Some(ref anch) = trust_anchor_pem {
+            if anch.len() > MAX_CREDENTIAL_CERT_BYTES {
+                return Err(EngineError::CreatorSigning(
+                    "Trust anchor PEM exceeds maximum credential size limit".into(),
+                ));
+            }
+        }
+
         let cert_txt = std::str::from_utf8(&cert_chain_pem).map_err(|_| {
             EngineError::CreatorSigning("Certificate chain is not valid UTF-8 PEM".into())
         })?;
-        if !cert_txt.contains("-----BEGIN CERTIFICATE-----") {
-            return Err(EngineError::CreatorSigning(
-                "Invalid certificate chain PEM: missing BEGIN CERTIFICATE marker".into(),
-            ));
-        }
+        let begin_idx = cert_txt
+            .find("-----BEGIN CERTIFICATE-----")
+            .ok_or_else(|| {
+                EngineError::CreatorSigning(
+                    "Invalid certificate chain PEM: missing BEGIN CERTIFICATE marker".into(),
+                )
+            })?;
+        let end_marker = "-----END CERTIFICATE-----";
+        let end_rel = cert_txt[begin_idx..].find(end_marker).ok_or_else(|| {
+            EngineError::CreatorSigning(
+                "Invalid certificate chain PEM: missing END CERTIFICATE marker".into(),
+            )
+        })?;
+        let leaf_pem = &cert_txt[begin_idx..begin_idx + end_rel + end_marker.len()];
+        let (_cert_lbl, cert_doc) = pkcs8::Document::from_pem(leaf_pem).map_err(|e| {
+            EngineError::CreatorSigning(format!("Malformed leaf certificate PEM/DER: {e}"))
+        })?;
 
         let plain_key = if raw_key_pem
             .contains(concat!("-----", "BEGIN ENCRYPTED PRIVATE KEY-----"))
@@ -74,15 +201,34 @@ impl LocalPemCredential {
             decrypted
                 .to_pem("PRIVATE KEY", pkcs8::LineEnding::LF)
                 .map_err(|e| EngineError::CreatorSigning(format!("PKCS#8 re-encode error: {e}")))?
-        } else if raw_key_pem.contains(concat!("-----", "BEGIN PRIVATE KEY-----"))
-            || raw_key_pem.contains(concat!("-----", "BEGIN EC PRIVATE KEY-----"))
-        {
+        } else if raw_key_pem.contains(concat!("-----", "BEGIN PRIVATE KEY-----")) {
+            let _ = pkcs8::SecretDocument::from_pem(raw_key_pem.as_str()).map_err(|e| {
+                EngineError::CreatorSigning(format!("Malformed PKCS#8 PRIVATE KEY PEM: {e}"))
+            })?;
+            raw_key_pem
+        } else if raw_key_pem.contains(concat!("-----", "BEGIN EC PRIVATE KEY-----")) {
+            let _ = pkcs8::SecretDocument::from_pem(raw_key_pem.as_str()).map_err(|e| {
+                EngineError::CreatorSigning(format!("Malformed SEC1 EC PRIVATE KEY PEM: {e}"))
+            })?;
             raw_key_pem
         } else {
             return Err(EngineError::CreatorSigning(
                 "Unsupported or malformed private key PEM (missing PRIVATE KEY header)".into(),
             ));
         };
+
+        if let Ok(sk) = SigningKey::from_pkcs8_pem(plain_key.as_str()) {
+            let spki_der = sk.verifying_key().to_public_key_der().map_err(|e| {
+                EngineError::CreatorSigning(format!("Failed encoding P-256 SPKI: {e}"))
+            })?;
+            let spki_bytes = spki_der.as_bytes();
+            let cert_der = cert_doc.as_bytes();
+            if !cert_der.windows(spki_bytes.len()).any(|w| w == spki_bytes) {
+                return Err(EngineError::CreatorSigning(
+                    "Leaf certificate SubjectPublicKeyInfo does not match P-256 signing private key".into(),
+                ));
+            }
+        }
 
         Ok(Self {
             cert_chain_pem,
@@ -142,6 +288,12 @@ impl SigningProvider for LocalPemSigningProvider {
         digital_source_type: &str,
         embed_spatial_tiles: Option<(u32, u32, bool)>,
     ) -> Result<(Vec<u8>, Option<serde_json::Value>), EngineError> {
+        let _parsed_key =
+            SigningKey::from_pkcs8_pem(self.credential.key_pem.as_str()).map_err(|e| {
+                EngineError::CreatorSigning(format!(
+                    "Unsupported or malformed PKCS#8 ES256 P-256 private key: {e}"
+                ))
+            })?;
         let generator = if self.is_test_provider() {
             "CRYPTOLENS_PRISM_Test_Signer/0.3.0-preview"
         } else {
@@ -241,8 +393,9 @@ fn format_from_ext(ext: &str) -> Result<MediaFormat, EngineError> {
     }
 }
 
-/// Ordered 7-step local creator signing pipeline (`M10-T24`):
-/// inspect -> forbid overwriting/accidental re-signing -> sign new copy -> self-verify atomically -> write -> emit receipt.
+/// Ordered 7-step local creator signing pipeline (`M10-T24`, `M11-T08`):
+/// inspect -> fail-closed destination/symlink/alias checks -> sign new copy -> self-verify ->
+/// stage exclusive CSPRNG temp -> commit receipt bundle -> noclobber hard_link finalize.
 pub fn run_creator_signing_workflow(
     input_path: &Path,
     output_path: &Path,
@@ -266,6 +419,29 @@ pub fn run_creator_signing_workflow(
             "Output path must differ from source media path".into(),
         ));
     }
+
+    let in_meta = std::fs::symlink_metadata(input_path).map_err(|e| {
+        EngineError::IoFailure(format!(
+            "Cannot stat input media '{}': {e}",
+            input_path.display()
+        ))
+    })?;
+    if is_reparse_or_symlink(&in_meta) || !in_meta.is_file() {
+        return Err(EngineError::InvalidArguments(
+            "Creator input path must be a regular non-symlink file".into(),
+        ));
+    }
+    if std::fs::symlink_metadata(output_path).is_ok() {
+        return Err(EngineError::InvalidArguments(format!(
+            "Creator output destination '{}' already exists (or is a symlink/hard-link alias); refusing overwrite — specify a new output path",
+            output_path.display()
+        )));
+    }
+    let _fname_check = output_path
+        .file_name()
+        .and_then(|s| s.to_str())
+        .ok_or_else(|| EngineError::InvalidArguments("Invalid creator output filename".into()))
+        .and_then(validate_bundle_rel_path)?;
 
     let source_bytes = std::fs::read(input_path)
         .map_err(|e| EngineError::IoFailure(format!("Failed reading input media: {e}")))?;
@@ -345,18 +521,22 @@ pub fn run_creator_signing_workflow(
         ));
     }
 
-    // Step 7: Atomic write to destination path.
-    if let Some(parent) = output_path.parent() {
-        if !parent.as_os_str().is_empty() {
-            std::fs::create_dir_all(parent)
-                .map_err(|e| EngineError::IoFailure(format!("Failed creating output dir: {e}")))?;
+    // Step 7: Transactionally commit receipt bundle (if requested) + noclobber final output via exclusive CSPRNG temp.
+    let out_parent = match output_path.parent() {
+        Some(p) if !p.as_os_str().is_empty() => p,
+        _ => Path::new("."),
+    };
+    if let Ok(pm) = std::fs::symlink_metadata(out_parent) {
+        if is_reparse_or_symlink(&pm) || !pm.is_dir() {
+            return Err(EngineError::InvalidArguments(
+                "Creator output parent directory must not be a symlink/reparse point".into(),
+            ));
         }
     }
-    let tmp_out = output_path.with_extension("cryptolens.tmp");
-    std::fs::write(&tmp_out, &signed_bytes)
-        .map_err(|e| EngineError::IoFailure(format!("Failed writing temp signed media: {e}")))?;
-    std::fs::rename(&tmp_out, output_path)
-        .map_err(|e| EngineError::IoFailure(format!("Failed finalizing signed media: {e}")))?;
+    std::fs::create_dir_all(out_parent)
+        .map_err(|e| EngineError::IoFailure(format!("Failed creating output dir: {e}")))?;
+
+    let tmp_guard = create_exclusive_temp_in_dir(out_parent, &signed_bytes)?;
 
     let trust_disclosure = if provider.is_test_provider() {
         "Signed with local/test credentials; NEVER represented as an officially accredited C2PA Trust List certificate.".into()
@@ -379,6 +559,8 @@ pub fn run_creator_signing_workflow(
         trust_disclosure,
     };
 
+    // Commit-point discipline: stage receipt bundle before exposing final media destination;
+    // any bundle error rolls back tmp_guard cleanly leaving zero partial finalized media.
     let bundle_manifest = if let Some(rdir) = receipt_dir {
         let receipt_json = serde_json::to_vec_pretty(&receipt)
             .map_err(|e| EngineError::RuntimeFailure(e.to_string()))?;
@@ -403,6 +585,17 @@ pub fn run_creator_signing_workflow(
     } else {
         None
     };
+
+    let tmp_path = tmp_guard.path.as_deref().ok_or_else(|| {
+        EngineError::RuntimeFailure("Missing staged temp file prior to commit".into())
+    })?;
+    std::fs::hard_link(tmp_path, output_path).map_err(|e| {
+        EngineError::IoFailure(format!(
+            "Atomic creator output commit failed for '{}': {e}",
+            output_path.display()
+        ))
+    })?;
+    drop(tmp_guard);
 
     Ok((receipt, bundle_manifest))
 }

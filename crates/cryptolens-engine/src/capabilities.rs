@@ -4,7 +4,8 @@ use serde::{Deserialize, Serialize};
 use std::collections::BTreeMap;
 
 pub const PRODUCT_VERSION: &str = "0.3.0-preview";
-pub const PUBLIC_AUDIT_SCHEMA_VERSION: &str = "cryptolens.audit_report.v1";
+pub const PUBLIC_AUDIT_SCHEMA_VERSION: &str = "cryptolens.audit_report.v1.1";
+pub const LEGACY_AUDIT_SCHEMA_VERSION_V1: &str = "cryptolens.audit_report.v1";
 pub const EVIDENCE_BUNDLE_SCHEMA_VERSION: &str = "cryptolens.evidence_bundle.v1";
 
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]

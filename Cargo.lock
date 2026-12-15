@@ -842,6 +842,7 @@ dependencies = [
  "hex",
  "p256",
  "pkcs8 0.10.2",
+ "proptest",
  "serde",
  "serde_json",
  "sha2 0.10.9",

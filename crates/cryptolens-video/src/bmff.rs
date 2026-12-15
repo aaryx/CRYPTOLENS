@@ -474,10 +474,36 @@ fn walk_boxes(
                     }
                     tr.sample_count = s_count;
                     tr.stsz_fixed = sample_size;
-                    if sample_size == 0 {
+                    if sample_size > 0 {
+                        let Some(declared_total) = u64::from(sample_size).checked_mul(s_count)
+                        else {
+                            st.resource_limit_error = Some(
+                                "FAILED_BMFF_STSZ_OVERFLOW: sample_size * count overflowed u64"
+                                    .into(),
+                            );
+                            return;
+                        };
+                        if declared_total > bounds.max_file_bytes as u64 {
+                            st.resource_limit_error = Some(format!(
+                                "FAILED_BMFF_STSZ_DECLARED_TOTAL: fixed total {declared_total} exceeds max_file_bytes {}",
+                                bounds.max_file_bytes
+                            ));
+                            return;
+                        }
+                    } else {
                         let mut sizes = Vec::with_capacity(s_count as usize);
+                        let mut declared_total: u64 = 0;
                         for i in 0..(s_count as usize) {
-                            sizes.push(read_u32_be(payload, 12 + i * 4).unwrap_or(0));
+                            let s = read_u32_be(payload, 12 + i * 4).unwrap_or(0);
+                            declared_total = declared_total.saturating_add(u64::from(s));
+                            sizes.push(s);
+                        }
+                        if declared_total > bounds.max_file_bytes as u64 {
+                            st.resource_limit_error = Some(format!(
+                                "FAILED_BMFF_STSZ_DECLARED_TOTAL: variable total {declared_total} exceeds max_file_bytes {}",
+                                bounds.max_file_bytes
+                            ));
+                            return;
                         }
                         tr.stsz_sizes = sizes;
                     }
@@ -525,13 +551,20 @@ fn walk_boxes(
                         st.malformed_error = Some("FAILED_MALFORMED_STSC_BOUNDS".into());
                         return;
                     }
+                    let mut prev_first_chunk: u32 = 0;
                     for i in 0..(count as usize) {
                         let base = 8 + i * 12;
                         let first_chunk = read_u32_be(payload, base).unwrap_or(0);
                         let samples_per_chunk = read_u32_be(payload, base + 4).unwrap_or(0);
-                        if first_chunk >= 1 && samples_per_chunk >= 1 {
-                            tr.stsc_entries.push((first_chunk, samples_per_chunk));
+                        if first_chunk < 1
+                            || samples_per_chunk < 1
+                            || first_chunk <= prev_first_chunk
+                        {
+                            st.malformed_error = Some("FAILED_MALFORMED_STSC_ORDER_OR_ZERO".into());
+                            return;
                         }
+                        prev_first_chunk = first_chunk;
+                        tr.stsc_entries.push((first_chunk, samples_per_chunk));
                     }
                 }
             }
@@ -981,6 +1014,17 @@ pub fn extract_mp4_webcodecs_demux_index(
     } else {
         build_run_expanded_i32(&tr.ctts_runs, bounds.max_sample_table_entries as usize)?
     };
+
+    if tr
+        .stsc_entries
+        .first()
+        .is_some_and(|&(first, _)| first != 1)
+    {
+        return Err(CryptolensError::MalformedMedia {
+            code: "FAILED_MALFORMED_STSC_START",
+            detail: "stsc table must begin at chunk 1".into(),
+        });
+    }
 
     // Map each sample index 0..total_samples to chunk offset + byte size
     let mut chunk_iter = tr.chunk_offsets.iter().enumerate();

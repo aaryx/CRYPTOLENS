@@ -2,7 +2,44 @@ use crate::error::EngineError;
 use cryptolens_policy::{TrustPolicyConfig, TrustProfile};
 use cryptolens_types::sha256_prefixed;
 use serde::{Deserialize, Serialize};
+use sha2::{Digest, Sha256};
+use std::collections::hash_map::RandomState;
+use std::fs::OpenOptions;
+use std::hash::BuildHasher;
+use std::io::Write;
 use std::path::{Component, Path, PathBuf};
+use std::sync::atomic::{AtomicU64, Ordering};
+use std::time::{SystemTime, UNIX_EPOCH};
+
+pub const MAX_MODEL_FILE_BYTES: u64 = 512 * 1024 * 1024;
+static MODEL_TMP_SEQ: AtomicU64 = AtomicU64::new(0);
+
+fn is_reparse_or_symlink(meta: &std::fs::Metadata) -> bool {
+    if meta.file_type().is_symlink() {
+        return true;
+    }
+    #[cfg(windows)]
+    {
+        use std::os::windows::fs::MetadataExt;
+        const FILE_ATTRIBUTE_REPARSE_POINT: u32 = 0x0400;
+        if (meta.file_attributes() & FILE_ATTRIBUTE_REPARSE_POINT) != 0 {
+            return true;
+        }
+    }
+    false
+}
+
+struct ModelTempGuard {
+    path: Option<PathBuf>,
+}
+
+impl Drop for ModelTempGuard {
+    fn drop(&mut self) {
+        if let Some(p) = self.path.take() {
+            let _ = std::fs::remove_file(p);
+        }
+    }
+}
 
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub struct ModelVersionRef {
@@ -75,8 +112,15 @@ fn normalize_sha(s: &str) -> String {
 }
 
 fn check_file_hash(full_path: &Path, expected_sha: &str) -> (String, Option<String>, bool) {
-    if !full_path.exists() {
-        return ("MISSING_EXTERNAL_NOT_PROVISIONED".into(), None, false);
+    let meta = match std::fs::symlink_metadata(full_path) {
+        Ok(m) => m,
+        Err(_) => return ("MISSING_EXTERNAL_NOT_PROVISIONED".into(), None, false),
+    };
+    if is_reparse_or_symlink(&meta) || !meta.is_file() {
+        return ("UNSAFE_SYMLINK_OR_NON_REGULAR".into(), None, false);
+    }
+    if meta.len() > MAX_MODEL_FILE_BYTES {
+        return ("SIZE_LIMIT_EXCEEDED".into(), None, false);
     }
     match std::fs::read(full_path) {
         Ok(bytes) => {
@@ -180,6 +224,45 @@ pub fn inspect_local_models(
     Ok(out)
 }
 
+/// Parse and validate untrusted `model-lock.json` payload strictly without disk access.
+pub fn parse_and_validate_model_lock_json(
+    raw: &str,
+) -> Result<Vec<(String, PathBuf, String)>, EngineError> {
+    if raw.len() > 1024 * 1024 {
+        return Err(EngineError::ModelGovernance(
+            "Model lock JSON exceeds 1 MiB limit".into(),
+        ));
+    }
+    let val: serde_json::Value = serde_json::from_str(raw)
+        .map_err(|e| EngineError::ModelGovernance(format!("Malformed model lock JSON: {e}")))?;
+    let mut parsed = Vec::new();
+    for key in ["artifacts", "models"] {
+        if let Some(arr) = val.get(key).and_then(|v| v.as_array()) {
+            if arr.len() > 256 {
+                return Err(EngineError::ModelGovernance(
+                    "Model lock entry count exceeds bounded limit".into(),
+                ));
+            }
+            for item in arr {
+                let id = item
+                    .get("artifact_id")
+                    .or_else(|| item.get("model_id"))
+                    .and_then(|v| v.as_str())
+                    .unwrap_or("unknown")
+                    .to_string();
+                let rel_str = item
+                    .get("local_path")
+                    .and_then(|v| v.as_str())
+                    .unwrap_or("");
+                let rel = validate_safe_relpath(rel_str)?;
+                let sha = normalize_sha(item.get("sha256").and_then(|v| v.as_str()).unwrap_or(""));
+                parsed.push((id, rel, sha));
+            }
+        }
+    }
+    Ok(parsed)
+}
+
 /// Strictly verify caller-supplied local model bytes against a pinned lockfile SHA-256 entry
 /// before staging/using the artifact (atomic temp write, rejects mismatch cleanly).
 pub fn provision_verified_local_model(
@@ -204,6 +287,19 @@ pub fn provision_verified_local_model(
     }
 
     let rel = validate_safe_relpath(&target.local_path)?;
+    let src_meta = std::fs::symlink_metadata(source_file)
+        .map_err(|e| EngineError::IoFailure(format!("Failed inspecting model source file: {e}")))?;
+    if is_reparse_or_symlink(&src_meta) || !src_meta.is_file() {
+        return Err(EngineError::ModelGovernance(
+            "Refusing symlink/reparse or non-regular model source file".into(),
+        ));
+    }
+    if src_meta.len() > MAX_MODEL_FILE_BYTES {
+        return Err(EngineError::ModelGovernance(format!(
+            "Model source file ({} bytes) exceeds MAX_MODEL_FILE_BYTES ({MAX_MODEL_FILE_BYTES})",
+            src_meta.len()
+        )));
+    }
     let bytes = std::fs::read(source_file)
         .map_err(|e| EngineError::IoFailure(format!("Failed reading model source file: {e}")))?;
     let actual_sha = sha256_prefixed(&bytes);
@@ -215,16 +311,69 @@ pub fn provision_verified_local_model(
     }
 
     let dest = workspace_root.join(&rel);
-    if let Some(parent) = dest.parent() {
-        std::fs::create_dir_all(parent)
-            .map_err(|e| EngineError::IoFailure(format!("Failed creating model directory: {e}")))?;
+    if let Ok(dm) = std::fs::symlink_metadata(&dest) {
+        if is_reparse_or_symlink(&dm) {
+            return Err(EngineError::ModelGovernance(
+                "Destination model path is a symlink or reparse point".into(),
+            ));
+        }
     }
-    let tmp = dest.with_extension("onnx.tmp");
-    std::fs::write(&tmp, &bytes)
-        .map_err(|e| EngineError::IoFailure(format!("Failed staging model file: {e}")))?;
-    std::fs::rename(&tmp, &dest).map_err(|e| {
-        EngineError::IoFailure(format!("Failed finalizing verified model file: {e}"))
-    })?;
+    let parent = dest.parent().unwrap_or_else(|| Path::new("."));
+    std::fs::create_dir_all(parent)
+        .map_err(|e| EngineError::IoFailure(format!("Failed creating model directory: {e}")))?;
+    let p_meta = std::fs::symlink_metadata(parent)
+        .map_err(|e| EngineError::IoFailure(format!("Failed inspecting model directory: {e}")))?;
+    if is_reparse_or_symlink(&p_meta) {
+        return Err(EngineError::ModelGovernance(
+            "Model destination parent is a symlink or reparse point".into(),
+        ));
+    }
+
+    let mut staged: Option<ModelTempGuard> = None;
+    for _ in 0..8 {
+        let nanos = SystemTime::now()
+            .duration_since(UNIX_EPOCH)
+            .map_or(0_u128, |d| d.as_nanos());
+        let seq = MODEL_TMP_SEQ.fetch_add(1, Ordering::Relaxed);
+        let pid = std::process::id();
+        let rand_seed = RandomState::new().hash_one((pid, seq, nanos));
+        let mut h = Sha256::new();
+        h.update(pid.to_le_bytes());
+        h.update(seq.to_le_bytes());
+        h.update(rand_seed.to_le_bytes());
+        let tag = hex::encode(&h.finalize()[..8]);
+        let cand = parent.join(format!(".cryptolens_model_{pid}_{tag}.tmp"));
+        match OpenOptions::new().write(true).create_new(true).open(&cand) {
+            Ok(mut f) => {
+                let mut guard = ModelTempGuard { path: Some(cand) };
+                if let Err(e) = f.write_all(&bytes).and_then(|()| f.sync_all()) {
+                    return Err(EngineError::IoFailure(format!(
+                        "Failed staging model file: {e}"
+                    )));
+                }
+                let tmp_path = guard.path.clone().unwrap_or_default();
+                if let Err(e) = std::fs::rename(&tmp_path, &dest) {
+                    return Err(EngineError::IoFailure(format!(
+                        "Failed finalizing verified model file: {e}"
+                    )));
+                }
+                guard.path = None;
+                staged = Some(guard);
+                break;
+            }
+            Err(e) if e.kind() == std::io::ErrorKind::AlreadyExists => continue,
+            Err(e) => {
+                return Err(EngineError::IoFailure(format!(
+                    "Failed creating exclusive model temp file: {e}"
+                )));
+            }
+        }
+    }
+    if staged.is_none() {
+        return Err(EngineError::IoFailure(
+            "Failed creating unique exclusive temp file for model provisioning".into(),
+        ));
+    }
 
     let mut verified = target;
     verified.availability = "AVAILABLE_VERIFIED".into();

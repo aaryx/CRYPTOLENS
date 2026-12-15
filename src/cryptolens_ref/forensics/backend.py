@@ -225,6 +225,9 @@ class OfflineForensicOnnxBackend:
         except ValueError as exc:
             raise OfflineModelLockError("MODEL_PATH_TRAVERSAL", f"Model path escapes project root: {rel!r}") from exc
 
+        raw_candidate = self.project_root / rel
+        if raw_candidate.is_symlink() or resolved.is_symlink():
+            raise OfflineModelLockError("MODEL_SYMLINK_REJECTED", f"Symlink model path rejected: {rel!r}")
         if not resolved.exists() or not resolved.is_file():
             raise OfflineModelLockError("MODEL_ARTIFACT_MISSING", f"Missing ONNX artifact: {rel}")
 
@@ -235,6 +238,8 @@ class OfflineForensicOnnxBackend:
 
         expected_size = entry.get("size_bytes")
         actual_size = resolved.stat().st_size
+        if actual_size > 1024 * 1024 * 1024:
+            raise OfflineModelLockError("MODEL_SIZE_LIMIT", f"Model {model_id} size {actual_size} exceeds 1 GiB cap")
         if expected_size is not None and actual_size != int(expected_size):
             raise OfflineModelLockError(
                 "MODEL_SIZE_MISMATCH",

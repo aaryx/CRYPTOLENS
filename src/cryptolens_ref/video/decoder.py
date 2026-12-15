@@ -13,6 +13,7 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 import hashlib
 import json
+import os
 from pathlib import Path
 import shutil
 import subprocess
@@ -84,8 +85,10 @@ def _validate_local_video_path(path: Path, limits: VideoDecoderLimits) -> Path:
     lower = raw_str.strip().lower().replace("\\", "/")
     if any(lower.startswith(pref) or pref in lower for pref in FORBIDDEN_URI_PREFIXES):
         raise VideoDecoderError("FORBIDDEN_URI_INPUT", f"Network or protocol URI rejected: {raw_str!r}")
+    if path.is_symlink():
+        raise VideoDecoderError("SYMLINK_INPUT_REJECTED", f"Symlink video path rejected: {raw_str!r}")
     resolved = path.resolve()
-    if not resolved.exists() or not resolved.is_file():
+    if resolved.is_symlink() or not resolved.exists() or not resolved.is_file():
         raise VideoDecoderError("VIDEO_NOT_FOUND", f"Missing local video file: {resolved}")
     size = resolved.stat().st_size
     if size <= 0 or size > limits.max_file_bytes:
@@ -135,6 +138,7 @@ def probe_video_stream(path: Path, limits: VideoDecoderLimits | None = None) -> 
     if ffprobe_exe:
         cmd = [
             ffprobe_exe,
+            "-hide_banner",
             "-v",
             "error",
             "-protocol_whitelist",
@@ -145,10 +149,17 @@ def probe_video_stream(path: Path, limits: VideoDecoderLimits | None = None) -> 
             "json",
             str(vpath),
         ]
+        safe_env = {
+            k: os.environ[k]
+            for k in ("PATH", "SystemRoot", "WINDIR", "TEMP", "TMP", "HOME")
+            if k in os.environ
+        }
+        safe_env["LC_ALL"] = "C"
         try:
             proc = subprocess.run(
                 cmd,
                 shell=False,
+                env=safe_env,
                 capture_output=True,
                 text=True,
                 timeout=lim.subprocess_timeout_secs,

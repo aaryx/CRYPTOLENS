@@ -116,6 +116,10 @@ class OfflineTrustMarkOnnxBackend:
         self.decoder_sha256 = decoder_sha256
         self.logit_margin_threshold = float(logit_margin_threshold)
 
+        if encoder_path.is_symlink() or decoder_path.is_symlink():
+            raise ValueError("Symlink ONNX model artifact rejected")
+        if max(encoder_path.stat().st_size, decoder_path.stat().st_size) > 128 * 1024 * 1024:
+            raise ValueError("ONNX model artifact exceeds 128 MiB limit")
         actual_enc = _sha256_file(encoder_path)
         if actual_enc != encoder_sha256:
             raise ValueError(f"Encoder ONNX SHA-256 mismatch: {actual_enc} != {encoder_sha256}")

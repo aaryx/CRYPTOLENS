@@ -373,7 +373,8 @@ pub fn verify_media_contract(
             trust_policy_id: trust_policy.trust_policy_version.clone(),
         };
 
-        let mut t_status = "inconclusive".to_string();
+        let mut t_status = "not_executed".to_string();
+        let mut t_executed = false;
         let mut t_comm_status: Option<String> = None;
         let mut sampled_frames = 0_usize;
         if let (Some(bundle), Some(frames)) =
@@ -381,6 +382,7 @@ pub fn verify_media_contract(
         {
             let tv = verify_temporal_commitment(frames, bundle);
             sampled_frames = frames.len();
+            t_executed = true;
             t_comm_status = Some(if tv.valid {
                 "TEMPORAL_SEQUENCE_INTACT".into()
             } else {
@@ -389,7 +391,7 @@ pub fn verify_media_contract(
                     .unwrap_or_else(|| "TEMPORAL_SEQUENCE_MISMATCH".into())
             });
             t_status = if tv.valid {
-                "valid".into()
+                "executed_no_detection".into()
             } else if !tv.mismatched_frame_indices.is_empty()
                 || tv.ordering_mismatch
                 || tv.timestamp_mismatch
@@ -401,13 +403,13 @@ pub fn verify_media_contract(
                         tv.ordering_mismatch,
                         tv.timestamp_mismatch
                     ));
-                "invalid".into()
+                "authenticated_mismatch".into()
             } else {
                 "inconclusive".into()
             };
         } else {
             incomplete_reasons.push(
-                    "temporal_decoded_frames not supplied to native Rust core; frame intervals marked UNKNOWN_UNSAMPLED".into(),
+                    "temporal_frame_decode_not_executed: Native CLI performs BMFF container + C2PA verification only (zero frames decoded; use Python/Browser WebCodecs for frame sampling).".into(),
                 );
         }
 
@@ -437,33 +439,46 @@ pub fn verify_media_contract(
                 );
         }
 
+        let mut vid_notes = vid.limitations;
+        if !t_executed {
+            vid_notes.push(
+                "Native Rust CLI verified container structure & C2PA BMFF bindings only; zero video frames were decoded or scanned for tampering.".into(),
+            );
+        }
+
         let t_card = TemporalForensicsCard {
-                status: t_status,
-                temporal_commitment_status: t_comm_status,
-                sampling_strategy: Some("rust_native_container_only".into()),
-                sampled_frames,
-                frame_coverage_ratio: Some(0.0),
-                temporal_span_coverage_ratio: Some(0.0),
-                unexamined_intervals: unexamined,
-                candidate_segments: Vec::new(),
-                calibrated_video_score: None,
-                benign_confounders: vec![
-                    "Static camera scenes, fade transitions, and CRF recompression can trigger statistical motion/luma review flags without tampering.".into(),
-                ],
-                notes: vid.limitations,
-            };
+            status: t_status,
+            executed: t_executed,
+            temporal_commitment_status: t_comm_status,
+            sampling_strategy: if t_executed {
+                Some("authenticated_temporal_merkle".into())
+            } else {
+                Some("container_metadata_only_no_frame_decode".into())
+            },
+            sampled_frames,
+            frame_coverage_ratio: if t_executed { Some(1.0) } else { None },
+            temporal_span_coverage_ratio: if t_executed { Some(1.0) } else { None },
+            unexamined_intervals: unexamined,
+            candidate_segments: Vec::new(),
+            calibrated_video_score: None,
+            benign_confounders: vec![
+                "Static camera scenes, fade transitions, and CRF recompression can trigger statistical motion/luma review flags without tampering.".into(),
+            ],
+            notes: vid_notes,
+        };
 
         let s_card = SpatialForensicsCard {
-                status: "unsupported".into(),
-                cryptographic_tile_status: "NOT_APPLICABLE_VIDEO_CONTAINER".into(),
-                localization_backend: None,
-                mismatched_tile_count: None,
-                total_tile_count: None,
-                mismatched_coords: Vec::new(),
-                has_heatmap_overlay: false,
-                overlay_calibrated_probabilities: false,
-                notes: vec!["Per-frame passive spatial heatmaps run in Python/WASM video decoding layer or when frames are supplied.".into()],
-            };
+            status: "unsupported".into(),
+            executed: false,
+            cryptographic_tile_status: "NOT_APPLICABLE_VIDEO_CONTAINER".into(),
+            localization_backend: None,
+            mismatched_tile_count: None,
+            total_tile_count: None,
+            mismatched_coords: Vec::new(),
+            has_heatmap_overlay: false,
+            overlay_calibrated_probabilities: false,
+            notes: vec!["Per-frame passive spatial heatmaps run in Python/Browser video decoding layer or when frames are supplied.".into()],
+        };
 
         let (vc, expl, rev) = if !warning_tiers.verified_cryptographic_failures.is_empty() {
             (
@@ -508,13 +523,15 @@ pub fn verify_media_contract(
         )?;
         raw_observations.extend(c2pa_out.observations.clone());
 
-        let mut spatial_tile_status = "NOT_AVAILABLE".to_string();
-        let mut spatial_status = "missing".to_string();
+        let mut spatial_tile_status = "NOT_REQUESTED".to_string();
+        let mut spatial_status = "not_requested".to_string();
+        let mut spatial_executed = false;
         let mut mismatched_count: Option<u64> = None;
         let mut total_count: Option<u64> = None;
         let mut mismatched_coords = Vec::new();
 
         if let Some(sp_bundle) = &opts.spatial_proof_bundle {
+            spatial_executed = true;
             progress.on_progress(
                 "spatial",
                 70,
@@ -537,7 +554,7 @@ pub fn verify_media_contract(
                 warning_tiers.verified_cryptographic_failures.push(
                         "Authenticated ROOT_ONLY spatial commitment mismatched candidate (region unlocalizable).".into(),
                     );
-                spatial_status = "invalid".into();
+                spatial_status = "authenticated_mismatch".into();
             } else if sp_res.invalid_proof_count > 0 {
                 spatial_tile_status = "PROOF_MISSING_OR_MALFORMED".into();
                 spatial_status = "inconclusive".into();
@@ -547,7 +564,7 @@ pub fn verify_media_contract(
                     "Authenticated spatial integrity check detected {} altered tiles.",
                     sp_res.mismatching_tile_count
                 ));
-                spatial_status = "invalid".into();
+                spatial_status = "authenticated_mismatch".into();
             } else {
                 spatial_tile_status =
                     if matches!(sp_res.proof_mode, cryptolens_spatial::ProofMode::RootOnly) {
@@ -555,7 +572,7 @@ pub fn verify_media_contract(
                     } else {
                         "ALL_TILES_INTACT".into()
                     };
-                spatial_status = "valid".into();
+                spatial_status = "executed_no_detection".into();
             }
         }
 
@@ -656,6 +673,7 @@ pub fn verify_media_contract(
 
         let s_card = SpatialForensicsCard {
             status: spatial_status,
+            executed: spatial_executed,
             cryptographic_tile_status: spatial_tile_status,
             localization_backend: if opts.spatial_proof_bundle.is_some() {
                 Some("cryptolens_spatial_merkle_v1".into())
@@ -673,14 +691,15 @@ pub fn verify_media_contract(
             has_heatmap_overlay: opts.spatial_proof_bundle.is_some(),
             overlay_calibrated_probabilities: false,
             notes: if opts.spatial_proof_bundle.is_none() {
-                vec!["No spatial proof supplied; passive classical heatmaps run in Python/Browser workspace.".into()]
+                vec!["Spatial Merkle check was not requested (no spatial proof supplied), and native Rust CLI does not execute passive neural localization.".into()]
             } else {
                 vec!["Cryptographic tile verification compared candidate pixels against signed reference commitment.".into()]
             },
         };
 
         let t_card = TemporalForensicsCard {
-            status: "not_applicable".into(),
+            status: "unsupported".into(),
+            executed: false,
             temporal_commitment_status: None,
             sampling_strategy: None,
             sampled_frames: 0,
@@ -690,7 +709,9 @@ pub fn verify_media_contract(
             candidate_segments: Vec::new(),
             calibrated_video_score: None,
             benign_confounders: Vec::new(),
-            notes: vec!["Static image asset; temporal video pipeline not applicable.".into()],
+            notes: vec![
+                "Static image asset; temporal video pipeline unsupported for single images.".into(),
+            ],
         };
 
         let (vc, expl, rev) = if !warning_tiers.verified_cryptographic_failures.is_empty() {
@@ -751,6 +772,26 @@ pub fn verify_media_contract(
 
     let media_meta = inspection.container_metadata;
 
+    let actual_backend = if inspection.media_type == "video" {
+        if temporal_card.executed {
+            "native_cpu_bmff_c2pa_temporal"
+        } else {
+            "native_cpu_container_c2pa_only"
+        }
+    } else {
+        "native_cpu"
+    };
+    if inspection.media_type != "unsupported" {
+        incomplete_reasons.push(
+            "proactive_watermarks_not_executed: Native CLI does not execute ONNX TrustMark Q decoding; run Python or Browser Worker for watermark recovery.".into(),
+        );
+        if inspection.media_type == "image" && !spatial_card.executed {
+            incomplete_reasons.push(
+                "passive_localization_not_executed: Native CLI does not run pixel-level passive localization (use Python or Browser Worker).".into(),
+            );
+        }
+    }
+
     Ok(UnifiedAuditReport {
         schema_version: PUBLIC_AUDIT_SCHEMA_VERSION.into(),
         report_id: format!("report-{short_hash}"),
@@ -771,7 +812,7 @@ pub fn verify_media_contract(
             profile: opts.profile.as_str().into(),
             mode: mode_string(opts.mode),
             network_egress_allowed: false,
-            actual_backend: "native_cpu".into(),
+            actual_backend: actual_backend.into(),
             cancelled: false,
             resource_limits: serde_json::to_value(&limits).unwrap_or_default(),
             incomplete_or_unsupported: incomplete_reasons,
@@ -779,14 +820,15 @@ pub fn verify_media_contract(
         },
         cryptographic_provenance: crypto_card,
         proactive_watermarks: ProactiveWatermarkCard {
-            status: "missing".into(),
+            status: "not_executed".into(),
+            executed: false,
             advisory_only: true,
             recovered_locator: None,
             bound_to_signed_manifest: false,
             backend: None,
             bit_error_rate: None,
             notes: vec![
-                "Watermark recovery requires Python ORT or Browser Worker WASM/WebGPU decoder pass when enabled by profile.".into(),
+                "Watermark recovery was NOT executed in native CLI (no ONNX runtime loaded); absence of a watermark signal does not imply absence of an embedded watermark.".into(),
             ],
         },
         spatial_forensics: spatial_card,

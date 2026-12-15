@@ -137,8 +137,12 @@ pub fn verify_temporal_commitment(
     ];
 
     if bundle.commitment.schema_version != TEMPORAL_PROTOCOL_VERSION
+        || bundle.commitment.protocol_version != TEMPORAL_PROTOCOL_VERSION
+        || bundle.commitment.frame_count == 0
+        || bundle.commitment.frame_count > 18_000
         || bundle.expected_frames.len() != bundle.commitment.frame_count as usize
         || bundle.leaf_hashes.len() != bundle.expected_frames.len()
+        || candidate_frames.len() > 18_000
     {
         return TemporalVerificationOutcome {
             valid: false,
@@ -154,7 +158,37 @@ pub fn verify_temporal_commitment(
     }
 
     let mut expected_raw_leaves = Vec::with_capacity(bundle.expected_frames.len());
+    let mut prev_exp_pts: Option<u64> = None;
     for (idx, exp) in bundle.expected_frames.iter().enumerate() {
+        if exp.frame_index as usize != idx {
+            return TemporalVerificationOutcome {
+                valid: false,
+                matching_frames: 0,
+                mismatched_frame_indices: Vec::new(),
+                ordering_mismatch: true,
+                timestamp_mismatch: false,
+                count_mismatch: false,
+                root_mismatch: true,
+                failure_reason: Some("FAILED_MALFORMED_EXPECTED_FRAME_ORDER".into()),
+                caveats,
+            };
+        }
+        if let Some(prev) = prev_exp_pts {
+            if exp.pts_us < prev {
+                return TemporalVerificationOutcome {
+                    valid: false,
+                    matching_frames: 0,
+                    mismatched_frame_indices: Vec::new(),
+                    ordering_mismatch: false,
+                    timestamp_mismatch: true,
+                    count_mismatch: false,
+                    root_mismatch: true,
+                    failure_reason: Some("FAILED_NON_MONOTONIC_EXPECTED_PTS".into()),
+                    caveats,
+                };
+            }
+        }
+        prev_exp_pts = Some(exp.pts_us);
         let Ok(leaf) = hash_temporal_leaf(exp) else {
             return TemporalVerificationOutcome {
                 valid: false,

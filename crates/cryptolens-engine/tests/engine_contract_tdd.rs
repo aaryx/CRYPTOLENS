@@ -88,7 +88,7 @@ fn verify_cancellation_progress_redaction_and_exports_work() {
         &mut vs,
     )
     .expect("valid pilot png verifies cleanly");
-    assert_eq!(rep.schema_version, "cryptolens.audit_report.v1");
+    assert_eq!(rep.schema_version, "cryptolens.audit_report.v1.1");
     assert!(rep.redacted);
     assert_eq!(rep.media.source_label, "secret_leak.png");
     assert!(!rep.media.source_label.contains("PrivatePerson"));
@@ -218,7 +218,7 @@ fn spatial_proof_and_model_lockfile_inspection_work() {
         &mut NullProgressSink,
     )
     .expect("verify spatial");
-    assert_eq!(rep.spatial_forensics.status, "valid");
+    assert_eq!(rep.spatial_forensics.status, "executed_no_detection");
     assert_eq!(
         rep.spatial_forensics.cryptographic_tile_status,
         "ALL_TILES_INTACT"
@@ -259,23 +259,30 @@ fn creator_credential_redacts_debug_and_rejects_self_overwrite() {
 
     let tmp_file = std::env::temp_dir().join("cryptolens_m10_overwrite_guard.png");
     let _ = std::fs::write(&tmp_file, b"placeholder");
+    use p256::pkcs8::{EncodePrivateKey, EncodePublicKey, LineEnding};
+    let sk =
+        p256::ecdsa::SigningKey::from_slice(&[0x42_u8; 32]).expect("deterministic test scalar");
+    let key_pem = Zeroizing::new(
+        sk.to_pkcs8_pem(LineEnding::LF)
+            .expect("pkcs8 pem")
+            .to_string(),
+    );
+    let spki = sk.verifying_key().to_public_key_der().expect("spki der");
+    let cert_doc = pkcs8::Document::try_from(spki.as_bytes()).expect("der doc");
+    let cert_pem = cert_doc
+        .to_pem("CERTIFICATE", LineEnding::LF)
+        .expect("cert pem");
     let cred = LocalPemCredential::from_pem_inputs(
-        b"-----BEGIN CERTIFICATE-----\nAAAA\n-----END CERTIFICATE-----\n".to_vec(),
-        Zeroizing::new(
-            concat!(
-                "-----",
-                "BEGIN PRIVATE KEY-----\nAAAA\n-----END PRIVATE KEY-----\n"
-            )
-            .into(),
-        ),
+        cert_pem.into_bytes(),
+        key_pem,
         None,
         None,
         true,
         "test".into(),
     )
-    .expect("basic pem wrapper");
+    .expect("valid PKCS#8 + matching SPKI");
     let dbg = format!("{cred:?}");
-    assert!(!dbg.contains("AAAA"));
+    assert!(!dbg.contains("BEGIN PRIVATE KEY"));
     assert!(dbg.contains("[REDACTED]"));
     let provider = LocalPemSigningProvider::new(cred);
     let err = run_creator_signing_workflow(

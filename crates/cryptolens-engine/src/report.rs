@@ -1,4 +1,7 @@
-use crate::capabilities::{RuntimeVersionInfo, EVIDENCE_BUNDLE_SCHEMA_VERSION};
+use crate::capabilities::{
+    RuntimeVersionInfo, EVIDENCE_BUNDLE_SCHEMA_VERSION, LEGACY_AUDIT_SCHEMA_VERSION_V1,
+    PUBLIC_AUDIT_SCHEMA_VERSION,
+};
 use crate::error::EngineError;
 use crate::models::ModelVersionRef;
 use chrono::Utc;
@@ -11,9 +14,16 @@ use p256::ecdsa::{
 };
 use p256::pkcs8::{DecodePrivateKey, DecodePublicKey, EncodePublicKey, LineEnding};
 use serde::{Deserialize, Serialize};
-use std::collections::BTreeMap;
-use std::path::{Component, Path};
+use std::collections::{BTreeMap, BTreeSet};
+use std::fs::OpenOptions;
+use std::io::Read;
+use std::path::{Component, Path, PathBuf};
 use zeroize::Zeroizing;
+
+pub const BUNDLE_MAX_MANIFEST_BYTES: usize = 1_048_576;
+pub const BUNDLE_MAX_ARTIFACTS: usize = 64;
+pub const BUNDLE_MAX_SINGLE_ARTIFACT_BYTES: usize = 16 * 1024 * 1024;
+pub const BUNDLE_MAX_TOTAL_BYTES: usize = 32 * 1024 * 1024;
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "snake_case")]
@@ -70,6 +80,8 @@ pub struct CryptographicProvenanceCard {
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 pub struct ProactiveWatermarkCard {
     pub status: String,
+    #[serde(default)]
+    pub executed: bool,
     pub advisory_only: bool,
     pub recovered_locator: Option<String>,
     pub bound_to_signed_manifest: bool,
@@ -81,6 +93,8 @@ pub struct ProactiveWatermarkCard {
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 pub struct SpatialForensicsCard {
     pub status: String,
+    #[serde(default)]
+    pub executed: bool,
     pub cryptographic_tile_status: String,
     pub localization_backend: Option<String>,
     pub mismatched_tile_count: Option<u32>,
@@ -94,6 +108,8 @@ pub struct SpatialForensicsCard {
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 pub struct TemporalForensicsCard {
     pub status: String,
+    #[serde(default)]
+    pub executed: bool,
     pub temporal_commitment_status: Option<String>,
     pub sampling_strategy: Option<String>,
     pub sampled_frames: usize,
@@ -542,33 +558,314 @@ fn canonical_unsigned_bundle_payload(m: &EvidenceBundleManifest) -> Result<Strin
         "audit_report_digest": m.audit_report_digest,
         "artifacts": m.artifacts,
         "engine": m.engine,
+        "integrity_mode": m.integrity_mode,
         "legal_disclaimer": m.legal_disclaimer,
     });
     canonical_json_string(&val).map_err(Into::into)
 }
 
+fn is_valid_sha256_prefixed(s: &str) -> bool {
+    let Some(hex_part) = s.strip_prefix("sha256:") else {
+        return false;
+    };
+    hex_part.len() == 64
+        && hex_part
+            .bytes()
+            .all(|b| matches!(b, b'0'..=b'9' | b'a'..=b'f'))
+}
+
+fn is_windows_reserved_device_name(segment: &str) -> bool {
+    let stem = segment.split('.').next().unwrap_or(segment);
+    matches!(
+        stem.to_ascii_uppercase().as_str(),
+        "CON"
+            | "PRN"
+            | "AUX"
+            | "NUL"
+            | "COM1"
+            | "COM2"
+            | "COM3"
+            | "COM4"
+            | "COM5"
+            | "COM6"
+            | "COM7"
+            | "COM8"
+            | "COM9"
+            | "LPT1"
+            | "LPT2"
+            | "LPT3"
+            | "LPT4"
+            | "LPT5"
+            | "LPT6"
+            | "LPT7"
+            | "LPT8"
+            | "LPT9"
+    )
+}
+
+fn is_reparse_or_symlink(meta: &std::fs::Metadata) -> bool {
+    if meta.file_type().is_symlink() {
+        return true;
+    }
+    #[cfg(windows)]
+    {
+        use std::os::windows::fs::MetadataExt;
+        const FILE_ATTRIBUTE_REPARSE_POINT: u32 = 0x0400;
+        if (meta.file_attributes() & FILE_ATTRIBUTE_REPARSE_POINT) != 0 {
+            return true;
+        }
+    }
+    false
+}
+
+/// Strictly confine a relative artifact path (blocking UNC, drive prefixes, ADS colons, traversal,
+/// reserved device names, invisible bidi overrides, and case collisions).
+pub fn validate_bundle_rel_path(raw: &str) -> Result<PathBuf, EngineError> {
+    if raw.is_empty() || raw.len() > 240 {
+        return Err(EngineError::BundleVerification(
+            "Bundle artifact path empty or exceeds 240 chars".into(),
+        ));
+    }
+    if raw != raw.trim() || raw.contains('\\') || raw.contains(':') || raw.starts_with('/') {
+        return Err(EngineError::BundleVerification(format!(
+            "Unsafe delimiter, whitespace edge, prefix, or ADS colon in bundle path: {raw}"
+        )));
+    }
+    for ch in raw.chars() {
+        if ch.is_control()
+            || matches!(
+                ch,
+                '\u{200B}'..='\u{200F}' | '\u{202A}'..='\u{202E}' | '\u{2066}'..='\u{2069}' | '\u{FEFF}'
+            )
+            || matches!(ch, '<' | '>' | '"' | '|' | '?' | '*')
+        {
+            return Err(EngineError::BundleVerification(format!(
+                "Disallowed control/invisible/wildcard character in bundle path: {raw}"
+            )));
+        }
+    }
+
+    let mut clean = PathBuf::new();
+    for seg in raw.split('/') {
+        if seg.is_empty() || seg == "." || seg == ".." || seg.ends_with('.') || seg.ends_with(' ') {
+            return Err(EngineError::BundleVerification(format!(
+                "Unsafe path segment in bundle path: {raw}"
+            )));
+        }
+        if is_windows_reserved_device_name(seg) {
+            return Err(EngineError::BundleVerification(format!(
+                "Reserved Windows device name in bundle path: {raw}"
+            )));
+        }
+        clean.push(seg);
+    }
+
+    let p = Path::new(raw);
+    if p.is_absolute()
+        || p.components().any(|c| {
+            matches!(
+                c,
+                Component::ParentDir | Component::RootDir | Component::Prefix(_)
+            )
+        })
+    {
+        return Err(EngineError::BundleVerification(format!(
+            "Non-relative component in bundle path: {raw}"
+        )));
+    }
+    Ok(clean)
+}
+
+fn ensure_no_symlink_components(base_dir: &Path, rel: &Path) -> Result<(), EngineError> {
+    if let Ok(bm) = std::fs::symlink_metadata(base_dir) {
+        if is_reparse_or_symlink(&bm) || !bm.is_dir() {
+            return Err(EngineError::BundleVerification(
+                "Bundle base directory is missing, not a directory, or a symlink/reparse point"
+                    .into(),
+            ));
+        }
+    }
+    let mut cur = base_dir.to_path_buf();
+    for comp in rel.components() {
+        cur.push(comp);
+        if let Ok(meta) = std::fs::symlink_metadata(&cur) {
+            if is_reparse_or_symlink(&meta) {
+                return Err(EngineError::BundleVerification(format!(
+                    "Symlink/reparse point rejected in bundle confinement: {}",
+                    cur.display()
+                )));
+            }
+        }
+    }
+    Ok(())
+}
+
+fn read_confined_regular_file(
+    base_dir: &Path,
+    base_canon: &Path,
+    rel: &Path,
+    max_bytes: usize,
+) -> Result<Vec<u8>, EngineError> {
+    // Note: User-space symlink_metadata + canonicalize reduces traversal risk on static paths but does not
+    // eliminate kernel-level TOCTOU on shared mutable directories without O_NOFOLLOW/openat2.
+    ensure_no_symlink_components(base_dir, rel)?;
+    let target = base_dir.join(rel);
+    let meta = std::fs::symlink_metadata(&target).map_err(|e| {
+        EngineError::IoFailure(format!(
+            "Missing or inaccessible bundle file {}: {e}",
+            rel.display()
+        ))
+    })?;
+    if is_reparse_or_symlink(&meta) || !meta.is_file() {
+        return Err(EngineError::BundleVerification(format!(
+            "Bundle entry is not a regular non-symlink file: {}",
+            rel.display()
+        )));
+    }
+    if meta.len() > max_bytes as u64 {
+        return Err(EngineError::ResourceLimit(format!(
+            "Bundle file {} ({} bytes) exceeds limit ({max_bytes} bytes)",
+            rel.display(),
+            meta.len()
+        )));
+    }
+    let target_canon = std::fs::canonicalize(&target).map_err(|e| {
+        EngineError::IoFailure(format!("Failed canonicalizing {}: {e}", rel.display()))
+    })?;
+    if !target_canon.starts_with(base_canon) {
+        return Err(EngineError::BundleVerification(format!(
+            "Canonicalized path escaped bundle directory: {}",
+            rel.display()
+        )));
+    }
+    let f = OpenOptions::new()
+        .read(true)
+        .open(&target)
+        .map_err(|e| EngineError::IoFailure(format!("Failed opening {}: {e}", rel.display())))?;
+    let mut buf = Vec::new();
+    f.take((max_bytes + 1) as u64)
+        .read_to_end(&mut buf)
+        .map_err(|e| EngineError::IoFailure(format!("Failed reading {}: {e}", rel.display())))?;
+    if buf.len() > max_bytes {
+        return Err(EngineError::ResourceLimit(format!(
+            "Bundle file {} grew beyond limit ({max_bytes} bytes) during read",
+            rel.display()
+        )));
+    }
+    Ok(buf)
+}
+
+fn write_confined_exclusive(base_dir: &Path, rel: &Path, bytes: &[u8]) -> Result<(), EngineError> {
+    ensure_no_symlink_components(base_dir, rel)?;
+    let target = base_dir.join(rel);
+    if let Some(parent) = target.parent() {
+        std::fs::create_dir_all(parent)
+            .map_err(|e| EngineError::IoFailure(format!("Bundle mkdir failed: {e}")))?;
+        ensure_no_symlink_components(base_dir, rel.parent().unwrap_or_else(|| Path::new("")))?;
+    }
+    if std::fs::symlink_metadata(&target).is_ok() {
+        return Err(EngineError::BundleVerification(format!(
+            "Refusing to overwrite existing bundle file '{}'; use a fresh bundle directory",
+            rel.display()
+        )));
+    }
+    let mut f = OpenOptions::new()
+        .write(true)
+        .create_new(true)
+        .open(&target)
+        .map_err(|e| {
+            EngineError::IoFailure(format!(
+                "Exclusive bundle write failed for {}: {e}",
+                rel.display()
+            ))
+        })?;
+    use std::io::Write;
+    f.write_all(bytes).map_err(|e| {
+        EngineError::IoFailure(format!("Bundle write failed for {}: {e}", rel.display()))
+    })?;
+    f.sync_all().map_err(|e| {
+        EngineError::IoFailure(format!("Bundle sync failed for {}: {e}", rel.display()))
+    })
+}
+
 /// Write a local verifiable evidence bundle containing report JSON, HTML, and SHA-256 manifest
-/// (without copying source media) plus optional ES256 report attestation (`M10-T29`).
+/// (without copying source media) plus optional ES256 report attestation (`M10-T29`, `M11-T05`).
 pub fn write_evidence_bundle(
     bundle_dir: &Path,
     report: &UnifiedAuditReport,
     extra_artifacts: &[(&str, &str, &[u8])],
     signing_key_pem: Option<&Zeroizing<String>>,
 ) -> Result<EvidenceBundleManifest, EngineError> {
+    if extra_artifacts.len() + 2 > BUNDLE_MAX_ARTIFACTS {
+        return Err(EngineError::ResourceLimit(
+            "Too many artifacts for bounded evidence bundle".into(),
+        ));
+    }
+    if let Ok(bm) = std::fs::symlink_metadata(bundle_dir) {
+        if is_reparse_or_symlink(&bm) {
+            return Err(EngineError::BundleVerification(
+                "Target bundle directory must not be a symlink/reparse point".into(),
+            ));
+        }
+    }
     std::fs::create_dir_all(bundle_dir)
         .map_err(|e| EngineError::IoFailure(format!("Failed creating bundle directory: {e}")))?;
+    let base_meta = std::fs::symlink_metadata(bundle_dir)
+        .map_err(|e| EngineError::IoFailure(format!("Failed checking bundle directory: {e}")))?;
+    if is_reparse_or_symlink(&base_meta) || !base_meta.is_dir() {
+        return Err(EngineError::BundleVerification(
+            "Target bundle path is not a regular non-symlink directory".into(),
+        ));
+    }
 
     let report_json = canonical_json_string(report)?;
     let report_bytes = report_json.as_bytes();
+    if report_bytes.len() > BUNDLE_MAX_SINGLE_ARTIFACT_BYTES {
+        return Err(EngineError::ResourceLimit(
+            "Serialized audit report exceeds maximum artifact byte limit".into(),
+        ));
+    }
     let report_digest = sha256_prefixed(report_bytes);
-    let report_path = bundle_dir.join("audit_report.json");
-    std::fs::write(&report_path, report_bytes)
-        .map_err(|e| EngineError::IoFailure(format!("Failed writing audit_report.json: {e}")))?;
-
     let html = render_html_report(report);
     let html_bytes = html.as_bytes();
-    std::fs::write(bundle_dir.join("audit_report.html"), html_bytes)
-        .map_err(|e| EngineError::IoFailure(format!("Failed writing audit_report.html: {e}")))?;
+
+    let mut seen_lower = BTreeSet::new();
+    seen_lower.insert("audit_report.json".to_string());
+    seen_lower.insert("audit_report.html".to_string());
+    seen_lower.insert("bundle_manifest.json".to_string());
+
+    let mut validated_extras = Vec::new();
+    let mut cumulative_bytes = report_bytes.len() + html_bytes.len();
+    for (rel, role, content) in extra_artifacts {
+        if role.trim().is_empty() || *role == "audit_report_json" || *role == "audit_report_html" {
+            return Err(EngineError::BundleVerification(format!(
+                "Invalid or reserved extra bundle artifact role: {role}"
+            )));
+        }
+        let rel_path = validate_bundle_rel_path(rel)?;
+        let low = rel.to_ascii_lowercase();
+        if !seen_lower.insert(low) {
+            return Err(EngineError::BundleVerification(format!(
+                "Case-insensitive duplicate or reserved bundle path rejected: {rel}"
+            )));
+        }
+        if content.len() > BUNDLE_MAX_SINGLE_ARTIFACT_BYTES {
+            return Err(EngineError::ResourceLimit(format!(
+                "Bundle artifact {rel} exceeds max single artifact bytes"
+            )));
+        }
+        cumulative_bytes = cumulative_bytes.saturating_add(content.len());
+        if cumulative_bytes > BUNDLE_MAX_TOTAL_BYTES {
+            return Err(EngineError::ResourceLimit(
+                "Cumulative evidence bundle bytes exceed limit".into(),
+            ));
+        }
+        validated_extras.push((rel_path, (*rel).to_string(), (*role).to_string(), *content));
+    }
+
+    // Write all artifacts using exclusive create_new + symlink checks
+    write_confined_exclusive(bundle_dir, Path::new("audit_report.json"), report_bytes)?;
+    write_confined_exclusive(bundle_dir, Path::new("audit_report.html"), html_bytes)?;
 
     let mut artifacts = vec![
         BundleArtifactEntry {
@@ -585,26 +882,11 @@ pub fn write_evidence_bundle(
         },
     ];
 
-    for (rel, role, content) in extra_artifacts {
-        let p = Path::new(rel);
-        if p.is_absolute()
-            || p.components()
-                .any(|c| matches!(c, Component::ParentDir | Component::RootDir))
-        {
-            return Err(EngineError::InvalidArguments(format!(
-                "Unsafe relative artifact path in bundle: {rel}"
-            )));
-        }
-        let target = bundle_dir.join(p);
-        if let Some(parent) = target.parent() {
-            std::fs::create_dir_all(parent)
-                .map_err(|e| EngineError::IoFailure(format!("Bundle mkdir failed: {e}")))?;
-        }
-        std::fs::write(&target, content)
-            .map_err(|e| EngineError::IoFailure(format!("Bundle write failed for {rel}: {e}")))?;
+    for (rel_path, rel_str, role, content) in validated_extras {
+        write_confined_exclusive(bundle_dir, &rel_path, content)?;
         artifacts.push(BundleArtifactEntry {
-            relative_path: (*rel).to_string(),
-            role: (*role).to_string(),
+            relative_path: rel_str,
+            role,
             sha256: sha256_prefixed(content),
             size_bytes: content.len(),
         });
@@ -629,7 +911,11 @@ pub fn write_evidence_bundle(
             product_version: report.engine.product_version.clone(),
             model_versions: report.engine.model_versions.clone(),
         },
-        integrity_mode: "unsigned_hash_manifest".into(),
+        integrity_mode: if signing_key_pem.is_some() {
+            "signed_es256_report_attestation".into()
+        } else {
+            "unsigned_hash_manifest".into()
+        },
         bundle_signature: None,
         legal_disclaimer: "Cryptographic digest/signature attests strictly to integrity of exported report artifacts in this bundle; it does NOT establish legal admissibility, notarization, official chain of custody, or media truthfulness.".into(),
     };
@@ -646,7 +932,6 @@ pub fn write_evidence_bundle(
             .map_err(|e| EngineError::BundleVerification(format!("SPKI encode failed: {e}")))?;
         let payload = canonical_unsigned_bundle_payload(&manifest)?;
         let sig: Signature = signing_key.sign(payload.as_bytes());
-        manifest.integrity_mode = "signed_es256_report_attestation".into();
         manifest.bundle_signature = Some(BundleSignature {
             algorithm: "ES256".into(),
             digest_sha256: sha256_prefixed(payload.as_bytes()),
@@ -658,13 +943,19 @@ pub fn write_evidence_bundle(
     }
 
     let manifest_json = canonical_json_string(&manifest)?;
-    std::fs::write(
-        bundle_dir.join("bundle_manifest.json"),
+    write_confined_exclusive(
+        bundle_dir,
+        Path::new("bundle_manifest.json"),
         manifest_json.as_bytes(),
-    )
-    .map_err(|e| EngineError::IoFailure(format!("Failed writing bundle_manifest.json: {e}")))?;
+    )?;
 
     Ok(manifest)
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Eq)]
+pub struct BundleVerifyPolicy {
+    pub require_signature: bool,
+    pub expected_signer_spki_pem: Option<String>,
 }
 
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
@@ -675,23 +966,105 @@ pub struct BundleVerificationOutcome {
     pub report_digest_valid: bool,
     pub signature_present: bool,
     pub signature_math_valid: bool,
+    pub policy_satisfied: bool,
+    pub trust_status: String,
     pub trust_scope: String,
     pub verified_files: usize,
     pub failures: Vec<String>,
 }
 
-/// Independently verify all artifact hashes, canonical report digest, and optional ES256 signature.
+/// Independently verify all artifact hashes, mandatory reports, canonical digest, confinement,
+/// and ES256 signature under default permissive signature-optional policy.
 pub fn verify_evidence_bundle(bundle_dir: &Path) -> Result<BundleVerificationOutcome, EngineError> {
-    let manifest_path = if bundle_dir.is_file() {
-        bundle_dir.to_path_buf()
+    verify_evidence_bundle_with_policy(bundle_dir, &BundleVerifyPolicy::default())
+}
+
+/// Fail-closed bundle verifier enforcing explicit signature & expected signer policies (`M11-T04`, `M11-T05`, `M11-T13`).
+#[allow(clippy::too_many_lines)]
+/// Parse and structurally validate untrusted `bundle_manifest.json` bytes purely in memory
+/// (also used by libFuzzer targets without touching disk).
+pub fn parse_and_validate_bundle_manifest_bytes(
+    raw_bytes: &[u8],
+) -> Result<EvidenceBundleManifest, EngineError> {
+    if raw_bytes.len() > BUNDLE_MAX_MANIFEST_BYTES {
+        return Err(EngineError::BundleVerification(
+            "Bundle manifest exceeds size limit".into(),
+        ));
+    }
+    let raw = std::str::from_utf8(raw_bytes).map_err(|_| {
+        EngineError::BundleVerification("Bundle manifest is not valid UTF-8".into())
+    })?;
+    let manifest: EvidenceBundleManifest = serde_json::from_str(raw)
+        .map_err(|e| EngineError::BundleVerification(format!("Invalid bundle JSON: {e}")))?;
+
+    if manifest.schema_version != EVIDENCE_BUNDLE_SCHEMA_VERSION {
+        return Err(EngineError::BundleVerification(format!(
+            "Unsupported bundle schema version: {}",
+            manifest.schema_version
+        )));
+    }
+    if manifest.artifacts.len() > BUNDLE_MAX_ARTIFACTS {
+        return Err(EngineError::BundleVerification(format!(
+            "Artifact count {} exceeds max {BUNDLE_MAX_ARTIFACTS}",
+            manifest.artifacts.len()
+        )));
+    }
+    for art in &manifest.artifacts {
+        validate_bundle_rel_path(&art.relative_path)?;
+    }
+    if let Some(sig) = &manifest.bundle_signature {
+        let _ = hex::decode(&sig.signature_hex)
+            .map_err(|e| EngineError::BundleVerification(format!("Invalid signature hex: {e}")))?;
+        let _ = VerifyingKey::from_public_key_pem(&sig.signer_public_key_spki_pem)
+            .map_err(|e| EngineError::BundleVerification(format!("Invalid SPKI PEM: {e}")))?;
+    }
+    Ok(manifest)
+}
+
+pub fn verify_evidence_bundle_with_policy(
+    bundle_dir: &Path,
+    policy: &BundleVerifyPolicy,
+) -> Result<BundleVerificationOutcome, EngineError> {
+    let meta_in = std::fs::symlink_metadata(bundle_dir)
+        .map_err(|e| EngineError::IoFailure(format!("Cannot inspect bundle target: {e}")))?;
+    if is_reparse_or_symlink(&meta_in) {
+        return Err(EngineError::BundleVerification(
+            "Bundle target must not be a symlink or reparse point".into(),
+        ));
+    }
+
+    let (base_dir, manifest_rel) = if meta_in.is_file() {
+        let parent = bundle_dir.parent().ok_or_else(|| {
+            EngineError::BundleVerification("Bundle has no parent directory".into())
+        })?;
+        let fname = bundle_dir
+            .file_name()
+            .and_then(|s| s.to_str())
+            .ok_or_else(|| EngineError::BundleVerification("Invalid manifest filename".into()))?;
+        (parent.to_path_buf(), PathBuf::from(fname))
+    } else if meta_in.is_dir() {
+        (
+            bundle_dir.to_path_buf(),
+            PathBuf::from("bundle_manifest.json"),
+        )
     } else {
-        bundle_dir.join("bundle_manifest.json")
+        return Err(EngineError::BundleVerification(
+            "Bundle target must be a regular directory or bundle_manifest.json file".into(),
+        ));
     };
-    let base_dir = manifest_path
-        .parent()
-        .ok_or_else(|| EngineError::BundleVerification("Bundle has no parent directory".into()))?;
-    let raw = std::fs::read_to_string(&manifest_path)
-        .map_err(|e| EngineError::IoFailure(format!("Failed reading bundle manifest: {e}")))?;
+
+    let base_canon = std::fs::canonicalize(&base_dir).map_err(|e| {
+        EngineError::IoFailure(format!("Failed canonicalizing bundle directory: {e}"))
+    })?;
+    let raw_bytes = read_confined_regular_file(
+        &base_dir,
+        &base_canon,
+        &manifest_rel,
+        BUNDLE_MAX_MANIFEST_BYTES,
+    )?;
+    let raw = String::from_utf8(raw_bytes).map_err(|_| {
+        EngineError::BundleVerification("Bundle manifest is not valid UTF-8".into())
+    })?;
     let manifest: EvidenceBundleManifest = serde_json::from_str(&raw)
         .map_err(|e| EngineError::BundleVerification(format!("Invalid bundle JSON: {e}")))?;
 
@@ -703,24 +1076,95 @@ pub fn verify_evidence_bundle(bundle_dir: &Path) -> Result<BundleVerificationOut
     }
 
     let mut failures = Vec::new();
+    if manifest.source_media.media_retained {
+        failures.push("Invalid bundle source_media: media_retained must be false".into());
+    }
+    if !is_valid_sha256_prefixed(&manifest.source_media.asset_id) {
+        failures.push("Invalid source_media.asset_id digest format".into());
+    }
+    if !is_valid_sha256_prefixed(&manifest.audit_report_digest) {
+        failures.push("Invalid audit_report_digest format".into());
+    }
+    if manifest.artifacts.is_empty() {
+        failures.push("Evidence bundle contains an empty artifacts array".into());
+    }
+    if manifest.artifacts.len() > BUNDLE_MAX_ARTIFACTS {
+        failures.push(format!(
+            "Artifact count {} exceeds bounded max {}",
+            manifest.artifacts.len(),
+            BUNDLE_MAX_ARTIFACTS
+        ));
+    }
+
+    match (manifest.integrity_mode.as_str(), &manifest.bundle_signature) {
+        ("unsigned_hash_manifest", None) => {}
+        ("unsigned_hash_manifest", Some(_)) => failures.push(
+            "Inconsistent manifest: unsigned_hash_manifest must not include bundle_signature"
+                .into(),
+        ),
+        ("signed_es256_report_attestation", Some(_)) => {}
+        ("signed_es256_report_attestation", None) => failures.push(
+            "Inconsistent manifest: signed_es256_report_attestation missing bundle_signature"
+                .into(),
+        ),
+        (other, _) => failures.push(format!("Unsupported bundle integrity_mode: {other}")),
+    }
+
     let mut verified_files = 0_usize;
+    let mut cumulative_bytes = 0_usize;
     let mut report_digest_valid = false;
+    let mut has_audit_json = false;
+    let mut has_audit_html = false;
+    let mut seen_paths = BTreeSet::new();
+    let mut json_role_count = 0_usize;
+    let mut html_role_count = 0_usize;
 
     for art in &manifest.artifacts {
-        let p = Path::new(&art.relative_path);
-        if p.is_absolute()
-            || p.components()
-                .any(|c| matches!(c, Component::ParentDir | Component::RootDir))
-        {
+        if art.role.trim().is_empty() {
+            failures.push(format!("Artifact {} has empty role", art.relative_path));
+        }
+        if art.role == "audit_report_json" {
+            json_role_count += 1;
+        } else if art.role == "audit_report_html" {
+            html_role_count += 1;
+        }
+        let Ok(rel_clean) = validate_bundle_rel_path(&art.relative_path) else {
             failures.push(format!(
-                "Unsafe path in artifact list: {}",
+                "Unsafe artifact path rejected: {}",
+                art.relative_path
+            ));
+            continue;
+        };
+        let low = art.relative_path.to_ascii_lowercase();
+        if !seen_paths.insert(low.clone()) {
+            failures.push(format!(
+                "Duplicate or case-colliding artifact path in bundle: {}",
                 art.relative_path
             ));
             continue;
         }
-        let target = base_dir.join(p);
-        match std::fs::read(&target) {
+        if low == "bundle_manifest.json" {
+            failures.push("bundle_manifest.json must not list itself in artifacts".into());
+            continue;
+        }
+
+        if cumulative_bytes.saturating_add(art.size_bytes) > BUNDLE_MAX_TOTAL_BYTES {
+            failures.push("Declared cumulative artifact bytes exceed bundle safety limit".into());
+            break;
+        }
+
+        match read_confined_regular_file(
+            &base_dir,
+            &base_canon,
+            &rel_clean,
+            BUNDLE_MAX_SINGLE_ARTIFACT_BYTES,
+        ) {
             Ok(bytes) => {
+                cumulative_bytes = cumulative_bytes.saturating_add(bytes.len());
+                if cumulative_bytes > BUNDLE_MAX_TOTAL_BYTES {
+                    failures.push("Actual cumulative artifact bytes exceed bundle limit".into());
+                    break;
+                }
                 let actual = sha256_prefixed(&bytes);
                 if actual != art.sha256 {
                     failures.push(format!(
@@ -732,56 +1176,158 @@ pub fn verify_evidence_bundle(bundle_dir: &Path) -> Result<BundleVerificationOut
                 } else {
                     verified_files += 1;
                     if art.relative_path == "audit_report.json" {
-                        if let Ok(parsed_report) =
-                            serde_json::from_slice::<UnifiedAuditReport>(&bytes)
-                        {
-                            if let Ok(canon) = canonical_json_string(&parsed_report) {
-                                report_digest_valid = sha256_prefixed(canon.as_bytes())
-                                    == manifest.audit_report_digest;
-                            }
+                        has_audit_json = true;
+                        if art.role != "audit_report_json" {
+                            failures.push(format!(
+                                "audit_report.json role mismatch: expected audit_report_json, got {}",
+                                art.role
+                            ));
                         }
-                        if !report_digest_valid {
-                            failures.push("audit_report.json canonical digest mismatch".into());
+                        match serde_json::from_slice::<UnifiedAuditReport>(&bytes) {
+                            Ok(parsed_report) => {
+                                if parsed_report.schema_version != PUBLIC_AUDIT_SCHEMA_VERSION
+                                    && parsed_report.schema_version
+                                        != LEGACY_AUDIT_SCHEMA_VERSION_V1
+                                {
+                                    failures.push(format!(
+                                        "Unsupported audit_report schema_version: {}",
+                                        parsed_report.schema_version
+                                    ));
+                                } else {
+                                    if let Ok(canon) = canonical_json_string(&parsed_report) {
+                                        report_digest_valid = sha256_prefixed(canon.as_bytes())
+                                            == manifest.audit_report_digest;
+                                    }
+                                    if !report_digest_valid {
+                                        failures.push(
+                                            "audit_report.json canonical digest mismatch".into(),
+                                        );
+                                    }
+                                    if parsed_report.media.asset_id
+                                        != manifest.source_media.asset_id
+                                        || parsed_report.media.format
+                                            != manifest.source_media.format
+                                        || parsed_report.media.file_size_bytes
+                                            != manifest.source_media.file_size_bytes
+                                    {
+                                        failures.push(
+                                            "source_media identity mismatch against audit_report.json".into(),
+                                        );
+                                    }
+                                }
+                            }
+                            Err(e) => failures.push(format!("Malformed audit_report.json: {e}")),
+                        }
+                    } else if art.relative_path == "audit_report.html" {
+                        has_audit_html = true;
+                        if art.role != "audit_report_html" {
+                            failures.push(format!(
+                                "audit_report.html role mismatch: expected audit_report_html, got {}",
+                                art.role
+                            ));
                         }
                     }
                 }
             }
             Err(e) => failures.push(format!(
-                "Missing bundle artifact {}: {e}",
+                "Artifact read/confinement failed for {}: {e}",
                 art.relative_path
             )),
         }
     }
 
+    if !has_audit_json {
+        failures.push("Mandatory artifact missing or unverified: audit_report.json".into());
+    }
+    if !has_audit_html {
+        failures.push("Mandatory artifact missing or unverified: audit_report.html".into());
+    }
+    if json_role_count != 1 || html_role_count != 1 {
+        failures.push(
+            "Bundle must contain exactly one audit_report_json and one audit_report_html role"
+                .into(),
+        );
+    }
+
     let mut signature_present = false;
     let mut signature_math_valid = false;
+    let mut embedded_signer_key: Option<VerifyingKey> = None;
+
     if let Some(sig_block) = &manifest.bundle_signature {
         signature_present = true;
-        match (
-            VerifyingKey::from_public_key_pem(&sig_block.signer_public_key_spki_pem),
-            hex::decode(&sig_block.signature_hex),
-            canonical_unsigned_bundle_payload(&manifest),
-        ) {
-            (Ok(vk), Ok(sig_bytes), Ok(payload)) => {
-                let expected_digest = sha256_prefixed(payload.as_bytes());
-                if expected_digest != sig_block.digest_sha256 {
-                    failures.push("Signed payload digest mismatch".into());
-                } else if let Ok(sig) = Signature::from_slice(&sig_bytes) {
-                    if vk.verify(payload.as_bytes(), &sig).is_ok() {
-                        signature_math_valid = true;
+        if sig_block.algorithm != "ES256" || sig_block.trust_scope != "REPORT_INTEGRITY_ONLY" {
+            failures.push("Unsupported bundle signature algorithm or trust_scope".into());
+        } else {
+            match (
+                VerifyingKey::from_public_key_pem(&sig_block.signer_public_key_spki_pem),
+                hex::decode(&sig_block.signature_hex),
+                canonical_unsigned_bundle_payload(&manifest),
+            ) {
+                (Ok(vk), Ok(sig_bytes), Ok(payload)) => {
+                    let expected_digest = sha256_prefixed(payload.as_bytes());
+                    if expected_digest != sig_block.digest_sha256 {
+                        failures.push("Signed payload digest mismatch".into());
+                    } else if let Ok(sig) = Signature::from_slice(&sig_bytes) {
+                        if vk.verify(payload.as_bytes(), &sig).is_ok() {
+                            signature_math_valid = true;
+                            embedded_signer_key = Some(vk);
+                        } else {
+                            failures.push("Bundle ES256 signature verification failed".into());
+                        }
                     } else {
-                        failures.push("Bundle ES256 signature verification failed".into());
+                        failures.push("Malformed ES256 signature bytes".into());
                     }
-                } else {
-                    failures.push("Malformed ES256 signature bytes".into());
                 }
+                _ => failures.push("Invalid public key or signature metadata in bundle".into()),
             }
-            _ => failures.push("Invalid public key or signature metadata in bundle".into()),
         }
     }
 
-    let all_artifact_hashes_valid =
-        failures.is_empty() && verified_files == manifest.artifacts.len();
+    let artifact_integrity_ok = failures.is_empty();
+    let mut policy_satisfied = true;
+    let mut signer_matched_expected = false;
+    if let Some(exp_pem) = &policy.expected_signer_spki_pem {
+        let exp_vk = VerifyingKey::from_public_key_pem(exp_pem).map_err(|e| {
+            EngineError::InvalidArguments(format!("Invalid expected signer SPKI PEM: {e}"))
+        })?;
+        if !signature_present || !signature_math_valid {
+            policy_satisfied = false;
+            failures.push("Expected-signer policy requires a valid ES256 signature".into());
+        } else if embedded_signer_key.as_ref() != Some(&exp_vk) {
+            policy_satisfied = false;
+            failures
+                .push("Bundle signer public key does NOT match configured expected signer".into());
+        } else {
+            signer_matched_expected = true;
+        }
+    } else if policy.require_signature && (!signature_present || !signature_math_valid) {
+        policy_satisfied = false;
+        failures
+            .push("Bundle signature required by verification policy but missing or invalid".into());
+    }
+
+    let all_artifact_hashes_valid = artifact_integrity_ok
+        && !manifest.artifacts.is_empty()
+        && verified_files == manifest.artifacts.len()
+        && has_audit_json
+        && has_audit_html
+        && report_digest_valid;
+
+    let trust_status = if !all_artifact_hashes_valid || !report_digest_valid {
+        "FAILED_INTEGRITY_OR_STRUCTURE"
+    } else if !policy_satisfied {
+        if policy.expected_signer_spki_pem.is_some() {
+            "FAILED_EXPECTED_SIGNER_MISMATCH"
+        } else {
+            "FAILED_POLICY_SIGNATURE_REQUIRED"
+        }
+    } else if signer_matched_expected {
+        "EXPECTED_SIGNER_VERIFIED"
+    } else if signature_present && signature_math_valid {
+        "SELF_SIGNED_MATH_VALID_UNTRUSTED_ANCHOR"
+    } else {
+        "UNSIGNED_HASH_MANIFEST_ONLY"
+    };
 
     Ok(BundleVerificationOutcome {
         schema_version: manifest.schema_version,
@@ -790,6 +1336,8 @@ pub fn verify_evidence_bundle(bundle_dir: &Path) -> Result<BundleVerificationOut
         report_digest_valid,
         signature_present,
         signature_math_valid,
+        policy_satisfied,
+        trust_status: trust_status.into(),
         trust_scope: if signature_present {
             "REPORT_INTEGRITY_ONLY (self-contained public key, not third-party accredited)".into()
         } else {

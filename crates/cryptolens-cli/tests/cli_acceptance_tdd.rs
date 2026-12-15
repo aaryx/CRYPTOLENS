@@ -127,7 +127,7 @@ fn cli_exit_codes_distinguish_args_unsupported_io_and_inconclusive() {
         .expect("verify unsigned png");
     assert_eq!(ver.status.code(), Some(0));
     let vjson: serde_json::Value = serde_json::from_slice(&ver.stdout).expect("json report");
-    assert_eq!(vjson["schema_version"], "cryptolens.audit_report.v1");
+    assert_eq!(vjson["schema_version"], "cryptolens.audit_report.v1.1");
     assert_eq!(vjson["redacted"], true);
     assert_eq!(vjson["media"]["source_label"], "probe image.png");
     assert_eq!(
@@ -286,6 +286,19 @@ fn cli_exit_codes_distinguish_args_unsupported_io_and_inconclusive() {
         .output()
         .expect("verify-bundle ok");
     assert_eq!(vb_ok.status.code(), Some(0));
+
+    // Must reject an INTACT unsigned bundle when --require-signature is requested
+    let vb_sig_req = Command::new(cli_bin())
+        .args([
+            "report",
+            "verify-bundle",
+            bdir.to_str().unwrap(),
+            "--require-signature",
+            "--json",
+        ])
+        .output()
+        .expect("verify-bundle require-signature on intact unsigned");
+    assert_eq!(vb_sig_req.status.code(), Some(4));
 
     let html_p = bdir.join("audit_report.html");
     let mut html_bytes = std::fs::read(&html_p).expect("read bundle html");

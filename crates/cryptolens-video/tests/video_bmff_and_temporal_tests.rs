@@ -394,6 +394,14 @@ fn experimental_temporal_commitment_catches_reorder_timestamp_and_deletion() {
     let del_res = verify_temporal_commitment(&frames[..3], &bundle);
     assert!(!del_res.valid);
     assert!(del_res.count_mismatch);
+
+    // Forged bundle with non-sequential frame_index in expected_frames must fail closed
+    let mut forged_bundle = bundle;
+    forged_bundle.expected_frames[1].frame_index = 0;
+    let forged_res = verify_temporal_commitment(&frames, &forged_bundle);
+    assert!(!forged_res.valid);
+    assert!(forged_res.ordering_mismatch);
+    assert!(forged_res.root_mismatch);
 }
 
 proptest! {

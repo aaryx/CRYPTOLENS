@@ -4,10 +4,11 @@ use clap::{Args, Parser, Subcommand, ValueEnum};
 use cryptolens_engine::{
     discover_native_capabilities, inspect_local_models, inspect_media_contract,
     inspect_trust_policy, provision_verified_local_model, render_csv_header, render_csv_row,
-    render_html_report, render_human_report, run_creator_signing_workflow, verify_evidence_bundle,
-    verify_media_contract, write_evidence_bundle, CancellationToken, CreatorSignRequest,
-    EngineError, LocalPemCredential, LocalPemSigningProvider, ProgressSink, RedactMode,
-    RuntimeVersionInfo, UnifiedAuditReport, VerifyOptions, WatermarkDeclaration,
+    render_html_report, render_human_report, run_creator_signing_workflow,
+    verify_evidence_bundle_with_policy, verify_media_contract, write_evidence_bundle,
+    BundleVerifyPolicy, CancellationToken, CreatorSignRequest, EngineError, LocalPemCredential,
+    LocalPemSigningProvider, ProgressSink, RedactMode, RuntimeVersionInfo, UnifiedAuditReport,
+    VerifyOptions, WatermarkDeclaration,
 };
 use cryptolens_policy::{ExecutionProfile, TrustPolicyConfig};
 use cryptolens_spatial::SpatialProofBundle;
@@ -283,10 +284,16 @@ enum CreatorCommand {
 
 #[derive(Subcommand)]
 enum ReportCommand {
-    /// Verify artifact hashes, canonical report digest, and optional ES256 attestation on a bundle
+    /// Verify artifact hashes, mandatory reports, canonical digest, and optional ES256 attestation
     VerifyBundle {
         /// Bundle directory or bundle_manifest.json path
         path: PathBuf,
+        /// Require a mathematically valid ES256 signature on the bundle
+        #[arg(long)]
+        require_signature: bool,
+        /// Verify the bundle signer matches an explicitly configured SPKI public key PEM file
+        #[arg(long)]
+        expected_signer: Option<PathBuf>,
         #[arg(long)]
         json: bool,
     },
@@ -978,8 +985,27 @@ fn cmd_creator(action: &CreatorCommand) -> Result<u8, EngineError> {
 
 fn cmd_report(action: &ReportCommand) -> Result<u8, EngineError> {
     match action {
-        ReportCommand::VerifyBundle { path, json } => {
-            let out = verify_evidence_bundle(path)?;
+        ReportCommand::VerifyBundle {
+            path,
+            require_signature,
+            expected_signer,
+            json,
+        } => {
+            let expected_pem = expected_signer
+                .as_ref()
+                .map(|p| {
+                    read_bytes_bounded_checked(p, 65_536).and_then(|b| {
+                        String::from_utf8(b).map_err(|_| {
+                            EngineError::InvalidArguments("Expected signer PEM is not UTF-8".into())
+                        })
+                    })
+                })
+                .transpose()?;
+            let bpol = BundleVerifyPolicy {
+                require_signature: *require_signature || expected_pem.is_some(),
+                expected_signer_spki_pem: expected_pem,
+            };
+            let out = verify_evidence_bundle_with_policy(path, &bpol)?;
             if *json {
                 println!(
                     "{}",
@@ -988,14 +1014,18 @@ fn cmd_report(action: &ReportCommand) -> Result<u8, EngineError> {
                 );
             } else {
                 println!(
-                    "Bundle verified={} mode={} files={} scope={}",
+                    "Bundle verified={} digest_ok={} policy_ok={} trust={} files={} scope={}",
                     out.all_artifact_hashes_valid,
-                    out.integrity_mode,
+                    out.report_digest_valid,
+                    out.policy_satisfied,
+                    out.trust_status,
                     out.verified_files,
                     out.trust_scope
                 );
             }
             if !out.all_artifact_hashes_valid
+                || !out.report_digest_valid
+                || !out.policy_satisfied
                 || (out.signature_present && !out.signature_math_valid)
             {
                 return Ok(4);

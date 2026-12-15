@@ -170,8 +170,32 @@ def build_python_unified_audit_report(
         dims = {"width": int(w), "height": int(h)} if w is not None and h is not None else None
         wm = vrep.get("watermark_evidence", {})
         cands = vrep.get("candidate_segments", [])
+        sampled_cnt = int(scov.get("sampled_count", 0))
+        if not enable_trustmark:
+            wm_status_v = "not_requested"
+            wm_exec_v = False
+        elif sampled_cnt == 0:
+            wm_status_v = "not_executed"
+            wm_exec_v = False
+        elif wm.get("detected_frames", 0) > 0:
+            wm_status_v = "executed_detected"
+            wm_exec_v = True
+        else:
+            wm_status_v = "executed_no_detection"
+            wm_exec_v = True
+
+        if sampled_cnt == 0:
+            tf_status_v = "not_executed"
+            tf_exec_v = False
+        elif cands:
+            tf_status_v = "executed_detected"
+            tf_exec_v = True
+        else:
+            tf_status_v = "executed_no_detection"
+            tf_exec_v = True
+
         return {
-            "schema_version": "cryptolens.audit_report.v1",
+            "schema_version": "cryptolens.audit_report.v1.1",
             "report_id": vrep["report_id"],
             "generated_at": observed_at,
             "redacted": redact,
@@ -216,7 +240,8 @@ def build_python_unified_audit_report(
                 "trust_policy_id": "offline-research-profile" if research_profile else "offline-strict",
             },
             "proactive_watermarks": {
-                "status": "valid" if wm.get("detected_frames", 0) > 0 else "missing",
+                "status": wm_status_v,
+                "executed": wm_exec_v,
                 "advisory_only": True,
                 "recovered_locator": None,
                 "bound_to_signed_manifest": False,
@@ -226,6 +251,7 @@ def build_python_unified_audit_report(
             },
             "spatial_forensics": {
                 "status": "unsupported",
+                "executed": False,
                 "cryptographic_tile_status": "NOT_APPLICABLE_VIDEO",
                 "localization_backend": None,
                 "mismatched_tile_count": None,
@@ -236,10 +262,11 @@ def build_python_unified_audit_report(
                 "notes": ["Static spatial Merkle grid verification is image-only in PRISM v1."],
             },
             "temporal_forensics": {
-                "status": "review_recommended" if cands else ("inconclusive" if not scov.get("sampled_count") else "valid"),
+                "status": tf_status_v,
+                "executed": tf_exec_v,
                 "temporal_commitment_status": None,
                 "sampling_strategy": scov.get("strategy"),
-                "sampled_frames": int(scov.get("sampled_count", 0)),
+                "sampled_frames": sampled_cnt,
                 "frame_coverage_ratio": scov.get("frame_coverage_ratio"),
                 "temporal_span_coverage_ratio": scov.get("temporal_span_coverage_ratio"),
                 "unexamined_intervals": list(scov.get("unexamined_intervals", [])),
@@ -336,14 +363,40 @@ def build_python_unified_audit_report(
 
     sp_status_map = sp_recs[0]["attributes"].get("status_detail", "NOT_PROVIDED") if sp_recs else "NOT_PROVIDED"
     mismatched_coords = [list(c) for c in (sp_recs[0]["subject_region"].get("tile_coords") or [])] if sp_recs else []
-    sp_status = "valid" if (sp_recs and sp_recs[0]["verification_status"] == "VALID") else ("invalid" if sp_recs else "missing")
-    wm_det = bool(wm_recs and wm_recs[0]["verification_status"] == "VALID")
     pf_anom = any(r["attributes"].get("localization_status") == "PASSIVE_ANOMALY_OBSERVED" for r in pf_recs)
+    if sp_recs:
+        sp_exec = True
+        if sp_recs[0]["verification_status"] == "VALID":
+            sp_status = "executed_no_detection"
+        elif mismatched_coords or "MISMATCH" in str(sp_status_map) or "VIOLATION" in str(sp_status_map):
+            sp_status = "authenticated_mismatch"
+        else:
+            sp_status = "inconclusive"
+    elif pf_recs:
+        sp_exec = True
+        sp_status = "executed_detected" if pf_anom else "executed_no_detection"
+    else:
+        sp_exec = False
+        sp_status = "not_requested" if sp_bundle is None else "not_executed"
+
+    wm_det = bool(wm_recs and wm_recs[0]["verification_status"] == "VALID")
+    if wm_det:
+        wm_status = "executed_detected"
+        wm_exec = True
+    elif wm_recs:
+        wm_status = "executed_no_detection"
+        wm_exec = True
+    elif wm_mode != "none":
+        wm_status = "model_unavailable" if enable_trustmark else "not_executed"
+        wm_exec = False
+    else:
+        wm_status = "not_requested"
+        wm_exec = False
 
     sel = fusion.get("selective_decision", {})
     dec = str(sel.get("decision") or "ABSTAIN")
     abstained = bool(sel.get("abstention_triggered", False))
-    if prov_status == "invalid" or sp_status == "invalid":
+    if prov_status == "invalid" or sp_status == "authenticated_mismatch":
         verdict_class = "cryptographic_integrity_failure"
     elif prov_status == "valid":
         verdict_class = "cryptographic_provenance_verified"
@@ -357,7 +410,7 @@ def build_python_unified_audit_report(
         verdict_class = "inconclusive_or_abstained"
 
     return {
-        "schema_version": "cryptolens.audit_report.v1",
+        "schema_version": "cryptolens.audit_report.v1.1",
         "report_id": "py-" + asset_id[7:23],
         "generated_at": observed_at,
         "redacted": redact,
@@ -402,7 +455,8 @@ def build_python_unified_audit_report(
             "trust_policy_id": "offline-research-profile" if research_profile else "offline-strict",
         },
         "proactive_watermarks": {
-            "status": "valid" if wm_det else ("missing" if not wm_recs else "inconclusive"),
+            "status": wm_status,
+            "executed": wm_exec,
             "advisory_only": True,
             "recovered_locator": wm_recs[0]["attributes"].get("locator_hex") if wm_recs else None,
             "bound_to_signed_manifest": False,
@@ -412,6 +466,7 @@ def build_python_unified_audit_report(
         },
         "spatial_forensics": {
             "status": sp_status,
+            "executed": sp_exec,
             "cryptographic_tile_status": sp_status_map,
             "localization_backend": passive_mode if pf_recs else None,
             "mismatched_tile_count": len(mismatched_coords) if sp_recs else None,
@@ -422,7 +477,8 @@ def build_python_unified_audit_report(
             "notes": ["Spatial Merkle mismatch cryptographically locates altered tiles when proof matches asset."],
         },
         "temporal_forensics": {
-            "status": "not_applicable",
+            "status": "unsupported",
+            "executed": False,
             "temporal_commitment_status": None,
             "sampling_strategy": None,
             "sampled_frames": 0,
@@ -439,7 +495,7 @@ def build_python_unified_audit_report(
             "benign_explanations": ["Recompression or editing without manifest retention strips provenance without proving forgery."],
             "conflicting_evidence": list(fusion.get("discrepancies", [])),
             "review_worthy_findings": [r["evidence_id"] for r in pf_recs if r["attributes"].get("localization_status") == "PASSIVE_ANOMALY_OBSERVED"],
-            "verified_cryptographic_failures": all_codes if prov_status == "invalid" else ([] if sp_status != "invalid" else ["SPATIAL_MERKLE_MISMATCH"]),
+            "verified_cryptographic_failures": all_codes if prov_status == "invalid" else ([] if sp_status != "authenticated_mismatch" else ["SPATIAL_MERKLE_MISMATCH"]),
         },
         "summary": {
             "verdict_class": verdict_class,
