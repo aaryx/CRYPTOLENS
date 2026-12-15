@@ -818,7 +818,24 @@ async function runOrtModelInference(
   };
 }
 
+const MAX_WORKER_MEDIA_BYTES = 64 * 1024 * 1024;
+const MAX_WORKER_ANCHOR_CHARS = 512 * 1024;
+const MAX_WORKER_SPATIAL_CHARS = 8 * 1024 * 1024;
+const MAX_WORKER_MODEL_BYTES = 128 * 1024 * 1024;
+
 async function handleVerify(req: WorkerVerifyRequest): Promise<void> {
+  if (!(req.assetBytes instanceof ArrayBuffer) || req.assetBytes.byteLength === 0 || req.assetBytes.byteLength > MAX_WORKER_MEDIA_BYTES) {
+    throw new Error("FAILED_WORKER_MEDIA_BOUNDS: assetBytes missing or outside 1..=64 MiB");
+  }
+  if (typeof req.anchorPem !== "string" || req.anchorPem.length > MAX_WORKER_ANCHOR_CHARS) {
+    throw new Error("FAILED_WORKER_ANCHOR_BOUNDS: anchorPem exceeds 512 KiB");
+  }
+  if (req.spatialProofJson !== null && (typeof req.spatialProofJson !== "string" || req.spatialProofJson.length > MAX_WORKER_SPATIAL_CHARS)) {
+    throw new Error("FAILED_WORKER_SPATIAL_BOUNDS: spatialProofJson exceeds 8 MiB");
+  }
+  if (req.modelBytes !== null && (!(req.modelBytes instanceof ArrayBuffer) || req.modelBytes.byteLength === 0 || req.modelBytes.byteLength > MAX_WORKER_MODEL_BYTES)) {
+    throw new Error("FAILED_WORKER_MODEL_BOUNDS: modelBytes outside 1..=128 MiB");
+  }
   const stageTimingsMs: Record<string, number> = {};
   postOut({
     type: "progress",

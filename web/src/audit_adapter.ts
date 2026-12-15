@@ -4,8 +4,20 @@ import type {
   WorkerVerifyResultEvent,
 } from "./protocol.js";
 
+export type DetectorExecutionStatusTs =
+  | "not_requested"
+  | "not_executed"
+  | "unsupported"
+  | "resource_limited"
+  | "model_unavailable"
+  | "execution_failed"
+  | "executed_no_detection"
+  | "executed_detected"
+  | "inconclusive"
+  | "authenticated_mismatch";
+
 export interface UnifiedAuditReportTs {
-  schema_version: "cryptolens.audit_report.v1";
+  schema_version: "cryptolens.audit_report.v1.1";
   report_id: string;
   generated_at: string;
   redacted: boolean;
@@ -62,7 +74,8 @@ export interface UnifiedAuditReportTs {
     trust_policy_id: string;
   };
   proactive_watermarks: {
-    status: "valid" | "invalid" | "missing" | "unsupported" | "inconclusive" | "review_recommended";
+    status: DetectorExecutionStatusTs;
+    executed: boolean;
     advisory_only: true;
     recovered_locator: string | null;
     bound_to_signed_manifest: boolean;
@@ -71,7 +84,8 @@ export interface UnifiedAuditReportTs {
     notes: string[];
   };
   spatial_forensics: {
-    status: "valid" | "invalid" | "missing" | "unsupported" | "inconclusive" | "review_recommended";
+    status: DetectorExecutionStatusTs;
+    executed: boolean;
     cryptographic_tile_status: string;
     localization_backend: string | null;
     mismatched_tile_count: number | null;
@@ -82,14 +96,8 @@ export interface UnifiedAuditReportTs {
     notes: string[];
   };
   temporal_forensics: {
-    status:
-      | "valid"
-      | "invalid"
-      | "missing"
-      | "unsupported"
-      | "inconclusive"
-      | "review_recommended"
-      | "not_applicable";
+    status: DetectorExecutionStatusTs;
+    executed: boolean;
     temporal_commitment_status: string | null;
     sampling_strategy: string | null;
     sampled_frames: number;
@@ -254,21 +262,25 @@ export function buildUnifiedAuditReportFromWorker(
         : null;
   const totalTiles = typeof spMap?.total_tiles === "number" ? spMap.total_tiles : null;
 
-  const spatialStatus: UnifiedAuditReportTs["spatial_forensics"]["status"] = isVideo
+  const spatialExecuted = !isVideo && Boolean(spMap);
+  const spatialStatus: DetectorExecutionStatusTs = isVideo
     ? "unsupported"
     : !spMap
-      ? "missing"
+      ? "not_requested"
       : mismatchedCount && mismatchedCount > 0
-        ? "invalid"
-        : "valid";
+        ? "authenticated_mismatch"
+        : "executed_no_detection";
 
   const wm = res.watermarkResult as Record<string, unknown> | null;
-  const wmStatus: UnifiedAuditReportTs["proactive_watermarks"]["status"] =
+  const wmExecuted = Boolean(wm && wm.status !== "NOT_EXECUTED");
+  const wmStatus: DetectorExecutionStatusTs =
     wm && wm.status === "VERIFIED_WATERMARK"
-      ? "valid"
+      ? "executed_detected"
       : wm && wm.status === "FAILED"
         ? "inconclusive"
-        : "missing";
+        : wmExecuted
+          ? "executed_no_detection"
+          : "not_executed";
 
   const candidateSegs = res.videoSummary?.candidates.filter((s) => s.kind === "CANDIDATE") ?? [];
   const unsampledSegs =
@@ -277,13 +289,14 @@ export function buildUnifiedAuditReportFromWorker(
   const decodedCount = res.videoSummary?.decodedFramesCount ?? 0;
   const frameCov = totalSamples > 0 ? Math.min(1, decodedCount / totalSamples) : null;
 
-  const temporalStatus: UnifiedAuditReportTs["temporal_forensics"]["status"] = !isVideo
-    ? "not_applicable"
-    : candidateSegs.length > 0
-      ? "review_recommended"
-      : decodedCount > 0
-        ? "valid"
-        : "inconclusive";
+  const temporalExecuted = isVideo && decodedCount > 0;
+  const temporalStatus: DetectorExecutionStatusTs = !isVideo
+    ? "unsupported"
+    : decodedCount === 0
+      ? "not_executed"
+      : candidateSegs.length > 0
+        ? "executed_detected"
+        : "executed_no_detection";
 
   const cryptoFailures: string[] = [];
   if (manifestPresent && (!sigValid || !hardMatch)) {
@@ -354,7 +367,7 @@ export function buildUnifiedAuditReportFromWorker(
     res.capabilities.find((c) => c.outcome === "successful_execution") ?? res.capabilities[0];
 
   return {
-    schema_version: "cryptolens.audit_report.v1",
+    schema_version: "cryptolens.audit_report.v1.1",
     report_id: `report-${shortHex}`,
     generated_at: new Date().toISOString(),
     redacted: opts.redacted,
@@ -418,6 +431,7 @@ export function buildUnifiedAuditReportFromWorker(
     },
     proactive_watermarks: {
       status: wmStatus,
+      executed: wmExecuted,
       advisory_only: true,
       recovered_locator: typeof wm?.locator_hex === "string" ? wm.locator_hex : null,
       bound_to_signed_manifest: false,
@@ -429,6 +443,7 @@ export function buildUnifiedAuditReportFromWorker(
     },
     spatial_forensics: {
       status: spatialStatus,
+      executed: spatialExecuted,
       cryptographic_tile_status: isVideo
         ? "NOT_APPLICABLE_VIDEO_CONTAINER"
         : spMap
@@ -448,6 +463,7 @@ export function buildUnifiedAuditReportFromWorker(
     },
     temporal_forensics: {
       status: temporalStatus,
+      executed: temporalExecuted,
       temporal_commitment_status: null,
       sampling_strategy: isVideo ? "browser_webcodecs_keyframe_prefix" : null,
       sampled_frames: decodedCount,

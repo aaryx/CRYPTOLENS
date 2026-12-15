@@ -113,11 +113,18 @@ async function main() {
     globalThis.Worker = origWorker;
   }
 
-  // 5. MV3 Handoff URL sanitizer & HTML XSS escape tests (M10-T13, M10-T28, M10-T31)
+  // 5. MV3 Handoff URL sanitizer & HTML XSS escape tests (M10-T13, M10-T28, M10-T31, M11-T19)
   assert.equal(sanitizeHandoffMessage("javascript:alert(1)", "https://example.org", 1), null);
   assert.equal(sanitizeHandoffMessage("file:///etc/passwd", "https://example.org", 1), null);
+  assert.equal(sanitizeHandoffMessage("data:image/svg+xml,<svg onload=alert(1)>", "https://example.org", 1), null);
+  assert.equal(sanitizeHandoffMessage("data:text/html;base64,PHNjcmlwdD4=", "https://example.org", 1), null);
+  assert.equal(sanitizeHandoffMessage(`https://example.org/${"a".repeat(4100)}`, "https://example.org", 1), null);
+  const badTabRec = sanitizeHandoffMessage("https://example.org/img.png", "https://example.org/page", -7);
+  assert.ok(badTabRec !== null);
+  assert.equal(badTabRec.tabId, null);
   const okHandoff = sanitizeHandoffMessage("https://example.org/img.png", "https://example.org/page", 7);
   assert.ok(okHandoff !== null);
+  assert.equal(okHandoff.tabId, 7);
   assert.equal(okHandoff.authorizedNetworkFetch, false);
   const unifiedRep = buildUnifiedAuditReportFromWorker(
     {

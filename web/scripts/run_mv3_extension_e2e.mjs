@@ -161,7 +161,7 @@ async function main() {
       const txt = document.getElementById("verdictOut")?.textContent ?? "{}";
       return JSON.parse(txt);
     });
-    assert.equal(exportedJson.schema_version, "cryptolens.audit_report.v1");
+    assert.equal(exportedJson.schema_version, "cryptolens.audit_report.v1.1");
     assert.equal(exportedJson.media.media_type, "image");
     assert.equal(exportedJson.temporal_forensics.calibrated_video_score, null);
     assert.equal(exportedJson.execution.network_egress_allowed, false);

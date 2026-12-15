@@ -458,6 +458,12 @@ exportBundleBtn.addEventListener("click", async () => {
   if (!lastAuditReport) return;
   const repBytes = new TextEncoder().encode(JSON.stringify(lastAuditReport, null, 2));
   const repDigest = await sha256PrefixedBytes(repBytes.buffer);
+  const htmlStr = renderEscapedAuditHtml(lastAuditReport);
+  const htmlBytes = new TextEncoder().encode(htmlStr);
+  const htmlDigest = await sha256PrefixedBytes(htmlBytes.buffer);
+  const integrityMode = sessionBundleKeyPair
+    ? "signed_es256_report_attestation"
+    : "unsigned_hash_manifest";
   const manifest: Record<string, unknown> = {
     schema_version: "cryptolens.evidence_bundle.v1",
     bundle_id: `bundle-${lastAuditReport.report_id.replace(/^report-/, "")}`,
@@ -476,25 +482,36 @@ exportBundleBtn.addEventListener("click", async () => {
         sha256: repDigest,
         size_bytes: repBytes.byteLength,
       },
+      {
+        relative_path: "audit_report.html",
+        role: "audit_report_html",
+        sha256: htmlDigest,
+        size_bytes: htmlBytes.byteLength,
+      },
     ],
     engine: {
       product_version: lastAuditReport.engine.product_version,
       model_versions: lastAuditReport.engine.model_versions,
     },
-    integrity_mode: sessionBundleKeyPair
-      ? "signed_es256_report_attestation"
-      : "unsigned_hash_manifest",
+    integrity_mode: integrityMode,
     bundle_signature: null,
     legal_disclaimer:
       "Cryptographic digest/signature attests strictly to exported report integrity; NOT legal notarization or media truthfulness.",
   };
 
   if (sessionBundleKeyPair?.privateKey && sessionBundleSpkiPem) {
-    const payload = new TextEncoder().encode(JSON.stringify({
-      audit_report_digest: repDigest,
-      asset_id: lastAuditReport.media.asset_id,
+    const unsignedObj = {
+      artifacts: manifest.artifacts,
+      audit_report_digest: manifest.audit_report_digest,
       bundle_id: manifest.bundle_id,
-    }));
+      created_at: manifest.created_at,
+      engine: manifest.engine,
+      integrity_mode: manifest.integrity_mode,
+      legal_disclaimer: manifest.legal_disclaimer,
+      schema_version: manifest.schema_version,
+      source_media: manifest.source_media,
+    };
+    const payload = new TextEncoder().encode(JSON.stringify(unsignedObj));
     const sigBuf = await crypto.subtle.sign(
       { name: "ECDSA", hash: "SHA-256" },
       sessionBundleKeyPair.privateKey,
@@ -509,7 +526,7 @@ exportBundleBtn.addEventListener("click", async () => {
       signature_hex: sigHex,
       signer_public_key_spki_pem: sessionBundleSpkiPem,
       trust_scope: "REPORT_INTEGRITY_ONLY",
-      note: "Browser non-exportable WebCrypto P-256 attestation over exported report metadata only.",
+      note: "Browser non-exportable WebCrypto P-256 attestation over canonical unsigned bundle manifest fields.",
     };
   }
 
@@ -584,7 +601,14 @@ decodeDataHandoffBtn.addEventListener("click", async () => {
 
 async function checkExtensionHandoff(): Promise<void> {
   const extApi = (globalThis as unknown as {
-    chrome?: { storage?: { session?: { get?(k: string): Promise<Record<string, unknown>> } } };
+    chrome?: {
+      storage?: {
+        session?: {
+          get?(k: string): Promise<Record<string, unknown>>;
+          remove?(k: string): Promise<void>;
+        };
+      };
+    };
   }).chrome;
   if (!extApi?.storage?.session?.get) return;
   const params = new URLSearchParams(window.location.search);
@@ -592,6 +616,7 @@ async function checkExtensionHandoff(): Promise<void> {
   const stored = await extApi.storage.session.get("cryptolens_last_handoff");
   const rec = stored.cryptolens_last_handoff as Record<string, unknown> | undefined;
   if (!rec) return;
+  void extApi.storage.session.remove?.("cryptolens_last_handoff");
 
   handoffBanner.hidden = false;
   if (rec.kind === "active_tab_screenshot_capture" && typeof rec.dataUrl === "string") {

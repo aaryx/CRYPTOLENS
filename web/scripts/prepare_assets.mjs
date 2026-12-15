@@ -9,21 +9,24 @@ const vendorDir = path.join(webDir, "vendor");
 const ortDest = path.join(vendorDir, "ort");
 const wasmDest = path.join(vendorDir, "cryptolens-wasm");
 
+fs.rmSync(ortDest, { recursive: true, force: true });
+fs.rmSync(wasmDest, { recursive: true, force: true });
 fs.mkdirSync(ortDest, { recursive: true });
 fs.mkdirSync(wasmDest, { recursive: true });
+
+const REQUIRED_ORT_ASSETS = new Set([
+  "ort.webgpu.min.mjs",
+  "ort-wasm-simd-threaded.jsep.mjs",
+  "ort-wasm-simd-threaded.jsep.wasm",
+  "ort-wasm-simd-threaded.mjs",
+  "ort-wasm-simd-threaded.wasm",
+]);
 
 const ortSrc = path.join(webDir, "node_modules", "onnxruntime-web", "dist");
 if (fs.existsSync(ortSrc)) {
   for (const name of fs.readdirSync(ortSrc)) {
-    if (
-      name.startsWith("ort.webgpu") ||
-      name.startsWith("ort.wasm") ||
-      name.startsWith("ort.min") ||
-      name.startsWith("ort-wasm")
-    ) {
-      if (name.endsWith(".mjs") || name.endsWith(".js") || name.endsWith(".wasm")) {
-        fs.copyFileSync(path.join(ortSrc, name), path.join(ortDest, name));
-      }
+    if (REQUIRED_ORT_ASSETS.has(name)) {
+      fs.copyFileSync(path.join(ortSrc, name), path.join(ortDest, name));
     }
   }
 }

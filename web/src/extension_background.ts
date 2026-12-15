@@ -47,10 +47,32 @@ export interface HandoffRecord {
   authorizedNetworkFetch: false;
 }
 
+const MAX_HTTP_INSPECT_URL_LEN = 4096;
+const MAX_RASTER_DATA_URL_LEN = 262_144;
+const SAFE_DATA_IMAGE_PREFIXES = [
+  "data:image/png;base64,",
+  "data:image/jpeg;base64,",
+  "data:image/jpg;base64,",
+  "data:image/webp;base64,",
+];
+
 export function isAllowedInspectionUrl(raw: string): boolean {
+  if (!raw || raw.trim() !== raw || /[\u0000-\u001f\u007f]/.test(raw)) {
+    return false;
+  }
   try {
     const u = new URL(raw);
-    return u.protocol === "https:" || u.protocol === "http:" || u.protocol === "data:";
+    if (u.protocol === "https:" || u.protocol === "http:") {
+      return raw.length <= MAX_HTTP_INSPECT_URL_LEN;
+    }
+    if (u.protocol === "data:") {
+      const lower = raw.toLowerCase();
+      return (
+        raw.length <= MAX_RASTER_DATA_URL_LEN &&
+        SAFE_DATA_IMAGE_PREFIXES.some((p) => lower.startsWith(p))
+      );
+    }
+    return false;
   } catch {
     return false;
   }
@@ -65,11 +87,13 @@ export function sanitizeHandoffMessage(
     return null;
   }
   const safePage = pageUrl && isAllowedInspectionUrl(pageUrl) ? pageUrl : "unknown-page";
+  const safeTabId =
+    typeof tabId === "number" && Number.isSafeInteger(tabId) && tabId >= 0 ? tabId : null;
   return {
     kind: "webpage_image_handoff",
     srcUrl,
     pageUrl: safePage,
-    tabId: typeof tabId === "number" ? tabId : null,
+    tabId: safeTabId,
     createdAtIso: new Date().toISOString(),
     sourceVerifiedOffline: false,
     authorizedNetworkFetch: false,
