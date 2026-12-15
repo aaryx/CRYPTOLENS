@@ -1,4 +1,5 @@
 use crate::error::EngineError;
+use crate::report::is_reparse_or_symlink;
 use cryptolens_policy::{TrustPolicyConfig, TrustProfile};
 use cryptolens_types::sha256_prefixed;
 use serde::{Deserialize, Serialize};
@@ -13,21 +14,6 @@ use std::time::{SystemTime, UNIX_EPOCH};
 
 pub const MAX_MODEL_FILE_BYTES: u64 = 512 * 1024 * 1024;
 static MODEL_TMP_SEQ: AtomicU64 = AtomicU64::new(0);
-
-fn is_reparse_or_symlink(meta: &std::fs::Metadata) -> bool {
-    if meta.file_type().is_symlink() {
-        return true;
-    }
-    #[cfg(windows)]
-    {
-        use std::os::windows::fs::MetadataExt;
-        const FILE_ATTRIBUTE_REPARSE_POINT: u32 = 0x0400;
-        if (meta.file_attributes() & FILE_ATTRIBUTE_REPARSE_POINT) != 0 {
-            return true;
-        }
-    }
-    false
-}
 
 struct ModelTempGuard {
     path: Option<PathBuf>,

@@ -1,6 +1,7 @@
 use crate::error::EngineError;
 use crate::report::{
-    validate_bundle_rel_path, write_evidence_bundle, EvidenceBundleManifest, UnifiedAuditReport,
+    is_reparse_or_symlink, validate_bundle_rel_path, write_evidence_bundle, EvidenceBundleManifest,
+    UnifiedAuditReport,
 };
 use crate::verify::{verify_media_contract, CancellationToken, NullProgressSink, VerifyOptions};
 use cryptolens_provenance::{
@@ -26,21 +27,6 @@ use zeroize::Zeroizing;
 pub const MAX_CREDENTIAL_CERT_BYTES: usize = 512 * 1024;
 pub const MAX_CREDENTIAL_KEY_BYTES: usize = 256 * 1024;
 static TEMP_SEQ: AtomicU64 = AtomicU64::new(0);
-
-fn is_reparse_or_symlink(meta: &std::fs::Metadata) -> bool {
-    if meta.file_type().is_symlink() {
-        return true;
-    }
-    #[cfg(windows)]
-    {
-        use std::os::windows::fs::MetadataExt;
-        const FILE_ATTRIBUTE_REPARSE_POINT: u32 = 0x0400;
-        if (meta.file_attributes() & FILE_ATTRIBUTE_REPARSE_POINT) != 0 {
-            return true;
-        }
-    }
-    false
-}
 
 struct TempFileGuard {
     path: Option<PathBuf>,
