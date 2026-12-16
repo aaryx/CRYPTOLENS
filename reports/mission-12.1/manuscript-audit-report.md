@@ -3,7 +3,7 @@
 - **Target Release**: `v0.3.0-preview` (`RESEARCH_PREVIEW_READY_WITH_DISCLOSED_LIMITATIONS`)
 - **Base Verified Commit**: `f3148a49cee449fc8435ecd4fe7622ef3966d798` (Mission 12 `ATLAS` closure)
 - **Audited Deliverables**:
-  - [research/paper/main.tex](../../research/paper/main.tex) and [research/paper/main.pdf](../../research/paper/main.pdf) (`10` pages, `365.38 KiB`, compiled cleanly via `Tectonic 0.17.0`)
+  - [research/paper/main.tex](../../research/paper/main.tex) and [research/paper/main.pdf](../../research/paper/main.pdf) (`10` pages, `365.43 KiB`, compiled cleanly via `Tectonic 0.17.0`)
   - [research/paper/supplementary-material.tex](../../research/paper/supplementary-material.tex) and [research/paper/supplementary-material.pdf](../../research/paper/supplementary-material.pdf) (`2` pages, `77.65 KiB`, compiled cleanly via `Tectonic 0.17.0`)
   - [research/paper/references.bib](../../research/paper/references.bib) (`37` live-verified bibliographic entries)
   - [research/paper/tables_generated.tex](../../research/paper/tables_generated.tex) and [research/paper/claim-evidence-map.md](../../research/paper/claim-evidence-map.md)

@@ -88,12 +88,12 @@ Following strict pre-registration (\texttt{M06-T15}, protocol hash locked before
 
 \input{tables_generated}
 
-\begin{figure}[t]
+\begin{figure*}[t]
 \centering
-\includegraphics[width=\columnwidth]{../figures/fig2_mvr_matched_coverage.pdf}
+\includegraphics[width=0.86\textwidth]{../figures/fig2_mvr_matched_coverage.pdf}
 \caption{Post-hoc matched-coverage ($n=945$ exact identical covered slice) vs.\ full-cohort ($N=1,020$ assets, $170$ clusters) Major Violation Rate on frozen Mission~07 sealed predictions, with 95\% cluster bootstrap intervals.}
 \label{fig:mvr_matched}
-\end{figure}
+\end{figure*}
 
 \begin{figure*}[t]
 \centering
@@ -141,18 +141,18 @@ Table~\ref{tab:perf_win32} and Figure~\ref{fig:perf_mem} summarize instrumented 
 \begin{figure*}[t]
 \centering
 \includegraphics[width=0.94\textwidth]{../figures/fig6_latency_and_memory.pdf}
-\caption{Offline Win32 execution performance (\texttt{M12-T23}): (a) Cold/median/p95 CPU latency across CLI and Python ONNX stages; (b) OS working-set / *peak footprint via \texttt{GetProcessMemoryInfo} confirming post-\texttt{unload\_all()} reclamation.}
+\caption{Offline Win32 execution performance (\texttt{M12-T23}): (a) Cold/median/p95 CPU latency across CLI and Python ONNX stages; (b) OS working-set (bars 1, 2, 4) and peak working-set (bar 3, marked \texttt{*}) via \texttt{GetProcessMemoryInfo} confirming post-\texttt{unload\_all()} reclamation.}
 \label{fig:perf_mem}
 \end{figure*}
 
 Across software security and compact-model engineering gates (\texttt{BASTION} / \texttt{ATLAS}):
 \begin{itemize}
-    \item \textbf{Compact Permissive Localizer Audit (\texttt{M12-T18}):} Upstream inspection confirms no off-the-shelf permissive pixel tamper localizer weighs $<50$\,MB (\texttt{RelayFormer} Apache-2.0 checkpoints measure $1,051.5$\,MiB [$1.10$\,GB] each; \texttt{SAFIRE} CC-BY-4.0 ONNX totals $370.72$\,MiB with $\sim 3.70$\,GB peak RAM; \texttt{TruFor} $262.93$\,MiB is strictly Non-Commercial), establishing open-source built-in localization necessity for \texttt{classical\_ela\_noise\_v1}.
+    \item \textbf{Compact Permissive Localizer Audit (\texttt{M12-T18}):} Upstream inspection confirms no off-the-shelf permissive pixel tamper localizer weighs $<47.7$\,MiB ($50$\,MB) (\texttt{RelayFormer} Apache-2.0 checkpoints measure $1,051.55$\,MiB [$1.03$\,GiB] each; \texttt{SAFIRE} CC-BY-4.0 ONNX totals $370.72$\,MiB with $\sim 3.61$\,GiB [$3,696.26$\,MiB] peak RAM; \texttt{TruFor} $262.93$\,MiB is strictly Non-Commercial), establishing open-source built-in localization necessity for \texttt{classical\_ela\_noise\_v1}.
     \item \textbf{Supply-Chain \& Hardware Non-Claims:} Observed offline containment holds inside MV3 Chromium E2E runs ($48.46$\,MiB unpacked, \texttt{["activeTab","contextMenus","storage"]}, 9 \texttt{libFuzzer} targets, \texttt{12/12} BASTION mutants killed). Simultaneously, CRYPTOLENS retains three transitive \texttt{c2pa 0.92.5} RustSec advisories unsuppressed (\texttt{RUSTSEC-2023-0071} \texttt{rsa 0.9.10}, \texttt{RUSTSEC-2026-0543} \texttt{chrono}, \texttt{RUSTSEC-2024-0370} \texttt{proc-macro-error}), preserves host Chrome hardware WebGPU as \textbf{\texttt{BLOCKED / NOT\_VERIFIED}} (\texttt{requestAdapter()} returned \texttt{null}; WARP/SwiftShader spoofers rejected), and states explicitly that no independent third-party cryptographic audit has occurred.
 \end{itemize}
 
 \section{Conclusion}
-CRYPTOLENS demonstrates that explicit layer separation, DAG corroboration de-duplication, Belnap contradiction handling, and non-masking policy abstention substantially lower safety-critical provenance errors without falsely accusing unsigned photography, while preserving negative and null findings transparently. Future work targets upstream migration off legacy \texttt{rsa} crates, interactive OS keychain passphrase UX, validated consumer WebGPU compute shaders, distilled $<50$\,MB permissive visual localizers, and formal third-party security review.
+CRYPTOLENS demonstrates that explicit layer separation, DAG corroboration de-duplication, Belnap contradiction handling, and non-masking policy abstention substantially lower safety-critical provenance errors without falsely accusing unsigned photography, while preserving negative and null findings transparently. Future work targets upstream migration off legacy \texttt{rsa} crates, interactive OS keychain passphrase UX, validated consumer WebGPU compute shaders, distilled $<47.7$\,MiB ($50$\,MB) permissive visual localizers, and formal third-party security review.
 
 \paragraph{Reproducibility \& Data Governance.} Raw external benchmarks (\texttt{CocoGlide}, \texttt{c2pa-rs}, Wikimedia CC0 MP4s) and non-commercial model weights remain excluded from Git. Running \texttt{scripts/reproduce\_mission12\_clean.py} in an isolated temporary workspace validates all 16 Draft 2020-12 schemas, verifies immutable M07/M09 SHA-256 locks, re-derives the M12 matched-coverage reanalysis from sealed predictions (\texttt{m07\_cohort\_ground\_truth.json}), and in \texttt{--mode full} executes the release CLI \texttt{capabilities} check; full binary compilation, test suites, figure/table regeneration, and external neural/video detector runs (\texttt{E1}--\texttt{E4}) execute via dedicated repository scripts documented in \texttt{research/artifact/README.md}.
 

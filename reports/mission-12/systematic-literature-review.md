@@ -38,6 +38,6 @@
 ---
 
 ## 2. Explicit Literature Gaps Identified (`M12-T04`)
-1. **Fragmentation Across Four Verification Planes:** Cryptographic provenance (`C2PA`), selective spatial proofs, proactive watermarking (`TrustMark`/`VideoSeal`), and passive pixel/temporal forensics (`TruFor`/`SAFIRE`/optical flow) are almost exclusively studied in isolated silos.
+1. **Fragmentation Across Four Technical Evidence Sources:** Cryptographic provenance (`C2PA`), selective spatial proofs, proactive watermarking (`TrustMark`/`VideoSeal`), and passive pixel/temporal forensics (`TruFor`/`SAFIRE`/optical flow) are almost exclusively studied in isolated silos.
 2. **Score-Dilution & Blind-Trust Failures:** Scalar weighted averaging or naive rules allow unverified/laundered C2PA claims to override conflicting watermarks/spatial mismatches, or conversely penalize unsigned legacy media as manipulated.
 3. **Lack of Cross-Language Verifiable Privacy & License Isolation:** Few systems enforce zero-network verification, strict permissive-vs-research license isolation, and byte-exact Python/Rust/WASM differential policy parity under memory bounds (`<= 8 GB`).

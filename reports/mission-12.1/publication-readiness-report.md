@@ -1,7 +1,7 @@
 # CRYPTOLENS — Final Publication Readiness Report (`Mission 12.1: SCRIPTOR`)
 
 - **Product Version & Release Classification**: `v0.3.0-preview` (`RESEARCH_PREVIEW_READY_WITH_DISCLOSED_LIMITATIONS`)
-- **Compiled Manuscript**: [research/paper/main.pdf](../../research/paper/main.pdf) (`10` pages, `365.38 KiB`, `Tectonic 0.17.0`, `0` undefined refs/citations, `0` overfull boxes)
+- **Compiled Manuscript**: [research/paper/main.pdf](../../research/paper/main.pdf) (`10` pages, `365.43 KiB`, `Tectonic 0.17.0`, `0` undefined refs/citations, `0` overfull boxes)
 - **Compiled Supplement**: [research/paper/supplementary-material.pdf](../../research/paper/supplementary-material.pdf) (`2` pages, `77.65 KiB`, `Tectonic 0.17.0`, `0` undefined refs/citations, `0` overfull boxes)
 - **Author Confirmation Gate**: [research/paper/author-review-checklist.md](../../research/paper/author-review-checklist.md) (`11` explicit human sign-off items; zero fabricated metadata)
 - **External Submission Posture**: **NOT SUBMITTED** to arXiv, any conference, or any journal; **NO** package registry, browser store, or stable `v1.0` publication initiated.

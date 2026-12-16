@@ -44,8 +44,8 @@
       "main_pdf": {
         "path": "research/paper/main.pdf",
         "pages": 10,
-        "bytes": 374152,
-        "kib": 365.38,
+        "bytes": 374200,
+        "kib": 365.43,
         "compiler": "Tectonic 0.17.0",
         "undefined_refs_or_citations": 0,
         "overfull_boxes": 0

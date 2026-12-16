@@ -189,7 +189,7 @@ flowchart TD
     DAG --> BEL["Belnap 4-Valued Per-Predicate Evaluation (SUPPORTED / OPPOSED / BOTH / NEITHER)"]
     BEL --> TAX["Evaluate Conflict Rules CF-01..CF-09 + Trust Violation Rules"]
     TAX --> HARD{"Hard Provenance / Spatial / Trust Violation?"}
-    HARD -- "Yes" --> VIOL["Preserve Explicit Violation (`SPATIAL_VIOLATION`, `INVALID_PROVENANCE`, `UNTRUSTED_SIGNER`)"]
+    HARD -- "Yes" --> VIOL["Preserve Explicit Violation (`SPATIAL_INTEGRITY_VIOLATION`, `INVALID_PROVENANCE`, `UNTRUSTED_SIGNER`)"]
     HARD -- "No + Degraded / Contradicted / Skipped" --> ABST["Explicit `ABSTAIN` or `NEEDS_REVIEW` (Never Conceal Missing Evidence)"]
     HARD -- "No + Consistent Corroboration" --> VER["Emit `VERIFIED_PROVENANCE` or `LOW_ANOMALY_NO_PROVENANCE`"]
 ```

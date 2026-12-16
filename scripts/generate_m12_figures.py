@@ -88,7 +88,7 @@ def make_fig1_architecture() -> None:
         arrow(47.3, y_t, 52.6, 23.0)
 
     # Column 4: Two outputs (Non-masking Safe Invariant)
-    box(79.5, 26.5, 19.0, 12.0, "Detected Hard Violations", "INVALID_PROVENANCE\nSPATIAL_VIOLATION / CF-01\nPolicy P(ABSTAIN|det.)=0", "#FDE0DC", OI_VERMILION)
+    box(79.5, 26.5, 19.0, 12.0, "Detected Hard Violations", "INVALID_PROVENANCE\nSPATIAL_INTEGRITY_VIOLATION\nPolicy P(ABSTAIN|det.)=0", "#FDE0DC", OI_VERMILION)
     box(79.5, 7.5, 19.0, 12.0, "Uncertainty Preserved", "ABSENT != TAMPERED\nABSTAIN (<64px / degraded)\ncalibrated_video_score: null", "#E8F5E9", OI_GREEN)
     arrow(74.3, 25.5, 79.1, 32.5)
     arrow(74.3, 20.5, 79.1, 13.5)

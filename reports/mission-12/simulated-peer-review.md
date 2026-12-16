@@ -2,7 +2,7 @@
 
 > **CRITICAL TRANSPARENCY NOTICE**: This document is a **simulated internal structured peer-review exercise** conducted during Mission 12 using the `peer-review` and `scientific-critical-thinking` protocols. It is **not** an external blind conference/journal review (`[PROPOSAL / INTERNAL CRITIQUE]`).
 
-- **Manuscript Audited**: [main.tex](file:///d:/Project/CRYPTOLENS/research/paper/main.tex) (`main.pdf`, 9 pages) & [supplementary-material.tex](file:///d:/Project/CRYPTOLENS/research/paper/supplementary-material.tex) (`supplementary-material.pdf`, 2 pages)
+- **Manuscript Audited**: [main.tex](file:///d:/Project/CRYPTOLENS/research/paper/main.tex) (`main.pdf`, 10 pages) & [supplementary-material.tex](file:///d:/Project/CRYPTOLENS/research/paper/supplementary-material.tex) (`supplementary-material.pdf`, 2 pages)
 - **Claim Ledger Cross-Check**: [claim-evidence-map.md](file:///d:/Project/CRYPTOLENS/research/paper/claim-evidence-map.md)
 
 ---
@@ -48,7 +48,7 @@
 
 - **Summary Recommendation**: *Accept.*
 - **Strengths**:
-  1. Pre-registered Holm–Bonferroni family ($m=5$), explicit distinction between Misleading Verdict Rate (`MVR_primary`) vs `MVR_strict`, cluster bootstrap over `170` natural sources, and full reconciliation of historical M07 SHA lock / M09 LF-CRLF normalization without altering conclusions.
-  2. Exact BibTeX/metadata verification (no phantom papers; `Trattner2026ICWSM` Crossref DOI verified), clean BibTeX/Tectonic compilation (`0` overfull boxes, `0` undefined refs/citations), and standalone `reproduce_mission12_clean.py`.
+  1. Pre-registered Holm–Bonferroni family ($m=5$), explicit distinction between Major Violation Rate (`MVR_major_full`, formerly Misleading Verdict Rate in M01) vs selective risk, cluster bootstrap over `170` natural sources, and full reconciliation of historical M07 SHA lock / M09 LF-CRLF normalization without altering conclusions.
+  2. Exact BibTeX/metadata verification (no phantom papers; `ICWSM2026C2PATrust` Crossref DOI verified), clean BibTeX/Tectonic compilation (`0` overfull boxes, `0` undefined refs/citations), and standalone `reproduce_mission12_clean.py`.
 - **Critiques & Actionable Revisions Required**:
   - *(Resolved-D1)* Initial LaTeX pass left one orphan citation alias (`ICWSM2026C2PATrust`) rendering `[31? ]` on PDF page 2, unescaped `&` characters in BibTeX notes, and two overfull tables. *(All resolved cleanly; PDF re-read page-by-page to verify.)*
