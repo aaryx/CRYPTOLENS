@@ -7,29 +7,29 @@
 \usepackage{xurl}
 \usepackage[numbers,sort&compress]{natbib}
 
-\title{Supplementary Material: CRYPTOLENS Hybrid Provenance Verification and Tamper Localization (Mission 12: ATLAS)}
+\title{Supplementary Material: CRYPTOLENS Hybrid Provenance Verification and Tamper Localization (Mission 12.1: SCRIPTOR)}
 \author{Aaryan Singh\footnote{Lead Researcher (\texttt{@aaryx}); institutional affiliation and ORCID: [AUTHOR CONFIRMATION REQUIRED].}}
 \date{December 2026}
 
 \begin{document}
 \maketitle
 
-\section{Formal Belnap Four-Valued and Conflict-Rule Specification}
+\section{Architecture Hierarchy, Belnap Claim Logic, and Conflict Rules}
 \label{app:belnap}
-Each verification plane outputs typed evidence atoms classified into seven categories: \texttt{CRYPTOGRAPHIC\_FACT}, \texttt{TRUST\_POLICY\_OBSERVATION}, \texttt{SIGNER\_ASSERTION}, \texttt{SPATIAL\_INTEGRITY\_PROOF}, \texttt{WATERMARK\_OUTPUT}, \texttt{PASSIVE\_FORENSIC\_PREDICTION}, and \texttt{OPERATIONAL\_STATE}. Before fusion, corroboration links traverse a cycle-bounded directed acyclic graph ($\le 64$ nodes and $\le 64$ edges) preventing shared-anchor double counting when a watermark soft-binding resolves to the same embedded C2PA manifest.
+Each of the four technical evidence subsystems (C2PA provenance and offline PKI, RFC~9162 spatial/temporal Merkle proofs, TrustMark~Q soft-binding watermarking, and passive CV/video forensics) emits typed evidence atoms belonging to seven implemented \texttt{EvidenceClass} categories: \texttt{CRYPTOGRAPHIC\_FACT}, \texttt{TRUST\_POLICY\_OBSERVATION}, \texttt{SIGNER\_ASSERTION}, \texttt{SPATIAL\_INTEGRITY\_PROOF}, \texttt{WATERMARK\_OUTPUT}, \texttt{PASSIVE\_FORENSIC\_PREDICTION}, and \texttt{OPERATIONAL\_STATE}. Before fusion, dependency links traverse a cycle-bounded directed acyclic graph ($\le 256$ nodes, $\le 512$ edges, depth $\le 32$), collapsing redundant shared-ancestor links (such as a watermark record pointing to an already-verified C2PA manifest).
 
-Claim-level truth status takes values in Belnap's four-valued logic $\mathcal{B}_4 = \{\texttt{SUPPORTED}, \texttt{OPPOSED}, \texttt{BOTH}, \texttt{NEITHER}\}$~\cite{Belnap1977FourValued}:
+Across ten typed \texttt{Predicate} propositions, claim-level truth status takes values in Belnap's four-valued state space \texttt{BelnapState} = \{\texttt{SUPPORTED\_ONLY}, \texttt{OPPOSED\_ONLY}, \texttt{BOTH\_SUPPORTED\_AND\_OPPOSED}, \texttt{NEITHER}\}~\cite{Belnap1977FourValued}:
 \begin{itemize}
-    \item \textbf{Cryptographic Dominance Invariant:} Any verified violation on \texttt{CRYPTOGRAPHIC\_FACT} or \texttt{SPATIAL\_INTEGRITY\_PROOF} forces preservation of the integrity failure regardless of passive benign predictions ($P(\texttt{ABSTAIN} \mid \text{hard violation}) = 0$ over detected cryptographic bindings).
-    \item \textbf{Conflict Taxonomy (\texttt{CF-01}--\texttt{CF-09} \& \texttt{VCF-01}--\texttt{VCF-05}):} \texttt{CF-01} flags valid cryptographic provenance contradicting AI/passive anomaly or watermark indicators (\emph{Integrity Clash}); \texttt{CF-05}/\texttt{CF-07} flags watermark locator mismatches against active asset or C2PA claims; \texttt{VCF-05} records bounded video frame coverage with \texttt{UNKNOWN\_UNSAMPLED} intervals and sets \texttt{calibrated\_video\_score = null}.
+    \item \textbf{Policy Dominance Invariant over Detected Violations:} Any hard violation already detected by the C2PA/Merkle verifiers (\texttt{CRYPTOGRAPHIC\_FACT} or \texttt{SPATIAL\_INTEGRITY\_PROOF}) forces preservation of the integrity failure regardless of passive benign predictions ($P(\texttt{ABSTAIN} \mid \text{detected hard violation}) = 0$). This is a formal policy-layer invariant once detected and does not imply parser-level completeness against unobserved container stripping or corruption.
+    \item \textbf{Conflict Taxonomy (\texttt{CF-01}--\texttt{CF-09} \& \texttt{VCF-01}, \texttt{VCF-02}, \texttt{VCF-04}, \texttt{VCF-05}):} \texttt{CF-01} flags valid cryptographic provenance contradicting AI/passive anomaly or watermark indicators (\emph{Integrity Clash}); \texttt{CF-05}/\texttt{CF-07} flags watermark locator mismatches against active asset or C2PA claims; \texttt{VCF-05} records bounded video frame coverage with \texttt{UNKNOWN\_UNSAMPLED} intervals and sets \texttt{calibrated\_video\_score = null}.
 \end{itemize}
 
-\section{Full External C2PA Interoperability Matrix (\texttt{M12-E1})}
-Table~\ref{tab:supp_c2pa} summarizes CRYPTOLENS CLI (\texttt{v0.3.0-preview}, strict offline mode without custom test anchors) across all 40 official fixtures from \texttt{contentauth/c2pa-rs/sdk/tests/fixtures}~\cite{C2PASpec22}.
+\section{Behavioral C2PA Interoperability Matrix Across 40 Fixtures (\texttt{M12-E1})}
+Table~\ref{tab:supp_c2pa} summarizes CRYPTOLENS CLI (\texttt{v0.3.0-preview}, strict \texttt{offline\_strict} mode without custom test anchors) across all 40 official fixture inputs from \texttt{contentauth/c2pa-rs/sdk/tests/fixtures} (25 JPG, 4 PNG, 5 WebP, 6 MP4)~\cite{C2PASpec22}. This characterizes regression behavior across external test assets rather than formal C2PA conformance certification.
 
 \begin{table*}[t]
 \centering
-\caption{External C2PA Interoperability Results Across All 40 Official \texttt{c2pa-rs} Fixtures (\texttt{offline\_strict}).}
+\caption{Behavioral Outcomes Across 40 Official \texttt{c2pa-rs} Test Fixture Inputs (\texttt{offline\_strict}, Not Formal C2PA Conformance Certification).}
 \label{tab:supp_c2pa}
 \scriptsize
 \begin{tabular}{@{}lrl@{}}
@@ -42,16 +42,16 @@ Table~\ref{tab:supp_c2pa} summarizes CRYPTOLENS CLI (\texttt{v0.3.0-preview}, st
 Unsupported / Polyglot (\texttt{exit=3}) & 10 & 5 \texttt{.webp}, \texttt{polyglot\_signed.jpg}, \texttt{dashinit.mp4}, 3 non-H264 \texttt{.mp4} \\
 Resource Limit Bomb Guard (\texttt{exit=5}) & 2 & \texttt{nested\_moov\_1000.mp4}, \texttt{BigBuckBunny\_320x180.mp4} \\
 \midrule
-\textbf{Total Official Fixtures Tested} & \textbf{40} & Zero unexpected panics or network leaks \\
+\textbf{Total Official Fixture Inputs Evaluated} & \textbf{40} & Zero unexpected panics; zero remote network calls observed under \texttt{offline\_strict} \\
 \bottomrule
 \end{tabular}
 \end{table*}
 
-\section{M07 Residual Error Taxonomy (\texttt{N=1,020})}
-Across 1,020 natural-cohort assets (\texttt{N=170} source clusters), \texttt{cryptolens\_v2\_nexus\_abstain} emitted 75 abstentions (58 malformed/\texttt{S5}, 17 degraded unsigned/\texttt{S2}), 38 non-abstained selective errors (34 blurred/stripped \texttt{S3} low-anomaly misses, 2 \texttt{S5} fixed-offset \texttt{APP11} JUMBF header erasures, 2 \texttt{S4} textured TrustMark margin attenuations), and 0 benign false positives on covered authentic imagery (\texttt{FPR = 0.0000}).
+\section{M07 Residual Error Taxonomy ($N=1,020$ Natural Cohort / $n=945$ Covered Slice)}
+Across 1,020 natural-cohort assets ($N=170$ source clusters), \texttt{cryptolens\_v2\_nexus\_abstain} emitted 75 abstentions (58 malformed/\texttt{S5}, 17 degraded unsigned/\texttt{S2}), leaving $n=945$ covered predictions ($92.65\%$ coverage). Among non-abstained covered assets, 38 covered selective errors occurred (34 non-major blurred/stripped \texttt{S3} low-anomaly misses, 2 \texttt{S5} fixed-offset \texttt{APP11} JUMBF marker erasures, and 2 \texttt{S4} textured TrustMark margin attenuations), yielding a covered selective risk of $38/945 = 0.0402$ and a matched-coverage MVR of $4/945 = 0.0042$. Including one \texttt{S5} item (\texttt{m07\_src\_076\_S5}) whose decision was \texttt{ABSTAIN} yet was scored as a full-cohort safety miss yields full-cohort MVR $5/1,020 = 0.0049$. Covered benign authentic false positives remained $0/170$ clusters ($0/493$ covered benign items; observed $\text{FPR} = 0.0000$, exact 95\% Clopper--Pearson CI $[0.0000, 0.0215]$).
 
 \section{Supply-Chain, Model Lock \& Reproducibility Governance}
-All neural artifacts verify SHA-256 digests against \texttt{models/model-lock.json} prior to execution; non-commercial \texttt{TruFor} weights remain strictly isolated from OSS bundles (\texttt{RESEARCH\_ONLY\_EXCLUDED\_FROM\_OSS\_CORE}). Unresolved transitive RustSec advisories (\texttt{RUSTSEC-2023-0071}, \texttt{RUSTSEC-2026-0543}, \texttt{RUSTSEC-2024-0370}) remain intentionally unsuppressed in \texttt{deny.toml} and CI. Clean-workspace reproduction executes end-to-end via \texttt{scripts/reproduce\_mission12\_clean.py}.
+All neural artifacts verify SHA-256 digests against \texttt{models/model-lock.json} prior to execution; non-commercial \texttt{TruFor} weights remain strictly isolated from OSS bundles (\texttt{RESEARCH\_ONLY\_EXCLUDED\_FROM\_OSS\_CORE}). Unresolved transitive RustSec advisories (\texttt{RUSTSEC-2023-0071}, \texttt{RUSTSEC-2026-0543}, \texttt{RUSTSEC-2024-0370}) remain intentionally unsuppressed in \texttt{deny.toml} and CI. Clean-workspace metadata/lock checks and M12 sealed-prediction reanalysis run via \texttt{scripts/reproduce\_mission12\_clean.py}; full binary builds, external dataset downloads, and detector benchmarks run via their dedicated scripts documented in \texttt{research/artifact/README.md}.
 
 \bibliographystyle{plainnat}
 \bibliography{references}

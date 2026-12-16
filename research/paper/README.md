@@ -2,8 +2,9 @@
 
 - **`main.tex`**: Full publication-quality academic manuscript (*CRYPTOLENS: Privacy-Preserving Conflict-Aware Media Provenance Verification and Tamper Localization*) aligned 1:1 with [`reports/mission-12/claim-evidence-ledger.json`](../../reports/mission-12/claim-evidence-ledger.json).
 - **`supplementary-material.tex`**: Extended formal Belnap transition rules, all 40 official `c2pa-rs` interoperability rows, full M07/M12 confusion & error matrices, and artifact checklists.
-- **`references.bib`**: `69` verified BibTeX references cross-checked against arXiv API, Crossref DOI, and official C2PA specifications.
+- **`references.bib`**: `37` live-verified primary BibTeX references (`arXiv` API, `Crossref` DOI, `IETF`, and `C2PA v2.2`) directly cited in `main.tex` / `supplementary-material.tex`.
 - **`claim-evidence-map.md`**: Per-claim mapping tying every numeric table, CI, $p$-value, and limitation in `main.tex` directly to repository data artifacts.
+- **`author-review-checklist.md`**: Explicit 11-gate author confirmation, declaration, ORCID, funding, COI, AI-disclosure, and human sign-off ledger (`M12.1-T12`).
 
 ## Compilation Instructions
 
