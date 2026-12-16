@@ -16,7 +16,7 @@
       "task": "T03",
       "category": "Architecture Terminology",
       "before": "Conflicting references to four-plane, six-plane, and seven-plane architecture; stale DAG bound <=64 nodes/edges; generic VCF-01..VCF-05 range; conflation of scene truthfulness with technical planes.",
-      "after": "Unified 5-layer conceptual hierarchy matching code: 6 verification dimensions (5 automated technical + non-automatable scene truthfulness), 4 technical evidence sources, 7 EvidenceClass categories, 4-valued BelnapState across 10 Predicates with DAG <=256 nodes / <=512 edges / depth <=32, and CF-01..CF-09 + VCF-01, VCF-02, VCF-04, VCF-05.",
+      "after": "Unified 5-layer conceptual hierarchy matching code: 6 verification dimensions (5 automated technical + non-automatable scene truthfulness), 4 technical evidence sources, 7 EvidenceClass categories, 4-valued BelnapState across 10 Predicates with DAG <=256 nodes / <=512 edges / depth <=32, and CF-01..CF-09 + VCF-01, VCF-02, VCF-04, VCF-05; fixed residual 'Verification Planes' in systematic-literature-review.md and aligned SPATIAL_INTEGRITY_VIOLATION in fig1 and README.md.",
       "evidence_source": "crates/cryptolens-policy/src/fusion_v2.rs; crates/cryptolens-policy/src/dependency_graph.rs; src/cryptolens_ref/video/fusion_video.py"
     },
     {
@@ -56,7 +56,7 @@
       "task": "T08",
       "category": "Bibliography, Prose & Unit Consistency",
       "before": "Orphan ICWSM2026C2PATrust citation mismatch; 32 uncited entries; incomplete author lists in Lin2014COCO (8 vs 10), Ma2024IMDLBenCo (10 vs 11), Nemecek2026AuthenticatedContradictions (3 vs 4), Ziglio2026PartialC2PA (3 vs 6); dense numerical abstract; mixed MB/MiB model units.",
-      "after": "All 37 cited BibTeX entries live-verified against arXiv and Crossref APIs with complete author lists; dense abstract streamlined for readability; model footprints standardized in MiB (TruFor 262.93 MiB, SAFIRE 370.72 MiB, RelayFormer 1,051.5 MiB).",
+      "after": "All 37 cited BibTeX entries live-verified against arXiv and Crossref APIs with complete author lists; dense abstract streamlined for readability; model/memory footprints standardized in IEC binary units (TruFor 262.93 MiB, SAFIRE 370.72 MiB / ~3.61 GiB [3,696.26 MiB] peak, RelayFormer 1,051.55 MiB [1.03 GiB]); simulated-peer-review.md and research/paper/README.md aligned.",
       "evidence_source": "research/paper/references.bib; research/paper/main.tex; models/model-lock.json"
     },
     {
@@ -64,7 +64,7 @@
       "task": "T09,T10,T11",
       "category": "Figures, Reproduction Scope & Compiled PDFs",
       "before": "Stale figures, stale tables_generated.tex, stale PDFs (9 pp.), stale submission-readiness-checklist.md ('PENDING Phase L'), and imprecise reproduction scope descriptions.",
-      "after": "Regenerated all 6 figures and tables_generated.tex; compiled main.pdf (10 pp., 365.38 KiB) and supplementary-material.pdf (2 pp., 77.65 KiB) via Tectonic 0.17.0 with 0 undefined citations/refs and 0 overfull boxes; visually inspected every PDF page and PNG figure; documented exact smoke vs full scope of reproduce_mission12_clean.py; updated submission-readiness-checklist.md and CHECKSUMS.sha256 (77 entries).",
+      "after": "Regenerated all 6 figures and tables_generated.tex (with Figure 2 promoted to full-width figure* and Figure 6 peak marker clarified); compiled main.pdf (10 pp., 365.43 KiB / 374,200 B) and supplementary-material.pdf (2 pp., 77.65 KiB / 79,509 B) via Tectonic 0.17.0 with 0 undefined citations/refs and 0 overfull boxes; visually inspected every PDF page and PNG figure; documented exact smoke vs full scope of reproduce_mission12_clean.py; updated submission-readiness-checklist.md and CHECKSUMS.sha256 (77 entries).",
       "evidence_source": "research/paper/main.pdf; research/paper/supplementary-material.pdf; research/artifact/README.md; research/artifact/CHECKSUMS.sha256"
     },
     {

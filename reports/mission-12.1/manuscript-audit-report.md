@@ -3,8 +3,8 @@
 - **Target Release**: `v0.3.0-preview` (`RESEARCH_PREVIEW_READY_WITH_DISCLOSED_LIMITATIONS`)
 - **Base Verified Commit**: `f3148a49cee449fc8435ecd4fe7622ef3966d798` (Mission 12 `ATLAS` closure)
 - **Audited Deliverables**:
-  - [research/paper/main.tex](../../research/paper/main.tex) and [research/paper/main.pdf](../../research/paper/main.pdf) (`10` pages, `365.43 KiB`, compiled cleanly via `Tectonic 0.17.0`)
-  - [research/paper/supplementary-material.tex](../../research/paper/supplementary-material.tex) and [research/paper/supplementary-material.pdf](../../research/paper/supplementary-material.pdf) (`2` pages, `77.65 KiB`, compiled cleanly via `Tectonic 0.17.0`)
+  - [research/paper/main.tex](../../research/paper/main.tex) and [research/paper/main.pdf](../../research/paper/main.pdf) (`10` pages, `365.43 KiB` / `374,200` B, compiled cleanly via `Tectonic 0.17.0`)
+  - [research/paper/supplementary-material.tex](../../research/paper/supplementary-material.tex) and [research/paper/supplementary-material.pdf](../../research/paper/supplementary-material.pdf) (`2` pages, `77.65 KiB` / `79,509` B, compiled cleanly via `Tectonic 0.17.0`)
   - [research/paper/references.bib](../../research/paper/references.bib) (`37` live-verified bibliographic entries)
   - [research/paper/tables_generated.tex](../../research/paper/tables_generated.tex) and [research/paper/claim-evidence-map.md](../../research/paper/claim-evidence-map.md)
   - [research/paper/author-review-checklist.md](../../research/paper/author-review-checklist.md) (`11` author confirmation gates)
@@ -20,7 +20,7 @@
    - Disclosed the `SAFIRE` protocol deviation (`15` pairs / `30` images executed under `~18.51 s/image` CPU budget vs `20` pairs / `40` images originally planned in `mission-12-external-protocol.json`).
 
 2. **Architecture Conceptual Hierarchy (`T03`)**:
-   - Eliminated conflicting "four-plane", "six-plane", and "seven-plane" wording across the manuscript, figures, and reports.
+   - Eliminated conflicting "four-plane", "six-plane", and "seven-plane" wording across the manuscript, figures, and reports (including residual "Verification Planes" wording in [systematic-literature-review.md](../mission-12/systematic-literature-review.md)), and aligned Figure 1 (`fig1_architecture_overview`) + [README.md](../../README.md) verdict identifiers strictly to `SPATIAL_INTEGRITY_VIOLATION` in `crates/cryptolens-policy/src/fusion_v2.rs`.
    - Standardized the implemented 5-level hierarchy verified directly in `crates/cryptolens-policy/src/{fusion_v2.rs,dependency_graph.rs}` and `src/cryptolens_ref/video/fusion_video.py`:
      1. **6 Verification Dimensions**: `5` automated technical dimensions (signed-claim auth, cryptographic byte/tile/frame integrity, offline PKI trust policy, proactive soft-binding lookup, passive statistical localization) + `1` explicit non-automatable boundary (real-world scene truthfulness).
      2. **4 Technical Evidence Sources**: C2PA provenance/PKI, RFC 9162 spatial/temporal Merkle proofs, `TrustMark Q` watermarking, passive CV/video analyzers.
@@ -42,7 +42,7 @@
 
 5. **Bibliography, Figures, Reproducibility & Submission Gates (`T08`–`T13`)**:
    - Audited all `37` entries in `references.bib` live against arXiv API and Crossref API: fixed incomplete author lists in `Lin2014COCO` (`10` authors), `Ma2024IMDLBenCo` (`11` authors), `Nemecek2026AuthenticatedContradictions` (`4` authors), and `Ziglio2026PartialC2PA` (`6` authors), aligned `Zhu2025Mesorch` (`Jizhe Zhou`), fixed the `ICWSM2026C2PATrust` citation key mismatch (`[31? ]` resolved), and pruned unverified/uncited BibTeX clutter.
-   - Improved abstract readability by trimming dense inline CI/p-value clutter while keeping exact statistics in Section 4, Tables 2–4, and `claim-evidence-map.md`. Standardized binary `MiB`/`GiB` units for model sizes (`TruFor` `262.93 MiB`, `SAFIRE` `370.72 MiB`, `RelayFormer` `1,051.5 MiB`).
+   - Improved abstract readability by trimming dense inline CI/p-value clutter while keeping exact statistics in Section 4, Tables 2–4, and `claim-evidence-map.md`. Standardized binary IEC `MiB`/`GiB` units for model/memory footprints (`TruFor` `262.93 MiB`, `SAFIRE` `370.72 MiB` / `~3.61 GiB` [`3,696.26 MiB`] peak RAM, `RelayFormer` `1,051.55 MiB` [`1.03 GiB`], `<47.7 MiB` [`50 MB`] ceiling), promoted `Figure 2` to full-width `figure*` for label legibility, clarified the `*` peak-working-set marker in `Figure 6`, and aligned `simulated-peer-review.md` (`10` pp., `ICWSM2026C2PATrust`) and `research/paper/README.md`.
    - Regenerated all `6` figures (`research/figures/`) and `tables_generated.tex`, verified `reproduce_mission12_clean.py` in `--mode smoke` and `--mode full` (explicitly documenting what it reproduces vs full rebuilds/detector reruns in `research/artifact/README.md`), compiled and page-by-page visually inspected `main.pdf` (`10` pp.) and `supplementary-material.pdf` (`2` pp.), created [author-review-checklist.md](../../research/paper/author-review-checklist.md) with all unconfirmed fields explicitly pending, and retained all `3` RustSec advisories (`RUSTSEC-2023-0071`, `RUSTSEC-2026-0543`, `RUSTSEC-2024-0370`), `BLOCKED` hardware WebGPU, and `NOT_PERFORMED` external third-party audit transparently.
 
 ## 2. Confirmed Critical CI Defect Remediation (`2026-12-16`)

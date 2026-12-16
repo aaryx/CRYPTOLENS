@@ -78,18 +78,20 @@
     }
   },
   "remote_ci_verification": {
-    "status": "VERIFIED_ON_CA031C9A",
-    "validated_commit": "ca031c9a3856fbc8ddfbddedc8f87d2b1256bf61",
+    "status": "VERIFIED_ON_BD11894C",
+    "validated_commit": "bd11894c9004d66f4b4a243a562e3a52361bece5",
     "commits_pushed": [
       "5d170f70772b2920435cab6ebd1230f83f88f95b",
       "62523d27b63d58f709ba239abc8824c12a5368ce",
       "688574c8753f259f896b6ee553ca3537066dc593",
-      "ca031c9a3856fbc8ddfbddedc8f87d2b1256bf61"
+      "ca031c9a3856fbc8ddfbddedc8f87d2b1256bf61",
+      "d36ba8853586a5bd0ab45cf82b939047d5f445bd",
+      "bd11894c9004d66f4b4a243a562e3a52361bece5"
     ],
     "workflows": {
       "CI": {
-        "run_id": 49816942706,
-        "url": "https://github.com/aaryx/CRYPTOLENS/actions/runs/49816942706",
+        "run_id": 49823071763,
+        "url": "https://github.com/aaryx/CRYPTOLENS/actions/runs/49823071763",
         "conclusion": "success",
         "jobs": {
           "WASM Build, Parity & Browser Security (Ubuntu)": "success",
@@ -100,16 +102,16 @@
         }
       },
       "Reproducibility": {
-        "run_id": 49816942720,
-        "url": "https://github.com/aaryx/CRYPTOLENS/actions/runs/49816942720",
+        "run_id": 49823071703,
+        "url": "https://github.com/aaryx/CRYPTOLENS/actions/runs/49823071703",
         "conclusion": "success",
         "jobs": {
           "Deterministic Corpus, Model Lock & Doc Link Verification": "success"
         }
       },
       "Security": {
-        "run_id": 49816942708,
-        "url": "https://github.com/aaryx/CRYPTOLENS/actions/runs/49816942708",
+        "run_id": 49823071808,
+        "url": "https://github.com/aaryx/CRYPTOLENS/actions/runs/49823071808",
         "conclusion": "failure",
         "expected_policy_note": "Cargo Audit fails intentionally because RUSTSEC-2023-0071, RUSTSEC-2026-0543, and RUSTSEC-2024-0370 are kept unsuppressed.",
         "jobs": {
