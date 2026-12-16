@@ -54,7 +54,7 @@ def _ca_cert(cn: str, key, now):
         .public_key(key.public_key())
         .serial_number(x509.random_serial_number())
         .not_valid_before(now - dt.timedelta(days=1))
-        .not_valid_after(now + dt.timedelta(days=30))
+        .not_valid_after(now + dt.timedelta(days=3650))
         .add_extension(x509.BasicConstraints(ca=True, path_length=1), critical=True)
         .add_extension(x509.KeyUsage(
             digital_signature=True, key_cert_sign=True, crl_sign=True,
@@ -234,13 +234,13 @@ def main() -> None:
     anchor_pub_path = ANCHOR_DIR / "research_ca_public.crt"
     anchor_pub_path.write_text(res_ca_pem, encoding="utf-8")
 
-    valid_lk, valid_lc = _leaf_cert("valid.cryptolens.test", res_ca_key, res_ca_cert, now - dt.timedelta(hours=1), now + dt.timedelta(days=7))
+    valid_lk, valid_lc = _leaf_cert("valid.cryptolens.test", res_ca_key, res_ca_cert, now - dt.timedelta(hours=1), now + dt.timedelta(days=3650))
     valid_chain = _pem_cert(valid_lc) + res_ca_pem
     valid_key = _pem_key(valid_lk)
 
     rogue_ca_key = ec.generate_private_key(ec.SECP256R1())
     rogue_ca_cert = _ca_cert("rogue-untrusted.test", rogue_ca_key, now)
-    rogue_lk, rogue_lc = _leaf_cert("rogue-signer.test", rogue_ca_key, rogue_ca_cert, now - dt.timedelta(hours=1), now + dt.timedelta(days=7))
+    rogue_lk, rogue_lc = _leaf_cert("rogue-signer.test", rogue_ca_key, rogue_ca_cert, now - dt.timedelta(hours=1), now + dt.timedelta(days=3650))
     rogue_chain = _pem_cert(rogue_lc) + _pem_cert(rogue_ca_cert)
     rogue_key = _pem_key(rogue_lk)
 
@@ -251,25 +251,25 @@ def main() -> None:
 
     # Wrong EKU (TLS ServerAuth instead of EmailProtection / DocumentSigning)
     wrong_eku_lk, wrong_eku_lc = _leaf_cert(
-        "wrong-eku.test", res_ca_key, res_ca_cert, now - dt.timedelta(hours=1), now + dt.timedelta(days=7),
+        "wrong-eku.test", res_ca_key, res_ca_cert, now - dt.timedelta(hours=1), now + dt.timedelta(days=3650),
         eku_oids=(ExtendedKeyUsageOID.SERVER_AUTH,),
     )
     # Wrong KeyUsage (key_encipherment instead of digital_signature)
     wrong_ku_lk, wrong_ku_lc = _leaf_cert(
-        "wrong-ku.test", res_ca_key, res_ca_cert, now - dt.timedelta(hours=1), now + dt.timedelta(days=7),
+        "wrong-ku.test", res_ca_key, res_ca_cert, now - dt.timedelta(hours=1), now + dt.timedelta(days=3650),
         digital_signature=False,
     )
     # Non-CA intermediate (BasicConstraints cA=False acting as issuer)
     nonca_lk, nonca_lc = _leaf_cert(
-        "nonca-intermediate.test", res_ca_key, res_ca_cert, now - dt.timedelta(hours=1), now + dt.timedelta(days=7),
+        "nonca-intermediate.test", res_ca_key, res_ca_cert, now - dt.timedelta(hours=1), now + dt.timedelta(days=3650),
         ca_flag=False,
     )
-    bad_leaf_lk, bad_leaf_lc = _leaf_cert("child-under-nonca.test", nonca_lk, nonca_lc, now - dt.timedelta(hours=1), now + dt.timedelta(days=7))
+    bad_leaf_lk, bad_leaf_lc = _leaf_cert("child-under-nonca.test", nonca_lk, nonca_lc, now - dt.timedelta(hours=1), now + dt.timedelta(days=3650))
     bad_chain = _pem_cert(bad_leaf_lc) + _pem_cert(nonca_lc) + res_ca_pem
 
     # Leaf embedding loopback OCSP AIA URL (to test offline OCSP non-fetch too)
     ocsp_lk, ocsp_lc = _leaf_cert(
-        "aia-ocsp-local.test", res_ca_key, res_ca_cert, now - dt.timedelta(hours=1), now + dt.timedelta(days=7),
+        "aia-ocsp-local.test", res_ca_key, res_ca_cert, now - dt.timedelta(hours=1), now + dt.timedelta(days=3650),
         aia_ocsp_url="http://127.0.0.1:59999/ocsp",
     )
 
@@ -447,7 +447,7 @@ def main() -> None:
     f_empty.write_bytes(b"")
 
     # Signed leaf with forged/corrupted cert chain signature (sign valid CA->leaf then mutate last byte of leaf ECDSA sig DER inside chain)
-    corrupt_ca_lk, corrupt_ca_lc = _leaf_cert("corrupt-chain-leaf.test", res_ca_key, res_ca_cert, now - dt.timedelta(hours=1), now + dt.timedelta(days=7))
+    corrupt_ca_lk, corrupt_ca_lc = _leaf_cert("corrupt-chain-leaf.test", res_ca_key, res_ca_cert, now - dt.timedelta(hours=1), now + dt.timedelta(days=3650))
     # Instead sign with non-matching intermediate cert claiming issuer without valid parent link:
     orphan_ca_key = ec.generate_private_key(ec.SECP256R1())
     orphan_ca_cert = _ca_cert("unlinked-issuer.test", orphan_ca_key, now)

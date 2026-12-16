@@ -61,7 +61,7 @@ def generate_ephemeral_pki():
         .public_key(ca_key.public_key())
         .serial_number(x509.random_serial_number())
         .not_valid_before(now - dt.timedelta(days=1))
-        .not_valid_after(now + dt.timedelta(days=30))
+        .not_valid_after(now + dt.timedelta(days=3650))
         .add_extension(x509.BasicConstraints(ca=True, path_length=1), critical=True)
         .add_extension(x509.KeyUsage(digital_signature=True, key_cert_sign=True, crl_sign=True,
                                      content_commitment=False, key_encipherment=False, data_encipherment=False,
@@ -95,7 +95,7 @@ def generate_ephemeral_pki():
         cert = builder.sign(signer_key, hashes.SHA256())
         return lk, cert
 
-    leaf_key, leaf_cert = make_leaf("signer.cryptolens.test", ca_key, ca_cert, now - dt.timedelta(hours=1), now + dt.timedelta(days=7))
+    leaf_key, leaf_cert = make_leaf("signer.cryptolens.test", ca_key, ca_cert, now - dt.timedelta(hours=1), now + dt.timedelta(days=3650))
     # Rogue Root CA -> Rogue Leaf (mathematically valid chain, untrusted root anchor)
     rogue_ca_key = ec.generate_private_key(ec.SECP256R1())
     rogue_ca_name = x509.Name([
@@ -109,7 +109,7 @@ def generate_ephemeral_pki():
         .public_key(rogue_ca_key.public_key())
         .serial_number(x509.random_serial_number())
         .not_valid_before(now - dt.timedelta(days=1))
-        .not_valid_after(now + dt.timedelta(days=30))
+        .not_valid_after(now + dt.timedelta(days=3650))
         .add_extension(x509.BasicConstraints(ca=True, path_length=1), critical=True)
         .add_extension(x509.KeyUsage(digital_signature=True, key_cert_sign=True, crl_sign=True,
                                      content_commitment=False, key_encipherment=False, data_encipherment=False,
@@ -117,10 +117,10 @@ def generate_ephemeral_pki():
         .add_extension(x509.SubjectKeyIdentifier.from_public_key(rogue_ca_key.public_key()), critical=False)
         .sign(rogue_ca_key, hashes.SHA256())
     )
-    rogue_key, rogue_cert = make_leaf("rogue-untrusted.test", rogue_ca_key, rogue_ca_cert, now - dt.timedelta(hours=1), now + dt.timedelta(days=7))
+    rogue_key, rogue_cert = make_leaf("rogue-untrusted.test", rogue_ca_key, rogue_ca_cert, now - dt.timedelta(hours=1), now + dt.timedelta(days=3650))
     # Invalid cert chain: non-CA intermediate (BasicConstraints ca=False) signing a leaf
-    bad_int_key, bad_int_cert = make_leaf("non-ca-intermediate.test", ca_key, ca_cert, now - dt.timedelta(hours=1), now + dt.timedelta(days=7))
-    bad_leaf_key, bad_leaf_cert = make_leaf("child-of-non-ca.test", bad_int_key, bad_int_cert, now - dt.timedelta(hours=1), now + dt.timedelta(days=7))
+    bad_int_key, bad_int_cert = make_leaf("non-ca-intermediate.test", ca_key, ca_cert, now - dt.timedelta(hours=1), now + dt.timedelta(days=3650))
+    bad_leaf_key, bad_leaf_cert = make_leaf("child-of-non-ca.test", bad_int_key, bad_int_cert, now - dt.timedelta(hours=1), now + dt.timedelta(days=3650))
 
     def pem_bytes(c):
         return c.public_bytes(serialization.Encoding.PEM)

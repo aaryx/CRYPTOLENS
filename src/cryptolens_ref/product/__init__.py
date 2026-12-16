@@ -320,14 +320,50 @@ def build_python_unified_audit_report(
     wm_recs = [r for r in recs if r["evidence_class"] == "WATERMARK_OUTPUT"]
     pf_recs = [r for r in recs if r["evidence_class"] == "PASSIVE_FORENSIC_PREDICTION"]
 
+    c2pa_facts = [
+        r
+        for r in c2pa_recs
+        if r["evidence_class"] == "CRYPTOGRAPHIC_FACT"
+        and not r["claim_type"].startswith("c2pa.ingredient")
+    ]
+    raw_codes: list[str] = []
+    for r in c2pa_facts:
+        raw_codes.extend(str(c) for c in (r.get("attributes", {}).get("raw_codes") or []))
+    failure_codes = [
+        c.strip()
+        for r in c2pa_facts
+        if r.get("failure_reason")
+        for c in str(r["failure_reason"]).split(",")
+        if c.strip()
+    ]
+
     manifest_present = any(
         r["attributes"].get("manifest_present", True) and r["verification_status"] not in ("ABSENT", "MISSING")
         for r in c2pa_recs
     )
-    sig_valid = bool(c2pa_recs) and any(
-        r["claim_type"] == "c2pa.claim_signature" and r["verification_status"] == "VALID"
-        for r in c2pa_recs
-    )
+    if raw_codes:
+        sig_valid = (
+            manifest_present
+            and ("claimSignature.validated" in raw_codes)
+            and not any(c.startswith("claimSignature.") for c in failure_codes)
+        )
+        hard_binding_ok = (
+            manifest_present
+            and any(c in ("assertion.dataHash.match", "assertion.bmffHash.match") for c in raw_codes)
+            and not any(("Hash.mismatch" in c) or c == "claim.hardBindings.missing" for c in failure_codes)
+        )
+    else:
+        sig_valid = (
+            manifest_present
+            and bool(c2pa_facts)
+            and all(r["verification_status"] == "VALID" for r in c2pa_facts)
+            and any(
+                r["claim_type"] in ("c2pa.claim_signature", "c2pa.hard_binding_and_signature", "c2pa.hard_binding")
+                for r in c2pa_facts
+            )
+        )
+        hard_binding_ok = sig_valid
+
     all_codes = [str(r["failure_reason"]) for r in c2pa_recs if r.get("failure_reason")]
     trust_recs = [r for r in c2pa_recs if r["evidence_class"] == "TRUST_POLICY_OBSERVATION"]
     primary_c2pa = trust_recs[0] if trust_recs else (
@@ -348,18 +384,17 @@ def build_python_unified_audit_report(
     if not manifest_present:
         prov_status, cb_status = "missing", "not_applicable"
     elif any(
-        r["verification_status"] == "INVALID"
-        and r["evidence_class"] == "CRYPTOGRAPHIC_FACT"
-        and not r["claim_type"].startswith("c2pa.ingredient")
-        for r in c2pa_recs
-    ):
-        prov_status, cb_status = "invalid", "broken"
+        r["verification_status"] in ("INVALID", "FAILED")
+        for r in c2pa_facts
+    ) or not (sig_valid and hard_binding_ok):
+        prov_status = "invalid"
+        cb_status = "intact" if hard_binding_ok else "broken"
     elif trust_state in ("trusted_revocation_checked", "trusted_offline_unchecked") and sig_valid:
         prov_status, cb_status = "valid", "intact"
     elif trust_state in ("untrusted_signer", "revoked_signer", "expired_without_tsa"):
         prov_status, cb_status = "inconclusive", "intact" if sig_valid else "broken"
     else:
-        prov_status, cb_status = "inconclusive", "no_hard_binding"
+        prov_status, cb_status = "inconclusive", "intact" if hard_binding_ok else "no_hard_binding"
 
     sp_status_map = sp_recs[0]["attributes"].get("status_detail", "NOT_PROVIDED") if sp_recs else "NOT_PROVIDED"
     mismatched_coords = [list(c) for c in (sp_recs[0]["subject_region"].get("tile_coords") or [])] if sp_recs else []

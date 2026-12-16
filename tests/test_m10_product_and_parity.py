@@ -233,6 +233,31 @@ def test_cross_surface_parity_and_schema_validation(tmp_path: Path) -> None:
     assert rust_vid["temporal_forensics"]["calibrated_video_score"] is None
     assert py_vid["temporal_forensics"]["calibrated_video_score"] is None
 
+    # 5. Trusted & expired image C2PA parity (regression for expired-cert status / sig_valid parity)
+    adv_valid = ROOT / "experiments" / "c2pa-adversarial" / "fixtures" / "03_signed_trusted_research.jpg"
+    adv_anchor = ROOT / "experiments" / "c2pa-adversarial" / "anchors" / "research_ca_public.crt"
+    adv_expired = ROOT / "experiments" / "c2pa-adversarial" / "fixtures" / "07_expired_cert_no_tsa.jpg"
+    r_val = subprocess.run(
+        [str(cli), "verify", str(adv_valid), "--anchors", str(adv_anchor), "--research-profile", "--profile", "fast", "--json"],
+        capture_output=True, text=True, timeout=20,
+    )
+    assert r_val.returncode == 0, r_val.stderr
+    rust_val = json.loads(r_val.stdout)
+    py_val = build_python_unified_audit_report(adv_valid, anchors_path=adv_anchor, research_profile=True, profile="fast")
+    assert rust_val["cryptographic_provenance"]["status"] == py_val["cryptographic_provenance"]["status"] == "valid"
+    assert rust_val["cryptographic_provenance"]["claim_signature_valid"] is True
+    assert py_val["cryptographic_provenance"]["claim_signature_valid"] is True
+
+    r_exp = subprocess.run(
+        [str(cli), "verify", str(adv_expired), "--anchors", str(adv_anchor), "--research-profile", "--profile", "fast", "--json"],
+        capture_output=True, text=True, timeout=20,
+    )
+    assert r_exp.returncode == 0, r_exp.stderr
+    rust_exp = json.loads(r_exp.stdout)
+    py_exp = build_python_unified_audit_report(adv_expired, anchors_path=adv_anchor, research_profile=True, profile="fast")
+    assert rust_exp["cryptographic_provenance"]["status"] == py_exp["cryptographic_provenance"]["status"] == "invalid"
+    assert rust_exp["cryptographic_provenance"]["content_binding_status"] == py_exp["cryptographic_provenance"]["content_binding_status"] == "intact"
+
 
 def test_creator_pipeline_ordered_watermark_encrypted_key_and_transforms(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
     cli = _product_cli()
