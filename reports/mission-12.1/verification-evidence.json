@@ -1,0 +1,83 @@
+{
+  "schema_version": "cryptolens.m12_1_verification_evidence.v1",
+  "mission": "Mission 12.1: SCRIPTOR",
+  "target_release": "v0.3.0-preview",
+  "release_classification": "RESEARCH_PREVIEW_READY_WITH_DISCLOSED_LIMITATIONS",
+  "baseline_commit": "f3148a49cee449fc8435ecd4fe7622ef3966d798",
+  "repository": "https://github.com/aaryx/CRYPTOLENS.git",
+  "authenticated_github_account": "aaryx",
+  "verification_checks": {
+    "rust_fmt_check": "PASS (exit 0)",
+    "rust_clippy_all_targets": "PASS (-D warnings, exit 0)",
+    "rust_workspace_tests": {
+      "status": "PASS",
+      "suites": 38,
+      "passed": 250,
+      "failed": 0,
+      "ignored": 0
+    },
+    "pytest_full_suite": {
+      "status": "PASS",
+      "passed": 609,
+      "failed": 0,
+      "warnings": 1
+    },
+    "web_checks": {
+      "tsc_typecheck": "PASS",
+      "build_extension": "PASS",
+      "audit_extension": "PASS (22 scanned files)",
+      "ts_security_tests": "PASS (5/5 checks)"
+    },
+    "reproduce_mission12_clean_smoke": "PASS (16 schemas, M07/M09 SHA locks, reanalysis 4/945 = 0.004233)",
+    "reproduce_mission12_clean_full": "PASS (16 schemas, M07/M09 SHA locks, reanalysis, CLI capabilities hardware_accelerated_verified=false)",
+    "skills_validation": {
+      "validate_skills": "PASS (71/71; 1 inherited upstream broken relative link warning in writing-skills)",
+      "test_skill_activation": "PASS (12/12)"
+    },
+    "wasm_browser_probe": {
+      "status": "DONE",
+      "wasm_bytes": 6153115,
+      "c2pa_cases": 4,
+      "spatial_cases": 4
+    },
+    "compiled_pdfs": {
+      "main_pdf": {
+        "path": "research/paper/main.pdf",
+        "pages": 10,
+        "bytes": 374152,
+        "kib": 365.38,
+        "compiler": "Tectonic 0.17.0",
+        "undefined_refs_or_citations": 0,
+        "overfull_boxes": 0
+      },
+      "supplementary_material_pdf": {
+        "path": "research/paper/supplementary-material.pdf",
+        "pages": 2,
+        "bytes": 79509,
+        "kib": 77.65,
+        "compiler": "Tectonic 0.17.0",
+        "undefined_refs_or_citations": 0,
+        "overfull_boxes": 0
+      }
+    },
+    "artifact_checksums": {
+      "path": "research/artifact/CHECKSUMS.sha256",
+      "entry_count": 77
+    },
+    "supply_chain_security": {
+      "cargo_deny": "PASS (bans ok, licenses ok, sources ok)",
+      "cargo_audit_vulnerabilities_unsuppressed": [
+        "RUSTSEC-2023-0071 (rsa 0.9.10)"
+      ],
+      "cargo_audit_warnings_unsuppressed": [
+        "RUSTSEC-2026-0543 (chrono 0.4.45)",
+        "RUSTSEC-2024-0370 (proc-macro-error 1.0.4)"
+      ],
+      "external_third_party_audit": "NOT_PERFORMED",
+      "hardware_webgpu_status": "BLOCKED / NOT_VERIFIED"
+    }
+  },
+  "remote_ci_verification": {
+    "status": "PENDING_PUSH"
+  }
+}

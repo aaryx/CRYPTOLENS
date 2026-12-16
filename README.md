@@ -25,7 +25,7 @@
 | Non-Custodial Creator Signing & Soft Binding | **Hardened (`M11`)** (`SPKI` + noclobber) | Encrypted PKCS#8 PEM + leaf-cert SPKI match; `symlink_metadata` + `hard_link` noclobber; receipt-first commit |
 | C2PA Provenance & Offline PKI Trust | **Implemented & Externally Checked** (`cryptolens-provenance`, `cryptolens-policy`) | Bounded JPEG/PNG/MP4 ingestion + `c2pa-rs 0.92.5` (`c2pa.hash.bmff.v3` + hard bindings) & explicit trust anchors |
 | Authenticated Spatial & Temporal Integrity | **Hardened (`M11`)** (`cryptolens-spatial`, `cryptolens-video`) | SHA-256 tile Merkle proofs + bounded `temporal.merkle.v1` (`1..=18000` sequential `frame_index` check) |
-| Short-Video BMFF, Adaptive Sampling & Forensics | **Hardened & Benchmarked (`M09`, `M11`)** | Pure-Rust `#![forbid(unsafe_code)]` BMFF (`stsz`/`stsc` bounds) + no-GPL `ffprobe` (`LC_ALL=C`, URI/symlink checks) + `VCF-01`–`VCF-05` |
+| Short-Video BMFF, Adaptive Sampling & Forensics | **Hardened & Benchmarked (`M09`, `M11`)** | Pure-Rust `#![forbid(unsafe_code)]` BMFF (`stsz`/`stsc` bounds) + no-GPL `ffprobe` (`LC_ALL=C`, URI/symlink checks) + `VCF-01, VCF-02, VCF-04, VCF-05` |
 | Robust Watermark Recovery & Offline Registry | **Implemented & Tuned** (`cryptolens_ref.watermark`, `web/src/worker.ts`) | BCH(100,61,5) locator + offline registry + `TrustMark Q` ONNX (`101.3 ms` Chrome ORT WASM; `0.0000` H.264 CRF 18–35 video BER) |
 | Passive Forensic Localization | **Session-Tuned & Hardened (`M08`, `M11`)** | Classical ELA/Haar default + arena-free `SAFIRE` / `TruFor` (`[RESEARCH-ONLY]`) with symlink, `.data` sidecar & SHA-256 checks |
 | Paraconsistent Hybrid Evidence Fusion (`NEXUS v2`) | **Confirmatory Benchmarked (`M07` & `M09`)** (`fusion_v2`, `fusion_video`) | Image `N=170` (`H1/H2` confirmed, `H3` null preserved) + Video `N=16` (`0.0000` MVR, $p=0.000252$ Holm; `calibrated_video_score: null`) |
@@ -48,8 +48,8 @@ Modern media verification splits across disconnected approaches that fail indepe
 ## 5. Scientific Objectives
 
 - **Preserve epistemic separation:** Represent cryptographically verified facts, signer assertions, PKI trust state, exact pixel commitments, watermark locators, statistical forensic anomalies, and skipped/unsupported checks as strictly typed evidence (`7` classes; skipped stages always record `implies_authenticity = false`).
-- **Eliminate arbitrary score averaging (`Rule 16`):** Reconcile signals via Belnap 4-valued claim states (`SUPPORTED`, `OPPOSED`, `BOTH`, `NEITHER`), a cycle-safe corroboration DAG, and conflict rules `CF-01`–`CF-09`.
-- **Maintain local-first zero-egress privacy (`Rule 11`):** Enforce strict `offline_strict` mode in Rust/Python and strict same-origin CSP (`default-src 'self'`, zero CDN scripts) in browser Web Workers.
+- **Replace arbitrary score averaging with policy precedence (`Rule 16`):** Reconcile signals via 4-valued Belnap claim states (`SUPPORTED_ONLY`, `OPPOSED_ONLY`, `BOTH_SUPPORTED_AND_OPPOSED`, `NEITHER`), a cycle-bounded corroboration DAG (`<=256` nodes, `<=512` edges, depth `<=32`), and conflict rules `CF-01`–`CF-09` (`VCF-01`, `VCF-02`, `VCF-04`, `VCF-05` for video).
+- **Preserve instrumented local-first offline execution (`Rule 11`):** Enforce strict `offline_strict` mode in Rust/Python (`0` outbound requests observed under socket/DNS traps & 40 `c2pa-rs` fixtures) and strict same-origin CSP (`default-src 'self'`, zero CDN scripts) in browser Web Workers.
 - **Measure performance & hardware honestly (`Rule 13`):** Separate Python `tracemalloc` from native `Win32 GetProcessMemoryInfo`, keep M08 optimization strictly disjoint from M07 confirmatory clusters, reject bloated/broken quantized models, and block software GPU spoofing.
 
 ## 6. Main Capabilities
@@ -348,7 +348,7 @@ flowchart LR
     FR --> WM["Optional Per-Frame TrustMark Q Decode -> Detect VCF-04 Cross-Frame Locator Conflicts"]
 ```
 
-### 11b.6 Video Diagram 6 — Qualitative Video Reconciliation (`VCF-01`–`VCF-05`)
+### 11b.6 Video Diagram 6 — Qualitative Video Reconciliation (`VCF-01, VCF-02, VCF-04, VCF-05`)
 ```mermaid
 flowchart TD
     EVID["C2PA BMFF + Sampling Gaps + Temporal Cues + Frame Localization + Watermark"] --> RULES{"Cryptographic Precedence?"}
@@ -598,15 +598,15 @@ Pop-Location
 .\.venv\Scripts\python.exe .\scripts\run_m10_mutation_campaign.py
 ```
 
-## 18b. Mission 12 (`ATLAS`) Final Validation, External Benchmarks & Manuscript
+## 18b. Mission 12 & 12.1 (`ATLAS` / `SCRIPTOR`) Scientific Validation, External Benchmarks & Manuscript
 
-- **Matched-Coverage & Holm–Bonferroni Confirmatory Analysis:** On `n=945` identical covered assets across `N=170` natural source clusters (`1,020` full-cohort assets), `cryptolens_v2_nexus_abstain` reduces MVR from `0.3587` (`calibrated_statistical_fusion`) and `0.1185` (`calibrated_crypto_gated_v2`) to **`0.0042`** (`0.0049` full-cohort; `[0.0010, 0.0098]`; `p < 10^-12`), preserving **`0.0000`** benign covered FPR (`p = 4.66e-10`), while candidly reporting **`H3` null** (`0.0402` vs `0.0382`, `p = 1.0`).
+- **Post-Hoc Matched-Coverage & Holm–Bonferroni Confirmatory Analysis:** On `N=170` natural source clusters (`1,020` assets), `cryptolens_v2_nexus_abstain` reduces full-cohort MVR (safety-critical false provenance approval / suppressed hard violation) to **`0.0049`** (`5/1,020`, `[0.0010, 0.0098]`, Holm `p < 10^-30`) while observing `0/170` benign covered FP (`0.0000`, CP CI `[0.0000, 0.0215]`, `p = 4.66e-10`), and retains **`0.0042`** (`4/945`) vs `0.1185` (`112/945`) in post-hoc matched-coverage reanalysis of the frozen M07 sealed outputs while preserving **`H3` null** (`0.0402` vs `0.0382`, `p = 1.0`).
 - **External Benchmarks (`E1`–`E4`, non-Git raw media):**
-  - **`E1` (`c2pa-rs`, `N=40`):** Clean separation (`14 untrusted_signer`, `10 no_cryptographic_provenance`, `4 cryptographic_integrity_failure`, `10` fail-closed `exit=3` WebP/polyglot/unsupported MP4, `2` fail-closed `exit=5` box/sample bombs), zero outbound network requests.
-  - **`E2` (`nebula/CocoGlide`, `N=120`):** Classical `ELA+Haar` runs in `18.51 ms` (`AUROC=0.5144`, `Pix-F1=0.0014`, `0.0000` clean FPR); non-commercial `TruFor` achieves `AUROC=0.7953` (`Pix-F1=0.2844`, calibrated `ECE=0.1229`, `CleanImgFPR=0.0667`, `1195.87 ms`); permissive `SAFIRE` (`N=30` subset) reaches `Pix-F1=0.3609` but `0.6667` clean-image FPR at `18.51 s/image`.
-  - **`E3` (`Wikimedia CC0` Moving Video, `72` clips / `12` sources):** `scene_aware` `B=12` sampling improves Temporal IoU **`0.3107`** vs `0.1488` (`p=0.00684`), catches `10/12` signed splices (`VCF-01`, `0.0278` MVR), preserves `VCF-05` & `calibrated_video_score=null` (`100%`), while natural motion flags advisory anomalies on `11/12` clean clips (`0%` false cryptographic violations).
-  - **`E4` (`TrustMark Q`, `N=30 + 30` neg controls):** `0/30` negative-control false positives (`mean PSNR=43.633 dB`), `1.0000` survival on clean/resize/blur, `0.9333` `jpeg_q75`, `0.8333` `jpeg_q50`, and **`0.0000` (`0/30`) on center `50%` cropping**.
-- **Research Paper & Reproducibility Staging:** [main.pdf](./research/paper/main.pdf) (`9` pages) & [supplementary-material.pdf](./research/paper/supplementary-material.pdf) (`2` pages), 6 colorblind-safe vector/raster figures under `research/figures/`, 76 SHA-256 artifact checksums (`research/artifact/CHECKSUMS.sha256`), and clean-temp runner `scripts/reproduce_mission12_clean.py --mode full`.
+  - **`E1` (`c2pa-rs`, `40` fixtures: `25` JPG, `4` PNG, `5` WebP, `6` MP4):** Behavioral offline vector testing under `offline_strict` (not formal C2PA conformance certification): `14 untrusted_signer`, `10 no_cryptographic_provenance`, `4 cryptographic_integrity_failure`, `10` fail-closed `exit=3` WebP/polyglot/unsupported MP4, `2` bounded resource rejections `exit=5`, with `0` outbound requests.
+  - **`E2` (`nebula/CocoGlide`, `60` pairs = `120` images; MS-COCO research terms, `TruFor`-author OOD test set):** Classical `ELA+Haar` runs in `18.51 ms` (`AUROC=0.5144`, `Pix-F1=0.0014`, `0.0000` clean FPR); isolated `[RESEARCH-ONLY]` `TruFor` reaches `AUROC=0.7953` (`Pix-F1=0.2844`, calibrated `ECE=0.1229`, `CleanImgFPR=0.0667`, `1195.87 ms`); permissive `SAFIRE` (`15`-pair / `30`-image CPU subset vs originally budgeted `20` pairs / `40` images) reaches `Pix-F1=0.3609` alongside `0.6667` clean-image FPR at `18.51 s/image`.
+  - **`E3` (`Wikimedia CC0` Moving Video, `72` clips / `12` sources):** `scene_aware` `B=12` sampling improves Temporal IoU **`0.3107`** vs `0.1488` (`p=0.00684`), catches `10/12` signed splices (`VCF-01`, `2/72 = 0.0278` MVR), preserves `VCF-05` & `calibrated_video_score=null` (`100%`), while natural motion flags advisory anomalies on `11/12` clean clips (`0/36` false cryptographic violations).
+  - **`E4` (`TrustMark Q`, `30` embedded × 7 regimes + `30` neg controls):** `0/30` negative-control false positives (`mean PSNR=43.633 dB`), `1.0000` (`30/30`) on clean/resize/blur, `0.9333` (`28/30`) `jpeg_q75`, `0.8333` (`25/30`) `jpeg_q50`, and **`0.0000` (`0/30`) on center `50%` cropping**.
+- **Research Paper & Audited Reproducibility Scope:** Compiled [main.pdf](./research/paper/main.pdf) (`10` pp.) & [supplementary-material.pdf](./research/paper/supplementary-material.pdf) (`2` pp.), 6 colorblind-safe Okabe-Ito vector/raster figures under `research/figures/`, `37` live-verified citations (`research/paper/references.bib`), 11-gate author sign-off checklist (`research/paper/author-review-checklist.md`), and isolated sealed-prediction/schema reproduction via `scripts/reproduce_mission12_clean.py` (separate scripts run builds, tests, and external detectors `E1`–`E4`).
 - **Non-Claims & Explicit Limitations Preserved:** Hardware Chromium WebGPU acceleration remains **`BLOCKED / NOT_VERIFIED`**, `RUSTSEC-2023-0071`/`2026-0543`/`2024-0370` remain unsuppressed upstream `c2pa 0.92.5` transitive dependencies, no `<50 MB` permissive pixel localizer exists off-the-shelf (`M12-T18`), and no external third-party security audit has been performed (`Research-Preview Prototype`).
 
 ---
@@ -671,7 +671,7 @@ Pop-Location
 | Comparator (`M07-T10`, Frozen `threshold=0.61`) | `MVR_MAJOR_FULL` $\downarrow$ | Coverage | `SELECTIVE_RISK` $\downarrow$ | `CONFLICT_DET` $\uparrow$ | `FPR_BENIGN` $\downarrow$ | Holm-Adjusted vs `v2` |
 |---|---:|---:|---:|---:|---:|---|
 | **`cryptolens_v2_nexus_abstain`** *(Proposed)* | **`0.0049`** `[0.0010, 0.0098]` | `0.9265` | `0.0402` `[0.0286, 0.0521]` | **`0.7401`** `[0.6743, 0.8000]` | **`0.0000`** *(CP $\le 0.0215$)* | Reference (`5/170` clusters any-MVR) |
-| `calibrated_crypto_gated_v2` *(Fairness-hardened)* | `0.1108` `[0.0990, 0.1225]` | `0.9441` | `0.1755` `[0.1553, 0.1951]` | `0.0000` | `0.0000` | **`H1b` Confirmed** ($p < 10^{-12}$) |
+| `calibrated_crypto_gated_v2` *(Fairness-hardened)* | `0.1108` `[0.0990, 0.1225]` | `0.9441` | `0.1755` `[0.1553, 0.1951]` | `0.0000` | `0.0000` | **`H1b` Confirmed** (Holm $p < 10^{-30}$) |
 | `simple_rule_based_fusion` | `0.1108` `[0.0990, 0.1225]` | `0.6520` | `0.1955` `[0.1600, 0.2330]` | `0.0000` | **`0.1793`** `[0.1247, 0.2380]` | **`H2` Confirmed** ($p = 4.66 \times 10^{-10}$) |
 | `ablation_without_abstention` *(Forced `coverage=1.0`)* | `0.0049` | `1.0000` | **`0.0382`** | `0.7401` | `0.0000` | **`H3` NULL** ($p = 1.0000$ cluster Wilcoxon) |
 

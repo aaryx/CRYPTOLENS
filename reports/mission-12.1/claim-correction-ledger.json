@@ -1,0 +1,87 @@
+{
+  "schema_version": "cryptolens.m12_1_claim_correction_ledger.v1",
+  "mission": "Mission 12.1: SCRIPTOR",
+  "base_commit": "f3148a49cee449fc8435ecd4fe7622ef3966d798",
+  "corrections": [
+    {
+      "correction_id": "CORR-01",
+      "task": "T02",
+      "category": "Dataset Denominator",
+      "before": "image-localization-benchmark.md described '120 held-out pairs'; inconsistent N=120 / N=30 table labels omitted pair counts; SAFIRE protocol planned 20 pairs / 40 images vs 15 pairs / 30 images executed.",
+      "after": "Standardized across main.tex, tables_generated.tex, fig4, claim-evidence-map.md, and reports: 60 real/GLIDE-inpainted pairs (120 total images: 60 manipulated + 60 real COCO-val2017 controls); SAFIRE CPU subset = 15 pairs / 30 images, with protocol deviation from 20p/40i explicitly disclosed.",
+      "evidence_source": "datasets/mission-12/external-benchmark-manifest.json; experiments/mission-12/e2_cocoglide_results.json"
+    },
+    {
+      "correction_id": "CORR-02",
+      "task": "T03",
+      "category": "Architecture Terminology",
+      "before": "Conflicting references to four-plane, six-plane, and seven-plane architecture; stale DAG bound <=64 nodes/edges; generic VCF-01..VCF-05 range; conflation of scene truthfulness with technical planes.",
+      "after": "Unified 5-layer conceptual hierarchy matching code: 6 verification dimensions (5 automated technical + non-automatable scene truthfulness), 4 technical evidence sources, 7 EvidenceClass categories, 4-valued BelnapState across 10 Predicates with DAG <=256 nodes / <=512 edges / depth <=32, and CF-01..CF-09 + VCF-01, VCF-02, VCF-04, VCF-05.",
+      "evidence_source": "crates/cryptolens-policy/src/fusion_v2.rs; crates/cryptolens-policy/src/dependency_graph.rs; src/cryptolens_ref/video/fusion_video.py"
+    },
+    {
+      "correction_id": "CORR-03",
+      "task": "T04",
+      "category": "Statistical Numerators & Reanalysis Framing",
+      "before": "Matched-coverage table lacked explicit item numerators/denominators, cluster vs item FPR distinction on H2, and clear separation between M07 confirmatory cohort and M12 post-hoc reanalysis; supplementary-material.tex labeled all 38 covered errors as 'non-major'.",
+      "after": "Verified and documented exact numerators: 5/1,020 (0.0049) vs 4/945 (0.0042) accounting for m07_src_076_S5 (ABSTAIN); H1a 340/1,020 (Holm p < 10^-30), H1b 113/1,020 (Holm p < 10^-30), matched 112/945 (0.1185); H2 0/493 items (0/170 clusters) vs 66/368 items (33/170 clusters); H3 null 38/945 vs 39/1,020 (p=1.0); 38 covered errors = 34 non-major S3 + 4 major (2 S5, 2 S4).",
+      "evidence_source": "experiments/mission-07/results/hypothesis_results.json; experiments/mission-12/m12_sealed_reanalysis.json; sealed_predictions_v1.jsonl"
+    },
+    {
+      "correction_id": "CORR-04",
+      "task": "T05",
+      "category": "External Validity & CocoGlide Provenance",
+      "before": "CocoGlide framed simply as an unseen external dataset without distinguishing its origin alongside TruFor.",
+      "after": "Explicitly distinguishes external to CRYPTOLENS development splits (0 SHA/COCO-ID overlap) from TruFor-author OOD benchmark provenance (testing cross-framework portability for TruFor vs co-design independence for SAFIRE and classical_ela_noise_v1); MS-COCO non-redistributable terms honored offline.",
+      "evidence_source": "reports/mission-12/dataset-governance-report.md; reports/mission-12/image-localization-benchmark.md; research/paper/main.tex"
+    },
+    {
+      "correction_id": "CORR-05",
+      "task": "T06",
+      "category": "C2PA Interoperability Wording",
+      "before": "c2pa-interop-validation.md contained scratch draft text ('28 JPG, 4 PNG, 4 WebP, 6 MP4 -> wait exact count...'); needed explicit distinction from formal C2PA certification.",
+      "after": "Removed scratch draft text; verified 25 JPG, 4 PNG, 5 WebP, 6 MP4 = 40 fixture inputs from manifest/results; explicitly framed M12-E1 as offline behavioral vector testing (not formal C2PA certification) separating policy, absent/URI, cryptographic, unsupported/polyglot (exit=3), and resource-cap (exit=5) outcomes.",
+      "evidence_source": "datasets/mission-12/external-benchmark-manifest.json; experiments/mission-12/e1_c2pa_interop_results.json"
+    },
+    {
+      "correction_id": "CORR-06",
+      "task": "T07",
+      "category": "Formal vs Empirical Security Claim Scoping",
+      "before": "Unqualified phrasing around P(ABSTAIN | hard violation) = 0, zero-egress architecture, and zero FPR.",
+      "after": "Scoped policy dominance to detected hard violations within the reconciliation layer (explicitly noting 076_S5 erased APP11 marker limitation); scoped zero network egress to instrumented runs (Python traps, offline_strict CLI, Chrome 158 MV3 E2E); paired zero observed FPs with exact 95% Clopper-Pearson upper bounds (0.0215 and 0.1157).",
+      "evidence_source": "research/paper/main.tex; research/paper/supplementary-material.tex; experiments/mission-12/m12_e2e_perf_and_privacy.json"
+    },
+    {
+      "correction_id": "CORR-07",
+      "task": "T08",
+      "category": "Bibliography, Prose & Unit Consistency",
+      "before": "Orphan ICWSM2026C2PATrust citation mismatch; 32 uncited entries; incomplete author lists in Lin2014COCO (8 vs 10), Ma2024IMDLBenCo (10 vs 11), Nemecek2026AuthenticatedContradictions (3 vs 4), Ziglio2026PartialC2PA (3 vs 6); dense numerical abstract; mixed MB/MiB model units.",
+      "after": "All 37 cited BibTeX entries live-verified against arXiv and Crossref APIs with complete author lists; dense abstract streamlined for readability; model footprints standardized in MiB (TruFor 262.93 MiB, SAFIRE 370.72 MiB, RelayFormer 1,051.5 MiB).",
+      "evidence_source": "research/paper/references.bib; research/paper/main.tex; models/model-lock.json"
+    },
+    {
+      "correction_id": "CORR-08",
+      "task": "T09,T10,T11",
+      "category": "Figures, Reproduction Scope & Compiled PDFs",
+      "before": "Stale figures, stale tables_generated.tex, stale PDFs (9 pp.), stale submission-readiness-checklist.md ('PENDING Phase L'), and imprecise reproduction scope descriptions.",
+      "after": "Regenerated all 6 figures and tables_generated.tex; compiled main.pdf (10 pp., 365.38 KiB) and supplementary-material.pdf (2 pp., 77.65 KiB) via Tectonic 0.17.0 with 0 undefined citations/refs and 0 overfull boxes; visually inspected every PDF page and PNG figure; documented exact smoke vs full scope of reproduce_mission12_clean.py; updated submission-readiness-checklist.md and CHECKSUMS.sha256 (77 entries).",
+      "evidence_source": "research/paper/main.pdf; research/paper/supplementary-material.pdf; research/artifact/README.md; research/artifact/CHECKSUMS.sha256"
+    },
+    {
+      "correction_id": "CORR-09",
+      "task": "T12,T13",
+      "category": "Author Governance & Security Disclosures",
+      "before": "Author metadata markers dispersed in TeX footnotes without consolidated sign-off checklist.",
+      "after": "Created research/paper/author-review-checklist.md covering all 11 confirmation gates without fabrication (ORCID marked optional/venue-dependent); retained RUSTSEC-2023-0071, RUSTSEC-2026-0543, RUSTSEC-2024-0370 unsuppressed, HW WebGPU BLOCKED / NOT_VERIFIED, and external audit NOT_PERFORMED under v0.3.0-preview RESEARCH_PREVIEW_READY_WITH_DISCLOSED_LIMITATIONS.",
+      "evidence_source": "research/paper/author-review-checklist.md; reports/mission-12/rustsec-final-assessment.md; reports/mission-12/release-readiness-summary.md"
+    },
+    {
+      "correction_id": "CORR-10",
+      "task": "T01,T10,T14",
+      "category": "Confirmed Critical CI Defect Remediation (7-Day Test Certificate Expiry & Python/Rust Parity)",
+      "before": "Ephemeral synthetic test PKI in datasets/pilot/build_pilot_corpus.py, experiments/c2pa-feasibility/run_c2pa_feasibility.py, and experiments/c2pa-adversarial/build_adversarial_corpus.py expired 7 days after 2026-12-08 generation (2026-12-15), failing adversarial_corpus_tests (16 cases), test_privacy_offline (2 cases), and test_m10_product_and_parity (expired-cert Rust 'invalid' vs Python 'inconclusive' parity mismatch) once CI clock reached 2026-12-16.",
+      "after": "Extended synthetic non-sealed dev/adversarial test leaf certificates to 3,650 days (while keeping adv_07_expired_cert_no_tsa intentionally expired and sealed M07/M09/M12 research predictions untouched), aligned Python build_python_unified_audit_report cryptographic_provenance.status & claim_signature_valid logic with Rust verify.rs, refreshed browser WASM parity probe (wasm_probe_results.json), and verified 250/250 Rust tests + 609/609 pytest cases pass cleanly.",
+      "evidence_source": "datasets/pilot/build_pilot_corpus.py; experiments/c2pa-feasibility/run_c2pa_feasibility.py; experiments/c2pa-adversarial/build_adversarial_corpus.py; experiments/wasm-c2pa-probe/wasm_probe_results.json; src/cryptolens_ref/product/__init__.py; tests/test_m10_product_and_parity.py"
+    }
+  ]
+}
