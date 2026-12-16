@@ -7,11 +7,11 @@
 
 | Family / Endpoint | Unit ($N$) | Observed Effect (`NEXUS v2 / CHRONOS` vs. Comparator) | Exact Raw $p$ | Holm Adj. $p$ | Cluster / Newcombe 95% Interval | Conclusion |
 |---|---:|---|---:|---:|---|---|
-| **M07 `H1a` (MVR Full)** | `170` clusters | `0.0049` vs `0.3333` (`calibrated_statistical_fusion`, `(165,0)`) | `4.28e-50` | **`< 1e-12`** | Newcombe diff `+0.9706` `[0.9270, 0.9874]` | **Confirmed** |
-| **M07 `H1b` (MVR Fair)** | `170` clusters | `0.0049` vs `0.1108` (`calibrated_crypto_gated_v2`, `(108,0)`) | `6.16e-33` | **`< 1e-12`** | Newcombe diff `+0.6353` `[0.5566, 0.7020]` | **Confirmed** |
-| **M12 `H1` Matched Slice** | `945` matched items (`170` cl) | `0.0042` vs `0.1185` (`calibrated_crypto_gated_v2` same items) | — | **`p < 1e-12`** *(inherited cluster pairing)* | Cluster boot `[0.0010, 0.0085]` vs `[0.1074, 0.1290]` | **Confirmed (Not Abstention Artifact)** |
-| **M07 `H2` (Benign FPR)** | `170` clusters | `0.0000` vs `0.1793` (`simple_rule_based_fusion`, `(33,0)`) | `2.33e-10` | **`4.66e-10`** | Newcombe `+0.1941` `[0.1372, 0.2601]`; CP `<=0.0215` | **Confirmed** |
-| **M07 `H3` (Selective Risk)** | `170` clusters | `0.0402` (`92.65%` cov) vs `0.0382` forced (`(1,0)`) | `1.0000` | **`1.0000`** | Newcombe `+0.0059` `[-0.0107, 0.0233]` | **NULL / Not Corroborated** |
+| **M07 `H1a` (MVR Full)** | `170` clusters | `0.0049` (`5/1,020`) vs `0.3333` (`340/1,020`, `calibrated_statistical_fusion`, `(165,0)`) | `4.28e-50` | **`< 1e-30`** | Newcombe diff `+0.9706` `[0.9270, 0.9874]` | **Confirmed** |
+| **M07 `H1b` (MVR Fair)** | `170` clusters | `0.0049` (`5/1,020`) vs `0.1108` (`113/1,020`, `calibrated_crypto_gated_v2`, `(108,0)`) | `6.16e-33` | **`< 1e-30`** | Newcombe diff `+0.6353` `[0.5566, 0.7020]` | **Confirmed** |
+| **M12 Post-Hoc Matched Slice (Existing M07 Cohort)** | `945` matched items (`170` cl) | `0.0042` (`4/945`) vs `0.1185` (`112/945`, `calibrated_crypto_gated_v2` same items) | — | **`p < 1e-30`** *(post-hoc M07 slice)* | Cluster boot `[0.0010, 0.0085]` vs `[0.1074, 0.1290]` | **Confirmed (Not Abstention Artifact)** |
+| **M07 `H2` (Benign FPR)** | `170` clusters | `0.0000` (`0/493` items, `0/170` cl) vs `0.1793` (`66/368` items, `33/170` cl, `simple_rule_based_fusion`) | `2.33e-10` | **`4.66e-10`** | Newcombe `+0.1941` `[0.1372, 0.2601]`; CP `<=0.0215` | **Confirmed** |
+| **M07 `H3` (Selective Risk)** | `170` clusters | `0.0402` (`38/945`, `92.65%` cov) vs `0.0382` (`39/1,020` forced, `(1,0)`) | `1.0000` | **`1.0000`** | Newcombe `+0.0059` `[-0.0107, 0.0233]` | **NULL / Not Corroborated** |
 | **M09 Video `RQ1` MVR** | `16` clusters | `0.0000` vs `0.4167` (`Missing=Fake`) / `0.0833` (`BlindTrust`) | `6.30e-05` | **`0.000252`** | Zero observed major violations (`192` clips) | **Confirmed (Static-Pan Stratum)** |
 | **M09 Video `RQ2` tIoU** | `16` clusters | `0.3665` (`scene_aware`) vs `0.2709` (`uniform`) | `0.006364` | **`0.012728`** | `[0.3060, 0.4271]` vs `[0.2373, 0.3046]` | **Confirmed** |
 | **M12-E3 Real Moving Video tIoU** | `12` clusters (`72` clips) | **`0.3107`** (`scene_aware`) vs **`0.1488`** (`uniform`) | `0.006836` | **`0.006836`** *(single paired contrast)* | Boot `[0.2091, 0.4331]` vs `[0.0873, 0.2113]` | **Confirmed Externally** |

@@ -73,27 +73,27 @@ def make_fig1_architecture() -> None:
     # Column 1: Input & Scheduling
     box(1.5, 16.0, 17.0, 14.0, "1. Bounded Ingest", "Magic, EXIF, Dimensions\nFAST / BALANCED / DEEP", "#ECEFF4")
 
-    # Column 2: 4 Signal Planes + Skipped Op
-    box(24.0, 34.0, 23.0, 8.5, "Cryptographic Provenance", "c2pa-rs COSE_Sign1 + Offline PKI\n(Rule: Tier-1 Hard Fact / Trust)", "#DCEEF8", OI_BLUE)
-    box(24.0, 23.5, 23.0, 8.5, "Spatial / Temporal Merkle", "RFC 9162 Tile & Frame Roots\n(Deterministic Tamper Bound)", "#D8F0E8", OI_GREEN)
-    box(24.0, 13.0, 23.0, 8.5, "Proactive Watermark", "TrustMark Q BCH(100,61) + Logit Gate\n(Soft Binding Hint Only)", "#FFF3D6", OI_ORANGE)
+    # Column 2: 4 Technical Evidence Sources
+    box(24.0, 34.0, 23.0, 8.5, "Cryptographic Provenance", "c2pa-rs COSE_Sign1 + Offline PKI\n(CRYPTOGRAPHIC_FACT / TRUST)", "#DCEEF8", OI_BLUE)
+    box(24.0, 23.5, 23.0, 8.5, "Spatial / Temporal Merkle", "RFC 9162 Tile & Frame Roots\n(SPATIAL_INTEGRITY_PROOF)", "#D8F0E8", OI_GREEN)
+    box(24.0, 13.0, 23.0, 8.5, "Proactive Watermark", "TrustMark Q BCH(100,61) + Logit Gate\n(WATERMARK_OUTPUT Hint)", "#FFF3D6", OI_ORANGE)
     box(24.0, 2.5, 23.0, 8.5, "Passive CV / Video", "Classical ELA/Haar, Optical Flow\nOptional SAFIRE / [R-O] TruFor", "#FCE2EC", OI_PURPLE)
 
     for y_t in (38.2, 27.7, 17.2, 6.7):
         arrow(18.8, 23.0, 23.6, y_t)
 
     # Column 3: DAG + Belnap Engine
-    box(53.0, 15.0, 21.0, 16.0, "2. NEXUS v2 / CHRONOS", "7 Epistemic Classes\nBounded DAG (<=64 nodes)\nBelnap {T, F, BOTH, NEITHER}\nConflict Rules CF-01..09", "#F3E5F5", "#4A148C")
+    box(53.0, 14.5, 21.0, 17.0, "2. NEXUS v2 / CHRONOS", "7 EvidenceClass Categories\nDAG <=256 nodes / <=512 edges\nBelnap 4-Valued (10 Predicates)\nCF-01..09 & VCF-01,02,04,05", "#F3E5F5", "#4A148C")
     for y_t in (38.2, 27.7, 17.2, 6.7):
         arrow(47.3, y_t, 52.6, 23.0)
 
     # Column 4: Two outputs (Non-masking Safe Invariant)
-    box(79.5, 26.5, 19.0, 12.0, "Hard Violations Surfaced", "INVALID_PROVENANCE\nSPATIAL_VIOLATION / CF-01\nP(ABSTAIN | hard) = 0", "#FDE0DC", OI_VERMILION)
-    box(79.5, 7.5, 19.0, 12.0, "Uncertainty Preserved", "NO_PROVENANCE (not fake)\nABSTAIN (<64px / degraded)\ncalibrated_video_score: null", "#E8F5E9", OI_GREEN)
+    box(79.5, 26.5, 19.0, 12.0, "Detected Hard Violations", "INVALID_PROVENANCE\nSPATIAL_VIOLATION / CF-01\nPolicy P(ABSTAIN|det.)=0", "#FDE0DC", OI_VERMILION)
+    box(79.5, 7.5, 19.0, 12.0, "Uncertainty Preserved", "ABSENT != TAMPERED\nABSTAIN (<64px / degraded)\ncalibrated_video_score: null", "#E8F5E9", OI_GREEN)
     arrow(74.3, 25.5, 79.1, 32.5)
     arrow(74.3, 20.5, 79.1, 13.5)
 
-    ax.set_title("CRYPTOLENS Four-Plane Local-First Epistemic Reconciliation Architecture (v0.3.0-preview / ATLAS)")
+    ax.set_title("CRYPTOLENS Four-Source Local-First Epistemic Reconciliation Pipeline (v0.3.0-preview / ATLAS)")
     _save_both(fig, "fig1_architecture_overview")
 
 
@@ -116,8 +116,8 @@ def make_fig2_matched_coverage() -> None:
     ax.barh(y + h / 2, full, h, color=OI_ORANGE, edgecolor="#222222", linewidth=0.6, hatch="//", alpha=0.85, label="Full-Cohort MVR (N=1,020 assets, 170 clusters)")
     ax.set_yticks(y)
     ax.set_yticklabels(labels)
-    ax.set_xlabel("Major Violation Rate (lower is better)")
-    ax.set_title("Primary Safety Comparison: Matched-Coverage (n=945) vs. Full-Cohort (N=1,020) MVR")
+    ax.set_xlabel("Major Violation Rate (MVR; safety-critical failures, lower is better)")
+    ax.set_title("Post-Hoc M07 Matched-Coverage (n=945) vs. Full-Cohort (N=1,020, 170 Clusters) MVR")
     ax.set_xlim(0.0, 0.49)
     ax.grid(axis="x", linestyle="--", alpha=0.35)
     for idx, val in enumerate(matched):
@@ -184,7 +184,13 @@ def make_fig4_external_cocoglide_and_wm() -> None:
     # Left panel: Passive Image Localization & Domain Shift (M07 Natural, M07 Procedural, M12 External CocoGlide)
     if e2_path.exists():
         e2 = json.loads(e2_path.read_text(encoding="utf-8"))
-        cats = ["M07 Natural\n(TruFor, N=40)", "M07 Procedural\n(TruFor, N=20)", "M12 CocoGlide\n(TruFor, N=120)", "M12 CocoGlide\n(Classical, N=120)", "M12 CocoGlide Sub\n(SAFIRE, N=30)"]
+        cats = [
+            "M07 Natural\n(TruFor, 40 img)",
+            "M07 Procedural\n(TruFor, 20 img)",
+            "CocoGlide\n(TruFor, 60p/120i)",
+            "CocoGlide\n(Class., 60p/120i)",
+            "CocoGlide Sub\n(SAFIRE, 15p/30i)",
+        ]
         aurocs = [
             neural_m07["trufor_natural_stratum"]["image_auroc_raw"],
             neural_m07["trufor_procedural_isp_stratum"]["image_auroc_raw"],
@@ -239,7 +245,7 @@ def make_fig4_external_cocoglide_and_wm() -> None:
     ax2.set_xticklabels(r_labels, fontsize=7.5)
     ax2.set_ylim(0.0, 1.12)
     ax2.set_ylabel("Exact 48-bit Locator Recovery (95% CP CI)")
-    ax2.set_title(f"(b) TrustMark Q Multi-Image Survival (N=30; Neg Ctrl FPR={e4['negative_control_fpr']:.2f})")
+    ax2.set_title(f"(b) TrustMark Q Survival (30 Embedded x 7 Regimes; 30 Neg. FPR={e4['negative_control_fpr']:.2f})")
     ax2.grid(axis="y", linestyle="--", alpha=0.35)
     _save_both(fig, "fig4_external_passive_and_watermark")
 

@@ -23,7 +23,7 @@ def main() -> None:
     tex_t1 = [
         r"\begin{table*}[t]",
         r"\centering",
-        r"\caption{Confirmatory Hybrid Verification Comparison on $N=170$ Independent Natural Source Clusters ($1,020$ Assets) and Matched-Coverage Slice ($n=945$).}",
+        r"\caption{Post-Hoc Confirmatory Hybrid Reanalysis Across $N=170$ Source-Disjoint Natural Clusters ($1,020$ Assets) and Matched-Coverage Slice ($n=945$ Identical Covered Items).}",
         r"\label{tab:mvr_comparators}",
         r"\small",
         r"\resizebox{\textwidth}{!}{%",
@@ -51,29 +51,30 @@ def main() -> None:
 
     # Table 2: External CocoGlide Localization Benchmark (M12-E2)
     e2_items = [
-        ("Classical ELA+Haar (`Apache-2.0`)", e2["classical_all_120"]),
-        ("TruFor Raw (`[RESEARCH-ONLY]`, $N=120$)", e2["trufor_raw_all_120"]),
-        ("TruFor M06 Calibrated (`[RESEARCH-ONLY]`, $N=120$)", e2["trufor_cal_all_120"]),
-        ("SAFIRE Binary (`CC-BY-4.0`, Subset $N=30$)", e2["safire_permissive_subset_30"]),
-        ("TruFor on Matched SAFIRE Subset ($N=30$)", e2["trufor_on_safire_subset_30"]),
+        ("Classical ELA+Haar (`Apache-2.0`, 60 pairs / 120 img)", e2["classical_all_120"]),
+        ("TruFor Raw (`[RESEARCH-ONLY]`, 60 pairs / 120 img)", e2["trufor_raw_all_120"]),
+        ("TruFor M06 Calibrated (`[RESEARCH-ONLY]`, 60 pairs / 120 img)", e2["trufor_cal_all_120"]),
+        ("SAFIRE Binary (`CC-BY-4.0`, Subset: 15 pairs / 30 img)", e2["safire_permissive_subset_30"]),
+        ("TruFor on Matched Subset (15 pairs / 30 img)", e2["trufor_on_safire_subset_30"]),
     ]
     tex_t2 = [
         r"\begin{table}[t]",
         r"\centering",
-        r"\caption{External Diffusion-Inpainting Localization Benchmark on Disjoint \texttt{CocoGlide} (\texttt{M12-E2}).}",
+        r"\caption{External Diffusion-Inpainting Localization Benchmark on Source-Disjoint \texttt{CocoGlide} (\texttt{M12-E2}: 60 Real/Inpainted Pairs = 120 Total Images; 15-Pair / 30-Image Subset for \texttt{SAFIRE}).}",
         r"\label{tab:cocoglide}",
         r"\scriptsize",
         r"\resizebox{\columnwidth}{!}{%",
         r"\begin{tabular}{@{}lrrrr@{}}",
         r"\toprule",
-        r"\textbf{Detector (Tier)} & \textbf{AUROC} & \textbf{Pix-F1} & \textbf{Img FPR} & \textbf{ECE} \\",
+        r"\textbf{Detector (Tier / Subset)} & \textbf{AUROC} & \textbf{Pix-F1} & \textbf{Img FPR} & \textbf{ECE} \\",
         r"\midrule",
     ]
-    md_lines.extend(["\n## Table 2: External `CocoGlide` Benchmark (`M12-E2`)\n", "| Detector | N | Image AUROC | Pixel F1 (@0.5) | Pixel IoU | Clean Img FPR (@0.61) | ECE |", "|---|---:|---:|---:|---:|---:|---:|"])
+    md_lines.extend(["\n## Table 2: External `CocoGlide` Benchmark (`M12-E2`: 60 Pairs = 120 Total Images)\n", "| Detector | Pairs / Images | Image AUROC | Pixel F1 (@0.5) | Pixel IoU | Clean Img FPR (@0.61) | ECE |", "|---|---:|---:|---:|---:|---:|---:|"])
     for label, d in e2_items:
         t_lbl = label.replace("`", "").replace("_", r"\_")
         tex_t2.append(f"{t_lbl} & {d['image_auroc']:.4f} & {d['macro_tampered_pixel_f1']:.4f} & {d['clean_image_fpr_at_061']:.4f} & {d['ece']:.4f} \\\\")
-        md_lines.append(f"| {label} | `{d['n_total']}` | `{d['image_auroc']:.4f}` | `{d['macro_tampered_pixel_f1']:.4f}` | `{d['macro_tampered_pixel_iou']:.4f}` | `{d['clean_image_fpr_at_061']:.4f}` | `{d['ece']:.4f}` |")
+        pairs_img = f"{d['n_fake']}p / {d['n_total']}i"
+        md_lines.append(f"| {label} | `{pairs_img}` | `{d['image_auroc']:.4f}` | `{d['macro_tampered_pixel_f1']:.4f}` | `{d['macro_tampered_pixel_iou']:.4f}` | `{d['clean_image_fpr_at_061']:.4f}` | `{d['ece']:.4f}` |")
     tex_t2.extend([r"\bottomrule", r"\end{tabular}%", r"}", r"\end{table}", ""])
 
     # Table 3: End-to-End Latencies + Memory (M12-T23)

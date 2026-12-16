@@ -20,7 +20,7 @@ To eliminate any concern that selective abstention (`75/1,020 = 7.35%`) conceale
 | `calibrated_statistical_fusion` | `0.3587` | `[0.3404, 0.3788]` | `0.4021` | `0.3333` | `0.9186` |
 | `passive_forensic_only` | `0.4127` | `[0.4000, 0.4256]` | `0.5238` | `0.3833` | `0.9441` |
 
-- **Scientific Conclusion (`M12-T13`):** On the exact same `n = 945` non-abstained items, `cryptolens_v2_nexus_abstain` reduces MVR from `0.1185` (best alternative comparators) down to **`0.0042` (`-96.4%` relative reduction)**, proving the improvement stems from multi-plane conflict resolution rather than hiding difficult instances behind `ABSTAIN`.
+- **Scientific Conclusion (`M12-T13`):** In post-hoc reanalysis of the existing sealed M07 cohort on the exact same `n = 945` non-abstained items (`4/945` vs `112/945`), `cryptolens_v2_nexus_abstain` reduces MVR from `0.1185` (best alternative comparators) down to **`0.0042` (`-96.4%` relative reduction)**, showing the improvement stems from multi-source conflict-aware reconciliation rather than hiding difficult instances behind `ABSTAIN`.
 
 ## 2. Seven-Component Ablation Attribution (`M12-T14`)
 - **Critical MVR Drivers ($p < 10^{-6}$):** Removing `C2PA` (`+0.1265` MVR, $p = 2.94 \times 10^{-39}$), `Watermark` (`+0.1059` MVR, $p = 6.16 \times 10^{-33}$), `Conflict Taxonomy` (`+0.1059` MVR + `+0.1793` benign FPR, $p = 6.16 \times 10^{-33}$), or `Spatial Proofs` (`+0.0324` MVR, $p = 4.77 \times 10^{-7}$).

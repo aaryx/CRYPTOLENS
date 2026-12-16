@@ -12,7 +12,7 @@
 - **Summary Recommendation**: *Strong Accept (subject to minor clarifications on non-C2PA container scope and `rsa` crate lineage).*
 - **Strengths**:
   1. Clear separation of cryptographic claim authentication, byte/tile modification proofs, PKI trust anchors, soft-binding hints, and statistical heuristics—explicitly rejecting the real-world-scene-truthfulness fallacy.
-  2. Cryptographic Dominance Invariant ($P(\texttt{ABSTAIN} \mid \text{hard violation}) = 0$ over detected cryptographic failures) is formally defined and empirically verified across `S0`–`S5`, with residual `3/5` MVR causes traced cleanly to destructive fixed-offset `APP11` byte zeroing rather than Belnap reasoning flaws.
+  2. Policy Dominance Invariant ($P(\texttt{ABSTAIN} \mid \text{detected hard violation}) = 0$) is formally defined at the reconciliation layer and verified across `S0`–`S5`, with residual `3/5` MVR causes traced to destructive fixed-offset `APP11` byte zeroing (`049_S5`, `133_S5`, plus `076_S5` marked `ABSTAIN`) rather than Belnap reasoning flaws.
   3. Matched-coverage MVR analysis (`n=945` identical subset: `0.0042` vs `0.1185`) closes the selective-abstention confound cleanly.
 - **Critiques & Actionable Revisions Required**:
   - *(Major-A1)* Clarify why `c2pa-rs` WebP fixtures exit fail-closed (`exit=3`): WebP container support is intentionally omitted from `v0.3.0-preview` (`supported formats: JPEG, PNG, MP4/H.264`), rather than failing cryptographic validation silently. *(Addressed in manuscript Section 5.1 & Supplementary Table 1.)*
@@ -25,7 +25,7 @@
 - **Summary Recommendation**: *Accept with Honest Scope Limitations.*
 - **Strengths**:
   1. Unusually candid preservation of negative results (`H3` null, `TrustMark Q` `0/30` on `crop_center_50pct`, `80%` procedural-ISP false alarm rate on `TruFor`, `91.7%` advisory temporal flag on real moving Wikimedia CC0 clips, and `SAFIRE` `0.6667` clean-image FPR on `CocoGlide`).
-  2. Genuine external diffusion-inpainting benchmark (`nebula/CocoGlide`, `N=120`) with zero COCO-ID or perceptual-hash leakage (`dHash >= 8`), plus genuine `B=12` moving-camera validation (`scene_aware` tIoU `0.3107` vs `0.1488`, $p=0.00684$).
+  2. Genuine external diffusion-inpainting benchmark (`nebula/CocoGlide`, `60` pairs / `120` images; `TruFor`-author OOD test set) with zero COCO-ID or perceptual-hash leakage (`dHash >= 8`), plus genuine `B=12` moving-camera validation (`scene_aware` tIoU `0.3107` vs `0.1488`, $p=0.00684$).
 - **Critiques & Actionable Revisions Required**:
   - *(Major-B1)* On `CocoGlide`, explain why `TruFor` CPU inference latency differs by nearly $27\times$ between `512px` resized inputs (`1.20–3.41 s`) and native `2048x1365` JPEG (`92.80 s`, `3.73 GiB` working set): users on 8 GB laptops must understand resolution scaling trade-offs. *(Fixed by benchmarking both `512px` and native `2048x1365` in `M12-T23`, visualizing both in Figure 6, and recording true `GetProcessMemoryInfo` MiB.)*
   - *(Minor-B2)* Distinguish `TrustMark Q` BCH error correction from geometric synchronization: bit resilience to blur/resize/Q50 (`0.8333–1.0000`) does not extend to unanchored spatial cropping (`0.0000`). *(Explicitly framed in Section 5.3.)*

@@ -2,9 +2,10 @@
 
 - **Skills Applied:** `cryptolens-c2pa-provenance`, `cryptolens-pki-trust-policy`, `cryptolens-media-parser-security`, `cryptolens-privacy-engineering`
 - **Evaluator Binary:** `target/release/cryptolens.exe verify <file> --profile fast --json` (`offline_strict`, zero trust anchors passed)
-- **Dataset:** All **`40` official `contentauth/c2pa-rs/sdk/tests/fixtures`** assets (`28` JPG, `4` PNG, `4` WebP, `6` MP4 -> wait exact count: `25` JPG, `4` PNG, `5` WebP, `6` MP4 = `40` assets, verified in [`experiments/mission-12/e1_c2pa_interop_results.json`](../../experiments/mission-12/e1_c2pa_interop_results.json)).
+- **Dataset:** All **`40` official `contentauth/c2pa-rs/sdk/tests/fixtures`** inputs (**`25` JPG, `4` PNG, `5` WebP, `6` MP4** = `40` files, verified in [`datasets/mission-12/external-benchmark-manifest.json`](../../datasets/mission-12/external-benchmark-manifest.json) and [`experiments/mission-12/e1_c2pa_interop_results.json`](../../experiments/mission-12/e1_c2pa_interop_results.json)).
+- **Evaluation Scope:** Behavioral offline interoperability testing across third-party test vectors under `offline_strict` (**not formal C2PA conformance certification**). Separates policy rejection (`untrusted_signer`), absent/external-URI rejection (`no_cryptographic_provenance`), cryptographic failure (`cryptographic_integrity_failure`), unsupported-container/policy rejections (`exit=3`), and resource-cap enforcement (`exit=5`).
 
-## 1. Classification Summary Across All `40` Official Fixtures (`offline_strict`)
+## 1. Behavioral Classification Across All `40` Official Fixture Inputs (`offline_strict`)
 
 | CLI Outcome / Verdict (`v1.1` Schema) | Count | Representative Fixtures | Cryptographic & Security Semantics Observed |
 |---|---:|---|---|

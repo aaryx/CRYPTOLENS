@@ -1,6 +1,6 @@
 \begin{table*}[t]
 \centering
-\caption{Confirmatory Hybrid Verification Comparison on $N=170$ Independent Natural Source Clusters ($1,020$ Assets) and Matched-Coverage Slice ($n=945$).}
+\caption{Post-Hoc Confirmatory Hybrid Reanalysis Across $N=170$ Source-Disjoint Natural Clusters ($1,020$ Assets) and Matched-Coverage Slice ($n=945$ Identical Covered Items).}
 \label{tab:mvr_comparators}
 \small
 \resizebox{\textwidth}{!}{%
@@ -24,19 +24,19 @@ calibrated\_crypto\_gated\_v2 & 0.1185 & [0.1074, 0.1290] & 0.1108 & 0.9441 \\
 
 \begin{table}[t]
 \centering
-\caption{External Diffusion-Inpainting Localization Benchmark on Disjoint \texttt{CocoGlide} (\texttt{M12-E2}).}
+\caption{External Diffusion-Inpainting Localization Benchmark on Source-Disjoint \texttt{CocoGlide} (\texttt{M12-E2}: 60 Real/Inpainted Pairs = 120 Total Images; 15-Pair / 30-Image Subset for \texttt{SAFIRE}).}
 \label{tab:cocoglide}
 \scriptsize
 \resizebox{\columnwidth}{!}{%
 \begin{tabular}{@{}lrrrr@{}}
 \toprule
-\textbf{Detector (Tier)} & \textbf{AUROC} & \textbf{Pix-F1} & \textbf{Img FPR} & \textbf{ECE} \\
+\textbf{Detector (Tier / Subset)} & \textbf{AUROC} & \textbf{Pix-F1} & \textbf{Img FPR} & \textbf{ECE} \\
 \midrule
-Classical ELA+Haar (Apache-2.0) & 0.5144 & 0.0014 & 0.0000 & 0.2901 \\
-TruFor Raw ([RESEARCH-ONLY], $N=120$) & 0.7953 & 0.2844 & 0.0833 & 0.1353 \\
-TruFor M06 Calibrated ([RESEARCH-ONLY], $N=120$) & 0.7953 & 0.2844 & 0.0667 & 0.1229 \\
-SAFIRE Binary (CC-BY-4.0, Subset $N=30$) & 0.5156 & 0.3609 & 0.6667 & 0.2185 \\
-TruFor on Matched SAFIRE Subset ($N=30$) & 0.7289 & 0.3279 & 0.1333 & 0.1457 \\
+Classical ELA+Haar (Apache-2.0, 60 pairs / 120 img) & 0.5144 & 0.0014 & 0.0000 & 0.2901 \\
+TruFor Raw ([RESEARCH-ONLY], 60 pairs / 120 img) & 0.7953 & 0.2844 & 0.0833 & 0.1353 \\
+TruFor M06 Calibrated ([RESEARCH-ONLY], 60 pairs / 120 img) & 0.7953 & 0.2844 & 0.0667 & 0.1229 \\
+SAFIRE Binary (CC-BY-4.0, Subset: 15 pairs / 30 img) & 0.5156 & 0.3609 & 0.6667 & 0.2185 \\
+TruFor on Matched Subset (15 pairs / 30 img) & 0.7289 & 0.3279 & 0.1333 & 0.1457 \\
 \bottomrule
 \end{tabular}%
 }

@@ -14,12 +14,12 @@
 | `calibrated_crypto_gated_v2` | `0.1185` | `[0.1074, 0.1290]` | `0.1108` | `0.9441` |
 | `cryptolens_v2_nexus_abstain` | `0.0042` | `[0.0010, 0.0085]` | `0.0049` | `0.9265` |
 
-## Table 2: External `CocoGlide` Benchmark (`M12-E2`)
+## Table 2: External `CocoGlide` Benchmark (`M12-E2`: 60 Pairs = 120 Total Images)
 
-| Detector | N | Image AUROC | Pixel F1 (@0.5) | Pixel IoU | Clean Img FPR (@0.61) | ECE |
+| Detector | Pairs / Images | Image AUROC | Pixel F1 (@0.5) | Pixel IoU | Clean Img FPR (@0.61) | ECE |
 |---|---:|---:|---:|---:|---:|---:|
-| Classical ELA+Haar (`Apache-2.0`) | `120` | `0.5144` | `0.0014` | `0.0007` | `0.0000` | `0.2901` |
-| TruFor Raw (`[RESEARCH-ONLY]`, $N=120$) | `120` | `0.7953` | `0.2844` | `0.2209` | `0.0833` | `0.1353` |
-| TruFor M06 Calibrated (`[RESEARCH-ONLY]`, $N=120$) | `120` | `0.7953` | `0.2844` | `0.2209` | `0.0667` | `0.1229` |
-| SAFIRE Binary (`CC-BY-4.0`, Subset $N=30$) | `30` | `0.5156` | `0.3609` | `0.2451` | `0.6667` | `0.2185` |
-| TruFor on Matched SAFIRE Subset ($N=30$) | `30` | `0.7289` | `0.3279` | `0.2581` | `0.1333` | `0.1457` |
+| Classical ELA+Haar (`Apache-2.0`, 60 pairs / 120 img) | `60p / 120i` | `0.5144` | `0.0014` | `0.0007` | `0.0000` | `0.2901` |
+| TruFor Raw (`[RESEARCH-ONLY]`, 60 pairs / 120 img) | `60p / 120i` | `0.7953` | `0.2844` | `0.2209` | `0.0833` | `0.1353` |
+| TruFor M06 Calibrated (`[RESEARCH-ONLY]`, 60 pairs / 120 img) | `60p / 120i` | `0.7953` | `0.2844` | `0.2209` | `0.0667` | `0.1229` |
+| SAFIRE Binary (`CC-BY-4.0`, Subset: 15 pairs / 30 img) | `15p / 30i` | `0.5156` | `0.3609` | `0.2451` | `0.6667` | `0.2185` |
+| TruFor on Matched Subset (15 pairs / 30 img) | `15p / 30i` | `0.7289` | `0.3279` | `0.2581` | `0.1333` | `0.1457` |
