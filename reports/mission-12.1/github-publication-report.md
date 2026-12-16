@@ -1,0 +1,29 @@
+# CRYPTOLENS — Mission 12.1 (`SCRIPTOR`) GitHub Publication & CI Verification Report
+
+- **Repository**: `https://github.com/aaryx/CRYPTOLENS.git` (`main`)
+- **Authenticated GitHub Account**: `aaryx` (`gh auth status`: active, scopes `gist, read:org, repo, workflow`)
+- **Prior Mission 12 Verified Commit**: `f3148a49cee449fc8435ecd4fe7622ef3966d798`
+- **Validated Code & Manuscript HEAD**: `ca031c9a3856fbc8ddfbddedc8f87d2b1256bf61`
+- **Push Mode**: Fast-forward (`f3148a4..ca031c9`, zero force-pushes)
+- **External Venue / Registry Posture**: No arXiv, conference, or journal submission performed; no Cargo/PyPI/CWS/v1.0 publication triggered (`v0.3.0-preview` / `RESEARCH_PREVIEW_READY_WITH_DISCLOSED_LIMITATIONS`).
+
+---
+
+## 1. Mission 12.1 Commit Sequence Pushed Prior to Final Report Closure
+
+| Order | Commit SHA | Subject | Scope |
+|---|---|---|---|
+| `1` | `5d170f70772b2920435cab6ebd1230f83f88f95b` | `fix(tests): extend M01/M02 test certs and align expired-cert parity` | Critical 7-day fixture cert expiry remediation + Python `cryptographic_provenance` parity + WASM probe refresh |
+| `2` | `62523d27b63d58f709ba239abc8824c12a5368ce` | `fix(research): reconcile evaluation denominators and claim terminology` | Denominator (`60p/120i`, `15p/30i`), 5-layer architecture hierarchy, M07/M12 stats, `E1` 40-fixture scoping, regenerated figures/tables |
+| `3` | `688574c8753f259f896b6ee553ca3537066dc593` | `docs(paper): complete manuscript evidence and formatting audit` | Live-verified `37` BibTeX entries, `main.tex`, `main.pdf` (`10` pp., `365.38 KiB`), `supplementary-material.tex`, `supplementary-material.pdf` (`2` pp., `77.65 KiB`) |
+| `4` | `ca031c9a3856fbc8ddfbddedc8f87d2b1256bf61` | `docs(release): finalize research-preview submission checklist` | `README.md`, `CHANGELOG.md`, `research/artifact/README.md`, `CHECKSUMS.sha256` (`77` entries), `author-review-checklist.md`, `reports/mission-12/*`, `reports/mission-12.1/*` |
+
+---
+
+## 2. Verified Remote GitHub Actions Results on `ca031c9a3856fbc8ddfbddedc8f87d2b1256bf61`
+
+| Workflow | Run ID | Overall Conclusion | Per-Job Breakdown |
+|---|---|---|---|
+| **CI** | `49816942706` (`https://github.com/aaryx/CRYPTOLENS/actions/runs/49816942706`) | **`success`** | `WASM Build, Parity & Browser Security (Ubuntu)`: `success` (`7m45s`)<br>`macOS Build & Security Smoke (macos-latest)`: `success` (`4m6s`)<br>`Build & Test (ubuntu-latest)`: `success` (`7m10s`)<br>`Linux Rust Coverage (llvm-cov)`: `success` (`3m19s`)<br>`Build & Test (windows-latest)`: `success` (`14m8s`) |
+| **Reproducibility** | `49816942720` (`https://github.com/aaryx/CRYPTOLENS/actions/runs/49816942720`) | **`success`** | `Deterministic Corpus, Model Lock & Doc Link Verification`: `success` (`14s`) |
+| **Security** | `49816942708` (`https://github.com/aaryx/CRYPTOLENS/actions/runs/49816942708`) | **`failure`** *(expected unsuppressed RustSec policy)* | `Cargo Deny (Licenses, Bans, Sources)`: `success`<br>`Generate SPDX SBOM`: `success`<br>`Repository Secret & Boundary Audit`: `success`<br>`Cargo Audit (Unsuppressed Advisories)`: `failure` (`RUSTSEC-2023-0071`, `RUSTSEC-2026-0543`, `RUSTSEC-2024-0370` intentionally unsuppressed) |
