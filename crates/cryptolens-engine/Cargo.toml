@@ -18,7 +18,7 @@ cryptolens-types.workspace = true
 cryptolens-video.workspace = true
 hex.workspace = true
 p256 = { version = "0.14.0", features = ["ecdsa", "pem"] }
-pkcs8 = { version = "0.10.2", features = ["encryption", "pem"] }
+pkcs8 = { version = "0.11.0", features = ["encryption", "pem"] }
 serde.workspace = true
 serde_json.workspace = true
 sha2.workspace = true
