@@ -1,6 +1,6 @@
 # Pinned CI dependencies for model-independent tests and verification scripts
 attrs==26.1.0
-c2pa-python==0.39.1
+c2pa-python==0.39.2
 cryptography==51.0.1
 hypothesis==6.170.32
 jsonschema==4.26.0
