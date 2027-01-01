@@ -133,7 +133,7 @@ dependencies = [
  "nom",
  "num-traits",
  "rusticata-macros",
- "thiserror 2.0.21",
+ "thiserror 2.0.30",
  "time",
 ]
 
@@ -466,7 +466,7 @@ dependencies = [
  "sha2 0.11.3",
  "static-iref",
  "tempfile",
- "thiserror 2.0.21",
+ "thiserror 2.0.30",
  "toml",
  "url",
  "uuid",
@@ -511,7 +511,7 @@ dependencies = [
  "serde",
  "sha2 0.11.3",
  "spki 0.7.3",
- "thiserror 2.0.21",
+ "thiserror 2.0.30",
  "zeroize",
 ]
 
@@ -846,7 +846,7 @@ dependencies = [
  "serde",
  "serde_json",
  "sha2 0.10.9",
- "thiserror 2.0.21",
+ "thiserror 2.0.30",
  "zeroize",
 ]
 
@@ -872,7 +872,7 @@ dependencies = [
  "serde",
  "serde_json",
  "sha2 0.10.9",
- "thiserror 2.0.21",
+ "thiserror 2.0.30",
 ]
 
 [[package]]
@@ -889,7 +889,7 @@ dependencies = [
  "serde",
  "serde_json",
  "sha2 0.10.9",
- "thiserror 2.0.21",
+ "thiserror 2.0.30",
 ]
 
 [[package]]
@@ -914,7 +914,7 @@ dependencies = [
  "serde",
  "serde_json",
  "sha2 0.10.9",
- "thiserror 2.0.21",
+ "thiserror 2.0.30",
 ]
 
 [[package]]
@@ -3142,11 +3142,11 @@ dependencies = [
 
 [[package]]
 name = "thiserror"
-version = "2.0.21"
+version = "2.0.30"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "09e52cb86a36cede5cb101bf8908837b3e4c6e5e59fe7fd85c23fb56200d189e"
+checksum = "e72bd5725cd8a3a56d81a92de131c7ee547b4197a9936e3002faa58f2ab4fbf9"
 dependencies = [
- "thiserror-impl 2.0.21",
+ "thiserror-impl 2.0.30",
 ]
 
 [[package]]
@@ -3162,13 +3162,14 @@ dependencies = [
 
 [[package]]
 name = "thiserror-impl"
-version = "2.0.21"
+version = "2.0.30"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "fe5197923287db20a58125f0bc85c062f7f2c892de97b18c356f9efb14b28524"
+checksum = "8ae202eebd806adbad2b4f062a93543f8994f95f6fb710b3a6a57b4b1a3f6b38"
 dependencies = [
  "proc-macro2",
  "quote",
  "syn 3.0.10",
+ "unicode-ident",
 ]
 
 [[package]]
@@ -3591,7 +3592,7 @@ dependencies = [
  "nom",
  "oid-registry",
  "rusticata-macros",
- "thiserror 2.0.21",
+ "thiserror 2.0.30",
  "time",
 ]
 
